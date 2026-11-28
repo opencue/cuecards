@@ -1,24 +1,24 @@
 ---
 title: "eugeniughelbur/obsidian-second-brain — Claude Code skill discovered by cue"
-description: "Cross-CLI skill for Obsidian: turn your vault into a living AI-first second brain across Claude Code, Codex, Gemini, OpenCode, Hermes, and Pi. 44 commands - sel"
+description: "Persistent memory for Claude Code, Codex and 6 other AI agents, stored as plain markdown in your Obsidian vault. New: Crew, one shared logbook so Claude Code, C"
 layout: page
-updated: 2026-07-10
+updated: 2026-11-28
 tags: [claude-code, skill, docs-writer]
 ---
 
 # 💎 [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain)
 
-**★ 3072** · exceptional (score 25.5) · Python · ai-agent, ai-agents, ai-automation, ai-research, ai-tools
+**★ 5487** · exceptional (score 25) · Python · agent-memory, agent-skills, ai-note-taking, ai-second-brain, claude
 
-> Cross-CLI skill for Obsidian: turn your vault into a living AI-first second brain across Claude Code, Codex, Gemini, OpenCode, Hermes, and Pi. 44 commands - self-rewriting notes, local+hybrid semantic search, key-less web research, /obsidian-architect codebase docs, and scheduled agents that maintain the vault while you sleep.
+> Persistent memory for Claude Code, Codex and 6 other AI agents, stored as plain markdown in your Obsidian vault. New: Crew, one shared logbook so Claude Code, Codex, Cursor and Grok Bot know what each other did. 48 commands: semantic search, self-rewriting notes, key-less research, scheduled agents.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 25.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 25 based on:
 - ✅ Contains SKILL.md
-- ⭐ 3072 stars
-- 🗓️ Last pushed: 2026-07-10
-- 🏷️ Tags: ai-agent, ai-agents, ai-automation, ai-research, ai-tools, anthropic, claude, claude-ai, claude-code, claude-code-skill, claude-skill, knowledge-management, llm-tools, note-taking, obsidian, obsidian-md, obsidian-plugin, obsidian-skill, personal-knowledge-management, second-brain
+- ⭐ 5487 stars
+- 🗓️ Last pushed: 2026-11-28
+- 🏷️ Tags: agent-memory, agent-skills, ai-note-taking, ai-second-brain, claude, claude-code, claude-code-skill, claude-memory, claude-plugin, claude-skill, codex, karpathy-llm-wiki, knowledge-graph, knowledge-management, obsidian, obsidian-md, obsidian-second-brain, personal-knowledge-management, pkm, second-brain
 
 ## Best fit cue profiles
 

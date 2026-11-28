@@ -1,17 +1,32 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-27
+updated: 2026-11-28
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="jdhruv14-line-art-animation"></a>
+## 💎 [JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation)
+
+**★ 1384** · exceptional (score 19.5) · TypeScript · tags: claude-skill, line-art, svg-animation, typescript
+
+A Claude skill and TypeScript library for animated line-art SVG components: ink figures that walk and react, scenes with a day/night cycle.
+
+✅ SKILL.md
+
+```bash
+cue skills add JDhruv14/line-art-animation --profile frontend
+```
 
 ---
 
@@ -28,28 +43,28 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="airupt-frontend-craft"></a>
-## 💎 [airupt/frontend-craft](https://github.com/airupt/frontend-craft)
+<a id="pepinorancio1-sticky-switcher-funnel-playbook"></a>
+## 💎 [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook)
 
-**★ 1** · exceptional (score 8.3) · CSS · tags: claude-code, claude-skill, css, design-system, frontend
+**★ 0** · exceptional (score 9) · HTML · tags: agency-toolkit, ai-coding-agent, claude-code, claude-code-skill, conversion-optimization
 
-Claude Code skill for building and reviewing marketing-site frontends to a top-tier standard: measured reference, starter CSS, worked showcase, browser verification scripts.
+Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conversion Funnel
 
 ```bash
-cue skills add airupt/frontend-craft --profile frontend
+cue skills add PepinoRancio1/sticky-switcher-funnel-playbook --profile frontend
 ```
 
 ---
 
-<a id="yeomyaloo-cotcha-jar"></a>
-## 💎 [yeomyaloo/cotcha-jar](https://github.com/yeomyaloo/cotcha-jar)
+<a id="gamemann-nightly"></a>
+## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
 
-**★ 0** · exceptional (score 8) · TypeScript · tags: claude, claude-code, claude-code-plugin, claude-code-skill, claude-plugin
+**★ 7** · exceptional (score 8.5) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
 
-Web UI for be-code-agent: index repositories, approve analysis plans, and watch AI agents investigate and verify vulnerabilities in real time.
+A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths, project and asset tooling for games, and the measurements that tell you whether a fix worked.
 
 ```bash
-cue skills add yeomyaloo/cotcha-jar --profile frontend
+cue skills add gamemann/nightly --profile frontend
 ```
 
 ---

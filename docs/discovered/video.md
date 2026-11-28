@@ -1,57 +1,29 @@
 ---
 title: "Claude Code Skills for video"
-description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-27
+updated: 2026-11-28
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="badassx-showreel"></a>
-## 💎 [badassX/showreel](https://github.com/badassX/showreel)
+<a id="malenaaza-video-editor-skill"></a>
+## 💎 [malenaaza/video-editor-skill](https://github.com/malenaaza/video-editor-skill)
 
-**★ 0** · exceptional (score 14.5) · Python · tags: agent-skills, annotation, anthropic, automation, canvas
+**★ 2** · exceptional (score 8.5) · Python · tags: captions, claude-code, claude-code-plugin, claude-skill, claude-skills
 
-Generate Korean motion-graphics videos from a single request: concept, script, narration, render, critique, mix and QA.
-
-✅ SKILL.md
+A Claude Code skill that edits talking-head videos on your own computer: cuts retakes, pauses and fillers, adds captions and branding, and adapts to your hardware.
 
 ```bash
-cue skills add badassX/showreel --profile video
-```
-
----
-
-<a id="munvard-video-skill"></a>
-## 💎 [munvard/video-skill](https://github.com/munvard/video-skill)
-
-**★ 3** · exceptional (score 8.7) · Python · tags: agent-skills, ai-video, animation, blender, claude-code
-
-Type /video in Claude Code and get a launch film for your app: motion design or 3D, with sound, checked frame by frame.
-
-```bash
-cue skills add munvard/video-skill --profile video
-```
-
----
-
-<a id="ashugithubrit-lemo-stampy"></a>
-## 💎 [ashugithubrit/lemo-stampy](https://github.com/ashugithubrit/lemo-stampy)
-
-**★ 0** · exceptional (score 8.5) · Swift · tags: agent-skills, ai-short-film, ai-video, amd, claude
-
-Stamp "For XX use only" on Mac file copies from the menu bar—a tiny, free, open-source stamp for Preview.
-
-```bash
-cue skills add ashugithubrit/lemo-stampy --profile video
+cue skills add malenaaza/video-editor-skill --profile video
 ```
 
 ---

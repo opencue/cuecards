@@ -2,7 +2,7 @@
 title: "Claude Code Skills for nextjs"
 description: "1 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-21
+updated: 2026-11-28
 tags: [claude-code, nextjs, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, nextjs, skills, mcp, ai-agents]
 
 ---
 
-<a id="codelady-ship-codelady-skills"></a>
-## ✨ [codelady-ship/codelady-skills](https://github.com/codelady-ship/codelady-skills)
+<a id="ditakebede1-personal-knowledge-nexus"></a>
+## 💎 [ditakebede1/personal-knowledge-nexus](https://github.com/ditakebede1/personal-knowledge-nexus)
 
-**★ 0** · strong (score 7.5) · TypeScript · tags: ai-agent, claude, claude-skill, cloudflare-workers, gemini
+**★ 0** · exceptional (score 9) · HTML · tags: ai-tools, book-intelligence, claude-code, claude-plugin, claude-skill
 
-Claude skills as a website: one working panel per skill (study abroad, visa, jobs, scam check, Azerbaijani voiceover), a 1,500-skill library and a marketplace. Next.js 16, Supabase, Cloudflare Workers, Gemini. Live demo on GitHub Pages.
+Library OS 2026: Auto-Publish Your Deep Book Notes to Your Website
 
 ```bash
-cue skills add codelady-ship/codelady-skills --profile nextjs
+cue skills add ditakebede1/personal-knowledge-nexus --profile nextjs
 ```
 
 ---

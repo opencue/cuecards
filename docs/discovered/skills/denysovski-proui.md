@@ -2,7 +2,7 @@
 title: "denysovski/ProUI — Claude Code skill discovered by cue"
 description: "ProUI is a skill for AI coding agents such as Claude Code, Codex or Cursor, and a cheat sheet for making beautiful websites with ease. It tells the agent which "
 layout: page
-updated: 2026-11-25
+updated: 2026-11-28
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-25
+- 🗓️ Last pushed: 2026-11-28
 - 🏷️ Tags: claude, claude-ai, claude-code, claude-code-plugin, claude-plugin, claude-skill, claude-skills, skill-md, skill-seo, skills
 
 ## Best fit cue profiles

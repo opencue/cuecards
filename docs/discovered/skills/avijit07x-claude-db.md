@@ -2,21 +2,21 @@
 title: "Avijit07x/claude-db — Claude Code skill discovered by cue"
 description: "Free, open-source memory for Claude Code. Your own database, no cloud, no subscription."
 layout: page
-updated: 2026-11-06
+updated: 2026-11-28
 tags: [claude-code, skill, backend]
 ---
 
 # 💎 [Avijit07x/claude-db](https://github.com/Avijit07x/claude-db)
 
-**★ 233** · exceptional (score 15.1) · TypeScript · claude, claude-ai, claude-api, claude-code, claude-code-plugin
+**★ 237** · exceptional (score 16.6) · TypeScript · claude, claude-ai, claude-api, claude-code, claude-code-plugin
 
 > Free, open-source memory for Claude Code. Your own database, no cloud, no subscription.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.1 based on:
-- ⭐ 233 stars
-- 🗓️ Last pushed: 2026-11-06
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.6 based on:
+- ⭐ 237 stars
+- 🗓️ Last pushed: 2026-11-28
 - 🏷️ Tags: claude, claude-ai, claude-api, claude-code, claude-code-plugin, claude-code-plugins, claude-code-skill, claude-code-skills, claude-desktop, claude-plugin, claude-skills
 
 ## Best fit cue profiles

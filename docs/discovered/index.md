@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "93 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "84 community Claude Code skills curated by cue across 10 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-11-27
+updated: 2026-11-28
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,24 +10,23 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **93 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
-> Last updated: 2026-11-27 · refreshed nightly via GitHub Code Search.
+> **84 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **10 profiles**.
+> Last updated: 2026-11-28 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 68 | `qiuxiaoce-football-data`, `croftweaver`, `cuecards` |
-| [**fleet-control**](./fleet-control.md) | 4 | `opencouncil-contract-inspector`, `claude-delegate-skill`, `multi-agent-revenue-orchestrator` |
-| [**creative-media**](./creative-media.md) | 4 | `showreel`, `video-skill`, `cosmosambassador` |
-| [**backend**](./backend.md) | 4 | `aisense-free-public-rest-apis`, `terser`, `p6-mcp` |
-| [**cybersecurity**](./cybersecurity.md) | 4 | `Claude-OSINT`, `sanctuary-framework`, `recusal` |
-| [**video**](./video.md) | 3 | `showreel`, `video-skill`, `lemo-stampy` |
-| [**frontend**](./frontend.md) | 3 | `awesome-claude-ui-armory`, `frontend-craft`, `cotcha-jar` |
-| [**docs-writer**](./docs-writer.md) | 3 | `lab`, `codebase-documenter`, `repo-engineering-skills` |
+| [**core**](./core.md) | 63 | `hinge-profile-optimizer`, `cc-gemini-plugin`, `diviops` |
+| [**backend**](./backend.md) | 5 | `claude-db`, `brewpage-openapi`, `terser` |
+| [**cybersecurity**](./cybersecurity.md) | 5 | `Reverse-Engineer-WiFi-Router`, `Claude-OSINT`, `sanctuary-framework` |
+| [**docs-writer**](./docs-writer.md) | 4 | `obsidian-second-brain`, `brewpage-openapi`, `codebase-documenter` |
+| [**frontend**](./frontend.md) | 4 | `line-art-animation`, `awesome-claude-ui-armory`, `sticky-switcher-funnel-playbook` |
+| [**creative-media**](./creative-media.md) | 3 | `video-editor-skill`, `cosmosambassador`, `redesigned-pancake` |
 | [**research**](./research.md) | 2 | `cosmosambassador`, `skillassay` |
-| [**niche**](./niche.md) | 1 | `guaikei-douyin-videos-posts-comments-hot` |
-| [**threejs**](./threejs.md) | 1 | `sceneagent-mcp` |
+| [**nextjs**](./nextjs.md) | 1 | `personal-knowledge-nexus` |
+| [**marketing**](./marketing.md) | 1 | `sticky-switcher-funnel-playbook` |
+| [**video**](./video.md) | 1 | `video-editor-skill` |
 
 ## How scoring works
 

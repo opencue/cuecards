@@ -2,13 +2,13 @@
 title: "JL-GUO/skill-siphon — Claude Code skill discovered by cue"
 description: "吸星大法.skill（Skill-Siphon）是一个面向 Agent Skill 的学习提炼工具：它把优秀 skill 里高手已经写下来的经验，提炼成人能学懂、能练习、能用到自己工作里的资料。实现效果：隔空吸纳、汇入经脉、炼化内力、凝成精华。它通用适配各种支持 Skill 的 Agent 工具，可帮你从高星/热门 s"
 layout: page
-updated: 2026-11-22
+updated: 2026-11-28
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [JL-GUO/skill-siphon](https://github.com/JL-GUO/skill-siphon)
 
-**★ 29** · exceptional (score 13.7) · agent, agent-skills, agents, claude-code, claude-skill
+**★ 32** · exceptional (score 13.7) · agent, agent-skills, agents, claude-code, claude-skill
 
 > 吸星大法.skill（Skill-Siphon）是一个面向 Agent Skill 的学习提炼工具：它把优秀 skill 里高手已经写下来的经验，提炼成人能学懂、能练习、能用到自己工作里的资料。实现效果：隔空吸纳、汇入经脉、炼化内力、凝成精华。它通用适配各种支持 Skill 的 Agent 工具，可帮你从高星/热门 skill 或指定 skill 中提炼核心经验，默认生成学习指南、上手实践、来源与边界三类资料。仓库地址：https://github.com/JL-GUO/skill-siphon  路过留下个star再走吧~非常感谢！
 
@@ -16,8 +16,8 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.7 based on:
 - ✅ Contains SKILL.md
-- ⭐ 29 stars
-- 🗓️ Last pushed: 2026-11-22
+- ⭐ 32 stars
+- 🗓️ Last pushed: 2026-11-28
 - 🏷️ Tags: agent, agent-skills, agents, claude-code, claude-skill, claude-skills, codex, codex-skill, codex-skills, dsh, dsh-skill, knowledge-distillation, llm, skill, skills, workbuddy, workbuddy-skill, workbuddy-skills
 
 ## Best fit cue profiles

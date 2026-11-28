@@ -1,24 +1,39 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-27
+updated: 2026-11-28
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
+<a id="smartworldarafath-reverse-engineer-wifi-router"></a>
+## 💎 [smartworldarafath/Reverse-Engineer-WiFi-Router](https://github.com/smartworldarafath/Reverse-Engineer-WiFi-Router)
+
+**★ 2** · exceptional (score 13.5) · Python · tags: claude-code, claude-skill, cwmp, dns-leak, firmware-reverse-engineering
+
+Reverse engineering Wi-Fi router admin APIs & firmware. A complete Wi-Fi router reverse engineering guide for privacy audits (TR-069) & network optimization.
+
+✅ SKILL.md
+
+```bash
+cue skills add smartworldarafath/Reverse-Engineer-WiFi-Router --profile cybersecurity
+```
+
+---
+
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3166** · exceptional (score 11.1) · Python · tags: agentskills, claude, skills
+**★ 3181** · exceptional (score 11.1) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -54,15 +69,15 @@ cue skills add philpaz/recusal --profile cybersecurity
 
 ---
 
-<a id="atharv-sketch-claude-bug-hunter"></a>
-## ✨ [atharv-sketch/-CLAUDE-BUG-HUNTER](https://github.com/atharv-sketch/-CLAUDE-BUG-HUNTER)
+<a id="hybridindie-comfyui-mcp"></a>
+## 💎 [hybridindie/comfyui_mcp](https://github.com/hybridindie/comfyui_mcp)
 
-**★ 0** · strong (score 7) · Python · tags: ai, aisecurity, anthropic, application-security, bug-bounty
+**★ 2** · exceptional (score 8) · Python · tags: ai-tools, claude, comfyui, image-generation, mcp
 
-A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.
+Secure MCP server for ComfyUI — workflow inspection, path sanitization, rate limiting, and audit logging. Generate images from Claude and other AI assistants with built-in security controls.
 
 ```bash
-cue skills add atharv-sketch/-CLAUDE-BUG-HUNTER --profile cybersecurity
+cue skills add hybridindie/comfyui_mcp --profile cybersecurity
 ```
 
 ---

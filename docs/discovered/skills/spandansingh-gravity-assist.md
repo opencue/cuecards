@@ -2,7 +2,7 @@
 title: "spandansingh/gravity-assist — Claude Code skill discovered by cue"
 description: "Claude Code skill: hand execution work to Google's Antigravity CLI (Gemini) while Claude plans and reviews."
 layout: page
-updated: 2026-11-26
+updated: 2026-11-28
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-26
+- 🗓️ Last pushed: 2026-11-28
 - 🏷️ Tags: ai-agents, antigravity, claude-code, claude-skill, gemini
 
 ## Best fit cue profiles

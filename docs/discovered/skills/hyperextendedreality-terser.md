@@ -2,7 +2,7 @@
 title: "HyperExtendedReality/terser — Claude Code skill discovered by cue"
 description: "Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-pat"
 layout: page
-updated: 2026-11-27
+updated: 2026-11-28
 tags: [claude-code, skill, backend]
 ---
 
