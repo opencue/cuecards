@@ -2,19 +2,19 @@
 title: "jaklimoff/claude-anchors — Claude Code skill discovered by cue"
 description: "Claude Code plugin: keeps the file paths, commits, errors and URLs a compaction summary drops. Plain regexes, no model calls."
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [jaklimoff/claude-anchors](https://github.com/jaklimoff/claude-anchors)
 
-**★ 1** · strong (score 6.3) · TypeScript · claude-code, claude-code-plugin, compaction, context-engineering
+**★ 1** · strong (score 6.2) · TypeScript · claude-code, claude-code-plugin, compaction, context-engineering
 
 > Claude Code plugin: keeps the file paths, commits, errors and URLs a compaction summary drops. Plain regexes, no model calls.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.2 based on:
 - ⭐ 1 stars
 - 🗓️ Last pushed: 2026-11-27
 - 🏷️ Tags: claude-code, claude-code-plugin, compaction, context-engineering

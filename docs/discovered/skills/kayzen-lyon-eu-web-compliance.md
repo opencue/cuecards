@@ -2,7 +2,7 @@
 title: "kayzen-lyon/eu-web-compliance — Claude Code skill discovered by cue"
 description: "Build websites that meet EU obligations — accessibility (EAA, WCAG 2.2, RGAA), GDPR and cookies, AI Act, ANSSI security, consumer law. Agent skill, CLI, GitHub "
 layout: page
-updated: 2026-11-21
+updated: 2026-11-29
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.3 based on:
 - ✅ Contains SKILL.md
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-21
+- 🗓️ Last pushed: 2026-11-29
 - 🏷️ Tags: accessibility, agent-skills, ai-act, anssi, claude-code, claude-skill, codex, compliance, cookies, copilot, cursor, eu, european-accessibility-act, gdpr, github-actions, mcp, rgaa, rgpd, wcag, web-development
 
 ## Best fit cue profiles

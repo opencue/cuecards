@@ -2,7 +2,7 @@
 title: "pisan-labs/edit-graph-lab — Claude Code skill discovered by cue"
 description: "Diff as a shortest-path search: animate Myers' O(ND) algorithm across the edit graph with its V array, turn the path into a unified diff, and compare LCS, Myers"
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, skill, core]
 ---
 

@@ -2,7 +2,7 @@
 title: "haiggoh/clickable-links — Claude Code skill discovered by cue"
 description: "🖱️ Makes the links in Claude's replies and tool output clickable: web URLs open in your browser, file and folder paths in Finder, GitHub/GitLab #123 refs and c"
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, skill, core]
 ---
 

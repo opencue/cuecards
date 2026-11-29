@@ -2,22 +2,22 @@
 title: "Jorgut/skill-atlas — Claude Code skill discovered by cue"
 description: "Local-first agent environment atlas: scan agent tools and copies, audit project roots, measure disk usage, and install optional push reminders — with a guided f"
 layout: page
-updated: 2026-11-20
+updated: 2026-11-29
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [Jorgut/skill-atlas](https://github.com/Jorgut/skill-atlas)
 
-**★ 3** · exceptional (score 15.2) · Python · agent-skills, claude-code, claude-code-skill, disk-usage, git-sync
+**★ 4** · exceptional (score 15.3) · Python · agent-skills, claude-code, claude-code-skill, disk-usage, git-sync
 
 > Local-first agent environment atlas: scan agent tools and copies, audit project roots, measure disk usage, and install optional push reminders — with a guided first-run tour.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.2 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.3 based on:
 - ✅ Contains SKILL.md
-- ⭐ 3 stars
-- 🗓️ Last pushed: 2026-11-20
+- ⭐ 4 stars
+- 🗓️ Last pushed: 2026-11-29
 - 🏷️ Tags: agent-skills, claude-code, claude-code-skill, disk-usage, git-sync, macos, onboarding, opencode, opencode-skill, push-reminders, skill-manager
 
 ## Best fit cue profiles

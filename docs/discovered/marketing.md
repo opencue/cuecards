@@ -1,29 +1,44 @@
 ---
 title: "Claude Code Skills for marketing"
-description: "1 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `marketing`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="pepinorancio1-sticky-switcher-funnel-playbook"></a>
-## 💎 [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook)
+<a id="s77sh-viral-reel-playbook"></a>
+## 💎 [s77sh/viral-reel-playbook](https://github.com/s77sh/viral-reel-playbook)
 
-**★ 0** · exceptional (score 9) · HTML · tags: agency-toolkit, ai-coding-agent, claude-code, claude-code-skill, conversion-optimization
+**★ 1** · exceptional (score 13.3) · tags: agent-skills, ai-content, claude-code, claude-skill, claude-skills
 
-Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conversion Funnel
+Claude Code skill for Instagram Reels, TikTok and YouTube Shorts scripts: hooks, rehooks and funnel stages that keep viewers watching and bring clients. Built from six creators' reels.
+
+✅ SKILL.md
 
 ```bash
-cue skills add PepinoRancio1/sticky-switcher-funnel-playbook --profile marketing
+cue skills add s77sh/viral-reel-playbook --profile marketing
+```
+
+---
+
+<a id="atybdot-skills"></a>
+## ✨ [atybdot/skills](https://github.com/atybdot/skills)
+
+**★ 0** · strong (score 7) · Markdown · tags: aeo, agent-skills, ai-search, claude-code, claude-skill
+
+Personal Skills
+
+```bash
+cue skills add atybdot/skills --profile marketing
 ```
 
 ---

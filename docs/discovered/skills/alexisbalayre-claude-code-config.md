@@ -2,13 +2,13 @@
 title: "AlexisBalayre/claude-code-config — Claude Code skill discovered by cue"
 description: "Opinionated Claude Code config: path-scoped rules, 34 skills, 12 subagents, deterministic hooks, and a multi-agent PR review. Stack-agnostic; run /adapt-to-proj"
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [AlexisBalayre/claude-code-config](https://github.com/AlexisBalayre/claude-code-config)
 
-**★ 3** · exceptional (score 8.2) · Shell · agent-skills, agentic-coding, agentic-engineering, ai, ai-agents
+**★ 3** · exceptional (score 8.2) · Rust · agent-skills, agentic-coding, agentic-engineering, ai, ai-agents
 
 > Opinionated Claude Code config: path-scoped rules, 34 skills, 12 subagents, deterministic hooks, and a multi-agent PR review. Stack-agnostic; run /adapt-to-project to fit any repo.
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.2 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-11-28
+- 🗓️ Last pushed: 2026-11-29
 - 🏷️ Tags: agent-skills, agentic-coding, agentic-engineering, ai, ai-agents, anthropic, claude, claude-code, claude-code-agents, claude-code-config, claude-code-hooks, claude-code-skills, coding-agent, context-engineering, developer-tools, hooks, llm, mcp, subagents, template
 
 ## Best fit cue profiles

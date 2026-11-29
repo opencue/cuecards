@@ -1,29 +1,57 @@
 ---
 title: "Claude Code Skills for video"
-description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="malenaaza-video-editor-skill"></a>
-## 💎 [malenaaza/video-editor-skill](https://github.com/malenaaza/video-editor-skill)
+<a id="s77sh-viral-reel-playbook"></a>
+## 💎 [s77sh/viral-reel-playbook](https://github.com/s77sh/viral-reel-playbook)
 
-**★ 2** · exceptional (score 8.5) · Python · tags: captions, claude-code, claude-code-plugin, claude-skill, claude-skills
+**★ 1** · exceptional (score 13.3) · tags: agent-skills, ai-content, claude-code, claude-skill, claude-skills
 
-A Claude Code skill that edits talking-head videos on your own computer: cuts retakes, pauses and fillers, adds captions and branding, and adapts to your hardware.
+Claude Code skill for Instagram Reels, TikTok and YouTube Shorts scripts: hooks, rehooks and funnel stages that keep viewers watching and bring clients. Built from six creators' reels.
+
+✅ SKILL.md
 
 ```bash
-cue skills add malenaaza/video-editor-skill --profile video
+cue skills add s77sh/viral-reel-playbook --profile video
+```
+
+---
+
+<a id="blgymtr-perde"></a>
+## 💎 [blgymtr/perde](https://github.com/blgymtr/perde)
+
+**★ 0** · exceptional (score 8) · Python · tags: animation, claude-code, claude-skill, ffmpeg, mascot
+
+Claude Code skill and engine for 15-20 minute mascot-hosted talk videos
+
+```bash
+cue skills add blgymtr/perde --profile video
+```
+
+---
+
+<a id="tonyblue-promocraft"></a>
+## ✨ [Tonyblue/PromoCraft](https://github.com/Tonyblue/PromoCraft)
+
+**★ 0** · strong (score 7.5) · JavaScript · tags: ai-agent, claude-code-skill, ffmpeg, gsap, motion-graphics
+
+Craft agency-grade 3D & 2.5D corporate & product promo videos in code — AI Agent Skill with 5 flagship spatial-cinema worlds, Director Console, real UI capture & local FFmpeg rendering. Zero video models.
+
+```bash
+cue skills add Tonyblue/PromoCraft --profile video
 ```
 
 ---

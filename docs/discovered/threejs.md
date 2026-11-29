@@ -1,29 +1,42 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-27
+updated: 2026-11-29
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="lukehollis-sceneagent-mcp"></a>
-## 💎 [lukehollis/sceneagent-mcp](https://github.com/lukehollis/sceneagent-mcp)
+<a id="tonyblue-promocraft"></a>
+## ✨ [Tonyblue/PromoCraft](https://github.com/Tonyblue/PromoCraft)
 
-**★ 0** · exceptional (score 8.5) · tags: 3d-gaussian-splatting, agent-skills, claude-code-plugin, claude-code-skill, claude-skills
+**★ 0** · strong (score 7.5) · JavaScript · tags: ai-agent, claude-code-skill, ffmpeg, gsap, motion-graphics
 
-SceneAgent MCP server: turn 3D scans, Gaussian splats and video into sim-ready OpenUSD and MJCF robot scenes for Isaac Sim, Isaac Lab and MuJoCo.
+Craft agency-grade 3D & 2.5D corporate & product promo videos in code — AI Agent Skill with 5 flagship spatial-cinema worlds, Director Console, real UI capture & local FFmpeg rendering. Zero video models.
 
 ```bash
-cue skills add lukehollis/sceneagent-mcp --profile threejs
+cue skills add Tonyblue/PromoCraft --profile threejs
+```
+
+---
+
+<a id="0sen-particle-studio"></a>
+## ✨ [0sen/particle-studio](https://github.com/0sen/particle-studio)
+
+**★ 0** · strong (score 6) · JavaScript · tags: claude-skill, particles, threejs, web-component, webgl
+
+Morphing 3D particle sculptures for the web: a studio, an embeddable element and a Claude skill.
+
+```bash
+cue skills add 0sen/particle-studio --profile threejs
 ```
 
 ---

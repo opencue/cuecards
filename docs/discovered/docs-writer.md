@@ -2,7 +2,7 @@
 title: "Claude Code Skills for docs-writer"
 description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
@@ -15,30 +15,30 @@ tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 
 ---
 
-<a id="eugeniughelbur-obsidian-second-brain"></a>
-## 💎 [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain)
+<a id="tuosang-memoair-decrypt"></a>
+## 💎 [Tuosang/memoair-decrypt](https://github.com/Tuosang/memoair-decrypt)
 
-**★ 5487** · exceptional (score 25) · Python · tags: agent-memory, agent-skills, ai-note-taking, ai-second-brain, claude
+**★ 0** · exceptional (score 11) · Python · tags: aes-gcm, backup, claude-skill, data-portability, decryption
 
-Persistent memory for Claude Code, Codex and 6 other AI agents, stored as plain markdown in your Obsidian vault. New: Crew, one shared logbook so Claude Code, Codex, Cursor and Grok Bot know what each other did. 48 commands: semantic search, self-rewriting notes, key-less research, scheduled agents.
+Decrypt 极米记得 / Memo AI (MEMOAIR1) encrypted backups locally + export to an Obsidian Markdown vault. Claude skill + standalone Python.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add eugeniughelbur/obsidian-second-brain --profile docs-writer
+cue skills add Tuosang/memoair-decrypt --profile docs-writer
 ```
 
 ---
 
-<a id="kochetkov-ma-brewpage-openapi"></a>
-## 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
+<a id="isamu-lab"></a>
+## ✨ [isamu/lab](https://github.com/isamu/lab)
 
-**★ 5** · exceptional (score 14.1) · TypeScript · tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting
+**★ 2** · strong (score 7.5) · TypeScript · tags: agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill
 
-Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
+chaff: a prose linter for English and Japanese that finds what makes writing hard to read and never rewrites it. Runs as a CLI or as a Claude Code skill. Also scoria, a code quality assay for TypeScript.
 
 ```bash
-cue skills add kochetkov-ma/brewpage-openapi --profile docs-writer
+cue skills add isamu/lab --profile docs-writer
 ```
 
 ---

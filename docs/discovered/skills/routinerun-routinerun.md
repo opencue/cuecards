@@ -2,7 +2,7 @@
 title: "routinerun/routinerun — Claude Code skill discovered by cue"
 description: "The parts of Routine Run others build on: the method, help, the API, MCP, the skill, and catalogues. Issues welcome."
 layout: page
-updated: 2026-11-23
+updated: 2026-11-29
 tags: [claude-code, skill, backend]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, backend]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-23
+- 🗓️ Last pushed: 2026-11-29
 - 🏷️ Tags: app-intents, apple-watch, checklist, claude, claude-code, claude-code-plugin, claude-skill, ios, mcp, mcp-server, model-context-protocol, on-call, openapi, remote-mcp, routine-run, runbook, shortcuts, webhooks
 
 ## Best fit cue profiles

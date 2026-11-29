@@ -2,7 +2,7 @@
 title: "Ali-expandings/wise-men-flash — Claude Code skill discovered by cue"
 description: "The fast tier of the wise-men council as its own skill: three Claude subagents down three reasoning paths, one checked decision memo in a third of the full coun"
 layout: page
-updated: 2026-11-24
+updated: 2026-11-29
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.4 based on:
 - ✅ Contains SKILL.md
 - ⭐ 11 stars
-- 🗓️ Last pushed: 2026-11-24
+- 🗓️ Last pushed: 2026-11-28
 - 🏷️ Tags: agent-skills, claude-code, claude-code-skill, deliberation, devils-advocate, fast, llm-council, multi-agent
 
 ## Best fit cue profiles

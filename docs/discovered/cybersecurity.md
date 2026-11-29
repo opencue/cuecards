@@ -1,39 +1,24 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "5 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="smartworldarafath-reverse-engineer-wifi-router"></a>
-## 💎 [smartworldarafath/Reverse-Engineer-WiFi-Router](https://github.com/smartworldarafath/Reverse-Engineer-WiFi-Router)
-
-**★ 2** · exceptional (score 13.5) · Python · tags: claude-code, claude-skill, cwmp, dns-leak, firmware-reverse-engineering
-
-Reverse engineering Wi-Fi router admin APIs & firmware. A complete Wi-Fi router reverse engineering guide for privacy audits (TR-069) & network optimization.
-
-✅ SKILL.md
-
-```bash
-cue skills add smartworldarafath/Reverse-Engineer-WiFi-Router --profile cybersecurity
-```
-
----
-
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3181** · exceptional (score 11.1) · Python · tags: agentskills, claude, skills
+**★ 3191** · exceptional (score 11) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -56,6 +41,19 @@ cue skills add eriknewton/sanctuary-framework --profile cybersecurity
 
 ---
 
+<a id="flint-research-skills"></a>
+## 💎 [flint-research/skills](https://github.com/flint-research/skills)
+
+**★ 0** · exceptional (score 10.5) · Python · tags: agent-skill, agent-skills, api-security, claude, claude-code
+
+Offline security review plugins for Codex and Claude Code covering smart contracts, APIs, cloud configuration, privacy, cryptography, architecture, and formal verification.
+
+```bash
+cue skills add flint-research/skills --profile cybersecurity
+```
+
+---
+
 <a id="philpaz-recusal"></a>
 ## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
 
@@ -65,6 +63,19 @@ Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph,
 
 ```bash
 cue skills add philpaz/recusal --profile cybersecurity
+```
+
+---
+
+<a id="secblok-belay"></a>
+## 💎 [SECBLOK/belay](https://github.com/SECBLOK/belay)
+
+**★ 12** · exceptional (score 8) · Rust · tags: ai-agents, ai-safety, ai-security, ai-security-tool, claude-code
+
+Belay is an open-source, local-first security layer for AI coding agents (Claude Code, Codex, Cursor, OpenClaw, Hermes Agent and MCP) that blocks dangerous commands, secret leaks, and prompt injection at the tool-call boundary in under 100ms — no LLM in the decision path by default, no cloud, no phone-home.
+
+```bash
+cue skills add SECBLOK/belay --profile cybersecurity
 ```
 
 ---

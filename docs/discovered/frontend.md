@@ -1,32 +1,17 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-28
+updated: 2026-11-29
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="jdhruv14-line-art-animation"></a>
-## 💎 [JDhruv14/line-art-animation](https://github.com/JDhruv14/line-art-animation)
-
-**★ 1384** · exceptional (score 19.5) · TypeScript · tags: claude-skill, line-art, svg-animation, typescript
-
-A Claude skill and TypeScript library for animated line-art SVG components: ink figures that walk and react, scenes with a day/night cycle.
-
-✅ SKILL.md
-
-```bash
-cue skills add JDhruv14/line-art-animation --profile frontend
-```
 
 ---
 
@@ -43,28 +28,28 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="pepinorancio1-sticky-switcher-funnel-playbook"></a>
-## 💎 [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook)
-
-**★ 0** · exceptional (score 9) · HTML · tags: agency-toolkit, ai-coding-agent, claude-code, claude-code-skill, conversion-optimization
-
-Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conversion Funnel
-
-```bash
-cue skills add PepinoRancio1/sticky-switcher-funnel-playbook --profile frontend
-```
-
----
-
 <a id="gamemann-nightly"></a>
 ## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
 
-**★ 7** · exceptional (score 8.5) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
+**★ 8** · exceptional (score 8.5) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
 
 A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths, project and asset tooling for games, and the measurements that tell you whether a fix worked.
 
 ```bash
 cue skills add gamemann/nightly --profile frontend
+```
+
+---
+
+<a id="rehfofazap-ux-motion-kit"></a>
+## ✨ [rehfofazap/ux-motion-kit](https://github.com/rehfofazap/ux-motion-kit)
+
+**★ 0** · strong (score 6) · Python · tags: accessibility, ai-prompts, animation, claude-skill, css
+
+32 componentes de UI com animação, prontos pra copiar ou mandar pra IA. Vem com a skill UI/UX Pro Max.
+
+```bash
+cue skills add rehfofazap/ux-motion-kit --profile frontend
 ```
 
 ---
