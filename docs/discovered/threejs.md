@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,28 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 
 ---
 
-<a id="tonyblue-promocraft"></a>
-## ✨ [Tonyblue/PromoCraft](https://github.com/Tonyblue/PromoCraft)
+<a id="leodavincs-kalem"></a>
+## 💎 [leodavincs/kalem](https://github.com/leodavincs/kalem)
 
-**★ 0** · strong (score 7.5) · JavaScript · tags: ai-agent, claude-code-skill, ffmpeg, gsap, motion-graphics
+**★ 125** · exceptional (score 14.4) · Python · tags: animation, claude-code, claude-skill, manim, paperjs
 
-Craft agency-grade 3D & 2.5D corporate & product promo videos in code — AI Agent Skill with 5 flagship spatial-cinema worlds, Director Console, real UI capture & local FFmpeg rendering. Zero video models.
+Claude Code skill: her sahnenin kendi kalemi var. Videoyu sahnelere böler, her sahneye uygun motoru seçer (Paper.js, PixiJS, HyperFrames, Three.js, Manim).
 
 ```bash
-cue skills add Tonyblue/PromoCraft --profile threejs
+cue skills add leodavincs/kalem --profile threejs
 ```
 
 ---
 
-<a id="0sen-particle-studio"></a>
-## ✨ [0sen/particle-studio](https://github.com/0sen/particle-studio)
+<a id="gibssheree-granients"></a>
+## ✨ [gibssheree/granients](https://github.com/gibssheree/granients)
 
-**★ 0** · strong (score 6) · JavaScript · tags: claude-skill, particles, threejs, web-component, webgl
+**★ 0** · strong (score 6) · TypeScript · tags: animated-background, claude-skill, generative-art, glsl, gradient
 
-Morphing 3D particle sculptures for the web: a studio, an embeddable element and a Claude skill.
+352 animated WebGL gradients for the web. Add one with an HTML tag or a React component. Includes Generative Studio, the app they were made in.
 
 ```bash
-cue skills add 0sen/particle-studio --profile threejs
+cue skills add gibssheree/granients --profile threejs
 ```
 
 ---

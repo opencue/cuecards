@@ -2,21 +2,21 @@
 title: "leodavincs/kalem — Claude Code skill discovered by cue"
 description: "Claude Code skill: her sahnenin kendi kalemi var. Videoyu sahnelere böler, her sahneye uygun motoru seçer (Paper.js, PixiJS, HyperFrames, Three.js, Manim)."
 layout: page
-updated: 2026-11-02
+updated: 2026-11-30
 tags: [claude-code, skill, threejs]
 ---
 
 # 💎 [leodavincs/kalem](https://github.com/leodavincs/kalem)
 
-**★ 20** · exceptional (score 10.5) · JavaScript · animation, claude-code, claude-skill, manim, paperjs
+**★ 125** · exceptional (score 14.4) · Python · animation, claude-code, claude-skill, manim, paperjs
 
 > Claude Code skill: her sahnenin kendi kalemi var. Videoyu sahnelere böler, her sahneye uygun motoru seçer (Paper.js, PixiJS, HyperFrames, Three.js, Manim).
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
-- ⭐ 20 stars
-- 🗓️ Last pushed: 2026-11-02
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.4 based on:
+- ⭐ 125 stars
+- 🗓️ Last pushed: 2026-11-30
 - 🏷️ Tags: animation, claude-code, claude-skill, manim, paperjs, pixijs, threejs, video
 
 ## Best fit cue profiles

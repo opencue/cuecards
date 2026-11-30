@@ -2,7 +2,7 @@
 title: "Claude Code Skills for video"
 description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
@@ -15,43 +15,45 @@ tags: [claude-code, video, skills, mcp, ai-agents]
 
 ---
 
-<a id="s77sh-viral-reel-playbook"></a>
-## 💎 [s77sh/viral-reel-playbook](https://github.com/s77sh/viral-reel-playbook)
+<a id="vladasanadev-stop-motion-head"></a>
+## 💎 [vladasanadev/stop-motion-head](https://github.com/vladasanadev/stop-motion-head)
 
-**★ 1** · exceptional (score 13.3) · tags: agent-skills, ai-content, claude-code, claude-skill, claude-skills
+**★ 0** · exceptional (score 13) · Python · tags: claude-code, claude-skill, ffmpeg, paper-cutout, pillow
 
-Claude Code skill for Instagram Reels, TikTok and YouTube Shorts scripts: hooks, rehooks and funnel stages that keep viewers watching and bring clients. Built from six creators' reels.
+Claude Code skill: turn 5 selfies into the viral paper cut-out stop-motion head, or a full 'Cooking with <App>' collage reel timed to your voiceover. Local, asset-free, 1080x1920 MP4.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add s77sh/viral-reel-playbook --profile video
+cue skills add vladasanadev/stop-motion-head --profile video
 ```
 
 ---
 
-<a id="blgymtr-perde"></a>
-## 💎 [blgymtr/perde](https://github.com/blgymtr/perde)
+<a id="fabiofigueredo-claude-video-workstation"></a>
+## 💎 [fabiofigueredo/claude-video-workstation](https://github.com/fabiofigueredo/claude-video-workstation)
 
-**★ 0** · exceptional (score 8) · Python · tags: animation, claude-code, claude-skill, ffmpeg, mascot
+**★ 1** · exceptional (score 12.3) · Python · tags: ai-video, claude, claude-code, claude-skill, ffmpeg
 
-Claude Code skill and engine for 15-20 minute mascot-hosted talk videos
+Claude Code skill that sets up an assisted video editing workstation: guided project interview, ffmpeg + HyperFrames, AI stack (WhisperX, SAM2, Cutie, Depth Anything, BEN2, YuNet, MediaPipe) and three.js motion 3D. EN / PT-BR.
+
+✅ SKILL.md
 
 ```bash
-cue skills add blgymtr/perde --profile video
+cue skills add fabiofigueredo/claude-video-workstation --profile video
 ```
 
 ---
 
-<a id="tonyblue-promocraft"></a>
-## ✨ [Tonyblue/PromoCraft](https://github.com/Tonyblue/PromoCraft)
+<a id="ashlrai-hook-rater"></a>
+## 💎 [ashlrai/hook-rater](https://github.com/ashlrai/hook-rater)
 
-**★ 0** · strong (score 7.5) · JavaScript · tags: ai-agent, claude-code-skill, ffmpeg, gsap, motion-graphics
+**★ 0** · exceptional (score 8) · Python · tags: agent-skills, claude, claude-code, claude-skill, content-creation
 
-Craft agency-grade 3D & 2.5D corporate & product promo videos in code — AI Agent Skill with 5 flagship spatial-cinema worlds, Director Console, real UI capture & local FFmpeg rendering. Zero video models.
+Claude skill that rates and rewrites short-form video hooks (Reels, TikTok, Shorts) — including analysis of real video files.
 
 ```bash
-cue skills add Tonyblue/PromoCraft --profile video
+cue skills add ashlrai/hook-rater --profile video
 ```
 
 ---

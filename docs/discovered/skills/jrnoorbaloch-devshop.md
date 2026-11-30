@@ -2,7 +2,7 @@
 title: "jrnoorbaloch/DevShop — Claude Code skill discovered by cue"
 description: "🛒 DevShop — searchable directory of 1,300+ free developer tiers: hosting, databases, CI/CD, auth, email, monitoring & AI APIs. Fast static site, JSON API, PWA,"
 layout: page
-updated: 2026-11-23
+updated: 2026-11-30
 tags: [claude-code, skill, backend]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, backend]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-23
+- 🗓️ Last pushed: 2026-11-30
 - 🏷️ Tags: awesome-list, claude-code-plugin, claude-skill, developer-tools, devops, directory, free-for-dev, free-hosting, free-tier, github-pages, iaas, json-api, llms-txt, paas, pwa, saas, seo, static-site
 
 ## Best fit cue profiles

@@ -1,29 +1,29 @@
 ---
 title: "Claude Code Skills for backend"
-description: "4 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="routinerun-routinerun"></a>
-## 💎 [routinerun/routinerun](https://github.com/routinerun/routinerun)
+<a id="flypod-dev-flypod-skill"></a>
+## 💎 [flypod-dev/flypod-skill](https://github.com/flypod-dev/flypod-skill)
 
-**★ 2** · exceptional (score 11) · JavaScript · tags: app-intents, apple-watch, checklist, claude, claude-code
+**★ 1** · exceptional (score 12.3) · tags: agent-skill, ai-agents, claude-code, claude-skill, cli
 
-The parts of Routine Run others build on: the method, help, the API, MCP, the skill, and catalogues. Issues welcome.
+The flypod agent skill and MCP server: teach your coding agent to publish a folder at a share link.
 
 ```bash
-cue skills add routinerun/routinerun --profile backend
+cue skills add flypod-dev/flypod-skill --profile backend
 ```
 
 ---
@@ -41,15 +41,41 @@ cue skills add HyperExtendedReality/terser --profile backend
 
 ---
 
-<a id="nizarhamza-p6-mcp"></a>
-## 💎 [nizarhamza/p6-mcp](https://github.com/nizarhamza/p6-mcp)
+<a id="nguyentronghieutl2k6-art-deepseek-worker"></a>
+## 💎 [nguyentronghieutl2k6-art/deepseek-worker](https://github.com/nguyentronghieutl2k6-art/deepseek-worker)
 
-**★ 10** · exceptional (score 8.2) · Python · tags: claude, construction, critical-path, dcma, mcp
+**★ 1** · exceptional (score 8.8) · JavaScript · tags: ai-coding, antigravity, claude-code, deepseek, git-worktree
+
+Path-based MCP bridge & cross-worktree handoff board for Claude Code, Google Antigravity, and DeepSeek API
+
+```bash
+cue skills add nguyentronghieutl2k6-art/deepseek-worker --profile backend
+```
+
+---
+
+<a id="nizarhamza-p6-mcp"></a>
+## ✨ [nizarhamza/p6-mcp](https://github.com/nizarhamza/p6-mcp)
+
+**★ 11** · strong (score 7.2) · Python · tags: claude, construction, critical-path, dcma, mcp
 
 Primavera P6 MCP server for Claude, ChatGPT, Cursor and VS Code: critical path, DCMA 14-point check, what-if, and safe write-back to the P6 Professional database. Windows. Not affiliated with Oracle.
 
 ```bash
 cue skills add nizarhamza/p6-mcp --profile backend
+```
+
+---
+
+<a id="jrnoorbaloch-devshop"></a>
+## ✨ [jrnoorbaloch/DevShop](https://github.com/jrnoorbaloch/DevShop)
+
+**★ 0** · strong (score 6) · Python · tags: awesome-list, claude-code-plugin, claude-skill, developer-tools, devops
+
+🛒 DevShop — searchable directory of 1,300+ free developer tiers: hosting, databases, CI/CD, auth, email, monitoring & AI APIs. Fast static site, JSON API, PWA, auto-synced weekly.
+
+```bash
+cue skills add jrnoorbaloch/DevShop --profile backend
 ```
 
 ---

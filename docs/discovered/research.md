@@ -2,7 +2,7 @@
 title: "Claude Code Skills for research"
 description: "3 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, research, skills, mcp, ai-agents]
 
 ---
 
-<a id="0xe1337-thesis-figure-skill"></a>
-## 💎 [0xE1337/thesis-figure-skill](https://github.com/0xE1337/thesis-figure-skill)
+<a id="sepinetam-mcp-for-stata"></a>
+## 💎 [SepineTam/mcp-for-stata](https://github.com/SepineTam/mcp-for-stata)
 
-**★ 163** · exceptional (score 12.7) · TeX · tags: academic-paper, ai-tools, claude-skill, diagram, figure-generation
+**★ 285** · exceptional (score 18.9) · Python · tags: claude-code, claude-code-plugin, claude-code-skill, codex, codex-plugin
 
-🎓 Claude Skill: Paste your paper text, auto-generate publication-ready LaTeX/TikZ diagrams. 粘贴论文文案，自动生成学术级配图。
+Stata-MCP: A MCP server for integrating Stata into your agent loop with a safety-first design.
 
 ```bash
-cue skills add 0xE1337/thesis-figure-skill --profile research
+cue skills add SepineTam/mcp-for-stata --profile research
 ```
 
 ---

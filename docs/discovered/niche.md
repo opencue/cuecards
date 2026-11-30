@@ -2,7 +2,7 @@
 title: "Claude Code Skills for niche"
 description: "1 community Claude Code skills curated by cue for the niche profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-27
+updated: 2026-11-30
 tags: [claude-code, niche, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,17 @@ tags: [claude-code, niche, skills, mcp, ai-agents]
 
 ---
 
-<a id="engheng-art-guaikei-douyin-videos-posts-comments-hot"></a>
-## 💎 [engheng-art/guaikei-douyin-videos-posts-comments-hot](https://github.com/engheng-art/guaikei-douyin-videos-posts-comments-hot)
+<a id="geyadawang-boop-humanize-writing"></a>
+## 💎 [geyadawang-boop/humanize-writing](https://github.com/geyadawang-boop/humanize-writing)
 
-**★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
+**★ 24** · exceptional (score 11.6) · Python · tags: agent-skill, chinese-writing, claude-skill, creative-writing, fiction
 
-当用户需要公开数据支撑抖音相关决策时，使用本技能：关键词搜索排序、博主作品批量抓取、评论抓取分析、实时热榜查询。适用于营销选品、内容策划、流量研究，即使用户没说出"抖音数据分析"这类术语。不适用于需要登录权限的私域数据（如后台播放量）。｜抖音公开数据只读：关键词搜视频/图文、用户搜索、博主作品、作品详情、评论、热榜，输出结构化 JSON
+中文写作技能包：小说、网文、剧本、诗歌、散文的创作、编辑与长篇项目管理
 
 ✅ SKILL.md
 
 ```bash
-cue skills add engheng-art/guaikei-douyin-videos-posts-comments-hot --profile niche
+cue skills add geyadawang-boop/humanize-writing --profile niche
 ```
 
 ---

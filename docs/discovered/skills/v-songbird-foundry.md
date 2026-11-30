@@ -1,8 +1,8 @@
 ---
 title: "V-Songbird/foundry — Claude Code skill discovered by cue"
-description: "⚒️ Three Claude Code plugins: foreman keeps the plan, hush cuts the chatter, razor stops the over-building. One marketplace, install any of them."
+description: "Six focused, local plugins for Claude Code, Codex and Antigravity: roadmaps, codebase maps, YAGNI guards, task boundaries, concise replies and native Claude UI."
 layout: page
-updated: 2026-11-19
+updated: 2026-11-30
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 4** · exceptional (score 12.3) · ai, ai-agents, claude, claude-code, claude-code-plugin
 
-> ⚒️ Three Claude Code plugins: foreman keeps the plan, hush cuts the chatter, razor stops the over-building. One marketplace, install any of them.
+> Six focused, local plugins for Claude Code, Codex and Antigravity: roadmaps, codebase maps, YAGNI guards, task boundaries, concise replies and native Claude UI.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.3 based on:
 - ⭐ 4 stars
-- 🗓️ Last pushed: 2026-11-19
+- 🗓️ Last pushed: 2026-11-30
 - 🏷️ Tags: ai, ai-agents, claude, claude-code, claude-code-plugin, claude-code-plugins-marketplace, claude-code-skill, codex, codex-plugin, developer-tools, development, engineering, marketplace, plugins
 
 ## Best fit cue profiles

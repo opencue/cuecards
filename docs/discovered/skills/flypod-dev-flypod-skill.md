@@ -1,27 +1,27 @@
 ---
 title: "flypod-dev/flypod-skill — Claude Code skill discovered by cue"
-description: "The flypod agent skill — teach your coding agent to deploy a folder to a live public URL."
+description: "The flypod agent skill and MCP server: teach your coding agent to publish a folder at a share link."
 layout: page
-updated: 2026-11-25
-tags: [claude-code, skill, core]
+updated: 2026-11-30
+tags: [claude-code, skill, backend]
 ---
 
 # 💎 [flypod-dev/flypod-skill](https://github.com/flypod-dev/flypod-skill)
 
-**★ 0** · exceptional (score 10) · agent-skill, ai-agents, claude-skill, deploy, gemini-cli-extension
+**★ 1** · exceptional (score 12.3) · agent-skill, ai-agents, claude-code, claude-skill, cli
 
-> The flypod agent skill — teach your coding agent to deploy a folder to a live public URL.
+> The flypod agent skill and MCP server: teach your coding agent to publish a folder at a share link.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-25
-- 🏷️ Tags: agent-skill, ai-agents, claude-skill, deploy, gemini-cli-extension
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.3 based on:
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-11-30
+- 🏷️ Tags: agent-skill, ai-agents, claude-code, claude-skill, cli, codex, cursor, deploy, free-hosting, gemini-cli-extension, hosting, html-hosting, markdown, mcp, mcp-server, no-signup, share-link, static-hosting, static-site
 
 ## Best fit cue profiles
 
-[core](../core.md)
+[backend](../backend.md)
 
 
 
@@ -29,7 +29,7 @@ cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-
 
 ```bash
 npm install -g cue-ai
-cue skills add flypod-dev/flypod-skill --profile core
+cue skills add flypod-dev/flypod-skill --profile backend
 ```
 
 ## About

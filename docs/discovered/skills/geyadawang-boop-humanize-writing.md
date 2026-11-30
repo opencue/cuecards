@@ -2,22 +2,22 @@
 title: "geyadawang-boop/humanize-writing — Claude Code skill discovered by cue"
 description: "中文写作技能包：小说、网文、剧本、诗歌、散文的创作、编辑与长篇项目管理"
 layout: page
-updated: 2026-11-12
+updated: 2026-11-30
 tags: [claude-code, skill, niche]
 ---
 
 # 💎 [geyadawang-boop/humanize-writing](https://github.com/geyadawang-boop/humanize-writing)
 
-**★ 19** · exceptional (score 11.5) · Python · agent-skill, chinese-writing, claude-skill, creative-writing, fiction
+**★ 24** · exceptional (score 11.6) · Python · agent-skill, chinese-writing, claude-skill, creative-writing, fiction
 
 > 中文写作技能包：小说、网文、剧本、诗歌、散文的创作、编辑与长篇项目管理
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.6 based on:
 - ✅ Contains SKILL.md
-- ⭐ 19 stars
-- 🗓️ Last pushed: 2026-11-12
+- ⭐ 24 stars
+- 🗓️ Last pushed: 2026-11-30
 - 🏷️ Tags: agent-skill, chinese-writing, claude-skill, creative-writing, fiction, screenplay
 
 ## Best fit cue profiles

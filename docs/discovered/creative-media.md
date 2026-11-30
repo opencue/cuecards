@@ -1,17 +1,58 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "2 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="fabiofigueredo-claude-video-workstation"></a>
+## 💎 [fabiofigueredo/claude-video-workstation](https://github.com/fabiofigueredo/claude-video-workstation)
+
+**★ 1** · exceptional (score 12.3) · Python · tags: ai-video, claude, claude-code, claude-skill, ffmpeg
+
+Claude Code skill that sets up an assisted video editing workstation: guided project interview, ffmpeg + HyperFrames, AI stack (WhisperX, SAM2, Cutie, Depth Anything, BEN2, YuNet, MediaPipe) and three.js motion 3D. EN / PT-BR.
+
+✅ SKILL.md
+
+```bash
+cue skills add fabiofigueredo/claude-video-workstation --profile creative-media
+```
+
+---
+
+<a id="drlholloway-sch2kicad"></a>
+## 💎 [drlholloway/sch2kicad](https://github.com/drlholloway/sch2kicad)
+
+**★ 0** · exceptional (score 8) · Python · tags: claude-code, claude-skill, diy-pedals, eda, electronics
+
+Convert a schematic image or guitar-pedal build document into a verified KiCad 10 schematic, checked pin for pin against the drawing. A CLI and a Claude Code skill.
+
+```bash
+cue skills add drlholloway/sch2kicad --profile creative-media
+```
+
+---
+
+<a id="polygoncommandersee-html-css-animation-effects"></a>
+## ✨ [polygoncommandersee/html-css-animation-effects](https://github.com/polygoncommandersee/html-css-animation-effects)
+
+**★ 1** · strong (score 5.3) · C · tags: ai-animation, ai-design-tools, animated-logo, brand-motion, claude-skill
+
+HTML CSS Animation Effects is a front-end UI collection designed for smooth transitions, keyframe motion, hover states, and micro-interactions using pure HTML and CSS. Web developers and designers utilize these effects to enhance visual feedback, build engaging interfaces, and add motion without heavy JavaScript efficiently.
+
+```bash
+cue skills add polygoncommandersee/html-css-animation-effects --profile creative-media
+```
 
 ---
 

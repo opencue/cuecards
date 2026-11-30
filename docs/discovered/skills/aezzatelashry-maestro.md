@@ -2,7 +2,7 @@
 title: "aezzatelashry/maestro — Claude Code skill discovered by cue"
 description: "Cost-aware multi-model orchestration for Claude Code: the strongest model plans and reviews, smaller models build."
 layout: page
-updated: 2026-11-25
+updated: 2026-11-30
 tags: [claude-code, skill, fleet-control]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, fleet-control]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-25
+- 🗓️ Last pushed: 2026-11-30
 - 🏷️ Tags: arabic, claude-code, claude-code-plugin, claude-skill, model-routing, multi-agent
 
 ## Best fit cue profiles

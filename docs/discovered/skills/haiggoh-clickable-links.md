@@ -2,7 +2,7 @@
 title: "haiggoh/clickable-links — Claude Code skill discovered by cue"
 description: "🖱️ Makes the links in Claude's replies and tool output clickable: web URLs open in your browser, file and folder paths in Finder, GitHub/GitLab #123 refs and c"
 layout: page
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-28
+- 🗓️ Last pushed: 2026-11-30
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

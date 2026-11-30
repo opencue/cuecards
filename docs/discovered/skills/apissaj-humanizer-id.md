@@ -2,23 +2,23 @@
 title: "apissaj/humanizer-id — Claude Code skill discovered by cue"
 description: "Editorial guide for Indonesian academic writing: reduce cliches, clarify structure, and preserve meaning"
 layout: page
-updated: 2026-11-10
+updated: 2026-11-30
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [apissaj/humanizer-id](https://github.com/apissaj/humanizer-id)
 
-**★ 168** · exceptional (score 13.5) · Python · academic-writing, ai-writing, bahasa-indonesia, chatgpt-prompt, claude-skill
+**★ 263** · exceptional (score 14.1) · Python · academic-writing, ai-writing, bahasa-indonesia, chatgpt-prompt, claude-skill
 
 > Editorial guide for Indonesian academic writing: reduce cliches, clarify structure, and preserve meaning
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.1 based on:
 - ✅ Contains SKILL.md
-- ⭐ 168 stars
-- 🗓️ Last pushed: 2026-11-10
-- 🏷️ Tags: academic-writing, ai-writing, bahasa-indonesia, chatgpt-prompt, claude-skill, humanizer, indonesian, prompt-engineering, skripsi
+- ⭐ 263 stars
+- 🗓️ Last pushed: 2026-11-30
+- 🏷️ Tags: academic-writing, ai-writing, bahasa-indonesia, chatgpt-prompt, claude-skill, humanizer, indonesian, llm, nlp, prompt-engineering, skripsi, style-checker
 
 ## Best fit cue profiles
 

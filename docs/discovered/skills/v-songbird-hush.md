@@ -1,8 +1,8 @@
 ---
 title: "V-Songbird/hush — Claude Code skill discovered by cue"
-description: "Quieter sessions for Claude Code: less narration, shorter tool output and concise answers focused on the result."
+description: "Structured, clickable final answers for Claude Code: folds intermediate steps, trims noisy logs without losing errors, links exact files and lines, and adapts v"
 layout: page
-updated: 2026-11-14
+updated: 2026-11-30
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 54** · exceptional (score 15) · JavaScript · adhd, agent-skills, ai, anthropic, claude
 
-> Quieter sessions for Claude Code: less narration, shorter tool output and concise answers focused on the result.
+> Structured, clickable final answers for Claude Code: folds intermediate steps, trims noisy logs without losing errors, links exact files and lines, and adapts via /hush:config.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15 based on:
 - ⭐ 54 stars
-- 🗓️ Last pushed: 2026-11-14
+- 🗓️ Last pushed: 2026-11-30
 - 🏷️ Tags: adhd, agent-skills, ai, anthropic, claude, claude-code, claude-code-plugin, claude-code-skill, claude-skills, developer-tools, hooks, llm, opus-5, output-style, plugin, prompt-engineering, token-optimization, tokens
 
 ## Best fit cue profiles

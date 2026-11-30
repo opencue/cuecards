@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "6 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-29
+updated: 2026-11-30
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,7 +18,7 @@ tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3191** · exceptional (score 11) · Python · tags: agentskills, claude, skills
+**★ 3202** · exceptional (score 11) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -37,19 +37,6 @@ Open source security for AI agents: an OS-enforced egress wall on macOS, and on 
 
 ```bash
 cue skills add eriknewton/sanctuary-framework --profile cybersecurity
-```
-
----
-
-<a id="flint-research-skills"></a>
-## 💎 [flint-research/skills](https://github.com/flint-research/skills)
-
-**★ 0** · exceptional (score 10.5) · Python · tags: agent-skill, agent-skills, api-security, claude, claude-code
-
-Offline security review plugins for Codex and Claude Code covering smart contracts, APIs, cloud configuration, privacy, cryptography, architecture, and formal verification.
-
-```bash
-cue skills add flint-research/skills --profile cybersecurity
 ```
 
 ---
@@ -76,19 +63,6 @@ Belay is an open-source, local-first security layer for AI coding agents (Claude
 
 ```bash
 cue skills add SECBLOK/belay --profile cybersecurity
-```
-
----
-
-<a id="hybridindie-comfyui-mcp"></a>
-## 💎 [hybridindie/comfyui_mcp](https://github.com/hybridindie/comfyui_mcp)
-
-**★ 2** · exceptional (score 8) · Python · tags: ai-tools, claude, comfyui, image-generation, mcp
-
-Secure MCP server for ComfyUI — workflow inspection, path sanitization, rate limiting, and audit logging. Generate images from Claude and other AI assistants with built-in security controls.
-
-```bash
-cue skills add hybridindie/comfyui_mcp --profile cybersecurity
 ```
 
 ---
