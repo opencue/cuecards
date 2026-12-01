@@ -6,8 +6,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ${CLAUDE_CONFIG_DIR}/hooks/heavy-queue-guard.sh",
-            "description": "Blocks unqueued heavy builds/tests (tsc, vitest, jest, vite/next build, pnpm|npm test/build/typecheck) and tells the agent to run them via `gx run-heavy --`, the machine-wide adaptive memory queue. Fail-open without gx; bypass once with `# no-heavy-queue`.",
+            "command": "bash \"${CLAUDE_CONFIG_DIR}/hooks/heavy-queue-guard.sh\"",
+            "description": "Blocks unqueued heavy builds/tests (tsc, vitest, jest, vite/next build, pnpm|npm test/build/typecheck) and tells the agent to run them via `gx run-heavy --`, the machine-wide adaptive memory queue. Fail-open without Linux queue support; bypass once with `# no-heavy-queue`.",
             "id": "cue:pre:bash:heavy-queue-guard"
           }
         ]

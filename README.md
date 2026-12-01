@@ -7,12 +7,18 @@
 Give each repository its own skills, MCP servers, and instructions.<br>
 Run the coding agent you already use.
 
-[Agent install](#install-with-an-agent) · [Manual install](#install) · [Profile catalog](#the-catalog) · [Compare tools](#how-it-compares) · [Community](https://cuecards.cc)
+[Agent install](#install-with-an-agent) · [Manual install](#install) · [GitGuardex](https://github.com/opencue/gitguardex) · [Profile catalog](#the-catalog) · [Compare tools](#how-it-compares) · [Community](https://cuecards.cc)
 
 [![npm version](https://img.shields.io/npm/v/cue-ai)](https://www.npmjs.com/package/cue-ai)
 [![MIT license](https://img.shields.io/github/license/opencue/cuecards)](LICENSE)
 
 </div>
+
+## Why cue
+
+| **Per-repo profiles** | **Your existing agent** | **Preview first** |
+| --- | --- | --- |
+| Pin a profile with the skills, MCP servers, and rules each repo needs. | Launch Claude Code or Codex with the selected profile. | See what the profile loads before pinning it. |
 
 ## Install with an agent
 
@@ -61,22 +67,43 @@ cue current --plan --agent claude
 cue launch claude --cue-profile backend
 ```
 
-Use `codex` in the last two commands if that's your agent. Setup pins the profile,
-installs launch shims, and can update your PATH. Once the shims are on PATH, run
-`claude` or `codex` as usual. Optional tooling is not required.
-
-For a global npm installation, interactive starts check for a new Cue version
-at most once a day. Press `y` then Enter to update and continue the same command,
-or Enter to skip. CI, scripts, and profile previews do not prompt.
-Set `CUE_NO_UPDATE_CHECK=1` to turn the check off.
-Use `cue update --check` to see the installed and latest npm versions and
-release notes on demand. Run `cue update` to confirm and install the update.
-
-The plan shows why Cue selected the profile and lists local, missing, deferred,
-and remote resources. To try a profile before pinning anything, run
-`cue current --plan --profile backend`. The preview installs and writes nothing.
+- **Launch as usual.** Use `codex` in the last two commands if that's your agent.
+  Setup pins the profile, installs launch shims, and can update your PATH. Once the
+  shims are on PATH, run `claude` or `codex` as usual. Cue also runs on its own.
+- **Preview a profile.** The plan explains the selection and lists local, missing,
+  deferred, and remote resources. Try `cue current --plan --profile backend`
+  before pinning anything. The preview installs and writes nothing.
+- **Check for updates.** For global npm installations, interactive starts check
+  at most once a day. Press `y` then Enter to update and resume the same command,
+  or Enter to skip. CI, scripts, and previews do not prompt. Set
+  `CUE_NO_UPDATE_CHECK=1` to turn the check off. Run `cue update --check` to see
+  the installed and latest npm versions and release notes, or `cue update` to
+  confirm and install the update.
 
 [Install with an AI agent](setup/agent-prompt.md) · [macOS](setup/macos.md) · [Linux](setup/linux.md) · [Windows](setup/windows.md) · [Shell setup and removal](docs/shell-setup.md)
+
+## Works best with GitGuardex
+
+Cue decides **what each agent starts with** by loading a profile with skills,
+MCP servers, and rules. GitGuardex coordinates **where agents work and how many
+heavy jobs they can run at once**. [GitGuardex on GitHub](https://github.com/opencue/gitguardex)
+
+<img src="https://raw.githubusercontent.com/opencue/cuecards/main/docs/assets/cue-gitguardex.svg" alt="Cue supplies profiles to agent sessions. GitGuardex manages worktrees, file locks, the memory queue, and the gated finish on the way to a PR." width="760">
+
+- **Branches and checkouts.** Give each agent its own branch and isolated worktree.
+- **Files.** Claim files before editing with `gx locks claim` so agents can see who owns the files they need.
+- **RAM.** `gx run-heavy` queues builds and tests across sessions based on available memory. `gx mem-doctor` shows RAM, swap, and queue capacity.
+- **Gated finish.** `gx branch finish --gate-review` requires AI review and passing CI before merge.
+
+The `core` profile ships `heavy-queue-guard` for Claude Code's Bash tool. It blocks
+unqueued `tsc`, `vitest`, `jest`, `vite build`, `next build`, and package-manager
+`test`, `build`, or `typecheck` scripts and tells the agent to retry through `gx run-heavy`.
+When five sessions try to run `tsc` at once, the queue admits jobs as memory allows.
+Without `gx` on PATH, the hook fails open and commands run as usual.
+
+```sh
+npm install -g @imdeadpool/guardex
+```
 
 ## Profile demos
 

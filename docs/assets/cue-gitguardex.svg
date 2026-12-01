@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="136" viewBox="0 0 760 136" role="img" aria-labelledby="title" aria-describedby="description">
+  <title id="title">From a cue profile to a pull request with GitGuardex</title>
+  <desc id="description">Cue supplies a profile to agent sessions. GitGuardex gives each agent a worktree and provides file locks, a memory queue, and a gated finish for the pull request.</desc>
+  <rect width="760" height="136" rx="16" fill="#171729"/>
+  <g fill="none" stroke="#827ba0" stroke-width="1.5">
+    <rect x="20" y="33" width="104" height="70" rx="12"/>
+    <rect x="158" y="33" width="146" height="70" rx="12"/>
+    <rect x="338" y="18" width="296" height="100" rx="12" fill="#241f38"/>
+    <rect x="668" y="33" width="72" height="70" rx="12"/>
+    <path d="M131 68h20l-5-5m5 5-5 5M311 68h20l-5-5m5 5-5 5M641 68h20l-5-5m5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#c4badf">
+    <g font-size="18" font-weight="700">
+      <text x="72" y="64" fill="#f2c6ff">cue</text>
+      <text x="231" y="74">Agent sessions</text>
+      <text x="486" y="51" fill="#99e9dc">GitGuardex</text>
+      <text x="704" y="74" fill="#ffd3a8">PR</text>
+    </g>
+    <g font-size="14">
+      <text x="72" y="83">Profile</text>
+      <text x="486" y="75">Worktree per agent · File locks</text>
+      <text x="486" y="95">Memory queue · Gated finish</text>
+    </g>
+  </g>
+</svg>

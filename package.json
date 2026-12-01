@@ -72,6 +72,8 @@
     "resources/mcps/configs/",
     "resources/mcp-token-estimates.json",
     "resources/mcps/README.md",
+    "resources/hooks/heavy-queue-guard.json",
+    "resources/hooks/heavy-queue-guard.sh",
     "resources/rules/",
     "resources/icons/",
     "plugins/",
