@@ -366,6 +366,12 @@ hooks:
   # Stricter destructive-command guard, opt-in via /careful. No-op until
   # ~/.config/cue/careful-mode exists.
   - careful-mode.json
+  # PreToolUse:Bash — heavy builds/tests (tsc, vitest, jest, vite/next build,
+  # pnpm|npm test/build/typecheck) must run through `gx run-heavy --`, the
+  # machine-wide adaptive memory queue (gitguardex). Parallel agent sessions
+  # otherwise start 5-6 tsc/jest at once and earlyoom kills someone's work.
+  # Fail-open without gx; bypass once with `# no-heavy-queue`.
+  - heavy-queue-guard.json
   # Edit-scope guard, opt-in via /freeze <dir>. No-op until
   # ~/.config/cue/freeze-dir exists.
   - freeze-edit-scope.json
