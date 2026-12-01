@@ -65,10 +65,11 @@ import { CODEX_BRIEF_POINTER } from "./project-brief";
 
 // The npm bin wrapper sets CUE_REPO_ROOT: from the bundled dist/cue.js, "../.." points above the
 // package, so resources/hooks (and the other resources below) were never found in a global install.
-const REPO_ROOT =
+const REPO_ROOT = resolvePath(
   process.env.CUE_REPO_ROOT ??
-  process.env.SOUL_REPO_ROOT ??
-  resolvePath(dirname(fileURLToPath(import.meta.url)), "..", "..");
+    process.env.SOUL_REPO_ROOT ??
+    resolvePath(dirname(fileURLToPath(import.meta.url)), "..", ".."),
+);
 const RESOURCES_COMMANDS = join(REPO_ROOT, "resources", "commands");
 const RESOURCES_SUBAGENTS = join(REPO_ROOT, "resources", "subagents");
 const RESOURCES_HOOKS = join(REPO_ROOT, "resources", "hooks");
