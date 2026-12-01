@@ -70,6 +70,7 @@
     "resources/skills/skills/",
     "resources/skills/README.md",
     "resources/mcps/configs/",
+    "resources/mcp-token-estimates.json",
     "resources/mcps/README.md",
     "resources/rules/",
     "resources/icons/",
