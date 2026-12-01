@@ -8,6 +8,7 @@
   "colony": { "tools": 24, "source": "estimate" },
   "dataforseo": { "tools": 22, "source": "estimate" },
   "gbrain": { "tools": 57, "source": "estimate" },
+  "openviking": { "tools": 27, "source": "estimate" },
   "cue-tty-watch": { "tools": 10, "source": "estimate" },
   "higgsfield": { "tools": 70, "source": "estimate", "note": "http transport — --probe-mcp cannot measure without live auth; count is session-observed" }
 }
