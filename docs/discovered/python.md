@@ -2,7 +2,7 @@
 title: "Claude Code Skills for python"
 description: "1 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-19
+updated: 2026-12-01
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,17 @@ tags: [claude-code, python, skills, mcp, ai-agents]
 
 ---
 
-<a id="mauroemartinez-softrade-batch"></a>
-## 💎 [mauroemartinez/softrade-batch](https://github.com/mauroemartinez/softrade-batch)
+<a id="bakkarjutt07-max-skill-pipeline"></a>
+## 💎 [bakkarjutt07-max/skill-pipeline](https://github.com/bakkarjutt07-max/skill-pipeline)
 
-**★ 1** · exceptional (score 8.3) · Python · tags: browser-automation, claude-code, claude-skill, comercio-exterior, customs-data
+**★ 1** · exceptional (score 8.3) · Python
 
-Claude Code skill that turns plain-language requests into batch downloads of international trade data from Softrade (78 countries), with resumable runs, truncation checks and Excel consolidation.
+skill-pipeline is an offline AI agent skill & rules management pipeline (Python CLI + native SKILL.md). Built for Claude Code, Cursor, Roo Code & Gemini CLI to scan prompt injections, catch dead paths & rule conflicts, deduplicate skills, and sync rule files.
+
+✅ SKILL.md
 
 ```bash
-cue skills add mauroemartinez/softrade-batch --profile python
+cue skills add bakkarjutt07-max/skill-pipeline --profile python
 ```
 
 ---

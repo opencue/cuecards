@@ -2,7 +2,7 @@
 title: "Claude Code Skills for video"
 description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
@@ -15,45 +15,43 @@ tags: [claude-code, video, skills, mcp, ai-agents]
 
 ---
 
-<a id="vladasanadev-stop-motion-head"></a>
-## 💎 [vladasanadev/stop-motion-head](https://github.com/vladasanadev/stop-motion-head)
+<a id="whystrohm-shotkit"></a>
+## 💎 [whystrohm/shotkit](https://github.com/whystrohm/shotkit)
 
-**★ 0** · exceptional (score 13) · Python · tags: claude-code, claude-skill, ffmpeg, paper-cutout, pillow
+**★ 95** · exceptional (score 16.4) · Python · tags: agent-skills, ai-storyboard, ai-video, ai-workflow, claude
 
-Claude Code skill: turn 5 selfies into the viral paper cut-out stop-motion head, or a full 'Cooking with <App>' collage reel timed to your voiceover. Local, asset-free, 1080x1920 MP4.
-
-✅ SKILL.md
+Ship on-brand video at scale. Plan every shot on a board, check every frame, render every size. A Claude Code plugin and Canvas for Mac.
 
 ```bash
-cue skills add vladasanadev/stop-motion-head --profile video
+cue skills add whystrohm/shotkit --profile video
 ```
 
 ---
 
-<a id="fabiofigueredo-claude-video-workstation"></a>
-## 💎 [fabiofigueredo/claude-video-workstation](https://github.com/fabiofigueredo/claude-video-workstation)
+<a id="calavraian-democraft"></a>
+## 💎 [calavraian/democraft](https://github.com/calavraian/democraft)
 
-**★ 1** · exceptional (score 12.3) · Python · tags: ai-video, claude, claude-code, claude-skill, ffmpeg
+**★ 4** · exceptional (score 10.8) · Python · tags: agent-skills, ai-agent-skill, ai-voiceover, antigravity-skills, claude-code-skill
 
-Claude Code skill that sets up an assisted video editing workstation: guided project interview, ffmpeg + HyperFrames, AI stack (WhisperX, SAM2, Cutie, Depth Anything, BEN2, YuNet, MediaPipe) and three.js motion 3D. EN / PT-BR.
+AI agent skill (Claude Code, Antigravity, Cursor, Codex) that autonomously captures web apps and produces full-audio promo ads & tutorials — customizable AI voiceovers, background music, SFX, and editable 3D scene timing (zero npx).
 
 ✅ SKILL.md
 
 ```bash
-cue skills add fabiofigueredo/claude-video-workstation --profile video
+cue skills add calavraian/democraft --profile video
 ```
 
 ---
 
-<a id="ashlrai-hook-rater"></a>
-## 💎 [ashlrai/hook-rater](https://github.com/ashlrai/hook-rater)
+<a id="cxkki-youtube-video-analyzer-skill"></a>
+## 💎 [cxkki/youtube-video-analyzer-skill](https://github.com/cxkki/youtube-video-analyzer-skill)
 
-**★ 0** · exceptional (score 8) · Python · tags: agent-skills, claude, claude-code, claude-skill, content-creation
+**★ 1** · exceptional (score 8.3) · Python · tags: claude-code, claude-skill, ffmpeg, scene-detection, transcription
 
-Claude skill that rates and rewrites short-form video hooks (Reels, TikTok, Shorts) — including analysis of real video files.
+Claude Code skill: YouTube video -> full transcript, every scene cut into its own clip with ffmpeg, and an agent-written analysis (summary, chapters, critique, best clips).
 
 ```bash
-cue skills add ashlrai/hook-rater --profile video
+cue skills add cxkki/youtube-video-analyzer-skill --profile video
 ```
 
 ---

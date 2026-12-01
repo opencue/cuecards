@@ -2,13 +2,13 @@
 title: "clutcher/laminar-skills — Claude Code skill discovered by cue"
 description: "Claude Code plugin that reviews code against the 3 qualities of Laminar Software Design: simple to understand and change, correct in behavior, fast enough for i"
 layout: page
-updated: 2026-11-05
+updated: 2026-12-01
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [clutcher/laminar-skills](https://github.com/clutcher/laminar-skills)
 
-**★ 2** · strong (score 7.5) · JavaScript · ai-code-review, anthropic, calude, claude-code, claude-code-plugin
+**★ 2** · strong (score 7.5) · JavaScript · agentic-engineering, ai-code-review, anthropic, claude, claude-code
 
 > Claude Code plugin that reviews code against the 3 qualities of Laminar Software Design: simple to understand and change, correct in behavior, fast enough for its purpose. Each finding names its rule and the code that breaks it.
 
@@ -16,8 +16,8 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-05
-- 🏷️ Tags: ai-code-review, anthropic, calude, claude-code, claude-code-plugin, claude-code-skill, clean-architecture, code-quality, code-review, cognitive-load, hexagonal-architecture, laminar-design, laminar-software-design, readability, software-architecture, software-design
+- 🗓️ Last pushed: 2026-12-01
+- 🏷️ Tags: agentic-engineering, ai-code-review, anthropic, claude, claude-code, claude-code-plugin, claude-code-skill, clean-architecture, code-quality, code-review, cognitive-load, hexagonal-architecture, laminar-design, laminar-software-design, llm-evals, multi-agent, readability, software-architecture, software-design
 
 ## Best fit cue profiles
 

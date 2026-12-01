@@ -1,44 +1,31 @@
 ---
 title: "Claude Code Skills for marketing"
-description: "2 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-29
+updated: 2026-12-01
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `marketing`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="s77sh-viral-reel-playbook"></a>
-## 💎 [s77sh/viral-reel-playbook](https://github.com/s77sh/viral-reel-playbook)
+<a id="metawhisp-amazing-seo-skill"></a>
+## 💎 [metawhisp/amazing-seo-skill](https://github.com/metawhisp/amazing-seo-skill)
 
-**★ 1** · exceptional (score 13.3) · tags: agent-skills, ai-content, claude-code, claude-skill, claude-skills
+**★ 15** · exceptional (score 16.2) · Python · tags: aeo, ai-overviews, ai-seo, answer-engine-optimization, anthropic
 
-Claude Code skill for Instagram Reels, TikTok and YouTube Shorts scripts: hooks, rehooks and funnel stages that keep viewers watching and bring clients. Built from six creators' reels.
+Comprehensive SEO + AEO + GEO audit skill for Claude Code. Real-browser Core Web Vitals, Schema.org validation, live LLM citation tracking across ChatGPT/Perplexity/Claude/Grok, internal link graph, hreflang, multi-page audits, growth opportunities. Works with any website.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add s77sh/viral-reel-playbook --profile marketing
-```
-
----
-
-<a id="atybdot-skills"></a>
-## ✨ [atybdot/skills](https://github.com/atybdot/skills)
-
-**★ 0** · strong (score 7) · Markdown · tags: aeo, agent-skills, ai-search, claude-code, claude-skill
-
-Personal Skills
-
-```bash
-cue skills add atybdot/skills --profile marketing
+cue skills add metawhisp/amazing-seo-skill --profile marketing
 ```
 
 ---

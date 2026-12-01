@@ -1,8 +1,8 @@
 ---
 title: "illien-dev/quiron — Claude Code skill discovered by cue"
-description: "AI humanizer skill for Claude Code, Codex and Cursor. Removes AI slop and the signs of AI writing, then measures the rewrite against human baselines."
+description: "AI humanizer skill for Claude Code, Codex and Cursor. Humanize AI text: remove AI slop and the signs of AI writing, then measure the rewrite against human writi"
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, skill, core]
 ---
 
@@ -10,15 +10,15 @@ tags: [claude-code, skill, core]
 
 **★ 69** · exceptional (score 18.5) · Python · agent-skills, ai-humanizer, ai-slop, ai-writing, anti-slop
 
-> AI humanizer skill for Claude Code, Codex and Cursor. Removes AI slop and the signs of AI writing, then measures the rewrite against human baselines.
+> AI humanizer skill for Claude Code, Codex and Cursor. Humanize AI text: remove AI slop and the signs of AI writing, then measure the rewrite against human writing.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 69 stars
-- 🗓️ Last pushed: 2026-11-30
-- 🏷️ Tags: agent-skills, ai-humanizer, ai-slop, ai-writing, anti-slop, claude-code, claude-code-plugin, claude-code-skill, claude-skills, codex, cursor, deslop, humanize-ai-text, humanizer, llm, nlp, prompt-engineering, stylometry, writing-assistant, writing-tools
+- 🗓️ Last pushed: 2026-12-01
+- 🏷️ Tags: agent-skills, ai-humanizer, ai-slop, ai-writing, anti-slop, claude-code, claude-code-plugin, claude-code-skill, claude-skills, codex, cursor, deslop, humanize-ai-text, humanizer, humanizer-skill, nlp, stylometry, text-humanizer, writing-assistant, writing-tools
 
 ## Best fit cue profiles
 

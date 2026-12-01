@@ -2,21 +2,21 @@
 title: "makerjackie/yarn-planet — Claude Code skill discovered by cue"
 description: "毛线星球 · Yarn Planet — a small-planet walking game in the browser: your path becomes a colored thread. Three.js + Cloudflare Durable Objects, made with Claude Opu"
 layout: page
-updated: 2026-10-22
+updated: 2026-12-01
 tags: [claude-code, skill, threejs]
 ---
 
 # 💎 [makerjackie/yarn-planet](https://github.com/makerjackie/yarn-planet)
 
-**★ 10** · exceptional (score 9.1) · TypeScript · ai-generated, browser-game, claude-code, cloudflare-workers, durable-objects
+**★ 26** · exceptional (score 9.6) · TypeScript · ai-generated, browser-game, claude-code, cloudflare-workers, durable-objects
 
 > 毛线星球 · Yarn Planet — a small-planet walking game in the browser: your path becomes a colored thread. Three.js + Cloudflare Durable Objects, made with Claude Opus 5.5.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.1 based on:
-- ⭐ 10 stars
-- 🗓️ Last pushed: 2026-10-20
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.6 based on:
+- ⭐ 26 stars
+- 🗓️ Last pushed: 2026-12-01
 - 🏷️ Tags: ai-generated, browser-game, claude-code, cloudflare-workers, durable-objects, game, threejs, webgl
 
 ## Best fit cue profiles

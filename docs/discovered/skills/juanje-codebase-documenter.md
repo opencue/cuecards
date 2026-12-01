@@ -2,19 +2,19 @@
 title: "juanje/codebase-documenter — Claude Code skill discovered by cue"
 description: "A Claude Code skill that generates developer-facing documentation for any codebase. It reads the actual code — not the README — and produces a single `docs/CODE"
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, skill, docs-writer]
 ---
 
 # ✨ [juanje/codebase-documenter](https://github.com/juanje/codebase-documenter)
 
-**★ 1** · strong (score 5.6) · Shell
+**★ 1** · strong (score 5.5) · Shell
 
 > A Claude Code skill that generates developer-facing documentation for any codebase. It reads the actual code — not the README — and produces a single `docs/CODEBASE.md` with architecture diagrams, component descriptions, data flow, setup instructions, and an onboarding path for new developers.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.6 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 1 stars
 - 🗓️ Last pushed: 2026-06-22

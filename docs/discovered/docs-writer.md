@@ -1,24 +1,39 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "2 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
+<a id="kgabriel-hashicorp-tf-newcomer-docs"></a>
+## 💎 [kgabriel-hashicorp/tf-newcomer-docs](https://github.com/kgabriel-hashicorp/tf-newcomer-docs)
+
+**★ 0** · exceptional (score 11) · Python · tags: claude-code-plugin, claude-skill, documentation, drawio, mermaid
+
+Claude skill that writes newcomer docs and matching draw.io/Mermaid diagrams for Terraform modules and cross-system workflows
+
+✅ SKILL.md
+
+```bash
+cue skills add kgabriel-hashicorp/tf-newcomer-docs --profile docs-writer
+```
+
+---
+
 <a id="juanje-codebase-documenter"></a>
 ## ✨ [juanje/codebase-documenter](https://github.com/juanje/codebase-documenter)
 
-**★ 1** · strong (score 5.6) · Shell
+**★ 1** · strong (score 5.5) · Shell
 
 A Claude Code skill that generates developer-facing documentation for any codebase. It reads the actual code — not the README — and produces a single `docs/CODEBASE.md` with architecture diagrams, component descriptions, data flow, setup instructions, and an onboarding path for new developers.
 
@@ -33,7 +48,7 @@ cue skills add juanje/codebase-documenter --profile docs-writer
 <a id="basitalisandhu-repo-engineering-skills"></a>
 ## ✨ [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
 
-**★ 1** · strong (score 5.3) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+**★ 1** · strong (score 5.2) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
 
 Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
 

@@ -2,21 +2,21 @@
 title: "vast-ai/vast-cli — Claude Code skill discovered by cue"
 description: "Vast.ai python and cli api client"
 layout: page
-updated: 2026-07-24
+updated: 2026-12-01
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [vast-ai/vast-cli](https://github.com/vast-ai/vast-cli)
 
-**★ 207** · exceptional (score 12) · Python · agent-skills, claude-code-skill, claude-skills, skill-md, skillsmp
+**★ 233** · exceptional (score 12) · Python · agent-skills, claude-code-skill, claude-skills, skill-md, skillsmp
 
 > Vast.ai python and cli api client
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
-- ⭐ 207 stars
-- 🗓️ Last pushed: 2026-07-24
+- ⭐ 233 stars
+- 🗓️ Last pushed: 2026-12-01
 - 🏷️ Tags: agent-skills, claude-code-skill, claude-skills, skill-md, skillsmp
 
 ## Best fit cue profiles

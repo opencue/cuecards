@@ -2,7 +2,7 @@
 title: "stefanoshea/xclane — Claude Code skill discovered by cue"
 description: "Warm fixed-path Xcode build lanes, shared LLVM CAS, managed simulator pooling, and MCP server for Antigravity, Claude Code, and Codex"
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-30
+- 🗓️ Last pushed: 2026-12-01
 - 🏷️ Tags: ai-agents, claude-code, codex, git-worktrees, homebrew, ios, macos, mcp, swift, xcode
 
 ## Best fit cue profiles

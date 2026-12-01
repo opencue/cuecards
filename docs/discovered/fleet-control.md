@@ -2,7 +2,7 @@
 title: "Claude Code Skills for fleet-control"
 description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,17 @@ tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 
 ---
 
-<a id="aezzatelashry-maestro"></a>
-## 💎 [aezzatelashry/maestro](https://github.com/aezzatelashry/maestro)
+<a id="themostvexingparse-gemini-delegates"></a>
+## 💎 [themostvexingparse/gemini-delegates](https://github.com/themostvexingparse/gemini-delegates)
 
-**★ 1** · exceptional (score 8.3) · Python · tags: arabic, claude-code, claude-code-plugin, claude-skill, model-routing
+**★ 0** · exceptional (score 13) · Python · tags: ai-agents, antigravity, claude-code, claude-code-skill, developer-tools
 
-Cost-aware multi-model orchestration for Claude Code: the strongest model plans and reviews, smaller models build.
+Claude Code skill: orchestrate parallel Gemini agents (Antigravity CLI) in isolated git worktrees, with message boards, post-run audits and a live terminal console.
+
+✅ SKILL.md
 
 ```bash
-cue skills add aezzatelashry/maestro --profile fleet-control
+cue skills add themostvexingparse/gemini-delegates --profile fleet-control
 ```
 
 ---

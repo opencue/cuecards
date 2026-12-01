@@ -2,22 +2,22 @@
 title: "thebpandey/agent-team — Claude Code skill discovered by cue"
 description: "Claude spins up a team of agents to get the job done faster and more efficiently."
 layout: page
-updated: 2026-09-13
+updated: 2026-12-01
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [thebpandey/agent-team](https://github.com/thebpandey/agent-team)
 
-**★ 0** · exceptional (score 13) · HTML · agentic-workflow, anthropic, claude, claude-code, claude-code-skill
+**★ 0** · exceptional (score 14.5) · HTML · agentic-workflow, anthropic, claude, claude-code, claude-code-skill
 
 > Claude spins up a team of agents to get the job done faster and more efficiently.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-09-13
+- 🗓️ Last pushed: 2026-12-01
 - 🏷️ Tags: agentic-workflow, anthropic, claude, claude-code, claude-code-skill, multi-agent
 
 ## Best fit cue profiles

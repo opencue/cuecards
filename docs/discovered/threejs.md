@@ -1,42 +1,29 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="leodavincs-kalem"></a>
-## 💎 [leodavincs/kalem](https://github.com/leodavincs/kalem)
+<a id="makerjackie-yarn-planet"></a>
+## 💎 [makerjackie/yarn-planet](https://github.com/makerjackie/yarn-planet)
 
-**★ 125** · exceptional (score 14.4) · Python · tags: animation, claude-code, claude-skill, manim, paperjs
+**★ 26** · exceptional (score 9.6) · TypeScript · tags: ai-generated, browser-game, claude-code, cloudflare-workers, durable-objects
 
-Claude Code skill: her sahnenin kendi kalemi var. Videoyu sahnelere böler, her sahneye uygun motoru seçer (Paper.js, PixiJS, HyperFrames, Three.js, Manim).
-
-```bash
-cue skills add leodavincs/kalem --profile threejs
-```
-
----
-
-<a id="gibssheree-granients"></a>
-## ✨ [gibssheree/granients](https://github.com/gibssheree/granients)
-
-**★ 0** · strong (score 6) · TypeScript · tags: animated-background, claude-skill, generative-art, glsl, gradient
-
-352 animated WebGL gradients for the web. Add one with an HTML tag or a React component. Includes Generative Studio, the app they were made in.
+毛线星球 · Yarn Planet — a small-planet walking game in the browser: your path becomes a colored thread. Three.js + Cloudflare Durable Objects, made with Claude Opus 5.5.
 
 ```bash
-cue skills add gibssheree/granients --profile threejs
+cue skills add makerjackie/yarn-planet --profile threejs
 ```
 
 ---

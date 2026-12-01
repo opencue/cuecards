@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -28,41 +28,28 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="nahuelmosse-motion-audit"></a>
-## ✨ [NahuelMosse/motion-audit](https://github.com/NahuelMosse/motion-audit)
+<a id="mihirmodi27-keyline"></a>
+## 💎 [Mihirmodi27/keyline](https://github.com/Mihirmodi27/keyline)
 
-**★ 1** · strong (score 6.3) · TypeScript · tags: animation, claude-code-skill, cli, jank, microinteractions
+**★ 0** · exceptional (score 10.5) · JavaScript · tags: accessibility, agent-skill, agent-skills, ai-agents, claude-code
 
-Audit how a running web UI moves in a real browser: missing hover/press/focus feedback, snapping transitions, jank, wrong easing and reduced-motion gaps. CLI and Claude Code skill.
+Interface design laws for coding agents. One skill writes a DESIGN.md in your own token names, then critiques, audits and fixes type, colour, layout, depth, motion and patterns through it.
 
 ```bash
-cue skills add NahuelMosse/motion-audit --profile frontend
+cue skills add Mihirmodi27/keyline --profile frontend
 ```
 
 ---
 
-<a id="gibssheree-granients"></a>
-## ✨ [gibssheree/granients](https://github.com/gibssheree/granients)
+<a id="gamemann-nightly"></a>
+## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
 
-**★ 0** · strong (score 6) · TypeScript · tags: animated-background, claude-skill, generative-art, glsl, gradient
+**★ 8** · exceptional (score 8.6) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
 
-352 animated WebGL gradients for the web. Add one with an HTML tag or a React component. Includes Generative Studio, the app they were made in.
-
-```bash
-cue skills add gibssheree/granients --profile frontend
-```
-
----
-
-<a id="polygoncommandersee-html-css-animation-effects"></a>
-## ✨ [polygoncommandersee/html-css-animation-effects](https://github.com/polygoncommandersee/html-css-animation-effects)
-
-**★ 1** · strong (score 5.3) · C · tags: ai-animation, ai-design-tools, animated-logo, brand-motion, claude-skill
-
-HTML CSS Animation Effects is a front-end UI collection designed for smooth transitions, keyframe motion, hover states, and micro-interactions using pure HTML and CSS. Web developers and designers utilize these effects to enhance visual feedback, build engaging interfaces, and add motion without heavy JavaScript efficiently.
+A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths, project and asset tooling for games, and the measurements that tell you whether a fix worked.
 
 ```bash
-cue skills add polygoncommandersee/html-css-animation-effects --profile frontend
+cue skills add gamemann/nightly --profile frontend
 ```
 
 ---

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for niche"
 description: "1 community Claude Code skills curated by cue for the niche profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-30
+updated: 2026-12-01
 tags: [claude-code, niche, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,17 @@ tags: [claude-code, niche, skills, mcp, ai-agents]
 
 ---
 
-<a id="geyadawang-boop-humanize-writing"></a>
-## 💎 [geyadawang-boop/humanize-writing](https://github.com/geyadawang-boop/humanize-writing)
+<a id="engheng-art-douyin-jingpinfenxiqi"></a>
+## 💎 [engheng-art/douyin-jingpinfenxiqi](https://github.com/engheng-art/douyin-jingpinfenxiqi)
 
-**★ 24** · exceptional (score 11.6) · Python · tags: agent-skill, chinese-writing, claude-skill, creative-writing, fiction
+**★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
 
-中文写作技能包：小说、网文、剧本、诗歌、散文的创作、编辑与长篇项目管理
+实时掌握平台热点，快速响应热门话题｜抖音公开数据只读：关键词搜视频/图文、用户搜索、博主作品、作品详情、评论、热榜，输出结构化 JSON
 
 ✅ SKILL.md
 
 ```bash
-cue skills add geyadawang-boop/humanize-writing --profile niche
+cue skills add engheng-art/douyin-jingpinfenxiqi --profile niche
 ```
 
 ---
