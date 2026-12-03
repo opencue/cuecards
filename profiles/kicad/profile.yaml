@@ -1,5 +1,6 @@
 name: kicad
 kind: primary
+inherits: core
 icon: "⚡"
 description: KiCad schematic and PCB review, EMC and SPICE, datasheets, BOM, and fabrication prep
 agents: [codex, claude-code]

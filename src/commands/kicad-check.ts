@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, cpSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from "node:fs";
+import { accessSync, constants, copyFileSync, cpSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
-import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { basename, delimiter, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { findKiCadProjectDir, isKiCadProjectFile, listKiCadProjectFiles } from "../lib/kicad-project";
 
 type Check = "ERC" | "DRC";
@@ -11,6 +11,24 @@ const checks = [
   { label: "ERC", editor: "sch", extension: ".kicad_sch" },
   { label: "DRC", editor: "pcb", extension: ".kicad_pcb" },
 ] as const;
+
+function findKiCadCli(): string {
+  const command = process.platform === "win32" ? "kicad-cli.exe" : "kicad-cli";
+  // Resolve from Cue's current directory, never from the copied untrusted project.
+  for (const rawDir of (process.env.PATH ?? "").split(delimiter)) {
+    const dir = rawDir.replace(/^"|"$/g, "");
+    if (!dir) continue;
+    const candidate = resolve(dir, command);
+    try {
+      if (!statSync(candidate).isFile()) continue;
+      accessSync(candidate, constants.X_OK);
+      return candidate;
+    } catch {
+      // Try the next entry.
+    }
+  }
+  throw new Error("kicad-cli not found. Install KiCad and add kicad-cli to PATH.");
+}
 
 function selectProject(path: string): string {
   const info = statSync(path, { throwIfNoEntry: false });
@@ -88,6 +106,7 @@ export async function run(args: string[]): Promise<number> {
       throw new Error(`No schematic or PCB matches ${project}.`);
     }
 
+    const kicadCli = findKiCadCli();
     scratch = makeScratchDir(projectDir);
     // KiCad can write .kicad_prl next to the board even without --save-board.
     // Preserve the project's local rule files, libraries, and hierarchical sheets.
@@ -116,15 +135,10 @@ export async function run(args: string[]): Promise<number> {
       }
       try {
         const output = join(scratch, `${label}.json`);
-        const result = spawnSync("kicad-cli", [
+        const result = spawnSync(kicadCli, [
           editor, label.toLowerCase(), "--format", "json", "--exit-code-violations", "--output", output, input,
         ], { cwd: snapshot, encoding: "utf8", windowsHide: true });
-        if (result.error) {
-          if ((result.error as NodeJS.ErrnoException).code === "ENOENT") {
-            throw new Error("kicad-cli not found. Install KiCad and add kicad-cli to PATH.");
-          }
-          throw result.error;
-        }
+        if (result.error) throw result.error;
         // KiCad uses 5 for rule violations, not for an execution failure.
         if (result.status !== 0 && result.status !== 5) {
           throw new Error(result.stderr.trim() || result.stdout.trim() || `kicad-cli exited with ${result.status ?? result.signal}.`);

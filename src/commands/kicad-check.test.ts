@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { delimiter, join } from "node:path";
+import { delimiter, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const cli = fileURLToPath(new URL("../index.ts", import.meta.url));
@@ -111,6 +111,38 @@ describe.skipIf(process.platform === "win32")("cue kicad-check", () => {
     const result = check("drc-only", "sheets");
     expect(result.status).toBe(1);
     expect(result.stdout).toContain("DRC: 0 errors, 1 warnings (board.kicad_pcb)");
+  });
+
+  test("checks a nested schematic and PCB pair rather than an enclosing project", () => {
+    const nested = join(project, "independent");
+    mkdirSync(nested);
+    for (const ext of ["sch", "pcb"]) {
+      writeFileSync(join(nested, `board.kicad_${ext}`), "nested design");
+    }
+    // The test executable requires this rules file alongside the board.
+    writeFileSync(join(nested, "board.kicad_dru"), "custom rules");
+
+    const result = check("rules", "independent");
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("DRC: 0 errors, 1 warnings (board.kicad_pcb)");
+  });
+
+  test("resolves relative PATH against the caller, not the design snapshot", () => {
+    const fakeBin = join(project, "tools");
+    mkdirSync(fakeBin);
+    writeFileSync(join(fakeBin, "kicad-cli"), `#!${process.execPath}\nprocess.exit(99);\n`, { mode: 0o755 });
+    const callerBin = join(temp, "tools");
+    mkdirSync(callerBin);
+    writeFileSync(join(callerBin, "kicad-cli"), readFileSync(join(bin, "kicad-cli")), { mode: 0o755 });
+
+    const result = spawnSync(process.execPath, [cli, "kicad-check", project], {
+      cwd: temp,
+      encoding: "utf8",
+      env: { ...process.env, PATH: relative(temp, callerBin), TMPDIR: reports,
+        KICAD_TEST_MODE: "clean", KICAD_TEST_SCRATCH_ROOT: reports },
+    });
+    expect(result.status).toBe(0);
+    expect(result.stderr).toBe("");
   });
 
   test("copies project rules and keeps existing local preferences intact", () => {
