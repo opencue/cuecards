@@ -86,6 +86,17 @@ describe.skipIf(process.platform === "win32")("cue kicad-check", () => {
     expect(result.stdout).toContain("DRC: 0 errors, 0 warnings");
   });
 
+  test("checks the enclosing project from a nested schematic directory", () => {
+    const sheets = join(project, "sheets");
+    mkdirSync(sheets);
+    writeFileSync(join(sheets, "board.kicad_sch"), "child schematic");
+
+    const result = check("clean", "sheets");
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("ERC: 0 errors, 0 warnings (board.kicad_sch)");
+    expect(result.stdout).toContain("DRC: 0 errors, 0 warnings (board.kicad_pcb)");
+  });
+
   test("copies project rules and keeps existing local preferences intact", () => {
     writeFileSync(join(project, "board.kicad_dru"), "custom rules");
     writeFileSync(join(project, "board.kicad_prl"), "user preferences");
