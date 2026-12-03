@@ -15,17 +15,17 @@ for this project.
 2. Check whether cue is already on PATH (`command -v cue`, or `Get-Command cue`
    in PowerShell). If it is, skip to step 4.
 3. Ask me before installing anything, then run: `npm install -g cue-ai`
-4. Run `cue auto-detect --json`. Show me the profile suggestions it returns and what
-   each one is for, and let me pick one — don't choose for me.
+4. Run `cue auto-detect --json`. Show me the profile suggestions it returns
+   and what each one is for, and let me pick one — don't choose for me.
 5. Explain the project, shim, and PATH changes below. Only after I approve,
    run `cue setup --profile <the one I picked> --yes`. That pins the profile,
    installs the shim that makes `claude`/`codex` load it, and — if needed —
    configures the shim directory on PATH (shell rc on Linux/macOS, Current User
-   PATH on native Windows) so the shim takes effect. It will not enable telemetry and will not install
-   third-party skills. If it exits non-zero, stop and show me the output
-   instead of continuing to step 6.
-6. If it prints PATH guidance, show it verbatim — the shims do nothing until that
-   line is added.
+   PATH on native Windows) so the shim takes effect. It will not
+   enable telemetry and will not install third-party skills. If it exits
+   non-zero, stop and show me the output instead of continuing to step 6.
+6. If it prints PATH guidance, show it verbatim — the shims do nothing
+   until that line is added.
 7. Verify with `cue --version` and `cue current`. In a fresh shell, check
    whether `claude` or `codex` resolves to the Cue shim using `command -v`
    (or `Get-Command` in PowerShell). Report the pinned profile and the
