@@ -4,10 +4,10 @@
 
 **Project profiles for Claude Code and Codex.**
 
-Give each repository its own skills, MCP servers, and instructions.<br>
-Run the coding agent you already use.
+Use the same coding agent in every repository, with the skills, MCP servers,
+and instructions that project needs.
 
-[Agent install](#install-with-an-agent) · [Manual install](#install) · [Profile catalog](#the-catalog) · [Compare tools](#how-it-compares) · [Community](https://cuecards.cc)
+[Agent install](#install-with-an-agent) · [Quick start](#quick-start) · [Demos](#profile-demos) · [Profile catalog](#the-catalog) · [Community](https://cuecards.cc)
 
 [![npm version](https://img.shields.io/npm/v/cue-ai)](https://www.npmjs.com/package/cue-ai)
 [![MIT license](https://img.shields.io/github/license/opencue/cuecards)](LICENSE)
@@ -51,19 +51,23 @@ Do not install anything without asking me first.
 ## Quick start
 <a id="install"></a>
 
-Requires Node.js 20+ and an existing [Claude Code](https://github.com/anthropics/claude-code)
-or [Codex](https://github.com/openai/codex) installation. In an API repository:
+Requires Node.js 20+, npm, and an existing [Claude Code](https://github.com/anthropics/claude-code)
+or [Codex](https://github.com/openai/codex) installation. From your project directory:
 
 ```sh
 npm install -g cue-ai
-cue setup --profile backend
-cue current --plan --agent claude
-cue launch claude --cue-profile backend
+cue current --plan --profile core --agent codex
+cue launch codex --cue-profile core
 ```
 
-Use `codex` in the last two commands if that's your agent. Setup pins the profile,
-installs launch shims, and can update your PATH. Once the shims are on PATH, run
-`claude` or `codex` as usual. Optional tooling is not required.
+Replace `codex` with `claude` if that's your agent. The plan shows what Cue would
+load and what's missing, without installing or writing anything. `cue launch`
+starts the agent directly without requiring a shell shim.
+
+**Make it the project default:** run `cue setup --profile core` (or choose
+`backend` for API work or `frontend` for UI work). Setup records the profile in
+`.cue.profile`, installs launch shims, and can update your PATH. Once the shims
+are on PATH, run `claude` or `codex` as usual. Use `cue current` to check the pin.
 
 For a global npm installation, interactive starts check for a new Cue version
 at most once a day. Press `y` then Enter to update and continue the same command,
@@ -72,11 +76,7 @@ Set `CUE_NO_UPDATE_CHECK=1` to turn the check off.
 Use `cue update --check` to see the installed and latest npm versions and
 release notes on demand. Run `cue update` to confirm and install the update.
 
-The plan shows why Cue selected the profile and lists local, missing, deferred,
-and remote resources. To try a profile before pinning anything, run
-`cue current --plan --profile backend`. The preview installs and writes nothing.
-
-[Install with an AI agent](setup/agent-prompt.md) · [macOS](setup/macos.md) · [Linux](setup/linux.md) · [Windows](setup/windows.md) · [Shell setup and removal](docs/shell-setup.md)
+[macOS](setup/macos.md) · [Linux](setup/linux.md) · [Windows](setup/windows.md) · [Shell setup and removal](docs/shell-setup.md)
 
 ## Profile demos
 
@@ -106,9 +106,10 @@ To re-record, [set up the development checkout](CONTRIBUTING.md), then run
 
 ## How it works
 
-A **cuecard** is a reusable profile. For example, pin `backend` in an API repo
-and `frontend` in a web app. Cue prepares each profile's runtime and starts
-your existing agent with it. No daemon. [See the launch flow](docs/launch.md).
+A **cuecard** is a reusable profile. Cue reads the project's `.cue.profile`
+or a profile you select at launch, prepares the agent's configuration, and
+starts the CLI you already have installed. No daemon.
+[See the launch flow](docs/launch.md).
 
 The picker can suggest profiles and skills from project signals; it installs
 nothing. Set `CUE_PROFILE_ADVISOR=off` for local-only matches.
