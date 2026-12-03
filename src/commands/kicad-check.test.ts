@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,11 +23,12 @@ beforeEach(() => {
   writeFileSync(join(bin, "kicad-cli"), `#!${process.execPath}
 const args = process.argv.slice(2);
 const mode = process.env.KICAD_TEST_MODE;
-const { writeFileSync, readFileSync } = require("node:fs");
+const { writeFileSync, readFileSync, lstatSync } = require("node:fs");
 const { basename, dirname, join } = require("node:path");
 if (args.length !== 8 || args[2] !== "--format" || args[3] !== "json" ||
     args[4] !== "--exit-code-violations" || args[5] !== "--output" ||
     !dirname(args[6]).startsWith(process.env.TMPDIR + "/") ||
+    !lstatSync(args[7]).isFile() ||
     basename(args[7]) !== (args[0] === "sch" ? "board.kicad_sch" : "board.kicad_pcb")) {
   console.error("Bad KiCad CLI invocation", args);
   process.exit(3);
@@ -45,11 +46,11 @@ if (args[0] === "pcb") {
 }
 const erc = {severity:"error", description:"Undriven power pin", items:[{description:"Symbol U1 Pin 8 [V+]"}]};
 const drc = {severity:"warning", description:"Unconnected pad", items:[{description:"Pad 2 [GND] of R1"}]};
-const include = mode !== "clean";
+const include = mode !== "clean" && mode !== "unrecognized";
 const report = args[0] === "sch" ? {sheets:[{violations:include ? [erc] : []}]} :
   {violations:[], unconnected_items:include ? [drc] : [], schematic_parity:[]};
 writeFileSync(args[6], mode === "malformed" ? "{}" : JSON.stringify(report));
-process.exit(include ? 5 : 0);
+process.exit(include || mode === "unrecognized" ? 5 : 0);
 `, { mode: 0o755 });
 });
 
@@ -93,6 +94,20 @@ describe.skipIf(process.platform === "win32")("cue kicad-check", () => {
     expect(readFileSync(join(project, "board.kicad_prl"), "utf8")).toBe("user preferences");
   });
 
+  test("does not follow unrelated broken or circular symlinks and isolates a linked board", () => {
+    symlinkSync("absent", join(project, "dangling"));
+    symlinkSync(".", join(project, "circular"));
+    const externalBoard = join(temp, "external.kicad_pcb");
+    writeFileSync(externalBoard, "linked board");
+    rmSync(join(project, "board.kicad_pcb"));
+    symlinkSync(externalBoard, join(project, "board.kicad_pcb"));
+    const result = check("clean", "board.kicad_pro");
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("DRC: 0 errors, 0 warnings");
+    expect(readdirSync(temp)).not.toContain("external.kicad_prl");
+    expect(readdirSync(project)).not.toContain("board.kicad_prl");
+  });
+
   test("distinguishes launch/report failures from real violations", () => {
     const result = check("failed");
     expect(result.status).toBe(2);
@@ -101,6 +116,10 @@ describe.skipIf(process.platform === "win32")("cue kicad-check", () => {
     const malformed = check("malformed");
     expect(malformed.status).toBe(2);
     expect(malformed.stdout).not.toContain("0 errors");
+    const unrecognized = check("unrecognized");
+    expect(unrecognized.status).toBe(2);
+    expect(unrecognized.stderr).toContain("KiCad reported violations");
+    expect(unrecognized.stdout).not.toContain("0 errors");
   });
 
   test("does not guess between multiple projects, but accepts an explicit filename", () => {

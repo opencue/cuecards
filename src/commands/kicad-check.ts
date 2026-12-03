@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { copyFileSync, cpSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { findKiCadProjectDir, isKiCadProjectFile, listKiCadProjectFiles } from "../lib/kicad-project";
@@ -74,13 +74,21 @@ export async function run(args: string[]): Promise<number> {
     // KiCad can write .kicad_prl next to the board even without --save-board.
     // Preserve the project's local rule files, libraries, and hierarchical sheets.
     const snapshot = join(scratch, "design");
+    const projectDir = dirname(project);
+    const inputs = new Set([project + ".kicad_pro", ...checks.map(({ extension }) => project + extension)]);
     const ignored = new Set([".git", ".omx", "node_modules"]);
-    cpSync(dirname(project), snapshot, {
+    cpSync(projectDir, snapshot, {
       recursive: true,
-      dereference: true,
-      filter: (path) => path === dirname(project) ||
-        (!ignored.has(basename(path)) && extname(path) !== ".kicad_prl"),
+      verbatimSymlinks: true,
+      filter: (path) => path === projectDir ||
+        (!inputs.has(path) && !ignored.has(basename(path)) && extname(path) !== ".kicad_prl"),
     });
+    // Keep unrelated links as links, but never give KiCad a linked root input.
+    for (const file of inputs) {
+      if (statSync(file, { throwIfNoEntry: false })?.isFile()) {
+        copyFileSync(file, join(snapshot, basename(file)));
+      }
+    }
     let total = 0;
     let failed = false;
     for (const { label, editor, extension } of checks) {
@@ -105,6 +113,9 @@ export async function run(args: string[]): Promise<number> {
           throw new Error(result.stderr.trim() || result.stdout.trim() || `kicad-cli exited with ${result.status ?? result.signal}.`);
         }
         const items = findings(label, JSON.parse(readFileSync(output, "utf8")));
+        if (result.status === 5 && items.length === 0) {
+          throw new Error("KiCad reported violations but the report contains no readable errors or warnings.");
+        }
         const errors = items.filter(({ severity }) => severity === "error").length;
         process.stdout.write(`${label}: ${errors} errors, ${items.length - errors} warnings (${basename(input)})\n`);
         for (const item of items) {
