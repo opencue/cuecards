@@ -1,4 +1,4 @@
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, extname, join, resolve } from "node:path";
 
@@ -11,7 +11,15 @@ export function isKiCadProjectFile(path: string): boolean {
 export function listKiCadProjectFiles(dir: string): string[] {
   try {
     return readdirSync(dir, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && isKiCadProjectFile(entry.name))
+      .filter((entry) => {
+        if (!isKiCadProjectFile(entry.name)) return false;
+        if (!entry.isSymbolicLink()) return entry.isFile();
+        try {
+          return statSync(join(dir, entry.name)).isFile();
+        } catch {
+          return false;
+        }
+      })
       .map((entry) => entry.name);
   } catch {
     return [];

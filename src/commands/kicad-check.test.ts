@@ -23,11 +23,11 @@ beforeEach(() => {
   writeFileSync(join(bin, "kicad-cli"), `#!${process.execPath}
 const args = process.argv.slice(2);
 const mode = process.env.KICAD_TEST_MODE;
-const { writeFileSync, readFileSync, lstatSync } = require("node:fs");
+const { writeFileSync, readFileSync, realpathSync, lstatSync } = require("node:fs");
 const { basename, dirname, join } = require("node:path");
 if (args.length !== 8 || args[2] !== "--format" || args[3] !== "json" ||
     args[4] !== "--exit-code-violations" || args[5] !== "--output" ||
-    !dirname(args[6]).startsWith(process.env.TMPDIR + "/") ||
+    !dirname(args[6]).startsWith(realpathSync(process.env.KICAD_TEST_SCRATCH_ROOT) + "/") ||
     !lstatSync(args[7]).isFile() ||
     basename(args[7]) !== (args[0] === "sch" ? "board.kicad_sch" : "board.kicad_pcb")) {
   console.error("Bad KiCad CLI invocation", args);
@@ -56,12 +56,17 @@ process.exit(include || mode === "unrecognized" ? 5 : 0);
 
 afterEach(() => rmSync(temp, { recursive: true, force: true }));
 
-function check(mode: string, ...args: string[]) {
+function runCheck(mode: string, args: string[], env: Record<string, string> = {}) {
   return spawnSync(process.execPath, [cli, "kicad-check", ...args], {
     cwd: project,
     encoding: "utf8",
-    env: { ...process.env, PATH: [bin, process.env.PATH].join(delimiter), TMPDIR: reports, KICAD_TEST_MODE: mode },
+    env: { ...process.env, PATH: [bin, process.env.PATH].join(delimiter), TMPDIR: reports,
+      KICAD_TEST_MODE: mode, KICAD_TEST_SCRATCH_ROOT: reports, ...env },
   });
+}
+
+function check(mode: string, ...args: string[]) {
+  return runCheck(mode, args);
 }
 
 describe.skipIf(process.platform === "win32")("cue kicad-check", () => {
@@ -128,6 +133,38 @@ describe.skipIf(process.platform === "win32")("cue kicad-check", () => {
     expect(result.stdout).toContain("DRC: 0 errors, 0 warnings");
     expect(readdirSync(temp)).not.toContain("external.kicad_prl");
     expect(readdirSync(project)).not.toContain("board.kicad_prl");
+  });
+
+  test("finds linked inputs and preserves the original through a directory alias", () => {
+    const alias = join(temp, "project alias");
+    symlinkSync(project, alias, "dir");
+    mkdirSync(join(project, "inputs"));
+    for (const extension of ["pro", "sch", "pcb"]) {
+      const file = `board.kicad_${extension}`;
+      rmSync(join(project, file));
+      writeFileSync(join(project, "inputs", file), "linked input");
+      symlinkSync(join("inputs", file), join(project, file));
+    }
+
+    const result = check("violations", alias);
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("DRC: 0 errors, 1 warnings");
+    const explicit = check("violations", join(alias, "board.kicad_pro"));
+    expect(explicit.status).toBe(1);
+    expect(explicit.stdout).toContain("DRC: 0 errors, 1 warnings");
+    expect(readdirSync(project)).not.toContain("board.kicad_prl");
+    expect(readdirSync(join(project, "inputs")).sort())
+      .toEqual(["board.kicad_pcb", "board.kicad_pro", "board.kicad_sch"]);
+  });
+
+  test("uses a temporary directory outside the design even when TMPDIR is inside it", () => {
+    const nested = join(project, "scratch");
+    mkdirSync(nested);
+    const result = runCheck("clean", [], { HOME: temp, TMPDIR: nested, KICAD_TEST_SCRATCH_ROOT: temp });
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("DRC: 0 errors, 0 warnings");
+    expect(readdirSync(nested)).toEqual([]);
+    expect(readdirSync(temp).filter((entry) => entry.startsWith(".cue-kicad-check-"))).toEqual([]);
   });
 
   test("distinguishes launch/report failures from real violations", () => {

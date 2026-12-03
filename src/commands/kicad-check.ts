@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { copyFileSync, cpSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { basename, dirname, extname, join, resolve } from "node:path";
+import { copyFileSync, cpSync, mkdtempSync, readFileSync, realpathSync, rmSync, statSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
+import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { findKiCadProjectDir, isKiCadProjectFile, listKiCadProjectFiles } from "../lib/kicad-project";
 
 type Check = "ERC" | "DRC";
@@ -17,7 +17,7 @@ function selectProject(path: string): string {
   if (info?.isFile() && isKiCadProjectFile(path)) return path.slice(0, -extname(path).length);
   if (!info?.isDirectory()) throw new Error(`Not a KiCad project file or directory: ${path}`);
 
-  const dir = findKiCadProjectDir(path);
+  const dir = findKiCadProjectDir(realpathSync(path));
   if (!dir) throw new Error("No KiCad project, schematic, or PCB found.");
   const files = listKiCadProjectFiles(dir);
   const projects = files.filter((name) => extname(name) === ".kicad_pro");
@@ -26,6 +26,22 @@ function selectProject(path: string): string {
     throw new Error(`Multiple KiCad projects in ${dir}: ${[...names].sort().join(", ")}. Pass the file to check.`);
   }
   return join(dir, [...names][0]!);
+}
+
+function makeScratchDir(projectDir: string): string {
+  for (const candidate of [tmpdir(), homedir()]) {
+    let root: string;
+    try {
+      root = realpathSync(candidate);
+    } catch {
+      continue;
+    }
+    const rel = relative(projectDir, root);
+    if (rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel)) {
+      return mkdtempSync(join(root, ".cue-kicad-check-"));
+    }
+  }
+  throw new Error("Set the system temporary directory (TMPDIR/TEMP) outside the KiCad project.");
 }
 
 function object(value: unknown): JsonRecord {
@@ -65,16 +81,17 @@ export async function run(args: string[]): Promise<number> {
 
   let scratch: string | undefined;
   try {
-    const project = selectProject(resolve(args[0] ?? "."));
+    const selection = selectProject(resolve(args[0] ?? "."));
+    const projectDir = realpathSync(dirname(selection));
+    const project = join(projectDir, basename(selection));
     if (!checks.some(({ extension }) => statSync(project + extension, { throwIfNoEntry: false })?.isFile())) {
       throw new Error(`No schematic or PCB matches ${project}.`);
     }
 
-    scratch = mkdtempSync(join(tmpdir(), "cue-kicad-check-"));
+    scratch = makeScratchDir(projectDir);
     // KiCad can write .kicad_prl next to the board even without --save-board.
     // Preserve the project's local rule files, libraries, and hierarchical sheets.
     const snapshot = join(scratch, "design");
-    const projectDir = dirname(project);
     const inputs = new Set([project + ".kicad_pro", ...checks.map(({ extension }) => project + extension)]);
     const ignored = new Set([".git", ".omx", "node_modules"]);
     cpSync(projectDir, snapshot, {
