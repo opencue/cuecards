@@ -46,7 +46,7 @@ if (args[0] === "pcb") {
 }
 const erc = {severity:"error", description:"Undriven power pin", items:[{description:"Symbol U1 Pin 8 [V+]"}]};
 const drc = {severity:"warning", description:"Unconnected pad", items:[{description:"Pad 2 [GND] of R1"}]};
-const include = mode !== "clean" && mode !== "unrecognized";
+const include = mode !== "clean" && mode !== "unrecognized" && (mode !== "drc-only" || args[0] === "pcb");
 const report = args[0] === "sch" ? {sheets:[{violations:include ? [erc] : []}]} :
   {violations:[], unconnected_items:include ? [drc] : [], schematic_parity:[]};
 writeFileSync(args[6], mode === "malformed" ? "{}" : JSON.stringify(report));
@@ -95,6 +95,17 @@ describe.skipIf(process.platform === "win32")("cue kicad-check", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("ERC: 0 errors, 0 warnings (board.kicad_sch)");
     expect(result.stdout).toContain("DRC: 0 errors, 0 warnings (board.kicad_pcb)");
+  });
+
+  test("reports parent PCB violations from a nested sheet without a project file", () => {
+    rmSync(join(project, "board.kicad_pro"));
+    const sheets = join(project, "sheets");
+    mkdirSync(sheets);
+    writeFileSync(join(sheets, "board.kicad_sch"), "child schematic");
+
+    const result = check("drc-only", "sheets");
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("DRC: 0 errors, 1 warnings (board.kicad_pcb)");
   });
 
   test("copies project rules and keeps existing local preferences intact", () => {

@@ -20,13 +20,17 @@ export function listKiCadProjectFiles(dir: string): string[] {
 
 export function findKiCadProjectDir(cwd: string, homeDir = homedir()): string | undefined {
   const home = resolve(homeDir);
+  let pairedDir: string | undefined;
   let standaloneDir: string | undefined;
   for (let dir = resolve(cwd); dir !== home; dir = dirname(dir)) {
     if (dir === dirname(dir)) break;
     const files = listKiCadProjectFiles(dir);
     if (files.some((file) => extname(file) === ".kicad_pro")) return dir;
+    if (!pairedDir && files.some((file) =>
+      extname(file) === ".kicad_sch" && files.includes(file.slice(0, -".kicad_sch".length) + ".kicad_pcb"),
+    )) pairedDir = dir;
     if (files.length > 0) standaloneDir ??= dir;
     if (existsSync(join(dir, ".git"))) break;
   }
-  return standaloneDir;
+  return pairedDir ?? standaloneDir;
 }
