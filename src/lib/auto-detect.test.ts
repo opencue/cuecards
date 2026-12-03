@@ -22,6 +22,23 @@ afterEach(() => {
 });
 
 describe("detectProfileV2", () => {
+  test.each(["kicad_pro", "kicad_sch", "kicad_pcb"])("recognizes KiCad .%s files in the project above cwd", (extension) => {
+    const child = join(tmp, "docs");
+    mkdirSync(child);
+    writeFileSync(join(tmp, `board.${extension}`), "");
+    expect(detectProfileV2(child)[0]).toMatchObject({ profile: "kicad" });
+  });
+
+  test("does not mistake a KiCad-named directory or a parent repository for the project", () => {
+    mkdirSync(join(tmp, "fake.kicad_pro"));
+    expect(detectProfileV2(tmp).some(({ profile }) => profile === "kicad")).toBe(false);
+    const child = join(tmp, "child");
+    mkdirSync(child);
+    writeFileSync(join(child, ".git"), "gitdir: /unused");
+    writeFileSync(join(tmp, "parent.kicad_pcb"), "");
+    expect(detectProfileV2(child).some(({ profile }) => profile === "kicad")).toBe(false);
+  });
+
   test("prioritizes the Ads domain from the repository name", () => {
     const out = detectProfileV2("/tmp/google-ads-manager");
     expect(out[0]?.profile).toBe("google-ads");

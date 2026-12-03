@@ -14,6 +14,24 @@ afterEach(async () => {
 });
 
 describe("resolveProfileForCwd", () => {
+  test("auto-selects KiCad ahead of the global default but respects user choices", async () => {
+    const project = join(root, "electronics");
+    const cwd = join(project, "docs");
+    const configDir = join(root, "config");
+    await mkdir(cwd, { recursive: true });
+    await mkdir(configDir);
+    await writeFile(join(project, "device.kicad_pro"), "");
+    await writeFile(join(project, ".git"), "gitdir: /unused");
+    await writeFile(join(configDir, "default-profile"), "core");
+    const opts = { cwd, homeDir: root, configDir };
+    expect(await resolveProfileForCwd(opts)).toEqual({ source: "project-type", profile: "kicad" });
+    expect(await resolveProfileForCwd({ ...opts, override: "research" })).toEqual({ source: "flag", profile: "research" });
+    await writeFile(join(configDir, "repo-defaults.json"), JSON.stringify({ [project]: "backend" }));
+    expect(await resolveProfileForCwd(opts)).toEqual({ source: "repo-default", profile: "backend" });
+    await writeFile(join(project, ".cue.profile"), "frontend");
+    expect(await resolveProfileForCwd(opts)).toMatchObject({ source: "pin-file", profile: "frontend" });
+  });
+
   test("returns null when nothing pinned and no defaults set", async () => {
     const out = await resolveProfileForCwd({
       cwd: root,

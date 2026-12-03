@@ -147,6 +147,7 @@ export async function runCurrentPlan(args: string[]): Promise<number> {
     const reason = selected.source === "pin-file" ? selected.pinPath : {
       flag: "explicit --profile",
       "repo-default": "saved repository default",
+      "project-type": "detected project type",
       "global-default": "global default",
     }[selected.source];
     const lines = [

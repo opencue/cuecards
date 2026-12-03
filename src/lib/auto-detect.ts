@@ -5,6 +5,7 @@
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, join } from "node:path";
+import { findKiCadProjectDir } from "./kicad-project";
 import { repoEvidence } from "./profile-match";
 import type { SuggestEvidence } from "./stack-suggest";
 
@@ -306,6 +307,10 @@ export function detectProfileV2(cwd: string): DetectionResultV2[] {
       entry.evidence.push(observation);
     }
     results.set(profile, entry);
+  }
+
+  if (findKiCadProjectDir(cwd)) {
+    add("kicad", 0.99, "KiCad project, schematic, or PCB file", observed("file", "kicad"));
   }
 
   // Structured file-language and dotenv-key evidence. This catches source-only

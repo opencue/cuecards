@@ -44,7 +44,7 @@ export interface SkillRow {
 
 export interface ActiveProfile {
   name: string;
-  source: "flag" | "pin-file" | "repo-default" | "global-default" | "selection";
+  source: "flag" | "pin-file" | "repo-default" | "project-type" | "global-default" | "selection";
   skillCount: number;
   mcpCount: number;
   pluginCount: number;

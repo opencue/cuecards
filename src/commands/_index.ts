@@ -191,6 +191,10 @@ export const COMMANDS = {
     summary: "Detect project type and suggest a profile",
     load: () => import("./auto-detect"),
   },
+  "kicad-check": {
+    summary: "Run KiCad electrical and PCB rule checks without changing the design",
+    load: () => import("./kicad-check"),
+  },
   diff: {
     summary: "Compare two profiles side-by-side",
     load: () => import("./diff"),
