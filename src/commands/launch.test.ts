@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -26,6 +26,7 @@ import {
 import { DIVIDER_PREFIX } from "../lib/picker";
 import type { PickerOption } from "../lib/picker";
 import { visibleWidth } from "../lib/picker/ui";
+import { cacheKey } from "../lib/resolver-npx";
 import type { ResolvedProfile } from "../../profiles/_types";
 
 const make = (value: string): PickerOption => ({ value, label: value, hint: "" });
@@ -75,6 +76,38 @@ test("catalog launch resolves only explicit local refs and does not replace manu
 });
 
 describe("resolveNpxSkillSources", () => {
+  test.skipIf(process.platform === "win32")("keeps a partial cache without running the network installer", async () => {
+    const root = mkdtempSync(join(tmpdir(), "cue-launch-npx-cache-"));
+    const repo = "owner/launch-cache-fixture";
+    const cached = join(root, "cue", "npx", cacheKey(repo), "cached");
+    const installerCalled = join(root, "npx.called");
+    const previousPath = process.env.PATH;
+    const previousCache = process.env.XDG_CACHE_HOME;
+    mkdirSync(cached, { recursive: true });
+    writeFileSync(join(cached, "SKILL.md"), "# Cached\n");
+    writeFileSync(join(root, "npx"), '#!/bin/sh\n: > "$0.called"\nexit 1\n', { mode: 0o755 });
+    process.env.PATH = `${root}:${previousPath ?? ""}`;
+    process.env.XDG_CACHE_HOME = root;
+    try {
+      const failures: string[] = [];
+      const sources = await resolveNpxSkillSources(makeProfile({
+        skills: { local: [], npx: [{ repo, skills: ["cached", "missing"] }] },
+      }), {
+        offline: true,
+        onDegraded: (degraded) => failures.push(...degraded.flatMap((f) => f.skills)),
+      });
+      expect(sources.get("cached")).toBe(cached);
+      expect(failures).toEqual(["missing"]);
+      expect(existsSync(installerCalled)).toBe(false);
+    } finally {
+      if (previousPath === undefined) delete process.env.PATH;
+      else process.env.PATH = previousPath;
+      if (previousCache === undefined) delete process.env.XDG_CACHE_HOME;
+      else process.env.XDG_CACHE_HOME = previousCache;
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   test("resolves pinned npx skills through cache sources", async () => {
     const root = mkdtempSync(join(tmpdir(), "cue-launch-npx-"));
     const resolved = join(root, "cache", "skill");

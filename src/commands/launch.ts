@@ -1728,6 +1728,7 @@ export { authmuxAccountTag } from "../lib/launch-format";
 
 interface ResolveNpxSkillSourcesOptions {
   resolveNpx?: (profile: ResolvedProfile) => Promise<LinkPlan[]>;
+  offline?: true;
   /**
    * Called when some remote skills could not be fetched and the launch is
    * continuing without them. Not called on a clean resolve.
@@ -1782,6 +1783,7 @@ export async function resolveNpxSkillSources(
   }
 
   const { plans, failures } = await resolveNpxDetailed(scoped, {
+    offline: opts.offline,
     tolerateFetchFailure: true,
   });
   for (const plan of plans) {
@@ -2919,8 +2921,15 @@ export async function run(args: string[]): Promise<number> {
     if (catalog.local.length !== profile.skills.local.length) {
       profile = { ...profile, skills: { ...profile.skills, local: catalog.local } };
     }
+    // Missing remote skills must not put GitHub and npx on the critical path
+    // when reopening an already built Codex profile. A cold or invalidated
+    // runtime still fetches normally, and the explicit retry still works.
+    const warmCodexLaunch = agentKind === "codex" && isTTY && !parsed.dryRun &&
+      existingProfile === profileName && process.env.CUE_NPX_FORCE !== "1" &&
+      existsSync(join(runtimeDirFor(runtimeKey, agentKind), ".cue-hash"));
     const npxSkillMap = await resolveNpxSkillSources(profile, {
       agent: agentKind,
+      offline: warmCodexLaunch ? true : undefined,
       onDegraded: (failures) => {
         // Deferred: the loader owns the terminal until the finally below.
         npxDegraded.push(...failures);

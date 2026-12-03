@@ -108,6 +108,12 @@ show it.
 
 For Codex the shape is identical under `runtime/<profile>/codex/` with
 `CODEX_HOME` and a `config.toml` instead of `settings.json`.
+When reopening an already-built Codex profile in a terminal, Cue uses the
+local remote-skill cache instead of waiting for downloads. It warns about any
+uncached skills. Cold or invalidated runtimes still fetch as usual. To fetch
+missing skills on the next launch, run `CUE_NPX_FORCE=1 cue launch codex` from
+the project (or rematerialize with `cue launch codex --rematerialize`).
+
 When `CUE_REAL_CODEX` wraps a materialized Codex launch in Oh My Codex, Cue
 declares that it owns this runtime. An OMX version that supports
 `OMX_DEFERRED_UPDATE_SETUP=external` still updates after you accept and exit,
