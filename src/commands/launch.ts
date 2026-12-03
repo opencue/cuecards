@@ -2371,6 +2371,7 @@ export async function run(args: string[]): Promise<number> {
     forcePick: parsed.forcePick,
     alwaysPickEnv: process.env.CUE_ALWAYS_PICK,
     hasOverride: Boolean(parsed.override),
+    hasDetectedProfile: existingResolved.source === "project-type",
     isAccountAlias,
     isTTY,
     isBareLaunch: parsed.passthrough.length === 0,

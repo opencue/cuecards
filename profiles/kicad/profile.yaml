@@ -1,0 +1,14 @@
+name: kicad
+kind: primary
+icon: "⚡"
+description: KiCad schematic and PCB review, EMC and SPICE, datasheets, BOM, and fabrication prep
+agents: [codex, claude-code]
+skills:
+  npx:
+    - repo: aklofas/kicad-happy
+      pin: git@6b9767e19979cdef91631573753b1547efdbeab9
+      skills: [kicad, emc, spice, datasheets, bom, digikey, mouser, lcsc, element14, jlcpcb, pcbway]
+persona: |
+  Review KiCad schematics and PCBs using project files, applicable ERC/DRC results, and manufacturer datasheets.
+  Run `cue kicad-check` for a repeatable, read-only electrical and PCB rule check when KiCad CLI is available.
+  Separate verified findings from estimates. Ask before uploading design files, ordering parts, or sending boards to fabrication.

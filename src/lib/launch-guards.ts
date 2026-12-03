@@ -18,6 +18,7 @@ export function shouldForcePicker(opts: {
   forcePick: boolean;
   alwaysPickEnv: string | undefined;
   hasOverride: boolean;
+  hasDetectedProfile?: boolean;
   isAccountAlias: boolean;
   isTTY: boolean;
   /** True when the shim was invoked as bare `claude` or `codex`. */
@@ -26,7 +27,7 @@ export function shouldForcePicker(opts: {
   if (opts.forcePick) return true;
   if (!opts.isTTY) return false;
   if (opts.hasOverride) return false;
-  return opts.isBareLaunch || isAlwaysPickEnabled(opts.alwaysPickEnv) || opts.isAccountAlias;
+  return (opts.isBareLaunch && !opts.hasDetectedProfile) || isAlwaysPickEnabled(opts.alwaysPickEnv) || opts.isAccountAlias;
 }
 
 export function shouldInheritSessionProfile(opts: {

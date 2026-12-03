@@ -5,9 +5,10 @@
  *   1. `opts.override` (matches the --cue-profile CLI flag)
  *   2. `.cue.profile` file walking up from cwd; stops at git repo root or homeDir
  *   3. `<configDir>/repo-defaults.json` keyed by git repo root absolute path
- *   4. `<configDir>/default-profile` (composition list: one profile per line
+ *   4. Recognized project type with a bundled profile
+ *   5. `<configDir>/default-profile` (composition list: one profile per line
  *      and/or `+`-joined; composed into a `core+...` selector)
- *   5. none — caller should open the picker
+ *   6. none — caller should open the picker
  *
  * Pure: only reads files under cwd and configDir. Never writes.
  */
@@ -16,11 +17,14 @@ import { readFile, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { parseDefaultSelector } from "./default-profile";
+import { findKiCadProjectDir } from "./kicad-project";
+import { profilesDir } from "./repo-root";
 
 export type ResolveResult =
   | { source: "flag"; profile: string }
   | { source: "pin-file"; profile: string; pinPath: string }
   | { source: "repo-default"; profile: string }
+  | { source: "project-type"; profile: string }
   | { source: "global-default"; profile: string }
   | { source: "none" };
 
@@ -83,6 +87,10 @@ export async function resolveProfileForCwd(opts: ResolveOptions): Promise<Resolv
         }
       } catch { /* malformed repo-defaults.json — skip to the next resolution step */ }
     }
+  }
+
+  if (await exists(join(profilesDir(), "kicad", "profile.yaml")) && findKiCadProjectDir(opts.cwd, opts.homeDir)) {
+    return { source: "project-type", profile: "kicad" };
   }
 
   const defaultPath = join(opts.configDir, "default-profile");

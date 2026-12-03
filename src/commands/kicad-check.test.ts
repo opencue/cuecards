@@ -1,0 +1,113 @@
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { delimiter, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const cli = fileURLToPath(new URL("../index.ts", import.meta.url));
+let temp: string;
+let project: string;
+let bin: string;
+let reports: string;
+
+beforeEach(() => {
+  temp = mkdtempSync(join(tmpdir(), "cue-check-test-"));
+  project = join(temp, "project with spaces");
+  bin = join(temp, "bin");
+  reports = join(temp, "tmp");
+  for (const dir of [project, bin, reports]) mkdirSync(dir);
+  for (const extension of ["pro", "sch", "pcb"]) {
+    writeFileSync(join(project, `board.kicad_${extension}`), "unchanged");
+  }
+  writeFileSync(join(bin, "kicad-cli"), `#!${process.execPath}
+const args = process.argv.slice(2);
+const mode = process.env.KICAD_TEST_MODE;
+const { writeFileSync, readFileSync } = require("node:fs");
+const { basename, dirname, join } = require("node:path");
+if (args.length !== 8 || args[2] !== "--format" || args[3] !== "json" ||
+    args[4] !== "--exit-code-violations" || args[5] !== "--output" ||
+    !dirname(args[6]).startsWith(process.env.TMPDIR + "/") ||
+    basename(args[7]) !== (args[0] === "sch" ? "board.kicad_sch" : "board.kicad_pcb")) {
+  console.error("Bad KiCad CLI invocation", args);
+  process.exit(3);
+}
+if (mode === "failed" && args[0] === "pcb") {
+  console.error("Failed to load board");
+  process.exit(3);
+}
+if (args[0] === "pcb") {
+  if (mode === "rules" && readFileSync(join(dirname(args[7]), "board.kicad_dru"), "utf8") !== "custom rules") {
+    process.exit(3);
+  }
+  // KiCad 10 writes a local settings sidecar beside its input board.
+  writeFileSync(join(dirname(args[7]), "board.kicad_prl"), "local settings");
+}
+const erc = {severity:"error", description:"Undriven power pin", items:[{description:"Symbol U1 Pin 8 [V+]"}]};
+const drc = {severity:"warning", description:"Unconnected pad", items:[{description:"Pad 2 [GND] of R1"}]};
+const include = mode !== "clean";
+const report = args[0] === "sch" ? {sheets:[{violations:include ? [erc] : []}]} :
+  {violations:[], unconnected_items:include ? [drc] : [], schematic_parity:[]};
+writeFileSync(args[6], mode === "malformed" ? "{}" : JSON.stringify(report));
+process.exit(include ? 5 : 0);
+`, { mode: 0o755 });
+});
+
+afterEach(() => rmSync(temp, { recursive: true, force: true }));
+
+function check(mode: string, ...args: string[]) {
+  return spawnSync(process.execPath, [cli, "kicad-check", ...args], {
+    cwd: project,
+    encoding: "utf8",
+    env: { ...process.env, PATH: [bin, process.env.PATH].join(delimiter), TMPDIR: reports, KICAD_TEST_MODE: mode },
+  });
+}
+
+describe.skipIf(process.platform === "win32")("cue kicad-check", () => {
+  test("prints errors and warnings with associated design items without modifying the project", () => {
+    const result = check("violations");
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(1);
+    expect(result.stdout).toContain("ERC: 1 errors, 0 warnings");
+    expect(result.stdout).toContain("DRC: 0 errors, 1 warnings");
+    expect(result.stdout).toContain("Symbol U1 Pin 8 [V+]");
+    expect(result.stdout).toContain("Pad 2 [GND] of R1");
+    expect(readdirSync(project).sort()).toEqual(["board.kicad_pcb", "board.kicad_pro", "board.kicad_sch"]);
+    for (const file of readdirSync(project)) expect(readFileSync(join(project, file), "utf8")).toBe("unchanged");
+    expect(readdirSync(reports)).toEqual([]);
+  });
+
+  test("reports a missing schematic as skipped and returns 0 for a clean PCB", () => {
+    rmSync(join(project, "board.kicad_sch"));
+    const result = check("clean");
+    expect(result.status).toBe(0);
+    expect(result.stdout).toContain("ERC: skipped");
+    expect(result.stdout).toContain("DRC: 0 errors, 0 warnings");
+  });
+
+  test("copies project rules and keeps existing local preferences intact", () => {
+    writeFileSync(join(project, "board.kicad_dru"), "custom rules");
+    writeFileSync(join(project, "board.kicad_prl"), "user preferences");
+    const result = check("rules");
+    expect(result.status).toBe(1);
+    expect(readFileSync(join(project, "board.kicad_prl"), "utf8")).toBe("user preferences");
+  });
+
+  test("distinguishes launch/report failures from real violations", () => {
+    const result = check("failed");
+    expect(result.status).toBe(2);
+    expect(result.stderr).toContain("DRC: Failed to load board");
+    expect(result.stdout).toContain("Undriven power pin");
+    const malformed = check("malformed");
+    expect(malformed.status).toBe(2);
+    expect(malformed.stdout).not.toContain("0 errors");
+  });
+
+  test("does not guess between multiple projects, but accepts an explicit filename", () => {
+    writeFileSync(join(project, "other.kicad_pro"), "");
+    const ambiguous = check("clean");
+    expect(ambiguous.status).toBe(2);
+    expect(ambiguous.stderr).toContain("Multiple KiCad projects");
+    expect(check("clean", "board.kicad_pro").status).toBe(0);
+  });
+});

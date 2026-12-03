@@ -203,6 +203,14 @@ describe("shouldForcePicker", () => {
     expect(shouldForcePicker({ ...base, isBareLaunch: true })).toBe(true);
   });
 
+  test("a recognized project skips the default bare picker, not an explicit picker", () => {
+    const detected = { ...base, isBareLaunch: true, hasDetectedProfile: true };
+    expect(shouldForcePicker(detected)).toBe(false);
+    expect(shouldForcePicker({ ...detected, forcePick: true })).toBe(true);
+    expect(shouldForcePicker({ ...detected, alwaysPickEnv: "1" })).toBe(true);
+    expect(shouldForcePicker({ ...detected, isAccountAlias: true })).toBe(true);
+  });
+
   test("a bare launch does not open the picker off a TTY", () => {
     expect(shouldForcePicker({ ...base, isBareLaunch: true, isTTY: false })).toBe(false);
   });
