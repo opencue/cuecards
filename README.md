@@ -171,3 +171,12 @@ or run the CLI from source with `bun run src/index.ts --help` after
 `bun install`.
 
 [MIT license](LICENSE) · [Source and installation guide for coding agents](AGENTS.md)
+
+## Star History
+
+<a href="https://github.com/opencue/cuecards/stargazers">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/cuecards&amp;type=Date&amp;theme=dark">
+    <img alt="GitHub Star History for opencue/cuecards" src="https://api.star-history.com/svg?repos=opencue/cuecards&amp;type=Date">
+  </picture>
+</a>
