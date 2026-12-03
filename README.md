@@ -174,7 +174,7 @@ or run the CLI from source with `bun run src/index.ts --help` after
 
 ## Star History
 
-<a href="https://github.com/opencue/cuecards/stargazers">
+<a href="https://www.star-history.com/?repos=opencue%2Fcuecards&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/cuecards&amp;type=Date&amp;theme=dark">
     <img alt="GitHub Star History for opencue/cuecards" src="https://api.star-history.com/svg?repos=opencue/cuecards&amp;type=Date">
