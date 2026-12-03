@@ -2,7 +2,7 @@
 title: "Claude Code Skills for fleet-control"
 description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,15 @@ tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 
 ---
 
-<a id="themostvexingparse-gemini-delegates"></a>
-## 💎 [themostvexingparse/gemini-delegates](https://github.com/themostvexingparse/gemini-delegates)
+<a id="tnfrenzy-tnf-cli"></a>
+## 💎 [tnfrenzy/Tnf-CLI](https://github.com/tnfrenzy/Tnf-CLI)
 
-**★ 0** · exceptional (score 13) · Python · tags: ai-agents, antigravity, claude-code, claude-code-skill, developer-tools
+**★ 4** · exceptional (score 8.8) · TypeScript · tags: ai-agents, claude, claude-code, claude-skill, cli
 
-Claude Code skill: orchestrate parallel Gemini agents (Antigravity CLI) in isolated git worktrees, with message boards, post-run audits and a live terminal console.
-
-✅ SKILL.md
+Local Windows web controller that orchestrates Claude Code  with isolated git worktrees, multi-CLI role routing, and a 2.5D isometric office UI.
 
 ```bash
-cue skills add themostvexingparse/gemini-delegates --profile fleet-control
+cue skills add tnfrenzy/Tnf-CLI --profile fleet-control
 ```
 
 ---

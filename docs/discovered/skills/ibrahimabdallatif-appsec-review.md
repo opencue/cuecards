@@ -1,23 +1,23 @@
 ---
 title: "ibrahimabdallatif/appsec-review — Claude Code skill discovered by cue"
-description: "Claude Code skill for pentest-style source code security reviews. Each finding must survive a second verifier agent, coverage is checked by script, and scores u"
+description: "AI skill for Claude Code, Cursor and Codex that finds real security bugs in your code (IDOR, auth bypass, injection, payment flaws) and tries to disprove each o"
 layout: page
-updated: 2026-10-22
+updated: 2026-12-03
 tags: [claude-code, skill, cybersecurity]
 ---
 
 # ✨ [ibrahimabdallatif/appsec-review](https://github.com/ibrahimabdallatif/appsec-review)
 
-**★ 0** · strong (score 7) · Python · ai-agents, application-security, appsec, asvs, claude-code
+**★ 3** · strong (score 5.7) · Python · agent-skills, ai-agents, application-security, appsec, asvs
 
-> Claude Code skill for pentest-style source code security reviews. Each finding must survive a second verifier agent, coverage is checked by script, and scores use CVSS 4.0. Covers Spring, Node.js, Python, .NET, Go, web frontends, mobile apps, Supabase and Firebase, mapped to OWASP Top 10, ASVS, MASVS, CWE and PCI DSS.
+> AI skill for Claude Code, Cursor and Codex that finds real security bugs in your code (IDOR, auth bypass, injection, payment flaws) and tries to disprove each one before reporting it, with the exploit path, a fix, CVSS 4.0 and SARIF.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-10-22
-- 🏷️ Tags: ai-agents, application-security, appsec, asvs, claude-code, claude-skill, code-review, cvss, cwe, devsecops, llm-security, masvs, owasp, owasp-top-10, pci-dss, pentesting, sast, secure-code-review, security-review, threat-modeling
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.7 based on:
+- ⭐ 3 stars
+- 🗓️ Last pushed: 2026-12-02
+- 🏷️ Tags: agent-skills, ai-agents, application-security, appsec, asvs, claude-code, code-review, codex, cursor, cvss, devsecops, llm-security, masvs, owasp, pentesting, sarif, sast, secure-code-review, security-review, threat-modeling
 
 ## Best fit cue profiles
 

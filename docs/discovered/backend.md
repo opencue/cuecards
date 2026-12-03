@@ -2,7 +2,7 @@
 title: "Claude Code Skills for backend"
 description: "4 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,28 @@ tags: [claude-code, backend, skills, mcp, ai-agents]
 
 ---
 
-<a id="ni-c-mcp-hub"></a>
-## 💎 [ni-c/mcp-hub](https://github.com/ni-c/mcp-hub)
+<a id="mksglu-context-mode"></a>
+## 💎 [mksglu/context-mode](https://github.com/mksglu/context-mode)
 
-**★ 5** · exceptional (score 13) · TypeScript · tags: ai, chatgpt, claude, claude-code, docker
+**★ 34703** · exceptional (score 19.5) · JavaScript · tags: antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins
 
-Serve multiple stdio MCP servers from one container: path routing, hub meta-tools, OAuth 2.1 + API tokens for ChatGPT, Claude, Cursor and other MCP clients
+Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
 
 ```bash
-cue skills add ni-c/mcp-hub --profile backend
+cue skills add mksglu/context-mode --profile backend
 ```
 
 ---
 
-<a id="hyperextendedreality-terser"></a>
-## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
+<a id="daizedong-schedule-reminder"></a>
+## 💎 [DaizeDong/schedule-reminder](https://github.com/DaizeDong/schedule-reminder)
 
-**★ 2** · exceptional (score 9) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
+**★ 0** · exceptional (score 12) · Python · tags: agent, ai, ai-agent, automation, claude
 
-Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
+Persistent store for todos, events, deadlines and progress with pending/doing/done states; fires due reminders via Discord; stable CLI/JSON API other skills call.
 
 ```bash
-cue skills add HyperExtendedReality/terser --profile backend
+cue skills add DaizeDong/schedule-reminder --profile backend
 ```
 
 ---

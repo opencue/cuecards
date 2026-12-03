@@ -2,7 +2,7 @@
 title: "rwrife/skill-sniffer — Claude Code skill discovered by cue"
 description: "An ESLint for the Skills era: a paranoid, offline CLI that lints, audits, and scores your SKILL.md / agent-skill files for secrets, prompt-injection bait, token"
 layout: page
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [claude-code, skill, core]
 ---
 

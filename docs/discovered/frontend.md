@@ -2,7 +2,7 @@
 title: "Claude Code Skills for frontend"
 description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
@@ -28,15 +28,15 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="mihirmodi27-keyline"></a>
-## 💎 [Mihirmodi27/keyline](https://github.com/Mihirmodi27/keyline)
+<a id="tnfrenzy-tnf-cli"></a>
+## 💎 [tnfrenzy/Tnf-CLI](https://github.com/tnfrenzy/Tnf-CLI)
 
-**★ 0** · exceptional (score 10.5) · JavaScript · tags: accessibility, agent-skill, agent-skills, ai-agents, claude-code
+**★ 4** · exceptional (score 8.8) · TypeScript · tags: ai-agents, claude, claude-code, claude-skill, cli
 
-Interface design laws for coding agents. One skill writes a DESIGN.md in your own token names, then critiques, audits and fixes type, colour, layout, depth, motion and patterns through it.
+Local Windows web controller that orchestrates Claude Code  with isolated git worktrees, multi-CLI role routing, and a 2.5D isometric office UI.
 
 ```bash
-cue skills add Mihirmodi27/keyline --profile frontend
+cue skills add tnfrenzy/Tnf-CLI --profile frontend
 ```
 
 ---

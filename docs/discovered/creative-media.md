@@ -1,29 +1,44 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "3 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="whystrohm-shotkit"></a>
-## 💎 [whystrohm/shotkit](https://github.com/whystrohm/shotkit)
+<a id="everton-baptista-retro-skill"></a>
+## 💎 [Everton-baptista/retro-skill](https://github.com/Everton-baptista/retro-skill)
 
-**★ 95** · exceptional (score 16.4) · Python · tags: agent-skills, ai-storyboard, ai-video, ai-workflow, claude
+**★ 0** · exceptional (score 10) · JavaScript · tags: claude-skill, data-storytelling, retrospective, webgl, wrapped
 
-Ship on-brand video at scale. Plan every shot on a board, check every frame, render every size. A Claude Code plugin and Canvas for Mac.
+Claude skill that builds navigable, stories-style retrospectives (Wrapped-like) about anything, in Portuguese or English: personal data without integrations, or public topics in research mode with a source for every number. Exports images, video and a social media kit.
+
+✅ SKILL.md
 
 ```bash
-cue skills add whystrohm/shotkit --profile creative-media
+cue skills add Everton-baptista/retro-skill --profile creative-media
+```
+
+---
+
+<a id="isatimur-infographic-md"></a>
+## 💎 [isatimur/infographic-md](https://github.com/isatimur/infographic-md)
+
+**★ 0** · exceptional (score 8) · HTML · tags: agent-skills, charts, claude-code, claude-skill, data-visualization
+
+Agent skill and zero-dependency CLI: give your agent the numbers and the story, get an infographic for print and social media. Charts, icon rows, five themes, PNG and PDF.
+
+```bash
+cue skills add isatimur/infographic-md --profile creative-media
 ```
 
 ---

@@ -2,21 +2,21 @@
 title: "bamchoh/tsukuraku — Claude Code skill discovered by cue"
 description: "Tsukuraku (ツクラク): an HMI designer and runtime whose screens an AI can draw. Runs on a PC and on Raspberry Pi touch panels (LVGL); Modbus, SLMP, FINS, OPC UA, MQ"
 layout: page
-updated: 2026-11-30
+updated: 2026-12-03
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [bamchoh/tsukuraku](https://github.com/bamchoh/tsukuraku)
 
-**★ 0** · strong (score 6) · C++ · ai, claude-skill, hmi, industrial-automation, lvgl
+**★ 1** · strong (score 6.3) · C++ · ai, claude-skill, hmi, industrial-automation, lvgl
 
 > Tsukuraku (ツクラク): an HMI designer and runtime whose screens an AI can draw. Runs on a PC and on Raspberry Pi touch panels (LVGL); Modbus, SLMP, FINS, OPC UA, MQTT.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-30
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-03
 - 🏷️ Tags: ai, claude-skill, hmi, industrial-automation, lvgl, modbus, opc-ua, plc, raspberry-pi, scada
 
 ## Best fit cue profiles

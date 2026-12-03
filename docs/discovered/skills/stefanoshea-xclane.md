@@ -2,7 +2,7 @@
 title: "stefanoshea/xclane — Claude Code skill discovered by cue"
 description: "Warm fixed-path Xcode build lanes, shared LLVM CAS, managed simulator pooling, and MCP server for Antigravity, Claude Code, and Codex"
 layout: page
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [claude-code, skill, core]
 ---
 

@@ -2,7 +2,7 @@
 title: "open-winmale/agent-skills — Claude Code skill discovered by cue"
 description: "赢麻了（WinMale）官方 Agent Skills：投研技能包，兼容 Cursor / Claude Code / Codex / skills.sh。先装管家 wm-skillhub，再装个股核对与投研台；数据经 open.winmale.com OpenAPI，需申请 API Key。"
 layout: page
-updated: 2026-10-28
+updated: 2026-12-03
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-10-28
+- 🗓️ Last pushed: 2026-12-03
 - 🏷️ Tags: agent-skills, claude-code-skill, claude-skills, financial-report, openclaw, pdf-extraction
 
 ## Best fit cue profiles

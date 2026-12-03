@@ -2,7 +2,7 @@
 title: "purr/weltsuche — Claude Code skill discovered by cue"
 description: "multilingual web search and page reading for Claude Code — search in any language, read pages that wall off plain clients (Reddit, X, YouTube transcripts, etc.)"
 layout: page
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-01
+- 🗓️ Last pushed: 2026-12-03
 - 🏷️ Tags: claude, claude-ai, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-plugin, claude-skills, mcp, mcp-server, search, search-engine, web-scraping, web-search
 
 ## Best fit cue profiles

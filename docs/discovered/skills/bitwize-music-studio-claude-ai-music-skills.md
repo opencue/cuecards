@@ -2,21 +2,21 @@
 title: "bitwize-music-studio/claude-ai-music-skills — Claude Code skill discovered by cue"
 description: "Human + AI music production workflow for Suno - skills, templates, and tools"
 layout: page
-updated: 2026-08-16
+updated: 2026-12-03
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [bitwize-music-studio/claude-ai-music-skills](https://github.com/bitwize-music-studio/claude-ai-music-skills)
 
-**★ 426** · exceptional (score 16.8) · Python · ai-music, ai-music-tools, audio-mastering, claude, claude-code
+**★ 730** · exceptional (score 19) · Python · ai-music, ai-music-tools, audio-mastering, claude, claude-code
 
 > Human + AI music production workflow for Suno - skills, templates, and tools
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.8 based on:
-- ⭐ 426 stars
-- 🗓️ Last pushed: 2026-08-16
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 19 based on:
+- ⭐ 730 stars
+- 🗓️ Last pushed: 2026-12-03
 - 🏷️ Tags: ai-music, ai-music-tools, audio-mastering, claude, claude-code, claude-code-plugin, claude-code-plugin-marketplace, claude-code-plugins, claude-code-plugins-marketplace, claude-code-skills, claude-skill, claude-skills, lyric-writer, lyrics, music, music-mastering, songwriting, suno, suno-ai, sunoai
 
 ## Best fit cue profiles

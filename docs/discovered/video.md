@@ -1,57 +1,29 @@
 ---
 title: "Claude Code Skills for video"
-description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-03
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="whystrohm-shotkit"></a>
-## 💎 [whystrohm/shotkit](https://github.com/whystrohm/shotkit)
+<a id="sharingankid-social-video-mcp"></a>
+## ✨ [sharingankid/social-video-mcp](https://github.com/sharingankid/social-video-mcp)
 
-**★ 95** · exceptional (score 16.4) · Python · tags: agent-skills, ai-storyboard, ai-video, ai-workflow, claude
+**★ 0** · strong (score 6) · Python · tags: claude, claude-skill, instagram, mcp, model-context-protocol
 
-Ship on-brand video at scale. Plan every shot on a board, check every frame, render every size. A Claude Code plugin and Canvas for Mac.
-
-```bash
-cue skills add whystrohm/shotkit --profile video
-```
-
----
-
-<a id="calavraian-democraft"></a>
-## 💎 [calavraian/democraft](https://github.com/calavraian/democraft)
-
-**★ 4** · exceptional (score 10.8) · Python · tags: agent-skills, ai-agent-skill, ai-voiceover, antigravity-skills, claude-code-skill
-
-AI agent skill (Claude Code, Antigravity, Cursor, Codex) that autonomously captures web apps and produces full-audio promo ads & tutorials — customizable AI voiceovers, background music, SFX, and editable 3D scene timing (zero npx).
-
-✅ SKILL.md
+Let Claude summarize TikTok, Instagram and YouTube videos and playlists: MCP server + skill (Whisper transcripts, key frames, playlists, multi-account).
 
 ```bash
-cue skills add calavraian/democraft --profile video
-```
-
----
-
-<a id="cxkki-youtube-video-analyzer-skill"></a>
-## 💎 [cxkki/youtube-video-analyzer-skill](https://github.com/cxkki/youtube-video-analyzer-skill)
-
-**★ 1** · exceptional (score 8.3) · Python · tags: claude-code, claude-skill, ffmpeg, scene-detection, transcription
-
-Claude Code skill: YouTube video -> full transcript, every scene cut into its own clip with ffmpeg, and an agent-written analysis (summary, chapters, critique, best clips).
-
-```bash
-cue skills add cxkki/youtube-video-analyzer-skill --profile video
+cue skills add sharingankid/social-video-mcp --profile video
 ```
 
 ---

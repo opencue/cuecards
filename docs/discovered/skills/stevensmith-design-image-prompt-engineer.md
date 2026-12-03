@@ -2,7 +2,7 @@
 title: "stevensmith-design/image-prompt-engineer — Claude Code skill discovered by cue"
 description: "A Claude skill for high-quality AI images without learning prompts. Describe what you want; get a ready-to-paste prompt for Gemini (Nano Banana) or ChatGPT (GPT"
 layout: page
-updated: 2026-11-19
+updated: 2026-12-03
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-19
+- 🗓️ Last pushed: 2026-12-03
 - 🏷️ Tags: claude-code, claude-skill, gemini, gpt-image, image-generation, nano-banana, prompt-engineering
 
 ## Best fit cue profiles
