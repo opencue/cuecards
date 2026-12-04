@@ -768,7 +768,6 @@ describe("TanStack skill propagation (real profiles)", () => {
   const REAL_PROFILES = join(REPO_ROOT, "profiles");
   const TANSTACK_SOURCE = {
     repo: "DeckardGer/tanstack-agent-skills",
-    pin: "git@0e8bcdc6af4959739e0f6a2dfb35dc70d513940a",
     skills: [
       "tanstack-integration-best-practices",
       "tanstack-query-best-practices",
@@ -782,10 +781,14 @@ describe("TanStack skill propagation (real profiles)", () => {
     async (name) => {
       process.env.CUE_PROFILES_DIR = REAL_PROFILES;
       const profile = await loadProfile(name);
+      const source = (await loadProfile("tanstack")).skills.npx.find(
+        (entry) => entry.repo === TANSTACK_SOURCE.repo,
+      );
 
+      expect(source?.pin).toMatch(/^git@[0-9a-f]{40}$/);
       expect(
         profile.skills.npx.find((entry) => entry.repo === TANSTACK_SOURCE.repo),
-      ).toEqual(TANSTACK_SOURCE);
+      ).toEqual({ ...TANSTACK_SOURCE, pin: source?.pin });
     },
   );
 });
@@ -846,7 +849,7 @@ describe("Jetson skill propagation (real profile)", () => {
   const REAL_PROFILES = join(REPO_ROOT, "profiles");
   const JETSON_SOURCE = {
     repo: "NVIDIA-AI-IOT/jetson-device-skills",
-    pin: "git@20137897aef549cc2fa36a18c10e45da94967c3e",
+    pin: expect.stringMatching(/^git@[0-9a-f]{40}$/),
     skills: [
       "jetson-diagnostic",
       "jetson-headless-mode",

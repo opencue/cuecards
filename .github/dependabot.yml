@@ -9,3 +9,8 @@ updates:
     allow:
       - dependency-name: "resources/skills"
       - dependency-name: "resources/mcps"
+    cooldown:
+      # Propose these pins on the next daily check, not after the default three days.
+      exclude:
+        - "resources/skills"
+        - "resources/mcps"
