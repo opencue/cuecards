@@ -33,7 +33,7 @@ skills:
     # Browser-framework and typed JavaScript specialists. nextjs inherits this
     # profile, so keep nextjs-developer here to avoid a repo-level child override.
     - repo: jeffallan/claude-skills
-      pin: git@882ef55e377dbf9a4dbe496bb41ac6ccd0e555cf
+      pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
       skills:
         - angular-architect
         - javascript-pro

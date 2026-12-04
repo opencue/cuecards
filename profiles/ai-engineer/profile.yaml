@@ -10,7 +10,7 @@ skills:
     # Npx entries merge by repository, so repeat the inherited Python subset
     # before adding AI specialists. This preserves every parent skill.
     - repo: jeffallan/claude-skills
-      pin: git@882ef55e377dbf9a4dbe496bb41ac6ccd0e555cf
+      pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
       skills:
         - django-expert
         - django-storages-s3

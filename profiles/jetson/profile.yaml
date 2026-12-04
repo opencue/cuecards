@@ -7,7 +7,7 @@ skills:
   npx:
     # NVIDIA's device-side Agent Skills, pinned for reproducible Codex launches.
     - repo: NVIDIA-AI-IOT/jetson-device-skills
-      pin: git@20137897aef549cc2fa36a18c10e45da94967c3e
+      pin: git@9e7a633475f78e7f667443274f57e22de055bae2
       skills:
         - jetson-diagnostic
         - jetson-headless-mode
