@@ -1,7 +1,7 @@
 # Releasing cue-ai
 
 The [publish workflow](workflows/publish-npm.yml) runs after successful **CI**
-on a push to `main`. It publishes the tested commit only if it is still the
+from a push or workflow dispatch on `main`. It publishes the tested commit only if it is still the
 tip of `main`. No manual tag or `npm publish` is needed. The workflow installs
 and runs the exact tarball before publishing it. It creates the matching GitHub
 release only after downloading the same tarball from public npm, checking its
@@ -20,8 +20,9 @@ failed jobs. A fix committed to `main` triggers its own release through CI.
 [Dependabot](dependabot.yml) checks the `main` branches of `opencue/skills`
 and `recodeee/mcps` daily at 05:23 UTC, including weekends. A PR bumps the
 submodule commit, so the Cue checkout gets the full source and descriptions,
-not just a version label. Review the upstream commit range before merging.
-The normal CI and npm release process then picks up the new pins.
+not just a version label. Review the upstream commit range before approving.
+The daily merge step handles these two Dependabot gitlink PRs under the same
+CI and exact-head review requirements as external updates.
 
 This follows the two source repositories registered in `.gitmodules`.
 The [external source workflow](workflows/refresh-fork-skills.yml) separately
@@ -32,12 +33,22 @@ profiles, dirty files, non-fast-forward upstream history and profiles marked
 sources and MCP entries owned by the registry are also reported, not rewritten.
 User-installed resources and vendored copies are not touched.
 
-To let the workflow open and merge PRs, configure `FORK_SKILLS_PR_TOKEN` as
-a dedicated bot account's fine-grained token scoped to Cuecards with Contents
-and Pull requests read/write, and Actions and Checks read. Without it, the job reports
-changes only. The bot merges its source refresh PR on a subsequent daily or
-manual run only after Cue CI passes and an independent reviewer with write
-access approves that exact head. It never uses an administrator bypass.
+The workflow opens PRs as `github-actions[bot]` using its built-in
+`GITHUB_TOKEN`; it needs no bot account or secret. GitHub Actions settings must
+allow creating PRs. On a bot PR, use **Approve workflows to run** to start PR CI.
+An independent reviewer with write access must approve the exact head. The
+next scheduled or manual refresh run merges only after CI and the other checks
+pass; it never uses an administrator bypass.
+
+The bot dispatches CI on `main` after merging, because pushes from
+`GITHUB_TOKEN` do not start push workflows. For profile changes it also
+dispatches Deploy Landing Page. If a dispatch fails after merge, run the
+affected workflow on `main` from Actions.
+
+An npm-installed Cue gets the updated bundled skills, MCP definitions and
+profile pins with the next stable `cue-ai` package update. For a machine already
+updating the npm package on a timer, no Git pull or separate skill updater is
+necessary. The new bundle is used when starting a new Cue session.
 
 ## One-time npm setup
 

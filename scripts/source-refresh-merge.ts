@@ -10,9 +10,28 @@ const catalogPaths = new Set([
   "web/src/skill-catalog.json",
   "web/src/fork-skill-listings.json",
 ]);
-export const sourceRefreshBranch = /^automation\/(cue-source-refresh|fork-skill-refresh)-\d+-\d+$/;
+const sourceRefreshBranch = /^automation\/(cue-source-refresh|fork-skill-refresh)-\d+-\d+$/;
 export const sourceRefreshPath = (path: string) =>
   catalogPaths.has(path) || /^profiles\/[a-z\d][a-z\d-]*\/profile\.yaml$/.test(path);
+
+type Pull = {
+  number: number; draft: boolean; state: string; mergeable: boolean | null; changed_files: number;
+  base: { ref: string }; head: { ref: string; sha: string; repo?: { full_name: string } };
+  user: { login: string; type: string };
+};
+
+export function sourceRefreshKind({ head, user }: Pick<Pull, "head" | "user">, repo: string) {
+  if (user.type !== "Bot" || head.repo?.full_name !== repo) return;
+  if (user.login === "github-actions[bot]" && sourceRefreshBranch.test(head.ref)) return "external";
+  if (user.login === "dependabot[bot]") {
+    return /^dependabot\/submodules\/(resources\/(skills|mcps))-[0-9a-f]{7,40}$/.exec(head.ref)?.[1];
+  }
+}
+
+export function sourceRefreshFile(kind: string, file: { filename: string; status: string }) {
+  return file.status === "modified" &&
+    (kind === "external" ? sourceRefreshPath(file.filename) : file.filename === kind);
+}
 
 export function canMerge({ head, author, trusted, reviews, ci }: {
   head: string; author: string; trusted: Set<string>; reviews: Review[]; ci: string | null;
@@ -41,30 +60,34 @@ if (import.meta.main) {
   function pages<T>(endpoint: string, ...args: string[]): T[] {
     return api<T[][]>("--paginate", "--slurp", "--method", "GET", endpoint, "-F", "per_page=100", ...args).flat();
   }
-  type Pull = {
-    number: number; draft: boolean; state: string; mergeable: boolean | null; changed_files: number;
-    base: { ref: string }; head: { ref: string; sha: string; repo?: { full_name: string } };
-    user: { login: string };
-  };
-  const bot = api<{ login: string }>("user").login;
-  if (!bot) throw new Error("The PR token must belong to the dedicated source refresh account");
   const prefix = `repos/${repo}`;
   const pulls = pages<Pull>(`${prefix}/pulls`, "-f", "state=open", "-f", `base=${base}`);
-  for (const { number, head: candidate } of pulls) {
-    if (!sourceRefreshBranch.test(candidate.ref) || candidate.repo?.full_name !== repo) continue;
+  for (const pull of pulls) {
+    const kind = sourceRefreshKind(pull, repo);
+    if (!kind) continue;
+    const { number, head: candidate } = pull;
     const endpoint = `${prefix}/pulls/${number}`;
     const pr = api<Pull>(endpoint);
     const hold = (reason: string) => console.log(`- #${number}: kept open — ${reason}.`);
-    if (pr.user.login !== bot || pr.draft || pr.state !== "open" || pr.mergeable !== true || pr.base.ref !== base ||
-      pr.head.sha !== candidate.sha || pr.head.ref !== candidate.ref || pr.head.repo?.full_name !== repo) {
+    if (sourceRefreshKind(pr, repo) !== kind || pr.draft || pr.state !== "open" || pr.mergeable !== true ||
+      pr.base.ref !== base || pr.head.sha !== candidate.sha || pr.head.ref !== candidate.ref) {
       hold("PR changed, is a draft, or is not mergeable");
       continue;
     }
     const files = pages<{ filename: string; status: string }>(`${endpoint}/files`);
     if (!files.length || files.length !== pr.changed_files ||
-      files.some(file => file.status !== "modified" || !sourceRefreshPath(file.filename))) {
+      files.some(file => !sourceRefreshFile(kind, file))) {
       hold("changes outside the source refresh");
       continue;
+    }
+    if (kind !== "external") {
+      const { submodule_git_url: url } = api<{ submodule_git_url?: string }>(
+        "--method", "GET", `${prefix}/contents/${kind}`, "-f", `ref=${pr.head.sha}`,
+      );
+      if (!url) {
+        hold("the changed path is no longer a Git submodule");
+        continue;
+      }
     }
     const { workflow_runs: runs } = api<{ workflow_runs: {
       head_sha: string; status: string; conclusion: string | null; pull_requests: { number: number }[];
@@ -99,8 +122,16 @@ if (import.meta.main) {
       hold("needs an independent write-access approval on this exact revision");
       continue;
     }
-    execFileSync("gh", ["pr", "merge", String(number), "--repo", repo, "--squash", "--match-head-commit", pr.head.sha],
-      { stdio: "inherit", timeout: 30_000 });
+    const merge = api<{ merged: boolean; message: string }>("--method", "PUT", `${endpoint}/merge`,
+      "-f", "merge_method=squash", "-f", `sha=${pr.head.sha}`);
+    if (!merge.merged) throw new Error(`Could not merge #${number}: ${merge.message}`);
     console.log(`- #${number}: merged by the source refresh bot.`);
+    // GITHUB_TOKEN pushes do not trigger the usual main-branch workflows.
+    for (const workflow of ["ci.yml", ...(files.some(file => file.filename.startsWith("profiles/"))
+      ? ["deploy-landing.yml"] : [])]) {
+      execFileSync("gh", ["workflow", "run", workflow, "--repo", repo, "--ref", base],
+        { stdio: ["ignore", "ignore", "inherit"], timeout: 30_000 });
+      console.log(`- Dispatched ${workflow} on ${base}.`);
+    }
   }
 }
