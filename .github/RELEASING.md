@@ -23,11 +23,21 @@ submodule commit, so the Cue checkout gets the full source and descriptions,
 not just a version label. Review the upstream commit range before merging.
 The normal CI and npm release process then picks up the new pins.
 
-This follows the two source repositories registered in `.gitmodules`. It
-does not refresh independent upstream mirrors, change user-installed
-resources, or bump third-party MCP package versions pinned in the registry.
-The [fork skill workflow](workflows/refresh-fork-skills.yml) handles the
-separately pinned catalog and needs its own PR token to open updates.
+This follows the two source repositories registered in `.gitmodules`.
+The [external source workflow](workflows/refresh-fork-skills.yml) separately
+checks the pinned fork catalog and GitHub skill pins in checked-in profiles
+every day. It preserves profile contents other than the commit SHA. Generated
+profiles, dirty files, non-fast-forward upstream history and profiles marked
+`# cue: hold-upstream` are reported, not overwritten. Unpinned GitHub MCP
+sources and MCP entries owned by the registry are also reported, not rewritten.
+User-installed resources and vendored copies are not touched.
+
+To let the workflow open and merge PRs, configure `FORK_SKILLS_PR_TOKEN` as
+a dedicated bot account's fine-grained token scoped to Cuecards with Contents
+and Pull requests read/write, and Actions and Checks read. Without it, the job reports
+changes only. The bot merges its source refresh PR on a subsequent daily or
+manual run only after Cue CI passes and an independent reviewer with write
+access approves that exact head. It never uses an administrator bypass.
 
 ## One-time npm setup
 
