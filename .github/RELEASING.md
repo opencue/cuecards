@@ -18,7 +18,8 @@ failed jobs. A fix committed to `main` triggers its own release through CI.
 ## Bundled skill and MCP updates
 
 [Dependabot](dependabot.yml) checks the `main` branches of `opencue/skills`
-and `opencue/mcps` daily at 05:23 UTC, including weekends. A PR bumps the
+and `opencue/mcps` daily at 05:23 UTC, including weekends. These two pins are
+excluded from Dependabot's default three-day delay. A PR bumps the
 submodule commit, so the Cue checkout gets the full source and descriptions,
 not just a version label. Review the upstream commit range before approving.
 The daily merge step handles these two Dependabot gitlink PRs under the same
