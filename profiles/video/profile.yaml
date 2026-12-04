@@ -29,9 +29,11 @@ skills:
     - video/video-adapt
   npx:
     # ffmpeg postprocessing patterns — pairs with Higgsfield-generated assets for trims, format swaps, captions.
-    - repo: digitalsamba/claude-code-video-toolkit
+    - repo: digitalsamba/agent-video-toolkit
+      pin: git@8938de198bd1c733e7db840b473dbf1078ff33c2
       skills: [ffmpeg]                       # 3.6K installs — top ffmpeg skill
     - repo: mindmorass/reflex
+      pin: git@b87139cce65a122e6bed4f652fa250dcd78419d5
       skills: [ffmpeg-patterns]              # 269 installs — pattern library complement
     # Discovered 2026-06-08: Gemini-backed video understanding.
     - repo: sandypoli-boop/claude-gemini-video

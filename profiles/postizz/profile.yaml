@@ -36,13 +36,16 @@ skills:
     # entity-optimizer) live on the blog-writer profile — use
     # `cue use blog-writer+postizz` when you need both surfaces.
     - repo: aaron-he-zhu/seo-geo-claude-skills
+      pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills:
         - seo-content-writer
         - geo-content-optimizer
         - content-refresher
     - repo: promptingcompany/agent-skills
+      pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
+      pin: git@47edd621dff44253677d2ed14c223393ca020407
       skills: [crypto-report]
 mcps:
   - postiz

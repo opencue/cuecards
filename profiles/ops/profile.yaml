@@ -26,34 +26,46 @@ skills:
     - google-workspace/google-drive
   npx:
     - repo: anthropics/skills
+      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
       skills: [pdf, docx, pptx]
     - repo: aws/agent-toolkit-for-aws
+      pin: git@52626d8b123185f464eb9db980c035a2cf75b461
       skills: [aws-iam]
     - repo: aj-geddes/useful-ai-prompts
+      pin: git@3f5182cfd739fc113f4af5244a1cf342ad7f7911
       skills: [aws-s3-management]
     - repo: zxkane/aws-skills
+      pin: git@68530c6f296ccd2f5e99c79782f3e0fbf962c51a
       skills: [aws-mcp-setup]
     - repo: oldwinter/skills
       skills: [aws-cli]
     - repo: mindrally/skills
+      pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [docker]
     - repo: ajmcclary/coolify-manager
+      pin: git@781a0365c110895ec6ed90691dd3964c492bdec6
       skills: [coolify-manager]
     - repo: v1truv1us/ai-eng-system
       skills: [coolify-deploy]
     - repo: membranedev/application-skills
+      pin: git@f484c8265e70ec910a57342389cca5c5de7d8167
       skills: [linear]
-    - repo: sickn33/antigravity-awesome-skills
+    - repo: sickn33/agentic-awesome-skills
+      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
       skills: [google-drive-automation]
     - repo: stablyai/agent-slack
+      pin: git@adda22908cecb3fbb53be7b44b8c1e0876d6688b
       skills: [agent-slack]
     - repo: letta-ai/skills
       skills: [agent-slack]
     - repo: schpet/linear-cli
+      pin: git@c8d98b7b0189458644c7f624dfd4a081e3e3ec68
       skills: [linear-cli]
     - repo: openai/skills
+      pin: git@49f948faa9258a0c61caceaf225e179651397431
       skills: [linear]
     - repo: davila7/claude-code-templates
+      pin: git@b3f7377ed6802ba4c944b577562b3a8beb4cb8b0
       skills: [linear]
     - repo: jeffallan/claude-skills
       pin: git@882ef55e377dbf9a4dbe496bb41ac6ccd0e555cf

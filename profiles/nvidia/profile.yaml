@@ -36,6 +36,7 @@ skills:
     - nvidia/aiq-research
   npx:
     # Top NVIDIA-tagged community skill (1.3K installs) — Nemo + agent patterns.
-    - repo: aradotso/trending-skills
+    - repo: reason-machines/trending-skills
+      pin: git@c61b1a456af4015e9a367e0245292281bb3c87d9
       skills: [nvidia-nemoclaw]
 mcps: []

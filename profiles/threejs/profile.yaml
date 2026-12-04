@@ -5,6 +5,7 @@ inherits: core
 skills:
   npx:
     - repo: CloudAI-X/threejs-skills
+      pin: git@0e181866f095b5f06d005133876e926515390d95
       skills:
         - threejs-fundamentals
         - threejs-geometry
@@ -18,10 +19,12 @@ skills:
         - threejs-interaction
     # WebGL shader + perf depth (938 installs) — covers low-level GPU work not in the CloudAI-X pack.
     - repo: freshtechbro/claudedesignskills
+      pin: git@1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd
       skills:
         - threejs-webgl
     # 3D graphics fundamentals (285 installs) — complements geometry/lighting with broader 3D math.
     - repo: omer-metin/skills-for-antigravity
+      pin: git@e8dcf4e8737921a10088bd5c9eb65e81f74c051f
       skills:
         - threejs-3d-graphics
 mcps: []

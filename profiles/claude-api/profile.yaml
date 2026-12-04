@@ -72,13 +72,15 @@ skills:
   local: []
   npx:
     # Top community Claude API skill (2.4K installs).
-    - repo: affaan-m/everything-claude-code
+    - repo: affaan-m/ECC
       skills: [claude-api]
     # James Rocha SDK patterns (131 installs) — anthropic-architect.
     - repo: jamesrochabrun/skills
+      pin: git@2482c176372299c92af01f8414a67172f324e8db
       skills: [anthropic-architect]
     # membranedev application skill (95 installs).
     - repo: membranedev/application-skills
+      pin: git@f484c8265e70ec910a57342389cca5c5de7d8167
       skills: [anthropic]
 mcps: []
 env:

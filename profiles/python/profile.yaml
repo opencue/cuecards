@@ -24,10 +24,13 @@ skills:
   npx:
     # Top community Python skills, sorted by install count (verified via `cue sources search`).
     - repo: wshobson/agents
+      pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
       skills: [python-design-patterns]       # 12.4K installs — top Python skill on the registry
     - repo: fastapi/fastapi
+      pin: git@8e36534d99c08c75ee1cbaa76c2e902235bfe402
       skills: [fastapi]                      # 3.1K installs — official FastAPI patterns
     - repo: github/awesome-copilot
+      pin: git@43a11657b19afaa96568f4736a14f80583b8f583
       skills: [pytest-coverage]              # 10.6K installs — pytest patterns matching the profile's testing rules
     - repo: jeffallan/claude-skills
       pin: git@882ef55e377dbf9a4dbe496bb41ac6ccd0e555cf

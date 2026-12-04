@@ -74,15 +74,18 @@ skills:
       skills: [claude-ads]
     # Top-installed marketing skill on the registry (20.5K) — fills the video-marketing gap.
     - repo: coreyhaines31/marketingskills
+      pin: git@68882ca594fc09dccb6385118df4b06ded66a26e
       skills: [video]
     # Instagram research — top-installed IG skill (765); complements postizz scheduling.
     - repo: bradautomates/head-of-content
+      pin: git@d841dcff2e4d74a4c31cb3ed2de6c2184de3a970
       skills: [instagram-research]
     # Programmatic SEO — pages-at-scale playbook for marketing site builds.
     - repo: kostja94/marketing-skills
+      pin: git@ac823a127782355339f21aef6c87f1ccff751c84
       skills: [programmatic-seo]
     # General SEO playbook (3.1K installs) — top SEO skill on the registry.
-    - repo: affaan-m/everything-claude-code
+    - repo: affaan-m/ECC
       skills: [seo]
 mcps:
   - mapi-devdocs

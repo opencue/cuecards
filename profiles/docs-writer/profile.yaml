@@ -24,6 +24,7 @@ skills:
     - browser/agent-browser   # browser automation (vercel-labs/agent-browser CLI)
   npx:
     - repo: lucasli6833/slop-cop
+      pin: git@252ea1afa9d1a3095be49066464ad02a9802dc00
       skills:
         - ai-slop-detector
     - repo: jeffallan/claude-skills

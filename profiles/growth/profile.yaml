@@ -84,26 +84,34 @@ skills:
     - nvidia/aiq-research
   npx:
     - repo: anthropics/skills
+      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
       skills: [pdf, docx, pptx]
     - repo: AgriciDaniel/claude-ads
       skills: [claude-ads, ads-audit, ads-google, ads-meta, ads-youtube, ads-linkedin, ads-tiktok, ads-microsoft, ads-apple, ads-amazon, ads-attribution, ads-server-side-tracking, ads-creative, ads-landing, ads-budget, ads-plan, ads-competitor, ads-math, ads-test, ads-dna, ads-create, ads-generate, ads-photoshoot]
     - repo: coreyhaines31/marketingskills
       skills: [referral-program]
     - repo: bradautomates/head-of-content
+      pin: git@d841dcff2e4d74a4c31cb3ed2de6c2184de3a970
       skills: [instagram-research]
     - repo: kostja94/marketing-skills
+      pin: git@ac823a127782355339f21aef6c87f1ccff751c84
       skills: [programmatic-seo, parasite-seo, entity-seo]
-    - repo: affaan-m/everything-claude-code
+    - repo: affaan-m/ECC
       skills: [seo]
     - repo: Affitor/affiliate-skills
+      pin: git@f4cb063a0ee83b1b9e5167e396ab46cc9123dadc
       skills: [affiliate-program-search, niche-opportunity-finder, competitor-spy, commission-calculator, monopoly-niche-finder, purple-cow-audit, trending-content-scout, content-angle-ranker, traffic-analyzer, viral-post-writer, twitter-thread-writer, reddit-post-writer, tiktok-script-writer, content-pillar-atomizer, content-research-brief, infographic-generator, affiliate-blog-builder, comparison-post-writer, listicle-generator, how-to-tutorial-writer, keyword-cluster-architect, content-moat-calculator, content-decay-detector, landing-page-creator, product-showcase-page, squeeze-page-builder, webinar-registration-page, grand-slam-offer, bonus-stack-builder, guarantee-generator, value-ladder-architect, bio-link-deployer, email-drip-sequence, social-media-scheduler, github-pages-deployer, conversion-tracker, ab-test-generator, performance-report, seo-audit, internal-linking-optimizer, email-automation-builder, content-repurposer, multi-program-manager, paid-ad-copy-writer, proprietary-data-generator, skill-finder, funnel-planner, compliance-checker, self-improver, category-designer]
     - repo: aaron-he-zhu/seo-geo-claude-skills
+      pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills: [seo-content-writer, geo-content-optimizer, content-refresher]
     - repo: sanity-io/agent-toolkit
+      pin: git@531accf2a91039649c4cf32100f5c39fbe3fbfa1
       skills: [seo-aeo-best-practices]
     - repo: promptingcompany/agent-skills
+      pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
+      pin: git@47edd621dff44253677d2ed14c223393ca020407
       skills: [crypto-report]
     - repo: googleads/google-ads-mcp
       skills: [account-performance-diagnostics]
@@ -112,10 +120,13 @@ skills:
     - repo: gitroomhq/postiz-agent
       skills: [postiz-agent]
     - repo: wshobson/agents
+      pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
+      pin: git@8e36534d99c08c75ee1cbaa76c2e902235bfe402
       skills: [fastapi]
     - repo: github/awesome-copilot
+      pin: git@43a11657b19afaa96568f4736a14f80583b8f583
       skills: [pytest-coverage]
 plugins:
   - claude-mem@thedotmack

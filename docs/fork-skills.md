@@ -29,7 +29,7 @@ project profile. Replace `core` with your existing profile to keep it active.
 
 ## Source updates
 
-`Check fork skill updates` runs nightly and can be started from Actions. It
+`Refresh external skill sources` runs nightly and can be started from Actions. It
 compares Git tree hashes for the selected directories so unrelated fork
 commits do not move their pins. It also discovers added, changed, and removed
 browse-only blog skills by comparing their `SKILL.md` files. It reads new
@@ -37,13 +37,27 @@ descriptions as text and does not run fork content. Candidates adding
 non-Markdown files to installable folders or changing the license require
 manual handling.
 
-The run summary links to the source diffs. If the optional repository secret
-`FORK_SKILLS_PR_TOKEN` is configured (a fine-grained token restricted to this
-repository with contents and pull-request write permissions), the workflow
-opens a PR after the catalog tests pass. Otherwise it prints the tested proposal
-in the summary. Review the skill text and references before merging, and
-revise the catalog description if the skill's purpose changed. The workflow
-does not auto-merge.
+The workflow also proposes updates for commit-pinned profile skills. It
+requires a fast-forward and checks that every selected skill still exists.
+Generated profiles and profiles or `repo:` entries marked
+`# cue: hold-upstream` are report-only;
+the local checker also skips files with uncommitted changes. To enroll a new
+public repository, run `bun scripts/refresh-profile-sources.ts --seed-unpinned`
+and review the proposed pins; add `--write` to apply them in your checkout.
+The daily workflow reports on unpinned sources without enrolling them.
+Archived or unavailable sources and unverifiable selections are not enrolled.
+
+The central skill library's import manifest pins the original fork snapshots.
+The workflow checks both the forks and their original upstream repositories and
+reports changes to the imported entrypoints, companion folders or licenses.
+The bundled copies are locally adapted, so it leaves those files and their
+provenance pins unchanged. Central library updates still arrive via their
+separate submodule PRs.
+
+The run summary links to the source diffs. The built-in GitHub Actions bot opens
+a PR after the catalog tests pass and merges it only after CI and independent
+approval on the exact PR head. Review the skill text and references before
+approving, and revise the catalog description if the skill's purpose changed.
 
 Merged pins reach Cuecards with the site's next deployment and the CLI with
 the next Cue release. After updating Cue, the opted-in profile resolves the

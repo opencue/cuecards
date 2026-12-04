@@ -32,8 +32,9 @@ skills:
     # --- end backend skill mirror ---
   npx:
     - repo: anthropics/skills
+      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
       skills: [pdf, docx, pptx]
-    - repo: mukul975/Anthropic-Cybersecurity-Skills
+    - repo: mukul975/Anthropic-Cybersecurity-Skills # cue: hold-upstream; mixed defensive and offensive workflows
       skills:
         - acquiring-disk-image-with-dd-and-dcfldd
         - analyzing-active-directory-acl-abuse
@@ -790,12 +791,14 @@ skills:
         - triaging-vulnerabilities-with-ssvc-framework
         - validating-backup-integrity-for-recovery
     - repo: Zandereins/hydra
+      pin: git@612c4b3b3cecf71f73e22ced125916d9828e9cef
       skills: [hydra]
     - repo: elementalsouls/Claude-OSINT
       skills: [Claude-OSINT]
     - repo: ljagiello/ctf-skills
+      pin: git@dd4ff9c794958019f3bc20ca0be02580bc813923
       skills: [ctf-osint]
-    - repo: davila7/claude-code-templates
+    - repo: davila7/claude-code-templates # cue: hold-upstream; red-team workflow
       skills: [red-team-tools-and-methodology]
     # Discovered 2026-06-08: CI guardrail for prompt-injection paths in agentic workflows.
     - repo: CheekyCodexConjurer/prompttaint-ci

@@ -47,9 +47,11 @@ skills:
 
     # Top community Google Drive skill (1.4K installs).
     - repo: membranedev/application-skills
+      pin: git@f484c8265e70ec910a57342389cca5c5de7d8167
       skills: [google-drive]
     # Drive automation patterns (323 installs).
-    - repo: sickn33/antigravity-awesome-skills
+    - repo: sickn33/agentic-awesome-skills
+      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
       skills: [google-drive-automation]
 
 mcps:

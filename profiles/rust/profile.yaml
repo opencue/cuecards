@@ -48,5 +48,6 @@ skills:
   npx:
     # Daily-pattern playbook from the actionbook team (720 installs) — complements the local pack with idiomatic recipes.
     - repo: actionbook/rust-skills
+      pin: git@5c40d3ad785193231b7d0dbfb8e1eb447e5edd94
       skills: [rust-daily]
 mcps: []

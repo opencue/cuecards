@@ -15,6 +15,7 @@ skills:
     # `npx skills add AgriciDaniel/claude-ads --skill <name>` resolves. The
     # orchestrator's real name is `ads` (the /ads router), NOT `claude-ads`.
     - repo: AgriciDaniel/claude-ads
+      pin: git@660b53340df3a0fb58347d3b4ea5bd4feff3145b
       skills:
         - ads                       # main orchestrator (/ads router)
         - ads-audit                 # full multi-platform audit (6 parallel subagents)

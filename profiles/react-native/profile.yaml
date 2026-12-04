@@ -59,15 +59,19 @@ skills:
   npx:
     # HeroUI Native (5.9K installs) — design-system tokens + components for RN.
     - repo: heroui-inc/heroui
+      pin: git@1779d14600e21bb7a2bcffe18f847fe00cd6f8b0
       skills: [heroui-native]
     # Official React Native community (639 installs) — upgrade workflow.
     - repo: react-native-community/skills
+      pin: git@1fb0e0848fc7f4bbf42fec490338613cbc6f6b08
       skills: [upgrade-react-native]
     # gentleman-programming RN patterns (141 installs).
     - repo: gentleman-programming/gentleman-skills
+      pin: git@c8036a37893679dc5e942484975405d39689c63b
       skills: [react-native]
     # Margelo Nitro fetch (138 installs) — high-perf data layer.
     - repo: margelo/react-native-skills
+      pin: git@d774c5108c38ecf33dd9ecef5c55ee699ce268d0
       skills: [nitro-fetch]
     - repo: jeffallan/claude-skills
       pin: git@882ef55e377dbf9a4dbe496bb41ac6ccd0e555cf

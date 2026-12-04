@@ -58,9 +58,11 @@ skills:
       skills: [wordpress-pro]
     # mindrally generalist (447 installs) — complements with broader patterns.
     - repo: mindrally/skills
+      pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [wordpress]
     # Jezweb Elementor + setup pack (1.4K + 877 installs) — themes and bootstrap.
     - repo: jezweb/claude-skills
+      pin: git@1260fa7439b36b18dbf16648ccc7fb44783f6c23
       skills: [wordpress-elementor, wordpress-setup]
     # Automattic official (166 installs) — wp-cli ops from the WordPress.com team.
     - repo: automattic/agent-skills

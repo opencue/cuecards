@@ -230,6 +230,7 @@ skills:
     # output. Marketing exports, career resumes, research deliverables, docs-writer
     # decks all gain doc-format capability without per-profile wiring.
     - repo: anthropics/skills
+      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
       skills: [pdf, docx, pptx]
     # ── Langfuse LLM observability (langfuse/skills) ──
     # Added to core: Langfuse tracing / prompt-management / eval guidance plus
@@ -238,6 +239,7 @@ skills:
     # and query Langfuse on demand. Skill id = SKILL.md `name:` field (langfuse),
     # per `npx skills add langfuse/skills --skill langfuse`.
     - repo: langfuse/skills
+      pin: git@efd9779f40348acdf6e38b1631ddfa3c48c9d5d2
       skills: [langfuse]
     # github-actions-docs dropped from core 2026-06-01 — CI-docs is not universal
     # baseline. Add it back per-profile (ops, the deploy-touching ones) if needed.

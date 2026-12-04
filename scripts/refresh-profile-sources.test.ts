@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { mcpSourceNotes, refreshProfile } from "./refresh-profile-sources";
+import { centralImportNotes, mcpSourceNotes, refreshProfile } from "./refresh-profile-sources";
 
 const old = "a".repeat(40);
 const head = "b".repeat(40);
@@ -65,6 +65,83 @@ test("resolves frontmatter skill names and ignores OpenClaw copies", () => {
     return source()(endpoint);
   };
   expect(refreshProfile(profile, github).content).toBe(profile.replace(old, head));
+});
+
+test("allows duplicate mirrors only when their complete skill directories match", () => {
+  const compareMirrors = (second: string) => refreshProfile(profile, endpoint => {
+    if (!endpoint.includes("/git/trees/")) return source()(endpoint);
+    return {
+      truncated: false,
+      tree: [["skills/first", old], [".agents/skills/first", second]].flatMap(([path, sha]) => [
+        { path, sha, mode: "040000", type: "tree" },
+        { path: `${path}/SKILL.md`, mode: "100644", type: "blob", sha: head },
+      ]),
+    };
+  });
+  expect(compareMirrors(old).content).toBe(profile.replace(old, head));
+  expect(compareMirrors(head).content).toBe(profile);
+});
+
+test("records an initial pin at the canonical repository without editing existing pins or comments", () => {
+  const blob = "c".repeat(40);
+  const input = profile.replace("example/unpinned", '"example/unpinned" # keep');
+  const github = (endpoint: string): unknown => {
+    if (endpoint === "repos/example/unpinned") return { full_name: "new-owner/actual-repo" };
+    if (endpoint === "repos/new-owner/actual-repo/commits/HEAD") return { sha: head };
+    if (endpoint === `repos/new-owner/actual-repo/git/trees/${head}?recursive=1`) {
+      return { truncated: false, tree: [{ path: "SKILL.md", mode: "100644", type: "blob", sha: blob }] };
+    }
+    if (endpoint === `repos/new-owner/actual-repo/git/blobs/${blob}`) {
+      return { encoding: "base64", content: Buffer.from("---\nname: second\n---\n# Second").toString("base64") };
+    }
+    throw new Error(`Unexpected request: ${endpoint}`);
+  };
+  expect(refreshProfile(input, github, false, true).content).toBe(
+    input.replace('"example/unpinned" # keep', `"new-owner/actual-repo" # keep\n      pin: git@${head}`),
+  );
+  expect(refreshProfile(input, github, true, true).content).toBe(input);
+  const held = profile.replace("example/unpinned", "example/unpinned # cue: hold-upstream");
+  expect(refreshProfile(held, github, false, true).content).toBe(held);
+  expect(refreshProfile(held, source()).notes.join("\n")).toContain("source is held");
+  expect(refreshProfile(input, () => ({ archived: true }), false, true).notes[0]).toContain("no pin recorded");
+  expect(refreshProfile(input, () => { throw new Error("not found"); }, false, true).content).toBe(input);
+});
+
+test("checks both central source heads, reports changed skill packages, and ignores unrelated changes", () => {
+  const fork = "owner/fork";
+  const upstream = "upstream/skills";
+  const directory = "skills/example";
+  const manifest = {
+    repositories: {
+      [fork]: { status: "imported", upstream, commit: old },
+      "owner/skipped": { status: "excluded", upstream: "upstream/ignored", commit: old },
+    },
+    skills: { example: { fork, entrypoint: `${directory}/SKILL.md`, license_files: ["LICENSE"] } },
+  };
+  const seen: string[] = [];
+  const notes = centralImportNotes(old, (endpoint) => {
+    seen.push(endpoint);
+    if (endpoint === `repos/opencue/skills/contents/catalog/fork-sources.json?ref=${old}`) {
+      return { encoding: "base64", content: Buffer.from(JSON.stringify(manifest)).toString("base64") };
+    }
+    if (endpoint.endsWith("/commits/HEAD")) return { sha: head };
+    if (endpoint.includes("/compare/")) return { status: "ahead" };
+    if (endpoint.includes("/git/trees/")) return {
+      truncated: false,
+      tree: [
+        { path: directory, mode: "040000", sha: endpoint.includes(upstream) ? head : old },
+        { path: "README.md", mode: "100644", sha: endpoint.includes(head) ? head : old },
+      ],
+    };
+    throw new Error(`Unexpected request: ${endpoint}`);
+  });
+  expect(seen).toContain(`repos/${fork}/commits/HEAD`);
+  expect(seen).toContain(`repos/${upstream}/commits/HEAD`);
+  expect(seen.some(endpoint => endpoint.includes("skipped") || endpoint.includes("ignored"))).toBe(false);
+  expect(notes).toHaveLength(2);
+  expect(notes[0]).toContain("Checked 1 central skill imports");
+  expect(notes[1]).toContain(`https://github.com/${upstream}/compare/${old}...${head}`);
+  expect(notes[1]).toContain("locally adapted, review manually");
 });
 
 test("unavailable MCP configs and upstreams do not suppress other reports", () => {
