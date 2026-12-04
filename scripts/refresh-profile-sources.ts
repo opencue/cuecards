@@ -34,7 +34,7 @@ function verifiesSelection(tree: GitFile[], names: string[], repo: string, githu
 
 export function refreshProfile(content: string, github: Github, held = false) {
   const doc = parseDocument(content);
-  if (doc.errors.length) throw doc.errors[0];
+  if (doc.errors.length) return { content, notes: [], invalid: true };
   const sources = doc.getIn(["skills", "npx"], true);
   const edits: { start: number; end: number; text: string }[] = [];
   const notes: string[] = [];
@@ -134,8 +134,15 @@ if (import.meta.main) {
   const notes = new Set<string>();
   for (const path of git("ls-files", "-z", "profiles").split("\0")) {
     if (!profilePath.test(path) || path === "profiles/nagyvikt-skills/profile.yaml") continue;
-    const original = readFileSync(path, "utf8");
+    let original: string;
+    try {
+      original = readFileSync(path, "utf8");
+    } catch {
+      notes.add(`- ${path}: profile could not be read; review manually.`);
+      continue;
+    }
     const result = refreshProfile(original, github, dirty.has(path) || path.startsWith("profiles/aas-"));
+    if (result.invalid) notes.add(`- ${path}: invalid profile YAML; review manually.`);
     for (const note of result.notes) notes.add(note);
     if (process.argv.includes("--write") && result.content !== original) writeFileSync(path, result.content);
   }

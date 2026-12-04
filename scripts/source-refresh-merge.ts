@@ -10,7 +10,7 @@ const catalogPaths = new Set([
   "web/src/skill-catalog.json",
   "web/src/fork-skill-listings.json",
 ]);
-export const sourceRefreshBranch = /^automation\/cue-source-refresh-\d+-\d+$/;
+export const sourceRefreshBranch = /^automation\/(cue-source-refresh|fork-skill-refresh)-\d+-\d+$/;
 export const sourceRefreshPath = (path: string) =>
   catalogPaths.has(path) || /^profiles\/[a-z\d][a-z\d-]*\/profile\.yaml$/.test(path);
 

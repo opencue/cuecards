@@ -31,6 +31,12 @@ test("refreshes only the pinned scalar, preserving quotes, comments, and the unp
   expect(result.notes[0]).toContain(`compare/${old}...${head}`);
 });
 
+test("keeps malformed profiles unchanged without fetching upstream", () => {
+  const content = "skills: [";
+  const result = refreshProfile(content, () => { throw new Error("unexpected lookup"); });
+  expect(result).toEqual({ content, invalid: true, notes: [] });
+});
+
 test("reports rewritten histories, missing/unsafe skills, and locally held profiles", () => {
   for (const [content, github] of [
     [profile, source("diverged")],
