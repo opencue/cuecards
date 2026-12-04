@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: "gitsubmodule"
+    directory: "/"
+    schedule:
+      # Dependabot's "daily" interval skips weekends.
+      interval: "cron"
+      cronjob: "23 5 * * *"
+    allow:
+      - dependency-name: "resources/skills"
+      - dependency-name: "resources/mcps"
