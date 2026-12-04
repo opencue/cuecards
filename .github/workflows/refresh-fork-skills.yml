@@ -1,4 +1,4 @@
-name: Check fork skill updates
+name: Refresh external skill sources
 on:
   schedule:
     - cron: "43 5 * * *"
@@ -13,8 +13,9 @@ concurrency:
 
 jobs:
   check:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.repository == 'opencue/cuecards' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -22,7 +23,8 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: 1.3.13
-      - name: Compare catalog pins to source trees
+      - run: bun install --frozen-lockfile
+      - name: Compare pinned sources
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -30,42 +32,49 @@ jobs:
             echo 'Skill refresh failed. See the compare step log for details; no update PR was created.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+          bun scripts/refresh-profile-sources.ts --write >> "$RUNNER_TEMP/fork-skills.md"
           cat "$RUNNER_TEMP/fork-skills.md" >> "$GITHUB_STEP_SUMMARY"
-      - name: Verify the candidate catalog and profile
+      - name: Verify candidate pins and merge guard
         run: |
-          bun install --frozen-lockfile
-          bun test scripts/refresh-fork-skills.test.ts src/commands/fork-skills.test.ts web/src/bundled-skill-catalog.test.ts
+          bun test scripts/refresh-fork-skills.test.ts scripts/refresh-profile-sources.test.ts scripts/source-refresh-merge.test.ts src/commands/fork-skills.test.ts web/src/bundled-skill-catalog.test.ts
           git diff --check
-      - name: Propose changed pins for review
+      - name: Merge approved updates, then open a PR if needed
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.FORK_SKILLS_PR_TOKEN }}
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          files=(web/src/skill-catalog.json web/src/fork-skill-listings.json profiles/nagyvikt-skills/profile.yaml)
-          if git diff --quiet -- "${files[@]}"; then exit 0; fi
           if [ -z "$GH_TOKEN" ]; then
-            {
-              echo 'No scoped PR token configured. Review the sources and apply the proposed pins manually:'
-              echo '~~~diff'
-              git diff -- "${files[@]}"
-              echo '~~~'
-            } >> "$GITHUB_STEP_SUMMARY"
+            echo 'No FORK_SKILLS_PR_TOKEN configured; reporting changes only.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          bun scripts/source-refresh-merge.ts >> "$GITHUB_STEP_SUMMARY"
+          if git diff --quiet; then exit 0; fi
           open="$(gh api --method GET --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f "base=$BASE_BRANCH" -F per_page=100 \
-            | jq 'any(.[][]; .head.ref | startswith("automation/fork-skill-refresh-"))')"
+            | jq --arg repo "$GITHUB_REPOSITORY" 'any(.[][]; .head.repo.full_name == $repo and (.head.ref | test("^automation/cue-source-refresh-[0-9]+-[0-9]+$")))')"
           if [ "$open" = true ]; then
-            echo 'A fork skill update PR is already open.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'A source refresh PR is already open.' >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          branch="automation/fork-skill-refresh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/branches/$BASE_BRANCH" --jq .commit.sha)" != "$GITHUB_SHA" ]; then
+            echo 'The base branch changed during refresh; the next run will recompute candidates.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          mapfile -d '' -t files < <(git diff --name-only -z)
+          for file in "${files[@]}"; do
+            if [[ "$file" != web/src/skill-catalog.json && "$file" != web/src/fork-skill-listings.json &&
+              ! "$file" =~ ^profiles/[a-z0-9][a-z0-9-]*/profile\.yaml$ ]]; then
+              echo "Unexpected source update file: $file" >&2
+              exit 1
+            fi
+          done
+          branch="automation/cue-source-refresh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           git switch -c "$branch"
           git add -- "${files[@]}"
           git -c user.name=cue-bot -c user.email=cue-bot@users.noreply.github.com \
-            commit -m 'chore(skills): refresh reviewed fork candidates'
+            commit -m 'chore(skills): refresh pinned external sources'
           gh auth setup-git
           git push origin "HEAD:refs/heads/$branch"
-          gh pr create --base "$BASE_BRANCH" --head "$branch" --title 'chore(skills): review fork skill updates' \
+          gh pr create --base "$BASE_BRANCH" --head "$branch" --title 'chore(skills): review external source updates' \
             --body-file "$RUNNER_TEMP/fork-skills.md" >> "$GITHUB_STEP_SUMMARY"
