@@ -66,12 +66,17 @@ Profile resolution stops at the first match, in this order:
 
 ## Picker
 
-On every bare interactive `claude` or `codex` launch, the picker opens in the
-terminal. Arrow keys navigate; Enter selects. By default the chosen profile is
+On a bare interactive `claude` or `codex` launch, the picker opens in the
+terminal unless Cue automatically detects a project type such as KiCad. Arrow
+keys navigate; Enter selects. By default the chosen profile is
 written to `.cue.profile` in the current directory. Launches with agent arguments
 keep resolving that pin automatically so scripts and one-shot commands do not
 stop for input. Pass `--cue-profile <name>` to skip the picker for a bare launch,
 or `--cue-pick` to force it for a launch that has arguments.
+
+When `CUE_REAL_CODEX` configures a wrapper, a launch with only `--madmax` and
+optional inline config flags (`-c=…` or `--config=…`) also counts as bare.
+Prompts and subcommands such as `codex resume` keep their usual behavior.
 
 In the default picker, press `/` to search profile names and descriptions.
 Join keywords with `+` (for example, `vercel+postgres`) to require every term,

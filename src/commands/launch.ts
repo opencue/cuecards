@@ -111,6 +111,7 @@ import {
   resolveWorkspaceForCwd,
 } from "../lib/workspaces";
 import {
+  isBareCodexLaunch,
   launchDepth,
   MAX_LAUNCH_DEPTH,
   shouldForcePicker,
@@ -2374,7 +2375,9 @@ export async function run(args: string[]): Promise<number> {
     hasDetectedProfile: existingResolved.source === "project-type",
     isAccountAlias,
     isTTY,
-    isBareLaunch: parsed.passthrough.length === 0,
+    isBareLaunch: parsed.agent === "codex"
+      ? isBareCodexLaunch(parsed.passthrough, Boolean(process.env.CUE_REAL_CODEX))
+      : parsed.passthrough.length === 0,
   });
   const resolvedForCwd = forcePicker
     ? { source: "none" as const }

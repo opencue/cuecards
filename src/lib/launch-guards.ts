@@ -14,6 +14,14 @@ export function launchDepth(envVal: string | undefined = process.env.CUE_LAUNCHI
 /** Depth at which nesting is no longer plausible and must be a shim loop. */
 export const MAX_LAUNCH_DEPTH = 3;
 
+/** A wrapper's Mad Max and inline config flags don't make bare Codex non-bare. */
+export function isBareCodexLaunch(args: readonly string[], wrapped: boolean): boolean {
+  return args.length === 0 || (
+    wrapped && args.includes("--madmax") &&
+    args.every((arg) => arg === "--madmax" || arg.startsWith("-c=") || arg.startsWith("--config="))
+  );
+}
+
 export function shouldForcePicker(opts: {
   forcePick: boolean;
   alwaysPickEnv: string | undefined;
