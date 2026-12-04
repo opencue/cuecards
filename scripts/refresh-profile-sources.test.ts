@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { refreshProfile } from "./refresh-profile-sources";
+import { mcpSourceNotes, refreshProfile } from "./refresh-profile-sources";
 
 const old = "a".repeat(40);
 const head = "b".repeat(40);
@@ -59,4 +59,20 @@ test("resolves frontmatter skill names and ignores OpenClaw copies", () => {
     return source()(endpoint);
   };
   expect(refreshProfile(profile, github).content).toBe(profile.replace(old, head));
+});
+
+test("unavailable MCP configs and upstreams do not suppress other reports", () => {
+  const config = ["git+https://github.com/mcp/missing.git", "git+https://github.com/mcp/unpinned",
+    `git+https://github.com/mcp/pinned.git@${old}`];
+  const notes = [...mcpSourceNotes(old, (endpoint) => {
+    if (endpoint.includes("/codex.sanitized.json?")) {
+      return { content: Buffer.from(JSON.stringify(config)).toString("base64") };
+    }
+    if (endpoint.includes("/mcp/unpinned/") || endpoint.includes("/mcp/pinned/")) return { sha: head };
+    throw new Error("not found");
+  })].join("\n");
+  expect(notes).toContain("claude.sanitized.json could not be verified");
+  expect(notes).toContain("mcp/missing: MCP upstream could not be verified");
+  expect(notes).toContain("MCP source is unpinned");
+  expect(notes).toContain("MCP pin is owned by recodeee/mcps");
 });

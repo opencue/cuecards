@@ -45,14 +45,21 @@ jobs:
           BASE_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo 'No FORK_SKILLS_PR_TOKEN configured; reporting changes only.' >> "$GITHUB_STEP_SUMMARY"
+            {
+              echo 'No FORK_SKILLS_PR_TOKEN configured; reporting changes only.'
+              if ! git diff --quiet; then
+                echo '~~~diff'
+                git diff
+                echo '~~~'
+              fi
+            } >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           bun scripts/source-refresh-merge.ts >> "$GITHUB_STEP_SUMMARY"
           if git diff --quiet; then exit 0; fi
           open="$(gh api --method GET --paginate --slurp "repos/$GITHUB_REPOSITORY/pulls" \
             -f state=open -f "base=$BASE_BRANCH" -F per_page=100 \
-            | jq --arg repo "$GITHUB_REPOSITORY" 'any(.[][]; .head.repo.full_name == $repo and (.head.ref | test("^automation/cue-source-refresh-[0-9]+-[0-9]+$")))')"
+            | jq --arg repo "$GITHUB_REPOSITORY" 'any(.[][]; .head.repo.full_name == $repo and (.head.ref | test("^automation/(cue-source-refresh|fork-skill-refresh)-[0-9]+-[0-9]+$")))')"
           if [ "$open" = true ]; then
             echo 'A source refresh PR is already open.' >> "$GITHUB_STEP_SUMMARY"
             exit 0

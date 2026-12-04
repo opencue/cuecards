@@ -92,6 +92,33 @@ export function refreshProfile(content: string, github: Github, held = false) {
   return { content, notes };
 }
 
+// Floating URLs are not pins; an explicit pin belongs to the registry repo.
+export function mcpSourceNotes(registry: string, github: Github) {
+  const notes = new Set<string>();
+  for (const file of ["claude.sanitized.json", "codex.sanitized.json"]) {
+    let config: string;
+    try {
+      const { content } = github(`repos/recodeee/mcps/contents/configs/${file}?ref=${registry}`) as { content?: string };
+      if (typeof content !== "string") throw new Error("Missing MCP registry config");
+      config = Buffer.from(content, "base64").toString("utf8");
+    } catch {
+      notes.add(`- MCP registry config ${file} could not be verified; review manually.`);
+      continue;
+    }
+    for (const [, repo, ref] of config.matchAll(/git\+https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?(?:@([^"\s]+))?(?=")/g)) {
+      if (!repository.test(repo)) continue;
+      try {
+        const { sha: head } = github(`repos/${repo}/commits/HEAD`) as { sha: string };
+        if (typeof head !== "string" || !sha.test(head)) throw new Error("Invalid MCP revision");
+        if (head !== ref) notes.add(`- [${repo}](https://github.com/${repo}/commit/${head}): MCP ${ref ? "pin is owned by recodeee/mcps; review manually" : "source is unpinned; no Cue pin to update"}.`);
+      } catch {
+        notes.add(`- ${repo}: MCP upstream could not be verified; review manually.`);
+      }
+    }
+  }
+  return notes;
+}
+
 if (import.meta.main) {
   const git = (...args: string[]) => execFileSync("git", args, { encoding: "utf8" });
   const responses = new Map<string, unknown>();
@@ -113,19 +140,7 @@ if (import.meta.main) {
     if (process.argv.includes("--write") && result.content !== original) writeFileSync(path, result.content);
   }
 
-  // The registry belongs to a different repository. Floating GitHub URLs are
-  // not pins; an explicit pin there must be proposed in that repo, not here.
   const registry = git("rev-parse", "HEAD:resources/mcps").trim();
-  for (const file of ["claude.sanitized.json", "codex.sanitized.json"]) {
-    const blob = github(`repos/recodeee/mcps/contents/configs/${file}?ref=${registry}`) as { content?: string };
-    if (typeof blob.content !== "string") throw new Error(`Missing MCP registry config: ${file}`);
-    const config = Buffer.from(blob.content, "base64").toString("utf8");
-    for (const [, repo, ref] of config.matchAll(/git\+https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)(?:\.git)?(?:@([^"\s]+))?(?=")/g)) {
-      if (!repository.test(repo)) continue;
-      const { sha: head } = github(`repos/${repo}/commits/HEAD`) as { sha: string };
-      if (typeof head !== "string" || !sha.test(head)) throw new Error(`Invalid MCP revision: ${repo}`);
-      if (head !== ref) notes.add(`- [${repo}](https://github.com/${repo}/commit/${head}): MCP ${ref ? "pin is owned by recodeee/mcps; review manually" : "source is unpinned; no Cue pin to update"}.`);
-    }
-  }
+  for (const note of mcpSourceNotes(registry, github)) notes.add(note);
   console.log([...notes].sort().join("\n") || "No profile source changes found.");
 }
