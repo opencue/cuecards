@@ -17,6 +17,7 @@ describe("bare Codex wrapper launches", () => {
     [[], false, true],
     [["--madmax"], true, true],
     [["--madmax", "-c=tui.animations=true", "--config=tui.show_tooltips=false"], true, true],
+    [["-c=tui.animations=true", "--madmax"], true, true],
     [["--madmax", "-c=tui.animations=true", "resume", "session"], true, false],
     [["--madmax", "fix the bug"], true, false],
     [["--madmax", "--version"], true, false],

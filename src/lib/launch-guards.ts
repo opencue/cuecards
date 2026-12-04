@@ -17,8 +17,8 @@ export const MAX_LAUNCH_DEPTH = 3;
 /** A wrapper's Mad Max and inline config flags don't make bare Codex non-bare. */
 export function isBareCodexLaunch(args: readonly string[], wrapped: boolean): boolean {
   return args.length === 0 || (
-    wrapped && args[0] === "--madmax" &&
-    args.slice(1).every((arg) => arg.startsWith("-c=") || arg.startsWith("--config="))
+    wrapped && args.includes("--madmax") &&
+    args.every((arg) => arg === "--madmax" || arg.startsWith("-c=") || arg.startsWith("--config="))
   );
 }
 
