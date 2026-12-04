@@ -1,6 +1,6 @@
 [submodule "resources/mcps"]
 	path = resources/mcps
-	url = https://github.com/recodeee/mcps.git
+	url = https://github.com/opencue/mcps.git
 	branch = main
 [submodule "resources/skills"]
 	path = resources/skills
