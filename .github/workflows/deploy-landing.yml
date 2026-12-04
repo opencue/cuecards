@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths: ['docs/**', 'profiles/*/profile.yaml']
+  workflow_dispatch:
   # Re-deploy the full Jekyll site after discover-publish overwrites Pages
   # with its docs/discovered-only artifact.
   workflow_run:
@@ -20,9 +21,10 @@ concurrency:
 
 jobs:
   build:
-    # On a workflow_run trigger, only deploy if discover-publish succeeded;
-    # always run for direct pushes (where github.event.workflow_run is null).
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: >-
+      github.event_name == 'push' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'workflow_dispatch' && github.repository == 'opencue/cuecards' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
