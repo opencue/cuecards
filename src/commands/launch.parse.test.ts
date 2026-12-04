@@ -8,8 +8,23 @@ import {
   shouldForcePicker,
   shouldInheritSessionProfile,
 } from "./launch";
+import { isBareCodexLaunch } from "../lib/launch-guards";
 
 const { parse } = __test;
+
+describe("bare Codex wrapper launches", () => {
+  test.each([
+    [[], false, true],
+    [["--madmax"], true, true],
+    [["--madmax", "-c=tui.animations=true", "--config=tui.show_tooltips=false"], true, true],
+    [["--madmax", "-c=tui.animations=true", "resume", "session"], true, false],
+    [["--madmax", "fix the bug"], true, false],
+    [["--madmax", "--version"], true, false],
+    [["--madmax"], false, false],
+  ] as const)("classifies %j (wrapper: %s)", (args, wrapped, expected) => {
+    expect(isBareCodexLaunch(parse(["codex", ...args]).passthrough, wrapped)).toBe(expected);
+  });
+});
 
 // Regression lock for the `--` separator: it must be consumed by cue, never
 // forwarded to the agent. `claude -- --version` treats "--version" as a PROMPT
