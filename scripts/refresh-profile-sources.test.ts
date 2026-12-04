@@ -99,6 +99,10 @@ test("records an initial pin at the canonical repository without editing existin
   expect(refreshProfile(input, github, false, true).content).toBe(
     input.replace('"example/unpinned" # keep', `"new-owner/actual-repo" # keep\n      pin: git@${head}`),
   );
+  const spaced = input.replace("    - repo: \"example/unpinned\" # keep\n      skills:", "    -  repo: \"example/unpinned\" # keep\n       skills:");
+  expect(refreshProfile(spaced, github, false, true).content).toBe(
+    spaced.replace('"example/unpinned" # keep', `"new-owner/actual-repo" # keep\n       pin: git@${head}`),
+  );
   expect(refreshProfile(input, github, true, true).content).toBe(input);
   const held = profile.replace("example/unpinned", "example/unpinned # cue: hold-upstream");
   expect(refreshProfile(held, github, false, true).content).toBe(held);
@@ -142,6 +146,29 @@ test("checks both central source heads, reports changed skill packages, and igno
   expect(notes[0]).toContain("Checked 1 central skill imports");
   expect(notes[1]).toContain(`https://github.com/${upstream}/compare/${old}...${head}`);
   expect(notes[1]).toContain("locally adapted, review manually");
+});
+
+test("reports changes to companion files of a root-level central import", () => {
+  const fork = "owner/fork";
+  const upstream = "upstream/skills";
+  const manifest = {
+    repositories: { [fork]: { status: "imported", upstream, commit: old } },
+    skills: { example: { fork, entrypoint: "SKILL.md", license_files: [] } },
+  };
+  const notes = centralImportNotes(old, endpoint => {
+    if (endpoint.includes("/contents/")) {
+      return { encoding: "base64", content: Buffer.from(JSON.stringify(manifest)).toString("base64") };
+    }
+    if (endpoint.endsWith("/commits/HEAD")) return { sha: endpoint.includes(upstream) ? head : old };
+    if (endpoint.includes("/compare/")) return { status: "ahead" };
+    return {
+      sha: endpoint.includes(upstream) ? head : old,
+      truncated: false,
+      tree: [{ path: "SKILL.md", mode: "100644", sha: old }],
+    };
+  });
+  expect(notes).toHaveLength(2);
+  expect(notes[1]).toContain("source package changed");
 });
 
 test("unavailable MCP configs and upstreams do not suppress other reports", () => {

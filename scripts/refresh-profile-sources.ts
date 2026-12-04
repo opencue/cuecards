@@ -108,7 +108,7 @@ export function refreshProfile(content: string, github: Github, held = false, se
       if (seed && isScalar(repoNode) && repoNode.range) {
         const [start, end] = repoNode.range;
         const lineStart = content.lastIndexOf("\n", start - 1) + 1;
-        const prefix = /^( *)- +repo: +$/.exec(content.slice(lineStart, start));
+        const prefix = /^( *- +)repo: +$/.exec(content.slice(lineStart, start));
         const lineEnd = content.indexOf("\n", end);
         const value = content.slice(start, end);
         if (!prefix || lineEnd < 0 || !/^['"]?[\w./-]+['"]?$/.test(value) || source.flow) {
@@ -119,7 +119,7 @@ export function refreshProfile(content: string, github: Github, held = false, se
           edits.push({ start, end, text: value.replace(repo, canonical) });
         }
         const eol = content[lineEnd - 1] === "\r" ? "\r\n" : "\n";
-        edits.push({ start: lineEnd + 1, end: lineEnd + 1, text: `${prefix[1]}  pin: git@${head}${eol}` });
+        edits.push({ start: lineEnd + 1, end: lineEnd + 1, text: `${" ".repeat(prefix[1].length)}pin: git@${head}${eol}` });
         notes.push(`- ${link}: verified initial pin for manual enrollment.`);
         continue;
       }
@@ -189,11 +189,13 @@ export function centralImportNotes(registry: string, github: Github): string[] {
   }
   const notes: string[] = [];
   function treeAt(repo: string, commit: string) {
-    const { tree, truncated } = github(`repos/${repo}/git/trees/${commit}?recursive=1`) as {
-      tree: GitFile[]; truncated: boolean;
+    const { tree, truncated, sha: root } = github(`repos/${repo}/git/trees/${commit}?recursive=1`) as {
+      tree: GitFile[]; truncated: boolean; sha: string;
     };
     if (truncated !== false || !Array.isArray(tree)) throw new Error("Incomplete source tree");
-    return new Map(tree.map(({ path, mode, sha }) => [path, `${mode}:${sha}`]));
+    const entries = new Map(tree.map(({ path, mode, sha }) => [path, `${mode}:${sha}`]));
+    if (sha.test(root)) entries.set("", root);
+    return entries;
   }
   const imports = Object.entries(manifest.repositories).filter(([, source]) => source?.status === "imported");
   for (const [fork, { upstream, commit }] of imports) {
@@ -207,7 +209,7 @@ export function centralImportNotes(registry: string, github: Github): string[] {
       if (skill?.fork !== fork || typeof skill.entrypoint !== "string") continue;
       const directory = skill.entrypoint.lastIndexOf("/");
       scopes.add(skill.entrypoint);
-      if (directory > 0) scopes.add(skill.entrypoint.slice(0, directory));
+      scopes.add(directory > 0 ? skill.entrypoint.slice(0, directory) : "");
       if (Array.isArray(skill.license_files)) {
         for (const path of skill.license_files) if (typeof path === "string") scopes.add(path);
       }
@@ -222,6 +224,7 @@ export function centralImportNotes(registry: string, github: Github): string[] {
         if (!scopes.size || (status !== "ahead" && status !== "diverged")) throw new Error("Unverified source history");
         const baseline = before ??= treeAt(fork, commit);
         const after = treeAt(repo, head);
+        if (scopes.has("") && (!baseline.has("") || !after.has(""))) throw new Error("Missing root tree");
         if ([...scopes].some(path => baseline.get(path) !== after.get(path))) {
           notes.push(`- [${repo}](https://github.com/${repo}/compare/${commit}...${head}): source package changed; the central import is locally adapted, review manually.`);
         }
