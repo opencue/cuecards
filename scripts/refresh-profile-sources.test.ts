@@ -71,7 +71,7 @@ test("unavailable MCP configs and upstreams do not suppress other reports", () =
   const config = ["git+https://github.com/mcp/missing.git", "git+https://github.com/mcp/unpinned",
     `git+https://github.com/mcp/pinned.git@${old}`];
   const notes = [...mcpSourceNotes(old, (endpoint) => {
-    if (endpoint.includes("/codex.sanitized.json?")) {
+    if (endpoint === `repos/opencue/mcps/contents/configs/codex.sanitized.json?ref=${old}`) {
       return { content: Buffer.from(JSON.stringify(config)).toString("base64") };
     }
     if (endpoint.includes("/mcp/unpinned/") || endpoint.includes("/mcp/pinned/")) return { sha: head };
@@ -80,5 +80,5 @@ test("unavailable MCP configs and upstreams do not suppress other reports", () =
   expect(notes).toContain("claude.sanitized.json could not be verified");
   expect(notes).toContain("mcp/missing: MCP upstream could not be verified");
   expect(notes).toContain("MCP source is unpinned");
-  expect(notes).toContain("MCP pin is owned by recodeee/mcps");
+  expect(notes).toContain("MCP pin is owned by opencue/mcps");
 });
