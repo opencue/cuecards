@@ -2,22 +2,22 @@
 title: "HoneyMeta/geng-skills — Claude Code skill discovered by cue"
 description: "灵感来自\"耿同学\"学术打假。论文投稿前科研诚信自检 skill：检查 LaTeX/Word 数据造假与图像 PS 痕迹，导出 PDF 报告。AI agent skill for pre-submission research-integrity self-check."
 layout: page
-updated: 2026-11-12
+updated: 2026-12-04
 tags: [claude-code, skill, research]
 ---
 
 # 💎 [HoneyMeta/geng-skills](https://github.com/HoneyMeta/geng-skills)
 
-**★ 4** · exceptional (score 13.3) · Python · academic-integrity, agent-skills, claude-skill, data-fabrication, docx
+**★ 6** · exceptional (score 14.7) · Python · academic-integrity, agent-skills, claude-skill, data-fabrication, docx
 
 > 灵感来自"耿同学"学术打假。论文投稿前科研诚信自检 skill：检查 LaTeX/Word 数据造假与图像 PS 痕迹，导出 PDF 报告。AI agent skill for pre-submission research-integrity self-check.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.7 based on:
 - ✅ Contains SKILL.md
-- ⭐ 4 stars
-- 🗓️ Last pushed: 2026-11-12
+- ⭐ 6 stars
+- 🗓️ Last pushed: 2026-12-04
 - 🏷️ Tags: academic-integrity, agent-skills, claude-skill, data-fabrication, docx, image-forensics, latex, research-integrity
 
 ## Best fit cue profiles

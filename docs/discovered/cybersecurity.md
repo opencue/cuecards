@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,7 +18,7 @@ tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3226** · exceptional (score 11) · Python · tags: agentskills, claude, skills
+**★ 3234** · exceptional (score 10.9) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -54,15 +54,41 @@ cue skills add philpaz/recusal --profile cybersecurity
 
 ---
 
-<a id="ibrahimabdallatif-appsec-review"></a>
-## ✨ [ibrahimabdallatif/appsec-review](https://github.com/ibrahimabdallatif/appsec-review)
+<a id="vikdevarstudio-t-minus"></a>
+## 💎 [VikDevarStudio/t-minus](https://github.com/VikDevarStudio/t-minus)
 
-**★ 3** · strong (score 5.7) · Python · tags: agent-skills, ai-agents, application-security, appsec, asvs
+**★ 1** · exceptional (score 8.3) · tags: accessibility, agent-skills, ai-coding, claude, claude-code
 
-AI skill for Claude Code, Cursor and Codex that finds real security bugs in your code (IDOR, auth bypass, injection, payment flaws) and tries to disprove each one before reporting it, with the exploit path, a fix, CVSS 4.0 and SARIF.
+The countdown before you ship. A Claude skill that audits and fixes your app before launch: security, legal, UX, edge cases, accessibility and AI design slop.
 
 ```bash
-cue skills add ibrahimabdallatif/appsec-review --profile cybersecurity
+cue skills add VikDevarStudio/t-minus --profile cybersecurity
+```
+
+---
+
+<a id="geo2x-autohound"></a>
+## ✨ [geo2x/AutoHound](https://github.com/geo2x/AutoHound)
+
+**★ 5** · strong (score 5.6) · Python · tags: active-directory, autohound, bloodhound, claude, llm
+
+AutoHound — LLM-powered AD attack path discovery  ingest bloodhound data. claude reasons over the graph. surfaces privilege escalation chains your queries never find. outputs ATT&CK-mapped commands. runs in your lab. stays offline.  built for operators who are tired of clicking through graphs manually. ⚠️ authorized environments only.
+
+```bash
+cue skills add geo2x/AutoHound --profile cybersecurity
+```
+
+---
+
+<a id="tiagovilasboas-ai-code-review"></a>
+## ✨ [tiagovilasboas/ai-code-review](https://github.com/tiagovilasboas/ai-code-review)
+
+**★ 1** · strong (score 5.3) · Go · tags: ai-agents, ai-code-review, appsec, asvs, claude-code
+
+Code review in 7 layers, based on how the Claude Code team at Anthropic reviews code. Installs in Claude Code, Kiro, Codex, Cursor, Copilot and Gemini CLI: reviewer roles, risk-tiered human approval, and a deterministic Go security engine that blocks the merge with path:line evidence.
+
+```bash
+cue skills add tiagovilasboas/ai-code-review --profile cybersecurity
 ```
 
 ---

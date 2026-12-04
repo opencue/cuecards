@@ -2,21 +2,21 @@
 title: "skulitom/Pixelbolt — Claude Code skill discovered by cue"
 description: "Agent-first pixel art and animation toolkit. JSON recipes to PNG, APNG and sprite atlases via CLI, MCP server and local studio. Zero dependencies. MIT."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [skulitom/Pixelbolt](https://github.com/skulitom/Pixelbolt)
 
-**★ 156** · exceptional (score 16.5) · JavaScript · agent-skills, ai-agents, claude-code, claude-skill, game-assets
+**★ 161** · exceptional (score 16.5) · JavaScript · agent-skills, ai-agents, claude-code, claude-skill, game-assets
 
 > Agent-first pixel art and animation toolkit. JSON recipes to PNG, APNG and sprite atlases via CLI, MCP server and local studio. Zero dependencies. MIT.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.5 based on:
-- ⭐ 156 stars
-- 🗓️ Last pushed: 2026-12-03
+- ⭐ 161 stars
+- 🗓️ Last pushed: 2026-12-04
 - 🏷️ Tags: agent-skills, ai-agents, claude-code, claude-skill, game-assets, game-effects, gamedev, gemini-cli-extension, javascript, mcp, mcp-server, model-context-protocol, particle-effects, pixel-art, pixelart, sprite-animation, sprite-sheet, sprites, texture-atlas, vfx
 
 ## Best fit cue profiles

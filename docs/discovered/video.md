@@ -1,29 +1,61 @@
 ---
 title: "Claude Code Skills for video"
-description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="sharingankid-social-video-mcp"></a>
-## ✨ [sharingankid/social-video-mcp](https://github.com/sharingankid/social-video-mcp)
+<a id="haiderfarooq3-melody-bounce"></a>
+## 💎 [haiderfarooq3/melody-bounce](https://github.com/haiderfarooq3/melody-bounce)
 
-**★ 0** · strong (score 6) · Python · tags: claude, claude-skill, instagram, mcp, model-context-protocol
+**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, animation, canvas, claude-code, claude-code-skill
 
-Let Claude summarize TikTok, Instagram and YouTube videos and playlists: MCP server + skill (Whisper transcripts, key frames, playlists, multi-account).
+Music-synced bounce Shorts drawn in code: a square or cartoon cats hit a wall or a step on every note of a public-domain tune. A free, local Claude Code skill.
+
+✅ SKILL.md
 
 ```bash
-cue skills add sharingankid/social-video-mcp --profile video
+cue skills add haiderfarooq3/melody-bounce --profile video
+```
+
+---
+
+<a id="haiderfarooq3-physics-reel"></a>
+## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
+
+**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
+
+Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
+
+✅ SKILL.md
+
+```bash
+cue skills add haiderfarooq3/physics-reel --profile video
+```
+
+---
+
+<a id="jyan5334-lab-dayan-motion-studio"></a>
+## 💎 [jyan5334-lab/dayan-motion-studio](https://github.com/jyan5334-lab/dayan-motion-studio)
+
+**★ 0** · exceptional (score 11) · JavaScript · tags: agent-skill, ai-video, chinese, claude-skill, douyin
+
+AI 口播自动剪辑技能：剪口误、字幕、音效、转场和 MG 动画，60 帧成片 + 可编辑工程
+
+✅ SKILL.md
+
+```bash
+cue skills add jyan5334-lab/dayan-motion-studio --profile video
 ```
 
 ---

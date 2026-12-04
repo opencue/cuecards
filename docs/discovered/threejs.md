@@ -1,29 +1,44 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-04
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="makerjackie-yarn-planet"></a>
-## 💎 [makerjackie/yarn-planet](https://github.com/makerjackie/yarn-planet)
+<a id="haiderfarooq3-event-reel"></a>
+## 💎 [haiderfarooq3/event-reel](https://github.com/haiderfarooq3/event-reel)
 
-**★ 26** · exceptional (score 9.6) · TypeScript · tags: ai-generated, browser-game, claude-code, cloudflare-workers, durable-objects
+**★ 0** · exceptional (score 13) · JavaScript · tags: 3d, agent-skills, ai-video, animation, claude-code
 
-毛线星球 · Yarn Planet — a small-planet walking game in the browser: your path becomes a colored thread. Three.js + Cloudflare Durable Objects, made with Claude Opus 5.5.
+Claude Code skill: narrated 3D videos of real events with real public-domain archive photos, a live data pill, maps and word-synced captions. Free and local, no API keys.
+
+✅ SKILL.md
 
 ```bash
-cue skills add makerjackie/yarn-planet --profile threejs
+cue skills add haiderfarooq3/event-reel --profile threejs
+```
+
+---
+
+<a id="aiscientists-dev-morph-kitchen"></a>
+## 💎 [AIScientists-Dev/morph-kitchen](https://github.com/AIScientists-Dev/morph-kitchen)
+
+**★ 0** · exceptional (score 8.5) · JavaScript · tags: 3d-assets, agent-skill, blender, chinese-cuisine, claude-skill
+
+A 10 MB open model that writes step-by-step cooking scripts from what you have at home, a skill to drive it from any LLM, and 115 open low-poly 3D food pieces that change from raw to cooked.
+
+```bash
+cue skills add AIScientists-Dev/morph-kitchen --profile threejs
 ```
 
 ---

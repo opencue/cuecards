@@ -1,29 +1,61 @@
 ---
 title: "Claude Code Skills for research"
-description: "3 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `research`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **research** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **research** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="daizedong-small-cap-deepdive"></a>
-## 💎 [DaizeDong/small-cap-deepdive](https://github.com/DaizeDong/small-cap-deepdive)
+<a id="honeymeta-geng-skills"></a>
+## 💎 [HoneyMeta/geng-skills](https://github.com/HoneyMeta/geng-skills)
 
-**★ 0** · exceptional (score 11) · Python · tags: agent, ai, ai-agent, claude, claude-code
+**★ 6** · exceptional (score 14.7) · Python · tags: academic-integrity, agent-skills, claude-skill, data-fabrication, docx
 
-Theme-driven small-cap deep-dive Claude Code skill: enumerate a theme's small-cap universe from SEC filings, mechanically de-risk (going-concern / death-spiral / material-weakness), then run disciplined, falsifiable due diligence with forced disconfirmation and base-rate priors. Discipline as moat, not a stock picker.
+灵感来自"耿同学"学术打假。论文投稿前科研诚信自检 skill：检查 LaTeX/Word 数据造假与图像 PS 痕迹，导出 PDF 报告。AI agent skill for pre-submission research-integrity self-check.
+
+✅ SKILL.md
 
 ```bash
-cue skills add DaizeDong/small-cap-deepdive --profile research
+cue skills add HoneyMeta/geng-skills --profile research
+```
+
+---
+
+<a id="sid-6921-biomedical-research-skill"></a>
+## 💎 [SID-6921/biomedical-research-skill](https://github.com/SID-6921/biomedical-research-skill)
+
+**★ 0** · exceptional (score 14.5) · tags: ai-skills, biomedical, biostatistics, claude-code, claude-skill
+
+Claude Code skill for biomedical research: MeSH-aware PubMed search, survival analysis reporting (KM/Cox/competing risks), and AMA citation style. Refuses to invent missing statistics.
+
+✅ SKILL.md
+
+```bash
+cue skills add SID-6921/biomedical-research-skill --profile research
+```
+
+---
+
+<a id="bimajanuri-academic-writing-skill"></a>
+## 💎 [bimajanuri/academic-writing-skill](https://github.com/bimajanuri/academic-writing-skill)
+
+**★ 10** · exceptional (score 10.3)
+
+Academic writing and literature-synthesis support for AI agents, including Claude Code, OpenCode, and other Agent Skills-compatible hosts. The skill covers the full path from literature discovery to final format conversion. Manuscripts are produced in English (US) academic style, while research input may be provided in Bahasa Indonesia or English.
+
+✅ SKILL.md
+
+```bash
+cue skills add bimajanuri/academic-writing-skill --profile research
 ```
 
 ---

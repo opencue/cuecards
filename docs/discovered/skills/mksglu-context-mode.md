@@ -2,21 +2,21 @@
 title: "mksglu/context-mode — Claude Code skill discovered by cue"
 description: "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Clau"
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, skill, backend]
 ---
 
 # 💎 [mksglu/context-mode](https://github.com/mksglu/context-mode)
 
-**★ 34703** · exceptional (score 19.5) · JavaScript · antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins
+**★ 34742** · exceptional (score 19.5) · JavaScript · antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins
 
 > Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 19.5 based on:
-- ⭐ 34703 stars
-- 🗓️ Last pushed: 2026-12-03
+- ⭐ 34742 stars
+- 🗓️ Last pushed: 2026-12-04
 - 🏷️ Tags: antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins, claude-code-skill, codex, codex-cli, context-mode, copilot, cursor-plugin, kiro, mcp, mcp-server, mcp-tools, openclaw, opencode, pi-agent, skills, zed-extension
 
 ## Best fit cue profiles

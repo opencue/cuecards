@@ -2,7 +2,7 @@
 title: "TheColliery/CoalHearth — Claude Code skill discovered by cue"
 description: "Session warm-resume + handoff journal for AI coding agents - journals every step so an interrupted session resumes instead of rebuilding. Validated on Claude Co"
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, skill, core]
 ---
 

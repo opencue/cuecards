@@ -2,7 +2,7 @@
 title: "VikDevarStudio/t-minus — Claude Code skill discovered by cue"
 description: "The countdown before you ship. A Claude skill that audits and fixes your app before launch: security, legal, UX, edge cases, accessibility and AI design slop."
 layout: page
-updated: 2026-11-26
+updated: 2026-12-04
 tags: [claude-code, skill, cybersecurity, frontend]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, cybersecurity, frontend]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-26
+- 🗓️ Last pushed: 2026-12-04
 - 🏷️ Tags: accessibility, agent-skills, ai-coding, claude, claude-code, claude-skill, gdpr, indie-hacker, launch-checklist, nextjs, owasp, pre-launch, privacy, production-readines, security, security-audit, seo, supabase, ux, vibe-coding
 
 ## Best fit cue profiles

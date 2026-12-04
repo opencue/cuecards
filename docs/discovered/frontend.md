@@ -1,17 +1,45 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="scrolltide-ai-studio-skill"></a>
+## 💎 [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill)
+
+**★ 537** · exceptional (score 13.5) · JavaScript · tags: agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin
+
+Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.
+
+```bash
+cue skills add scrolltide/ai-studio-skill --profile frontend
+```
+
+---
+
+<a id="haiderfarooq3-event-reel"></a>
+## 💎 [haiderfarooq3/event-reel](https://github.com/haiderfarooq3/event-reel)
+
+**★ 0** · exceptional (score 13) · JavaScript · tags: 3d, agent-skills, ai-video, animation, claude-code
+
+Claude Code skill: narrated 3D videos of real events with real public-domain archive photos, a live data pill, maps and word-synced captions. Free and local, no API keys.
+
+✅ SKILL.md
+
+```bash
+cue skills add haiderfarooq3/event-reel --profile frontend
+```
 
 ---
 
@@ -28,28 +56,15 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="tnfrenzy-tnf-cli"></a>
-## 💎 [tnfrenzy/Tnf-CLI](https://github.com/tnfrenzy/Tnf-CLI)
+<a id="vikdevarstudio-t-minus"></a>
+## 💎 [VikDevarStudio/t-minus](https://github.com/VikDevarStudio/t-minus)
 
-**★ 4** · exceptional (score 8.8) · TypeScript · tags: ai-agents, claude, claude-code, claude-skill, cli
+**★ 1** · exceptional (score 8.3) · tags: accessibility, agent-skills, ai-coding, claude, claude-code
 
-Local Windows web controller that orchestrates Claude Code  with isolated git worktrees, multi-CLI role routing, and a 2.5D isometric office UI.
-
-```bash
-cue skills add tnfrenzy/Tnf-CLI --profile frontend
-```
-
----
-
-<a id="gamemann-nightly"></a>
-## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
-
-**★ 8** · exceptional (score 8.6) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
-
-A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths, project and asset tooling for games, and the measurements that tell you whether a fix worked.
+The countdown before you ship. A Claude skill that audits and fixes your app before launch: security, legal, UX, edge cases, accessibility and AI design slop.
 
 ```bash
-cue skills add gamemann/nightly --profile frontend
+cue skills add VikDevarStudio/t-minus --profile frontend
 ```
 
 ---

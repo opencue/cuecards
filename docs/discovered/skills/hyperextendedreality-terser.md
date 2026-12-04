@@ -2,7 +2,7 @@
 title: "HyperExtendedReality/terser — Claude Code skill discovered by cue"
 description: "Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-pat"
 layout: page
-updated: 2026-12-01
+updated: 2026-12-04
 tags: [claude-code, skill, backend]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, backend]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-01
+- 🗓️ Last pushed: 2026-12-04
 - 🏷️ Tags: ai-coding-agents, antigravity, ast, claude-code, codex, context-compression, developer-tools, llm, mcp, mcp-server, prompt-caching, python, rust, sqlite-fts5, token-optimization
 
 ## Best fit cue profiles

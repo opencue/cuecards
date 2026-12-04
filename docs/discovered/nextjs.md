@@ -2,7 +2,7 @@
 title: "Claude Code Skills for nextjs"
 description: "1 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-11-28
+updated: 2026-12-04
 tags: [claude-code, nextjs, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, nextjs, skills, mcp, ai-agents]
 
 ---
 
-<a id="ditakebede1-personal-knowledge-nexus"></a>
-## 💎 [ditakebede1/personal-knowledge-nexus](https://github.com/ditakebede1/personal-knowledge-nexus)
+<a id="frankxai-library-os"></a>
+## 💎 [frankxai/library-os](https://github.com/frankxai/library-os)
 
-**★ 0** · exceptional (score 9) · HTML · tags: ai-tools, book-intelligence, claude-code, claude-plugin, claude-skill
+**★ 2** · exceptional (score 10) · TypeScript · tags: ai-tools, book-intelligence, claude-code, claude-plugin, claude-skill
 
-Library OS 2026: Auto-Publish Your Deep Book Notes to Your Website
+The open-source Library Intelligence System — capture, extract, and publish every book you read into a permanent deep-dive on your own website.
 
 ```bash
-cue skills add ditakebede1/personal-knowledge-nexus --profile nextjs
+cue skills add frankxai/library-os --profile nextjs
 ```
 
 ---

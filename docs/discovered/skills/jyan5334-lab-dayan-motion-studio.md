@@ -2,7 +2,7 @@
 title: "jyan5334-lab/dayan-motion-studio — Claude Code skill discovered by cue"
 description: "AI 口播自动剪辑技能：剪口误、字幕、音效、转场和 MG 动画，60 帧成片 + 可编辑工程"
 layout: page
-updated: 2026-11-20
+updated: 2026-12-04
 tags: [claude-code, skill, video]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, video]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-20
+- 🗓️ Last pushed: 2026-12-04
 - 🏷️ Tags: agent-skill, ai-video, chinese, claude-skill, douyin, ffmpeg, motion-graphics, subtitles, video-editing
 
 ## Best fit cue profiles

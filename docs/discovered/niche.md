@@ -1,22 +1,22 @@
 ---
 title: "Claude Code Skills for niche"
-description: "4 community Claude Code skills curated by cue for the niche profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the niche profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, niche, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `niche`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **niche** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **niche** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="engheng-art-douyin-fenxi"></a>
-## 💎 [engheng-art/douyin-fenxi](https://github.com/engheng-art/douyin-fenxi)
+<a id="engheng-art-douyin-redianwangyuanjing"></a>
+## 💎 [engheng-art/douyin-redianwangyuanjing](https://github.com/engheng-art/douyin-redianwangyuanjing)
 
 **★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
 
@@ -25,43 +25,13 @@ tags: [claude-code, niche, skills, mcp, ai-agents]
 ✅ SKILL.md
 
 ```bash
-cue skills add engheng-art/douyin-fenxi --profile niche
+cue skills add engheng-art/douyin-redianwangyuanjing --profile niche
 ```
 
 ---
 
-<a id="engheng-art-jinpin-jieliu-xitong"></a>
-## 💎 [engheng-art/jinpin-jieliu-xitong](https://github.com/engheng-art/jinpin-jieliu-xitong)
-
-**★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
-
-看实时热点，选话题关键词回去做搜索+评论｜抖音公开数据只读：关键词搜视频/图文、用户搜索、博主作品、作品详情、评论、热榜，输出结构化 JSON
-
-✅ SKILL.md
-
-```bash
-cue skills add engheng-art/jinpin-jieliu-xitong --profile niche
-```
-
----
-
-<a id="engheng-art-huoke-digger"></a>
-## 💎 [engheng-art/huoke-digger](https://github.com/engheng-art/huoke-digger)
-
-**★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
-
-看实时热点，选话题关键词回去做搜索+评论｜抖音公开数据只读：关键词搜视频/图文、用户搜索、博主作品、作品详情、评论、热榜，输出结构化 JSON
-
-✅ SKILL.md
-
-```bash
-cue skills add engheng-art/huoke-digger --profile niche
-```
-
----
-
-<a id="engheng-art-douyin-fengxiangbiao"></a>
-## 💎 [engheng-art/douyin-fengxiangbiao](https://github.com/engheng-art/douyin-fengxiangbiao)
+<a id="engheng-art-douyin-shuju-daren"></a>
+## 💎 [engheng-art/douyin-shuju-daren](https://github.com/engheng-art/douyin-shuju-daren)
 
 **★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
 
@@ -70,7 +40,52 @@ cue skills add engheng-art/huoke-digger --profile niche
 ✅ SKILL.md
 
 ```bash
-cue skills add engheng-art/douyin-fengxiangbiao --profile niche
+cue skills add engheng-art/douyin-shuju-daren --profile niche
+```
+
+---
+
+<a id="engheng-art-douyin-zhinengfenxigongju"></a>
+## 💎 [engheng-art/douyin-zhinengfenxigongju](https://github.com/engheng-art/douyin-zhinengfenxigongju)
+
+**★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
+
+实时掌握平台热点，快速响应热门话题｜抖音公开数据只读：关键词搜视频/图文、用户搜索、博主作品、作品详情、评论、热榜，输出结构化 JSON
+
+✅ SKILL.md
+
+```bash
+cue skills add engheng-art/douyin-zhinengfenxigongju --profile niche
+```
+
+---
+
+<a id="engheng-art-jingzhuen-huoke"></a>
+## 💎 [engheng-art/jingzhuen-huoke](https://github.com/engheng-art/jingzhuen-huoke)
+
+**★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
+
+看实时热点，选话题关键词回去做搜索+评论｜抖音公开数据只读：关键词搜视频/图文、用户搜索、博主作品、作品详情、评论、热榜，输出结构化 JSON
+
+✅ SKILL.md
+
+```bash
+cue skills add engheng-art/jingzhuen-huoke --profile niche
+```
+
+---
+
+<a id="engheng-art-douyin-redianshujushouji"></a>
+## 💎 [engheng-art/douyin-redianshujushouji](https://github.com/engheng-art/douyin-redianshujushouji)
+
+**★ 0** · exceptional (score 10.5) · JavaScript · tags: claude-code-skill, claude-skill, codex-skill, codex-skills, doubao-skill
+
+实时掌握平台热点，快速响应热门话题｜抖音公开数据只读：关键词搜视频/图文、用户搜索、博主作品、作品详情、评论、热榜，输出结构化 JSON
+
+✅ SKILL.md
+
+```bash
+cue skills add engheng-art/douyin-redianshujushouji --profile niche
 ```
 
 ---

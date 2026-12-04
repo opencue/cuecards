@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "90 community Claude Code skills curated by cue across 12 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "86 community Claude Code skills curated by cue across 12 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,25 +10,25 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **90 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **12 profiles**.
-> Last updated: 2026-12-03 · refreshed nightly via GitHub Code Search.
+> **86 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **12 profiles**.
+> Last updated: 2026-12-04 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 65 | `buyer-eval-skill`, `claude-ai-music-skills`, `answer-me-with-html` |
-| [**backend**](./backend.md) | 4 | `context-mode`, `schedule-reminder`, `p6-mcp` |
-| [**cybersecurity**](./cybersecurity.md) | 4 | `Claude-OSINT`, `sanctuary-framework`, `recusal` |
-| [**niche**](./niche.md) | 4 | `douyin-fenxi`, `jinpin-jieliu-xitong`, `huoke-digger` |
-| [**creative-media**](./creative-media.md) | 4 | `retro-skill`, `infographic-md`, `cosmosambassador` |
-| [**frontend**](./frontend.md) | 3 | `awesome-claude-ui-armory`, `Tnf-CLI`, `nightly` |
-| [**research**](./research.md) | 3 | `small-cap-deepdive`, `cosmosambassador`, `skillassay` |
+| [**core**](./core.md) | 53 | `brilliant-directories-mcp`, `Pixelbolt`, `supertutor-skill` |
+| [**creative-media**](./creative-media.md) | 6 | `anyviz`, `melody-bounce`, `physics-reel` |
+| [**cybersecurity**](./cybersecurity.md) | 6 | `Claude-OSINT`, `sanctuary-framework`, `recusal` |
+| [**research**](./research.md) | 5 | `geng-skills`, `biomedical-research-skill`, `academic-writing-skill` |
+| [**niche**](./niche.md) | 5 | `douyin-redianwangyuanjing`, `douyin-shuju-daren`, `douyin-zhinengfenxigongju` |
+| [**backend**](./backend.md) | 4 | `context-mode`, `terser`, `p6-mcp` |
+| [**frontend**](./frontend.md) | 4 | `ai-studio-skill`, `event-reel`, `awesome-claude-ui-armory` |
+| [**video**](./video.md) | 3 | `melody-bounce`, `physics-reel`, `dayan-motion-studio` |
+| [**threejs**](./threejs.md) | 2 | `event-reel`, `morph-kitchen` |
 | [**docs-writer**](./docs-writer.md) | 2 | `codebase-documenter`, `repo-engineering-skills` |
-| [**medusa-dev**](./medusa-dev.md) | 1 | `shopping-aggregator` |
-| [**fleet-control**](./fleet-control.md) | 1 | `Tnf-CLI` |
+| [**nextjs**](./nextjs.md) | 1 | `library-os` |
 | [**python**](./python.md) | 1 | `debloat-skill` |
-| [**video**](./video.md) | 1 | `social-video-mcp` |
 
 ## How scoring works
 

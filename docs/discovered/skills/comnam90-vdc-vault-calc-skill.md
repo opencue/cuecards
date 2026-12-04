@@ -2,7 +2,7 @@
 title: "comnam90/vdc-vault-calc-skill — Claude Code skill discovered by cue"
 description: "Unofficial Claude Code skill/plugin that drives the official Veeam calculator for Veeam Data Cloud Vault sizing"
 layout: page
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-03
+- 🗓️ Last pushed: 2026-12-04
 - 🏷️ Tags: backup, claude-code, claude-skill, veeam
 
 ## Best fit cue profiles
