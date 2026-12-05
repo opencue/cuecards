@@ -20,7 +20,7 @@ skills:
     - rust/chisel-tool           # Chisel — agent precision file edits (recipe + pointer guide)
   npx:
     - repo: jeffallan/claude-skills
-      pin: git@882ef55e377dbf9a4dbe496bb41ac6ccd0e555cf
+      pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
       skills: [rust-engineer]
 rules:
   - rust/coding-style
