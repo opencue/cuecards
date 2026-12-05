@@ -54,7 +54,7 @@ skills:
     - browser/agent-browser   # browser automation (vercel-labs/agent-browser CLI)
   npx:
     - repo: anthropics/skills
-      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
+      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: beggarticksarthurtatum121/reddit-skills
       pin: git@c639ad005bb76dfa5ed90fbd29358893fbd3f17d

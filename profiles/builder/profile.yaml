@@ -87,10 +87,10 @@ skills:
     - rust/cross-compile
   npx:
     - repo: anthropics/skills
-      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
+      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: vercel/vercel-plugin
-      pin: git@66a61b9120f53b68f38ec8f20bcd8092866e6dfb
+      pin: git@6364ee41088f127fc88e96b130869d8e0247c659
       skills: [auth]
     - repo: getsentry/sentry-for-ai
       pin: git@9e5e851780c97bfe188c5b15382cd373c15127fb
@@ -99,7 +99,7 @@ skills:
       pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@8e36534d99c08c75ee1cbaa76c2e902235bfe402
+      pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
       skills: [fastapi]
     - repo: github/awesome-copilot
       pin: git@43a11657b19afaa96568f4736a14f80583b8f583
@@ -120,7 +120,7 @@ skills:
       pin: git@d774c5108c38ecf33dd9ecef5c55ee699ce268d0
       skills: [nitro-fetch]
     - repo: jeffallan/claude-skills
-      pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
+      pin: git@e03fbee5ab93d4172dedad0019211b9ca9af5ed2
       skills: [cli-developer, feature-forge, fullstack-guardian, wordpress-pro]
     - repo: mindrally/skills
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5

@@ -27,13 +27,13 @@ skills:
       pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
       skills: [python-design-patterns]       # 12.4K installs — top Python skill on the registry
     - repo: fastapi/fastapi
-      pin: git@8e36534d99c08c75ee1cbaa76c2e902235bfe402
+      pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
       skills: [fastapi]                      # 3.1K installs — official FastAPI patterns
     - repo: github/awesome-copilot
       pin: git@43a11657b19afaa96568f4736a14f80583b8f583
       skills: [pytest-coverage]              # 10.6K installs — pytest patterns matching the profile's testing rules
     - repo: jeffallan/claude-skills
-      pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
+      pin: git@e03fbee5ab93d4172dedad0019211b9ca9af5ed2
       skills: [django-expert, django-storages-s3, fastapi-expert, pandas-pro, python-pro]
 mcps: []
 playbooks:

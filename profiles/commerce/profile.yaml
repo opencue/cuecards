@@ -78,13 +78,13 @@ skills:
     - hostinger/vps
   npx:
     - repo: anthropics/skills
-      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
+      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: mindrally/skills
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [docker]
     - repo: stripe/ai
-      pin: git@eef60419cb8b99eeef7e2cc3dce4d8bd05ae053c
+      pin: git@6a71a48307fbae89b1b8dc414c2e040a9e633606
       skills: [stripe-projects]
     - repo: resend/resend-skills
       pin: git@7135798c12daeed1ac05b0f3be6377188b2f24bd
@@ -104,10 +104,10 @@ skills:
       pin: git@02cbe6d880f35ad2fbbbff3cec42fa12057e011c
       skills: [postgres-best-practices]
     - repo: sickn33/agentic-awesome-skills
-      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
+      pin: git@87b76a6084fa1f194041f2bf931451a248c8a662
       skills: [neon-postgres]
     - repo: jeffallan/claude-skills
-      pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
+      pin: git@e03fbee5ab93d4172dedad0019211b9ca9af5ed2
       skills: [shopify-expert]
 plugins:
   - claude-mem@thedotmack
