@@ -83,7 +83,7 @@ skills:
         - docs-generator
         - diagram-generator
     - repo: jeffallan/claude-skills
-      pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
+      pin: git@e03fbee5ab93d4172dedad0019211b9ca9af5ed2
       skills: [spec-miner]
     # The repo also ships a CTF pack under CTF-Sandbox-Orchestrator/ (41
     # competition-* skills). They live outside the skills/ tree, so wire them

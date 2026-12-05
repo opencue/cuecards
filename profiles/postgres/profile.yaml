@@ -72,10 +72,10 @@ skills:
       skills: [postgres-best-practices]
     # Antigravity Neon-Postgres pack (554 installs).
     - repo: sickn33/agentic-awesome-skills
-      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
+      pin: git@87b76a6084fa1f194041f2bf931451a248c8a662
       skills: [neon-postgres]
     - repo: jeffallan/claude-skills
-      pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
+      pin: git@e03fbee5ab93d4172dedad0019211b9ca9af5ed2
       skills: [database-optimizer, postgres-pro, sql-pro]
 mcps:
   - postgres      # @modelcontextprotocol/server-postgres — requires DATABASE_URL to start

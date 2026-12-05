@@ -53,13 +53,13 @@ skills:
     - design/readme-svg-design
   npx:
     - repo: anthropics/skills
-      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
+      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: nextlevelbuilder/ui-ux-pro-max-skill
-      pin: git@0cc7527f7ab6308c7049d548f4e12e4ab58c09bb
+      pin: git@d13dcbe5d2ebc8c31b9bc140614fe3ca55e2634f
       skills: [ui-ux-pro-max]
     - repo: sickn33/agentic-awesome-skills
-      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
+      pin: git@87b76a6084fa1f194041f2bf931451a248c8a662
       skills: [ui-ux-designer]
     - repo: OSideMedia/higgsfield-ai-prompt-skill
       skills: [higgsfield-ai-prompt-skill]

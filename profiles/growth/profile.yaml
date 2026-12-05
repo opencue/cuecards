@@ -84,7 +84,7 @@ skills:
     - nvidia/aiq-research
   npx:
     - repo: anthropics/skills
-      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
+      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: AgriciDaniel/claude-ads
       skills: [claude-ads, ads-audit, ads-google, ads-meta, ads-youtube, ads-linkedin, ads-tiktok, ads-microsoft, ads-apple, ads-amazon, ads-attribution, ads-server-side-tracking, ads-creative, ads-landing, ads-budget, ads-plan, ads-competitor, ads-math, ads-test, ads-dna, ads-create, ads-generate, ads-photoshoot]
@@ -105,7 +105,7 @@ skills:
       pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills: [seo-content-writer, geo-content-optimizer, content-refresher]
     - repo: sanity-io/agent-toolkit
-      pin: git@531accf2a91039649c4cf32100f5c39fbe3fbfa1
+      pin: git@c4ab758a3aaff34052a8d50efd064127a6c3cc1e
       skills: [seo-aeo-best-practices]
     - repo: promptingcompany/agent-skills
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
@@ -123,7 +123,7 @@ skills:
       pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@8e36534d99c08c75ee1cbaa76c2e902235bfe402
+      pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
       skills: [fastapi]
     - repo: github/awesome-copilot
       pin: git@43a11657b19afaa96568f4736a14f80583b8f583

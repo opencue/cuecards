@@ -49,7 +49,7 @@ skills:
       skills: [supabase]
     # Stripe's official AI skills repository.
     - repo: stripe/ai
-      pin: git@eef60419cb8b99eeef7e2cc3dce4d8bd05ae053c
+      pin: git@6a71a48307fbae89b1b8dc414c2e040a9e633606
       skills: [stripe-projects]
 plugins:
   - resend@claude-plugins-official

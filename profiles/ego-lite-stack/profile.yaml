@@ -216,16 +216,16 @@ skills:
     - design/readme-svg-design
   npx:
     - repo: anthropics/skills
-      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
+      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: langfuse/skills
-      pin: git@efd9779f40348acdf6e38b1631ddfa3c48c9d5d2
+      pin: git@efefd931f34be4107f69350d258af7f88e9b07cd
       skills: [langfuse]
     - repo: mindrally/skills
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [docker]
     - repo: stripe/ai
-      pin: git@eef60419cb8b99eeef7e2cc3dce4d8bd05ae053c
+      pin: git@6a71a48307fbae89b1b8dc414c2e040a9e633606
       skills: [stripe-projects]
     - repo: resend/resend-skills
       pin: git@7135798c12daeed1ac05b0f3be6377188b2f24bd
@@ -245,7 +245,7 @@ skills:
       pin: git@02cbe6d880f35ad2fbbbff3cec42fa12057e011c
       skills: [postgres-best-practices]
     - repo: sickn33/agentic-awesome-skills
-      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
+      pin: git@87b76a6084fa1f194041f2bf931451a248c8a662
       skills: [ui-ux-designer]
     - repo: e01n0/skillspec
       skills: [skillspec]
@@ -276,7 +276,7 @@ skills:
       pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills: [seo-content-writer, geo-content-optimizer, content-refresher]
     - repo: sanity-io/agent-toolkit
-      pin: git@531accf2a91039649c4cf32100f5c39fbe3fbfa1
+      pin: git@c4ab758a3aaff34052a8d50efd064127a6c3cc1e
       skills: [seo-aeo-best-practices]
     - repo: promptingcompany/agent-skills
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
@@ -294,7 +294,7 @@ skills:
       pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@8e36534d99c08c75ee1cbaa76c2e902235bfe402
+      pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
       skills: [fastapi]
     - repo: github/awesome-copilot
       pin: git@43a11657b19afaa96568f4736a14f80583b8f583
