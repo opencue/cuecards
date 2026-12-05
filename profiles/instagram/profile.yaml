@@ -16,6 +16,7 @@ skills:
   npx:
     # Top community Instagram skill (765 installs) — adds research/competitor surface that the execution-focused persona lacks.
     - repo: bradautomates/head-of-content
+      pin: git@d841dcff2e4d74a4c31cb3ed2de6c2184de3a970
       skills: [instagram-research]
 mcps: []
 env:

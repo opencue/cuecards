@@ -5,6 +5,7 @@ inherits: core
 skills:
   npx:
     - repo: Affitor/affiliate-skills
+      pin: git@f4cb063a0ee83b1b9e5167e396ab46cc9123dadc
       skills:
         # S1: Research & Discovery
         - affiliate-program-search

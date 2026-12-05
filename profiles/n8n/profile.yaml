@@ -42,6 +42,7 @@ persona: |
 skills:
   npx:
     - repo: czlonkowski/n8n-skills
+      pin: git@ecdeca6f760b56bb1b11c0a7c961f11b69cb87d5
       skills: [n8n-mcp-tools-expert, n8n-node-configuration, n8n-workflow-patterns, n8n-expression-syntax, n8n-code-javascript, n8n-code-python, n8n-validation-expert]
 env:
   # Consumed by the n8n-mcp server. Point at your n8n instance + API key

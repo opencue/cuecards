@@ -22,10 +22,11 @@ skills:
   npx:
     # Top community skills surfaced via `cue sources search resume/career`.
     # Install counts (as of 2026-05-29) reflect community validation.
-    - repo: aradotso/trending-skills
+    - repo: reason-machines/trending-skills
+      pin: git@c61b1a456af4015e9a367e0245292281bb3c87d9
       skills: [career-ops-job-search]    # 631 installs — job-hunt workflow
-    - repo: amruthpillai/reactive-resume
+    - repo: reactive-resume/reactive-resume
       skills: [resume-builder]            # 223 installs — Reactive Resume integration
-    - repo: santifer/career-ops
+    - repo: career-ops-hq/career-ops
       skills: [career-ops]                # 151 installs — broader career management
 mcps: []

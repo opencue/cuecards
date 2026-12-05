@@ -8,8 +8,10 @@ skills:
     - design/headless-gif-demo
   npx:
     - repo: yizhiyanhua-ai/fireworks-tech-graph
+      pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
+      pin: git@8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6
       skills: [diagram-design]
 mcps:
   - cue-tty-watch   # design/headless-gif-demo records terminal GIFs via the TTY-watch MCP (not in core)

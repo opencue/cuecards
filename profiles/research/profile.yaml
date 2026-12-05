@@ -54,12 +54,16 @@ skills:
     - browser/agent-browser   # browser automation (vercel-labs/agent-browser CLI)
   npx:
     - repo: anthropics/skills
+      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
       skills: [pdf, docx, pptx]
     - repo: beggarticksarthurtatum121/reddit-skills
+      pin: git@c639ad005bb76dfa5ed90fbd29358893fbd3f17d
       skills: [reddit-skills]
-    - repo: aradotso/trending-skills
+    - repo: reason-machines/trending-skills
+      pin: git@c61b1a456af4015e9a367e0245292281bb3c87d9
       skills: [nvidia-nemoclaw]
     - repo: lucasli6833/slop-cop
+      pin: git@252ea1afa9d1a3095be49066464ad02a9802dc00
       skills: [ai-slop-detector]
 plugins:
   - claude-mem@thedotmack

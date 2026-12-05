@@ -45,9 +45,11 @@ skills:
   npx:
     # Supabase patterns (532 installs) — pairs with the local myvps-managed self-hosted Supabase used as auth/storage backend.
     - repo: mindrally/skills
+      pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [supabase]
     # Stripe's official AI skills repository.
     - repo: stripe/ai
+      pin: git@eef60419cb8b99eeef7e2cc3dce4d8bd05ae053c
       skills: [stripe-projects]
 plugins:
   - resend@claude-plugins-official

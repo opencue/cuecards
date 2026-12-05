@@ -53,28 +53,38 @@ skills:
     - design/readme-svg-design
   npx:
     - repo: anthropics/skills
+      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
       skills: [pdf, docx, pptx]
     - repo: nextlevelbuilder/ui-ux-pro-max-skill
+      pin: git@0cc7527f7ab6308c7049d548f4e12e4ab58c09bb
       skills: [ui-ux-pro-max]
-    - repo: sickn33/antigravity-awesome-skills
+    - repo: sickn33/agentic-awesome-skills
+      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
       skills: [ui-ux-designer]
     - repo: OSideMedia/higgsfield-ai-prompt-skill
       skills: [higgsfield-ai-prompt-skill]
     - repo: op7418/Seedance-Product-Video
       skills: [seedance-product-video]
-    - repo: digitalsamba/claude-code-video-toolkit
+    - repo: digitalsamba/agent-video-toolkit
+      pin: git@8938de198bd1c733e7db840b473dbf1078ff33c2
       skills: [ffmpeg]
     - repo: mindmorass/reflex
+      pin: git@b87139cce65a122e6bed4f652fa250dcd78419d5
       skills: [ffmpeg-patterns]
     - repo: CloudAI-X/threejs-skills
+      pin: git@0e181866f095b5f06d005133876e926515390d95
       skills: [threejs-fundamentals, threejs-geometry, threejs-materials, threejs-lighting, threejs-textures, threejs-animation, threejs-loaders, threejs-shaders, threejs-postprocessing, threejs-interaction]
     - repo: freshtechbro/claudedesignskills
+      pin: git@1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd
       skills: [threejs-webgl]
     - repo: omer-metin/skills-for-antigravity
+      pin: git@e8dcf4e8737921a10088bd5c9eb65e81f74c051f
       skills: [threejs-3d-graphics]
     - repo: yizhiyanhua-ai/fireworks-tech-graph
+      pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
+      pin: git@8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6
       skills: [diagram-design]
 plugins:
   - claude-mem@thedotmack

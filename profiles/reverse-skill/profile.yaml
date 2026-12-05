@@ -34,7 +34,7 @@ skills:
     # Reverse-engineering + authorized-pentest router pack. One skill per
     # subdir under the repo's skills/ tree (cue resolves skills/<name>/SKILL.md).
     # Pin for reproducibility with `pin: git@<sha>` or `pin: tag@<version>`.
-    - repo: NagyVikt/reverse-skill
+    - repo: NagyVikt/reverse-skill # cue: hold-upstream; contains exploit-development workflows
       skills:
         # --- reverse engineering ---
         - reverse-engineering

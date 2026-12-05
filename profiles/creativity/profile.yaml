@@ -28,6 +28,7 @@ skills:
         - structured-prompt-writer
     # SEO content writer — only when the draft needs search distribution alongside social
     - repo: aaron-he-zhu/seo-geo-claude-skills
+      pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills:
         - seo-content-writer
 mcps:

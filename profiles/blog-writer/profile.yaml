@@ -213,6 +213,7 @@ skills:
   npx:
     # aaron-he-zhu/seo-geo-claude-skills — 20-skill SEO+GEO pack (CORE-EEAT + CITE frameworks)
     - repo: aaron-he-zhu/seo-geo-claude-skills
+      pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills:
         # Writing
         - seo-content-writer
@@ -240,22 +241,26 @@ skills:
         - alert-manager
     # Sanity-io best practices reference
     - repo: sanity-io/agent-toolkit
+      pin: git@531accf2a91039649c4cf32100f5c39fbe3fbfa1
       skills:
         - seo-aeo-best-practices
     # Prompting Company GEO simulation
     - repo: promptingcompany/agent-skills
+      pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills:
         - generative-engine-optimization
     # Crypto-themed blog/report writer
     - repo: aahl/skills
+      pin: git@47edd621dff44253677d2ed14c223393ca020407
       skills:
         - crypto-report
     # General SEO playbook — 3.1K installs, top SEO skill on the registry.
-    - repo: affaan-m/everything-claude-code
+    - repo: affaan-m/ECC
       skills:
         - seo
     # kostja94 programmatic + parasite + entity SEO trio — covers angles aaron-he-zhu doesn't.
     - repo: kostja94/marketing-skills
+      pin: git@ac823a127782355339f21aef6c87f1ccff751c84
       skills:
         - programmatic-seo
         - parasite-seo

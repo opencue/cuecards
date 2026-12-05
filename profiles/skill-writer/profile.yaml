@@ -103,6 +103,7 @@ skills:
       skills: [ghost-token-hunter]
     # Discovered 2026-06-08: maintainability pressure for agent-authored code.
     - repo: ScienceIsNeato/slop-mop
+      pin: git@0c4594c9b633764ac469a39c30c7dae64870f10a
       skills: [slop-mop]
     - repo: jeffallan/claude-skills
       pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487

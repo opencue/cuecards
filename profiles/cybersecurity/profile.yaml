@@ -8,7 +8,7 @@ skills:
     # gstack
     - gstack/cso
   npx:
-    - repo: mukul975/Anthropic-Cybersecurity-Skills
+    - repo: mukul975/Anthropic-Cybersecurity-Skills # cue: hold-upstream; mixed defensive and offensive workflows
       skills:
         - acquiring-disk-image-with-dd-and-dcfldd
         - analyzing-active-directory-acl-abuse
@@ -768,6 +768,7 @@ skills:
     # the wrong upstream (mukul975/Anthropic-Cybersecurity-Skills). They actually
     # live in separate repos, one skill per repo.
     - repo: Zandereins/hydra
+      pin: git@612c4b3b3cecf71f73e22ced125916d9828e9cef
       skills:
         - hydra
     - repo: elementalsouls/Claude-OSINT
@@ -775,10 +776,11 @@ skills:
         - Claude-OSINT
     # CTF-focused OSINT (4K installs) — complements elementalsouls with CTF-style workflows.
     - repo: ljagiello/ctf-skills
+      pin: git@dd4ff9c794958019f3bc20ca0be02580bc813923
       skills:
         - ctf-osint
     # Red-team methodology + nuclei coverage — fills workflow gaps not in the mukul975 700-skill set.
-    - repo: davila7/claude-code-templates
+    - repo: davila7/claude-code-templates # cue: hold-upstream; red-team workflow
       skills:
         - red-team-tools-and-methodology
     # Secure implementation and focused security review.

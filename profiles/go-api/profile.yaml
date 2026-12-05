@@ -23,6 +23,7 @@ skills:
   npx:
     # samber's triple-pack covers code style, perf, and design patterns end-to-end (~11K combined installs).
     - repo: samber/cc-skills-golang
+      pin: git@545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf
       skills: [golang-code-style, golang-performance, golang-design-patterns]
     - repo: jeffallan/claude-skills
       pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487

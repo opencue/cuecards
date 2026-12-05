@@ -87,43 +87,59 @@ skills:
     - rust/cross-compile
   npx:
     - repo: anthropics/skills
+      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
       skills: [pdf, docx, pptx]
     - repo: vercel/vercel-plugin
+      pin: git@66a61b9120f53b68f38ec8f20bcd8092866e6dfb
       skills: [auth]
     - repo: getsentry/sentry-for-ai
+      pin: git@9e5e851780c97bfe188c5b15382cd373c15127fb
       skills: [sentry-react-sdk]
     - repo: wshobson/agents
+      pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
+      pin: git@8e36534d99c08c75ee1cbaa76c2e902235bfe402
       skills: [fastapi]
     - repo: github/awesome-copilot
+      pin: git@43a11657b19afaa96568f4736a14f80583b8f583
       skills: [pytest-coverage]
     - repo: samber/cc-skills-golang
+      pin: git@545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf
       skills: [golang-code-style, golang-performance, golang-design-patterns]
     - repo: heroui-inc/heroui
+      pin: git@1779d14600e21bb7a2bcffe18f847fe00cd6f8b0
       skills: [heroui-native]
     - repo: react-native-community/skills
+      pin: git@1fb0e0848fc7f4bbf42fec490338613cbc6f6b08
       skills: [upgrade-react-native]
     - repo: gentleman-programming/gentleman-skills
+      pin: git@c8036a37893679dc5e942484975405d39689c63b
       skills: [react-native]
     - repo: margelo/react-native-skills
+      pin: git@d774c5108c38ecf33dd9ecef5c55ee699ce268d0
       skills: [nitro-fetch]
     - repo: jeffallan/claude-skills
       pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487
       skills: [cli-developer, feature-forge, fullstack-guardian, wordpress-pro]
     - repo: mindrally/skills
+      pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [wordpress]
     - repo: jezweb/claude-skills
+      pin: git@1260fa7439b36b18dbf16648ccc7fb44783f6c23
       skills: [wordpress-elementor, wordpress-setup]
     - repo: automattic/agent-skills
       skills: [wp-wpcli-and-ops]
-    - repo: affaan-m/everything-claude-code
+    - repo: affaan-m/ECC
       skills: [claude-api]
     - repo: jamesrochabrun/skills
+      pin: git@2482c176372299c92af01f8414a67172f324e8db
       skills: [anthropic-architect]
     - repo: membranedev/application-skills
+      pin: git@f484c8265e70ec910a57342389cca5c5de7d8167
       skills: [anthropic]
     - repo: actionbook/rust-skills
+      pin: git@5c40d3ad785193231b7d0dbfb8e1eb447e5edd94
       skills: [rust-daily]
 plugins:
   - claude-mem@thedotmack

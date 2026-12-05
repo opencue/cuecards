@@ -60,15 +60,19 @@ skills:
   npx:
     # Neon's first-party agent skill (37.6K installs) — top Postgres skill on the registry.
     - repo: neondatabase/agent-skills
+      pin: git@0ee61459945ce5c1009850d5711e0e97550bed22
       skills: [neon-postgres]
     # PlanetScale's database-skills pack (4.3K installs).
     - repo: planetscale/database-skills
+      pin: git@f6ed002d03084cb39c01d1d58904d47a36f5322a
       skills: [postgres]
     # Neon best-practices (404 installs) — pairs with the agent-skills above.
     - repo: neondatabase/postgres-skills
+      pin: git@02cbe6d880f35ad2fbbbff3cec42fa12057e011c
       skills: [postgres-best-practices]
     # Antigravity Neon-Postgres pack (554 installs).
-    - repo: sickn33/antigravity-awesome-skills
+    - repo: sickn33/agentic-awesome-skills
+      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
       skills: [neon-postgres]
     - repo: jeffallan/claude-skills
       pin: git@f5612b3eec5d206d442e7ea38a3989e5407c5487

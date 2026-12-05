@@ -58,9 +58,11 @@ skills:
   npx:
     # nextlevelbuilder UI/UX Pro Max (21.9K installs) — top UI/UX design skill on the registry.
     - repo: nextlevelbuilder/ui-ux-pro-max-skill
+      pin: git@0cc7527f7ab6308c7049d548f4e12e4ab58c09bb
       skills: ["ui-ux-pro-max"]
     # Antigravity UI/UX (1.3K installs) — secondary coverage.
-    - repo: sickn33/antigravity-awesome-skills
+    - repo: sickn33/agentic-awesome-skills
+      pin: git@9e05ce648f142a2231fa2f616bb0928f535e0fd7
       skills: [ui-ux-designer]
 plugins:
   - frontend-design@claude-plugins-official

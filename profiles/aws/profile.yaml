@@ -64,12 +64,15 @@ skills:
   npx:
     # Official AWS agent toolkit (1.4K installs) — IAM patterns.
     - repo: aws/agent-toolkit-for-aws
+      pin: git@52626d8b123185f464eb9db980c035a2cf75b461
       skills: [aws-iam]
     # S3 management (465 installs).
     - repo: aj-geddes/useful-ai-prompts
+      pin: git@3f5182cfd739fc113f4af5244a1cf342ad7f7911
       skills: [aws-s3-management]
     # AWS MCP setup (325 installs) — wiring guide.
     - repo: zxkane/aws-skills
+      pin: git@68530c6f296ccd2f5e99c79782f3e0fbf962c51a
       skills: [aws-mcp-setup]
     # General AWS CLI patterns (127 installs).
     - repo: oldwinter/skills

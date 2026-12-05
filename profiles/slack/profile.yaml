@@ -55,9 +55,11 @@ skills:
   npx:
     # StablyAI agent-slack (1.9K installs) — top Slack skill.
     - repo: stablyai/agent-slack
+      pin: git@adda22908cecb3fbb53be7b44b8c1e0876d6688b
       skills: [agent-slack]
     # membranedev official patterns (500 installs).
     - repo: membranedev/application-skills
+      pin: git@f484c8265e70ec910a57342389cca5c5de7d8167
       skills: [slack]
     # Letta agent-slack (101 installs).
     - repo: letta-ai/skills
