@@ -2,7 +2,7 @@
 title: "NeoAcar/claude-handoff — Claude Code skill discovered by cue"
 description: "Move or share Claude Code sessions with another machine or a teammate. Rewrites paths, redacts secrets, claude --resume picks it up."
 layout: page
-updated: 2026-11-25
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.1 based on:
 - ⭐ 12 stars
-- 🗓️ Last pushed: 2026-11-24
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: ai-agents, anthropic, claude, claude-ai, claude-code, cli, developer-tools, handoff, migration, secret-redaction, session-management, transcript
 
 ## Best fit cue profiles

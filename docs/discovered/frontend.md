@@ -1,45 +1,17 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="scrolltide-ai-studio-skill"></a>
-## 💎 [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill)
-
-**★ 537** · exceptional (score 13.5) · JavaScript · tags: agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin
-
-Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.
-
-```bash
-cue skills add scrolltide/ai-studio-skill --profile frontend
-```
-
----
-
-<a id="haiderfarooq3-event-reel"></a>
-## 💎 [haiderfarooq3/event-reel](https://github.com/haiderfarooq3/event-reel)
-
-**★ 0** · exceptional (score 13) · JavaScript · tags: 3d, agent-skills, ai-video, animation, claude-code
-
-Claude Code skill: narrated 3D videos of real events with real public-domain archive photos, a live data pill, maps and word-synced captions. Free and local, no API keys.
-
-✅ SKILL.md
-
-```bash
-cue skills add haiderfarooq3/event-reel --profile frontend
-```
 
 ---
 
@@ -56,15 +28,17 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="vikdevarstudio-t-minus"></a>
-## 💎 [VikDevarStudio/t-minus](https://github.com/VikDevarStudio/t-minus)
+<a id="kittstatham-blue-white-design"></a>
+## 💎 [kittstatham/blue-white-design](https://github.com/kittstatham/blue-white-design)
 
-**★ 1** · exceptional (score 8.3) · tags: accessibility, agent-skills, ai-coding, claude, claude-code
+**★ 0** · exceptional (score 11) · HTML · tags: accessibility, ai-skill, claude-skill, css, design-spec
 
-The countdown before you ship. A Claude skill that audits and fixes your app before launch: security, legal, UX, edge cases, accessibility and AI design slop.
+蓝白报告设计 Skill（v3.2）：深蓝白与浅蓝白两套独立设计规范，配零依赖单文件 HTML 模板。覆盖设计 token、六态、空态、无障碍基线与玻璃层规则，适用于周报、竞品分析、方案与 Dashboard。
+
+✅ SKILL.md
 
 ```bash
-cue skills add VikDevarStudio/t-minus --profile frontend
+cue skills add kittstatham/blue-white-design --profile frontend
 ```
 
 ---

@@ -2,7 +2,7 @@
 title: "Stukongeluk/the-human-c-suite — Claude Code skill discovered by cue"
 description: "Agent skills for an empathic c-suite which actually acts like a human, prioritizes employee well-being and long term benefits for the company"
 layout: page
-updated: 2026-11-24
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.7 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-11-24
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: agent-skills, antigravity, antigravity-skills, claude-code, claude-skill, claude-skills, gemini, leadership, management
 
 ## Best fit cue profiles

@@ -2,22 +2,22 @@
 title: "reillywalter/win-dev-doctor — Claude Code skill discovered by cue"
 description: "Fast, modular CLI & MCP doctor for Windows developers — audit PATH, kill stuck ports, check dev config, and connect to Claude Code / Cursor."
 layout: page
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
-# ✨ [reillywalter/win-dev-doctor](https://github.com/reillywalter/win-dev-doctor)
+# 💎 [reillywalter/win-dev-doctor](https://github.com/reillywalter/win-dev-doctor)
 
-**★ 1** · strong (score 6.3) · Python · ai-agents, cache-cleaner, claude, claude-code, cli
+**★ 1** · exceptional (score 8.8) · Python · ai-agents, cache-cleaner, claude, claude-code, cli
 
 > Fast, modular CLI & MCP doctor for Windows developers — audit PATH, kill stuck ports, check dev config, and connect to Claude Code / Cursor.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-03
-- 🏷️ Tags: ai-agents, cache-cleaner, claude, claude-code, cli, developer-tools, diagnostics, mcp, open-source, ports, python, typer, uv, windows
+- 🗓️ Last pushed: 2026-12-05
+- 🏷️ Tags: ai-agents, cache-cleaner, claude, claude-code, cli, developer-tools, diagnostics, good-first-issues, mcp, mcp-server, open-source, ports, python, typer, uv, windows, windows-dev
 
 ## Best fit cue profiles
 

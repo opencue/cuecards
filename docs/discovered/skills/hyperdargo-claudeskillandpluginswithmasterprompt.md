@@ -2,21 +2,21 @@
 title: "hyperdargo/ClaudeSkillAndPluginsWithMasterPrompt — Claude Code skill discovered by cue"
 description: "A complete working setup for Claude Code: 50+ skills, 7+ plugins, and one master prompt that makes them work together."
 layout: page
-updated: 2026-11-29
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [hyperdargo/ClaudeSkillAndPluginsWithMasterPrompt](https://github.com/hyperdargo/ClaudeSkillAndPluginsWithMasterPrompt)
 
-**★ 1** · exceptional (score 8.3) · JavaScript · claude, claude-ai, claude-code, claude-code-plugin, claude-code-skill
+**★ 2** · exceptional (score 8.5) · JavaScript · claude, claude-ai, claude-code, claude-code-plugin, claude-code-skill
 
 > A complete working setup for Claude Code: 50+ skills, 7+ plugins, and one master prompt that makes them work together.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-29
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: claude, claude-ai, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-plugin, claude-skills, claudeprompt, masterprompt
 
 ## Best fit cue profiles

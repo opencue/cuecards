@@ -2,7 +2,7 @@
 title: "FlorianBruniaux/flow-lean — Claude Code skill discovered by cue"
 description: "Model-agnostic output control for LLM agents: concise, action-first answers with proof and risk preserved. Native install paths for Claude Code and Codex."
 layout: page
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.5 based on:
 - ⭐ 27 stars
-- 🗓️ Last pushed: 2026-12-03
+- 🗓️ Last pushed: 2026-12-04
 - 🏷️ Tags: agent-skills, ai-agents, claude-code, codex, developer-tools, llm, llm-agents, model-agnostic, openai-codex, productivity, prompt-engineering, response-optimization, token-optimization, yagni
 
 ## Best fit cue profiles

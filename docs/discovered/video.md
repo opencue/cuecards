@@ -1,61 +1,44 @@
 ---
 title: "Claude Code Skills for video"
-description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="haiderfarooq3-melody-bounce"></a>
-## 💎 [haiderfarooq3/melody-bounce](https://github.com/haiderfarooq3/melody-bounce)
+<a id="dutifyai-dutify-hub-ai-skill"></a>
+## 💎 [dutifyai/dutify-hub-ai-skill](https://github.com/dutifyai/dutify-hub-ai-skill)
 
-**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, animation, canvas, claude-code, claude-code-skill
+**★ 0** · exceptional (score 14.5) · Python · tags: ai-agents, call-recording, claude-code, claude-skill, dutify
 
-Music-synced bounce Shorts drawn in code: a square or cartoon cats hit a wall or a step on every note of a public-domain tune. A free, local Claude Code skill.
+Claude Code skill for the Dutify Hub API — call recordings, transcripts, integrations and Lens chat
 
 ✅ SKILL.md
 
 ```bash
-cue skills add haiderfarooq3/melody-bounce --profile video
+cue skills add dutifyai/dutify-hub-ai-skill --profile video
 ```
 
 ---
 
-<a id="haiderfarooq3-physics-reel"></a>
-## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
+<a id="premierecopilot-video-editing-skill"></a>
+## 💎 [premierecopilot/video-editing-skill](https://github.com/premierecopilot/video-editing-skill)
 
-**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
+**★ 1** · exceptional (score 10.8) · Python · tags: adobe-premiere, agent-skills, ai-agents, ai-video-editing, captions
 
-Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
-
-✅ SKILL.md
+Video editing skill for AI agents (Claude, Codex, Cursor, Gemini): edit in Premiere Pro and DaVinci Resolve like a senior editor, via the PremiereCopilot MCP server.
 
 ```bash
-cue skills add haiderfarooq3/physics-reel --profile video
-```
-
----
-
-<a id="jyan5334-lab-dayan-motion-studio"></a>
-## 💎 [jyan5334-lab/dayan-motion-studio](https://github.com/jyan5334-lab/dayan-motion-studio)
-
-**★ 0** · exceptional (score 11) · JavaScript · tags: agent-skill, ai-video, chinese, claude-skill, douyin
-
-AI 口播自动剪辑技能：剪口误、字幕、音效、转场和 MG 动画，60 帧成片 + 可编辑工程
-
-✅ SKILL.md
-
-```bash
-cue skills add jyan5334-lab/dayan-motion-studio --profile video
+cue skills add premierecopilot/video-editing-skill --profile video
 ```
 
 ---

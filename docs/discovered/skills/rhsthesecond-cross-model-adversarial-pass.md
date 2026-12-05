@@ -2,7 +2,7 @@
 title: "RHSTheSecond/cross-model-adversarial-pass — Claude Code skill discovered by cue"
 description: "Run OpenAI Codex and a fresh Claude subagent as parallel adversarial reviewers on a design, PR, or prod gate, then adjudicate both. Always asks: is there a simp"
 layout: page
-updated: 2026-11-13
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-12
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: adversarial-review, ai-agents, claude-code, claude-code-skill, code-review, codex
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "youssef-rnj/seo-skill — Claude Code skill discovered by cue"
 description: "Evidence-based SEO and AI-search (GEO) audits for coding agents and CI: zero-dependency checker, reproducible score, before/after reports, GitHub Action."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-01
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: agent-skills, ai-search, claude-code, claude-skill, codex, geo, github-action, lighthouse, seo, seo-audit, structured-data, technical-seo
 
 ## Best fit cue profiles

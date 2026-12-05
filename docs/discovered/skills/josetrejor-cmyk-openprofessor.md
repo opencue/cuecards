@@ -2,13 +2,13 @@
 title: "josetrejor-cmyk/openprofessor — Claude Code skill discovered by cue"
 description: "OpenProfessor: an open-source Socratic tutor that turns any subject into a path and makes you prove each idea. Works with Claude, OpenAI, Gemini, OpenRouter, Gr"
 layout: page
-updated: 2026-12-04
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
 # 🔹 [josetrejor-cmyk/openprofessor](https://github.com/josetrejor-cmyk/openprofessor)
 
-**★ 2** · potential (score 3.5) · CSS · ai-tutor, claude, edtech, education, gemini
+**★ 2** · potential (score 3.5) · JavaScript · ai-tutor, claude, edtech, education, gemini
 
 > OpenProfessor: an open-source Socratic tutor that turns any subject into a path and makes you prove each idea. Works with Claude, OpenAI, Gemini, OpenRouter, Groq, Mistral, xAI, DeepSeek, Ollama and LM Studio.
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-03
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: ai-tutor, claude, edtech, education, gemini, javascript, learning, llm, no-build, ollama, open-source, openai, socratic-method, spaced-repetition, study-tool
 
 ## Best fit cue profiles

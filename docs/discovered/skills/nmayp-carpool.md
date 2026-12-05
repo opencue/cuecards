@@ -1,8 +1,8 @@
 ---
 title: "nmayp/carpool — Claude Code skill discovered by cue"
-description: "About 80% cheaper per accepted answer than one call per task, zero regressions (measured). Claude Code skill, MCP server, Python library."
+description: "trying to make LLM calls cheaper while preserving quality :)"
 layout: page
-updated: 2026-11-28
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 2** · exceptional (score 11) · Python · ai-agents, claude-code, claude-code-plugin, claude-code-skill, llm
 
-> About 80% cheaper per accepted answer than one call per task, zero regressions (measured). Claude Code skill, MCP server, Python library.
+> trying to make LLM calls cheaper while preserving quality :)
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-28
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: ai-agents, claude-code, claude-code-plugin, claude-code-skill, llm, llm-cost, llm-cost-optimization, mcp, mcp-server, ollama, prompt-engineering, token-efficiency, token-optimization, token-usage
 
 ## Best fit cue profiles

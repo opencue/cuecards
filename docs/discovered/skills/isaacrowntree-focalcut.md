@@ -2,21 +2,21 @@
 title: "isaacrowntree/focalcut — Claude Code skill discovered by cue"
 description: "Cut dance and event footage by who the camera is following: per-subject clips, beat-synced landscape + portrait recap reels, and Premiere/Resolve/FCP/Avid timel"
 layout: page
-updated: 2026-11-10
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [isaacrowntree/focalcut](https://github.com/isaacrowntree/focalcut)
 
-**★ 1** · strong (score 6.3) · Python · beat-sync, claude-code-skill, dance, davinci-resolve, opentimelineio
+**★ 0** · strong (score 7.5) · Python · beat-sync, claude-code-skill, dance, davinci-resolve, opentimelineio
 
 > Cut dance and event footage by who the camera is following: per-subject clips, beat-synced landscape + portrait recap reels, and Premiere/Resolve/FCP/Avid timelines.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-10
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.5 based on:
+- ⭐ 0 stars
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: beat-sync, claude-code-skill, dance, davinci-resolve, opentimelineio, premiere-pro, python, recap-reel, reframing, sam3, video-editing
 
 ## Best fit cue profiles
