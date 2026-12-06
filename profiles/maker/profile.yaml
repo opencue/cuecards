@@ -63,7 +63,7 @@ skills:
     - meta/ask-gemini
   npx:
     - repo: anthropics/skills
-      pin: git@6e83444ffacecd38b93d1be8381967de84a427f6
+      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
 plugins:
   - claude-mem@thedotmack

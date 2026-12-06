@@ -13,7 +13,7 @@ skills:
   npx:
     # Auth patterns from Vercel team (306 installs) — NextAuth/Clerk wiring on App Router.
     - repo: vercel/vercel-plugin
-      pin: git@66a61b9120f53b68f38ec8f20bcd8092866e6dfb
+      pin: git@6364ee41088f127fc88e96b130869d8e0247c659
       skills: [auth]
     # Sentry React SDK patterns (1.6K installs) — error tracking for App Router with Server Components.
     - repo: getsentry/sentry-for-ai
