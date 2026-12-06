@@ -245,7 +245,7 @@ skills:
       pin: git@02cbe6d880f35ad2fbbbff3cec42fa12057e011c
       skills: [postgres-best-practices]
     - repo: sickn33/agentic-awesome-skills
-      pin: git@87b76a6084fa1f194041f2bf931451a248c8a662
+      pin: git@c191c42cb7eb0fdfc07d6492baf7d40dc88f8526
       skills: [ui-ux-designer]
     - repo: e01n0/skillspec
       skills: [skillspec]
@@ -323,7 +323,7 @@ skills:
       pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
-      pin: git@8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6
+      pin: git@d493a68c765801dc4dd656f023d30534df41f51a
       skills: [diagram-design]
 plugins:
   - claude-mem@thedotmack

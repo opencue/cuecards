@@ -106,7 +106,7 @@ skills:
       pin: git@0c4594c9b633764ac469a39c30c7dae64870f10a
       skills: [slop-mop]
     - repo: jeffallan/claude-skills
-      pin: git@e03fbee5ab93d4172dedad0019211b9ca9af5ed2
+      pin: git@781572d084b03fdd9f048af030d1dd7c841a6e4b
       skills: [mcp-developer, prompt-engineer]
 
 playbooks:
