@@ -2,7 +2,7 @@
 title: "dutifyai/dutify-hub-ai-skill — Claude Code skill discovered by cue"
 description: "Claude Code skill for the Dutify Hub API — call recordings, transcripts, integrations and Lens chat"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skill, video]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, video]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-05
+- 🗓️ Last pushed: 2026-12-06
 - 🏷️ Tags: ai-agents, call-recording, claude-code, claude-skill, dutify, mcp, meeting-notes, model-context-protocol, transcription
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "m4cd4r4/cornerman — Claude Code skill discovered by cue"
 description: "When a Claude Code chat gets long, Cornerman saves a handover, clears the chat and carries on by itself, up to the number of clears you set. Tables, lists, link"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skill, core]
 ---
 

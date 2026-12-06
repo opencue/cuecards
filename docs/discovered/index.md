@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "87 community Claude Code skills curated by cue across 10 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "84 community Claude Code skills curated by cue across 12 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,23 +10,25 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **87 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **10 profiles**.
-> Last updated: 2026-12-05 · refreshed nightly via GitHub Code Search.
+> **84 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **12 profiles**.
+> Last updated: 2026-12-06 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 66 | `claude-cognitive-toolkit`, `qiuxiaoce-football-data`, `XLHTML-BD` |
-| [**creative-media**](./creative-media.md) | 5 | `remotion-video-editor-automation-generator`, `agents-wrapped`, `design-sense` |
-| [**research**](./research.md) | 4 | `bashari`, `ronbun-md`, `cosmosambassador` |
-| [**cybersecurity**](./cybersecurity.md) | 3 | `Claude-OSINT`, `recusal`, `comfyui_mcp` |
-| [**backend**](./backend.md) | 3 | `terser`, `p6-mcp`, `redesigned-pancake` |
-| [**video**](./video.md) | 2 | `dutify-hub-ai-skill`, `video-editing-skill` |
-| [**frontend**](./frontend.md) | 2 | `awesome-claude-ui-armory`, `blue-white-design` |
-| [**docs-writer**](./docs-writer.md) | 2 | `codebase-documenter`, `repo-engineering-skills` |
-| [**threejs**](./threejs.md) | 1 | `blocky-story-3d` |
-| [**python**](./python.md) | 1 | `debloat-skill` |
+| [**core**](./core.md) | 57 | `chanlun-engine-skill`, `qiuxiaoce-football-data`, `pgyer-skill` |
+| [**cybersecurity**](./cybersecurity.md) | 6 | `cti-expert`, `Claude-OSINT`, `sanctuary-framework` |
+| [**backend**](./backend.md) | 4 | `cti-expert`, `terser`, `lenscheck-flow-skill` |
+| [**research**](./research.md) | 4 | `popper-scope`, `memoryprism`, `cosmosambassador` |
+| [**creative-media**](./creative-media.md) | 4 | `seekwide`, `photo-content-classifier`, `cosmosambassador` |
+| [**video**](./video.md) | 3 | `dutify-hub-ai-skill`, `sketchnote`, `roblox-reel-studio` |
+| [**docs-writer**](./docs-writer.md) | 3 | `lab`, `codebase-documenter`, `repo-engineering-skills` |
+| [**frontend**](./frontend.md) | 2 | `web-design-studio`, `awesome-claude-ui-armory` |
+| [**threejs**](./threejs.md) | 2 | `web-design-studio`, `code-built-character-skill` |
+| [**fleet-control**](./fleet-control.md) | 2 | `claude-conductor`, `hangar-floor` |
+| [**python**](./python.md) | 2 | `debloat-skill`, `lenscheck-flow-skill` |
+| [**niche**](./niche.md) | 1 | `book-traces` |
 
 ## How scoring works
 

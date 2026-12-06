@@ -2,7 +2,7 @@
 title: "josetrejor-cmyk/openprofessor — Claude Code skill discovered by cue"
 description: "OpenProfessor: an open-source Socratic tutor that turns any subject into a path and makes you prove each idea. Works with Claude, OpenAI, Gemini, OpenRouter, Gr"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skill, core]
 ---
 

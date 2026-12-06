@@ -1,22 +1,22 @@
 ---
 title: "obywans/human-touch — Claude Code skill discovered by cue"
-description: "HumanTouch (/human) v3.3.5: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, so"
+description: "HumanTouch (/human): writing-quality skill. Rewrites text more clearly and keeps facts and voice. Code-safe rewrite, source review, plain mode, and local Clean,"
 layout: page
-updated: 2026-11-28
+updated: 2026-12-06
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [obywans/human-touch](https://github.com/obywans/human-touch)
 
-**★ 5** · exceptional (score 9.9) · Python · agent-skills, ai-writing, chatgpt, claude, claude-code
+**★ 5** · exceptional (score 10.5) · Python · agent-skills, ai-writing, chatgpt, claude, claude-code
 
-> HumanTouch (/human) v3.3.5: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated November 2026 by Obywans, S.O.F.I.A and Leonardo.
+> HumanTouch (/human): writing-quality skill. Rewrites text more clearly and keeps facts and voice. Code-safe rewrite, source review, plain mode, and local Clean, Metadata and Audit modes. Skill folder for Claude Code, Codex and Gemini CLI; MCP package and prompts for other assistants. Not for evading AI detectors. By Obywans and Leonardo.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.9 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
 - ⭐ 5 stars
-- 🗓️ Last pushed: 2026-11-28
+- 🗓️ Last pushed: 2026-12-06
 - 🏷️ Tags: agent-skills, ai-writing, chatgpt, claude, claude-code, claude-skill, codex, gemini-cli, human-touch, llm, mcp, mcp-server, metadata, multilingual, natural-language, privacy, python, text-rewriting, unicode, watermark-detection
 
 ## Best fit cue profiles

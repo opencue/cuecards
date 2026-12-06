@@ -2,7 +2,7 @@
 title: "Claude Code Skills for frontend"
 description: "2 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
@@ -15,6 +15,19 @@ tags: [claude-code, frontend, skills, mcp, ai-agents]
 
 ---
 
+<a id="mustbesimo-web-design-studio"></a>
+## 💎 [MustBeSimo/web-design-studio](https://github.com/MustBeSimo/web-design-studio)
+
+**★ 60** · exceptional (score 15.6) · JavaScript · tags: agent-skill, agent-skills, claude-skill, creative-coding, cursor
+
+Three free agent skills for websites people remember: cinematic-scroll builds distinctive scroll, 3D and motion sites; scroll-audit scores any page; launch-page-strategy decides what the page must say. 28 live examples. Formerly Cinematic Scroll.
+
+```bash
+cue skills add MustBeSimo/web-design-studio --profile frontend
+```
+
+---
+
 <a id="ezra-y-awesome-claude-ui-armory"></a>
 ## 💎 [ezra-y/awesome-claude-ui-armory](https://github.com/ezra-y/awesome-claude-ui-armory)
 
@@ -24,21 +37,6 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
-```
-
----
-
-<a id="kittstatham-blue-white-design"></a>
-## 💎 [kittstatham/blue-white-design](https://github.com/kittstatham/blue-white-design)
-
-**★ 0** · exceptional (score 11) · HTML · tags: accessibility, ai-skill, claude-skill, css, design-spec
-
-蓝白报告设计 Skill（v3.2）：深蓝白与浅蓝白两套独立设计规范，配零依赖单文件 HTML 模板。覆盖设计 token、六态、空态、无障碍基线与玻璃层规则，适用于周报、竞品分析、方案与 Dashboard。
-
-✅ SKILL.md
-
-```bash
-cue skills add kittstatham/blue-white-design --profile frontend
 ```
 
 ---

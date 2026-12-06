@@ -2,7 +2,7 @@
 title: "NeoAcar/claude-handoff — Claude Code skill discovered by cue"
 description: "Move or share Claude Code sessions with another machine or a teammate. Rewrites paths, redacts secrets, claude --resume picks it up."
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skill, core]
 ---
 

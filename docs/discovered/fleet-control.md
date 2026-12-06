@@ -1,29 +1,44 @@
 ---
 title: "Claude Code Skills for fleet-control"
-description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-06
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `fleet-control`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **fleet-control** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **fleet-control** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="tnfrenzy-tnf-cli"></a>
-## 💎 [tnfrenzy/Tnf-CLI](https://github.com/tnfrenzy/Tnf-CLI)
+<a id="c0mbaterxd-claude-conductor"></a>
+## 💎 [c0mbateRxd/claude-conductor](https://github.com/c0mbateRxd/claude-conductor)
 
-**★ 4** · exceptional (score 8.8) · TypeScript · tags: ai-agents, claude, claude-code, claude-skill, cli
+**★ 3** · exceptional (score 13.7) · PowerShell · tags: ai-agents, antigravity, claude-code, claude-code-skill, gemini
 
-Local Windows web controller that orchestrates Claude Code  with isolated git worktrees, multi-CLI role routing, and a 2.5D isometric office UI.
+Claude Code skill for the Herdr app: Opus plans once, free agy + OpenCode Zen workers code, check, review and merge in visible panes. Built for the $20 Claude plan. Windows and Linux.
+
+✅ SKILL.md
 
 ```bash
-cue skills add tnfrenzy/Tnf-CLI --profile fleet-control
+cue skills add c0mbateRxd/claude-conductor --profile fleet-control
+```
+
+---
+
+<a id="beetlebugorg-hangar-floor"></a>
+## 💎 [beetlebugorg/hangar-floor](https://github.com/beetlebugorg/hangar-floor)
+
+**★ 0** · exceptional (score 8) · Tcl · tags: agent-orchestration, ai-agents, claude-code, claude-skill, dashboard
+
+Hangar Floor: a Claude Code skill that runs a small team of AI coding sessions on a project, with a status page
+
+```bash
+cue skills add beetlebugorg/hangar-floor --profile fleet-control
 ```
 
 ---

@@ -2,7 +2,7 @@
 title: "ecoteacher70-lang/eco-transition-skills — Claude Code skill discovered by cue"
 description: "초등 생태전환교육 · 환경교육 · 탄소중립 수업 설계 Claude 스킬 (2022 개정 교육과정 · 책임윤리 · 마자노 · ESD)"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-05
+- 🗓️ Last pushed: 2026-12-06
 - 🏷️ Tags: carbon-neutrality, claude-code-plugin, claude-skill, climate-education, education-for-sustainable-development, environmental-education, korea, lesson-plan
 
 ## Best fit cue profiles

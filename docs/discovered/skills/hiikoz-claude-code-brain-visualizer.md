@@ -2,7 +2,7 @@
 title: "Hiikoz/claude-code-brain-visualizer — Claude Code skill discovered by cue"
 description: "Local 3D view of your Claude Code project memory: Claude's live path, chat panel, usage gauges, project dashboard. Windows, Python, no dependencies. French docs"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skill, core]
 ---
 

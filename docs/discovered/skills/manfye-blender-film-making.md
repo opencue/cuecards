@@ -2,20 +2,20 @@
 title: "manfye/blender-film-making — Claude Code skill discovered by cue"
 description: "Claude Code skills that make path-traced, scored animated shorts entirely from Python in headless Blender"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [manfye/blender-film-making](https://github.com/manfye/blender-film-making)
 
-**★ 13** · strong (score 7.3) · Python · animation, blender, claude-code, claude-skills, cycles
+**★ 23** · strong (score 7.5) · Python · animation, blender, claude-code, claude-skills, cycles
 
 > Claude Code skills that make path-traced, scored animated shorts entirely from Python in headless Blender
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.3 based on:
-- ⭐ 13 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.5 based on:
+- ⭐ 23 stars
 - 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: animation, blender, claude-code, claude-skills, cycles, ffmpeg, procedural-generation
 

@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for video"
-description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -30,15 +30,30 @@ cue skills add dutifyai/dutify-hub-ai-skill --profile video
 
 ---
 
-<a id="premierecopilot-video-editing-skill"></a>
-## 💎 [premierecopilot/video-editing-skill](https://github.com/premierecopilot/video-editing-skill)
+<a id="haiderfarooq3-sketchnote"></a>
+## 💎 [haiderfarooq3/sketchnote](https://github.com/haiderfarooq3/sketchnote)
 
-**★ 1** · exceptional (score 10.8) · Python · tags: adobe-premiere, agent-skills, ai-agents, ai-video-editing, captions
+**★ 0** · exceptional (score 12) · JavaScript · tags: agent-skills, ai-video, animation, claude-code, claude-code-skill
 
-Video editing skill for AI agents (Claude, Codex, Cursor, Gemini): edit in Premiere Pro and DaVinci Resolve like a senior editor, via the PremiereCopilot MCP server.
+Hand-drawn notebook explainer videos made in code: a grid-paper page fills with marker doodles, icons and little people while the narrator talks. Free, local Claude Code skill (Kokoro voice, whisper.cpp, ffmpeg).
+
+✅ SKILL.md
 
 ```bash
-cue skills add premierecopilot/video-editing-skill --profile video
+cue skills add haiderfarooq3/sketchnote --profile video
+```
+
+---
+
+<a id="manitdangal-roblox-reel-studio"></a>
+## ✨ [manitdangal/roblox-reel-studio](https://github.com/manitdangal/roblox-reel-studio)
+
+**★ 0** · strong (score 6) · Luau · tags: claude, claude-skill, roblox, roblox-studio, tiktok
+
+Make narrated vertical Roblox story reels with Roblox Studio + Claude: shot plan, Studio animation, screen recording, word captions, SFX. Includes a Claude skill and a paste-ready prompt.
+
+```bash
+cue skills add manitdangal/roblox-reel-studio --profile video
 ```
 
 ---

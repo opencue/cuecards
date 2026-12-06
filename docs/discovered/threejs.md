@@ -1,31 +1,42 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="dunyt1-blocky-story-3d"></a>
-## 💎 [DunYT1/blocky-story-3d](https://github.com/DunYT1/blocky-story-3d)
+<a id="mustbesimo-web-design-studio"></a>
+## 💎 [MustBeSimo/web-design-studio](https://github.com/MustBeSimo/web-design-studio)
 
-**★ 0** · exceptional (score 12) · JavaScript · tags: 3d-animation, claude-code, claude-skill, shorts, storytelling
+**★ 60** · exceptional (score 15.6) · JavaScript · tags: agent-skill, agent-skills, claude-skill, creative-coding, cursor
 
-Claude Code skill: turn a story idea into a finished 3D blocky-style Short. Story engine, narrator voice, word captions, three.js renders with real lighting, camera moves, transitions and a living world. English and Arabic.
-
-✅ SKILL.md
+Three free agent skills for websites people remember: cinematic-scroll builds distinctive scroll, 3D and motion sites; scroll-audit scores any page; launch-page-strategy decides what the page must say. 28 live examples. Formerly Cinematic Scroll.
 
 ```bash
-cue skills add DunYT1/blocky-story-3d --profile threejs
+cue skills add MustBeSimo/web-design-studio --profile threejs
+```
+
+---
+
+<a id="luccacerfz-code-built-character-skill"></a>
+## 💎 [luccacerfz/code-built-character-skill](https://github.com/luccacerfz/code-built-character-skill)
+
+**★ 0** · exceptional (score 8) · Python · tags: 3d-animation, blender, character-art, claude-code, claude-code-skill
+
+A Claude Code skill and runnable kit for building a rigged, animated 3D character entirely from code: SDF modelling, Blender Rigify, numeric gates, three.js and Unity renders, and a critic loop.
+
+```bash
+cue skills add luccacerfz/code-built-character-skill --profile threejs
 ```
 
 ---

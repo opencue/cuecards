@@ -1,24 +1,39 @@
 ---
 title: "Claude Code Skills for backend"
-description: "3 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
+<a id="7onez-cti-expert"></a>
+## 💎 [7onez/cti-expert](https://github.com/7onez/cti-expert)
+
+**★ 631** · exceptional (score 25.4) · Python · tags: claude-code, claude-code-skill, cti, cyber-threat-intelligence, digital-forensics
+
+CTI Expert — Cyber Threat Intelligence & OSINT analysis skill for Claude Code / Codex. 120+ commands, 57 techniques, 79 typed MCP tools, deterministic case pipeline + ICD-203 reports. No API keys required for core.
+
+✅ SKILL.md
+
+```bash
+cue skills add 7onez/cti-expert --profile backend
+```
+
+---
+
 <a id="hyperextendedreality-terser"></a>
 ## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
 
-**★ 4** · exceptional (score 9.3) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
+**★ 4** · exceptional (score 9.2) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
 
 Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
 
@@ -28,15 +43,15 @@ cue skills add HyperExtendedReality/terser --profile backend
 
 ---
 
-<a id="nizarhamza-p6-mcp"></a>
-## ✨ [nizarhamza/p6-mcp](https://github.com/nizarhamza/p6-mcp)
+<a id="ankushsinghgandhi-lenscheck-flow-skill"></a>
+## 💎 [AnkushSinghGandhi/lenscheck-flow-skill](https://github.com/AnkushSinghGandhi/lenscheck-flow-skill)
 
-**★ 11** · strong (score 7.2) · Python · tags: claude, construction, critical-path, dcma, mcp
+**★ 0** · exceptional (score 8) · tags: claude-code, claude-code-plugin, claude-skill, code-visualization, developer-tools
 
-Primavera P6 MCP server for Claude, ChatGPT, Cursor and VS Code: critical path, DCMA 14-point check, what-if, and safe write-back to the P6 Professional database. Windows. Not affiliated with Oracle.
+Claude Code plugin: explain how a feature works end to end in a Django/Flask/FastAPI repo as an interactive, grounded infographic (lenscheck flow)
 
 ```bash
-cue skills add nizarhamza/p6-mcp --profile backend
+cue skills add AnkushSinghGandhi/lenscheck-flow-skill --profile backend
 ```
 
 ---

@@ -2,7 +2,7 @@
 title: "GGaryyy/POBG — Claude Code skill discovered by cue"
 description: "Unofficial Path of Exile 2 data and build tools for AI assistants (MCP server + Claude Code plugin): cited poe2db lookups, passive routes, verified build advice"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-06
 tags: [claude-code, skill, core]
 ---
 
