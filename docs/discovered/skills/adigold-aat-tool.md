@@ -2,22 +2,22 @@
 title: "adigold/AAT-Tool — Claude Code skill discovered by cue"
 description: "Admin Annotation Tool: pin or circle elements on your live Next.js app and get an agent-ready prompt with a marked screenshot. A Claude Code skill."
 layout: page
-updated: 2026-10-16
+updated: 2026-12-07
 tags: [claude-code, skill, frontend, nextjs]
 ---
 
 # 💎 [adigold/AAT-Tool](https://github.com/adigold/AAT-Tool)
 
-**★ 2** · exceptional (score 13.5) · HTML · ai-agents, annotation, claude-code, claude-code-skill, developer-tools
+**★ 4** · exceptional (score 13.8) · JavaScript · ai-agents, annotation, claude-code, claude-code-skill, developer-tools
 
 > Admin Annotation Tool: pin or circle elements on your live Next.js app and get an agent-ready prompt with a marked screenshot. A Claude Code skill.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.8 based on:
 - ✅ Contains SKILL.md
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-10-16
+- ⭐ 4 stars
+- 🗓️ Last pushed: 2026-12-07
 - 🏷️ Tags: ai-agents, annotation, claude-code, claude-code-skill, developer-tools, feedback-tool, nextjs, react, tailwindcss
 
 ## Best fit cue profiles

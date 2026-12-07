@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for python"
-description: "2 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `python`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -26,19 +26,6 @@ skill-pipeline is an offline AI agent skill & rules management pipeline (Python 
 
 ```bash
 cue skills add bakkarjutt07-max/debloat-skill --profile python
-```
-
----
-
-<a id="ankushsinghgandhi-lenscheck-flow-skill"></a>
-## 💎 [AnkushSinghGandhi/lenscheck-flow-skill](https://github.com/AnkushSinghGandhi/lenscheck-flow-skill)
-
-**★ 0** · exceptional (score 8) · tags: claude-code, claude-code-plugin, claude-skill, code-visualization, developer-tools
-
-Claude Code plugin: explain how a feature works end to end in a Django/Flask/FastAPI repo as an interactive, grounded infographic (lenscheck flow)
-
-```bash
-cue skills add AnkushSinghGandhi/lenscheck-flow-skill --profile python
 ```
 
 ---

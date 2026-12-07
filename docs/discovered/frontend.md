@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "2 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -28,6 +28,51 @@ cue skills add MustBeSimo/web-design-studio --profile frontend
 
 ---
 
+<a id="rhino-ty-ui-audit-method"></a>
+## 💎 [rhino-ty/ui-audit-method](https://github.com/rhino-ty/ui-audit-method)
+
+**★ 0** · exceptional (score 14.5) · tags: agent-skills, ai-agents, claude-code, claude-code-plugin, claude-skill
+
+Claude Code skill: audit a UI codebase by measurement, not impression — counting pitfalls, render verification, display-scaling screenshot trap, and a baseline that keeps verdicts settled
+
+✅ SKILL.md
+
+```bash
+cue skills add rhino-ty/ui-audit-method --profile frontend
+```
+
+---
+
+<a id="adigold-aat-tool"></a>
+## 💎 [adigold/AAT-Tool](https://github.com/adigold/AAT-Tool)
+
+**★ 4** · exceptional (score 13.8) · JavaScript · tags: ai-agents, annotation, claude-code, claude-code-skill, developer-tools
+
+Admin Annotation Tool: pin or circle elements on your live Next.js app and get an agent-ready prompt with a marked screenshot. A Claude Code skill.
+
+✅ SKILL.md
+
+```bash
+cue skills add adigold/AAT-Tool --profile frontend
+```
+
+---
+
+<a id="pglejzer-kitvas"></a>
+## 💎 [pglejzer/kitvas](https://github.com/pglejzer/kitvas)
+
+**★ 2** · exceptional (score 13.5) · TypeScript · tags: accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins
+
+Claude Code plugin: build UI prototypes from your own design system, check them automatically, and edit them visually in a local studio.
+
+✅ SKILL.md
+
+```bash
+cue skills add pglejzer/kitvas --profile frontend
+```
+
+---
+
 <a id="ezra-y-awesome-claude-ui-armory"></a>
 ## 💎 [ezra-y/awesome-claude-ui-armory](https://github.com/ezra-y/awesome-claude-ui-armory)
 
@@ -37,6 +82,19 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
+```
+
+---
+
+<a id="gamemann-nightly"></a>
+## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
+
+**★ 8** · exceptional (score 8.7) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
+
+A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths, project and asset tooling for games, and the measurements that tell you whether a fix worked.
+
+```bash
+cue skills add gamemann/nightly --profile frontend
 ```
 
 ---

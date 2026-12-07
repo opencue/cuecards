@@ -2,7 +2,7 @@
 title: "serverless/agent-plugins — Claude Code skill discovered by cue"
 description: "The Serverless Framework skill for AI coding agents, as a plugin for Claude Code, Codex, Copilot CLI and Gemini CLI."
 layout: page
-updated: 2026-11-20
+updated: 2026-12-07
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-20
+- 🗓️ Last pushed: 2026-12-07
 - 🏷️ Tags: agent-plugins, agent-skills, claude-code-plugin, claude-code-skill, codex-plugin, codex-skill, gemini-cli-extension, serverless
 
 ## Best fit cue profiles

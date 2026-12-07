@@ -1,23 +1,23 @@
 ---
 title: "DaizeDong/self-evolve — Claude Code skill discovered by cue"
-description: "Methodology and deterministic evaluation tools for iterative improvement of skills, repositories and agent workflows, with independent review and regression che"
+description: "A Claude Code skill for maintainers who want to improve an existing skill or Git repository and evaluate changes before accepting them."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-07
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [DaizeDong/self-evolve](https://github.com/DaizeDong/self-evolve)
 
-**★ 27** · exceptional (score 14) · Python · agent, agent-evolution, ai, ai-agent, ai-safety
+**★ 27** · exceptional (score 14.1) · Python · agent, agent-skills, ai, ai-agent, claude
 
-> Methodology and deterministic evaluation tools for iterative improvement of skills, repositories and agent workflows, with independent review and regression checks.
+> A Claude Code skill for maintainers who want to improve an existing skill or Git repository and evaluate changes before accepting them.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.1 based on:
 - ⭐ 27 stars
-- 🗓️ Last pushed: 2026-12-03
-- 🏷️ Tags: agent, agent-evolution, ai, ai-agent, ai-safety, autonomous-agents, claude, claude-code, claude-plugin, claude-skill, evals, llm, mcp, reflection, reward-hacking, self-evolving-agents, self-improving-agents, skill
+- 🗓️ Last pushed: 2026-12-07
+- 🏷️ Tags: agent, agent-skills, ai, ai-agent, claude, claude-code, claude-plugin, claude-skill, claude-skills, evals, git-worktree, llm, regression-testing, self-improving-agents, skill, skill-evaluation, skill-improvement
 
 ## Best fit cue profiles
 

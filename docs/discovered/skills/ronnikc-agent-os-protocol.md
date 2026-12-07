@@ -2,21 +2,21 @@
 title: "ronnikc/agent-os-protocol — Claude Code skill discovered by cue"
 description: "Agent OS Protocol"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-07
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [ronnikc/agent-os-protocol](https://github.com/ronnikc/agent-os-protocol)
 
-**★ 4** · exceptional (score 9.3) · TypeScript · agentic, agentic-ai, agentic-coding, agentic-commerce, agentic-engineering
+**★ 5** · exceptional (score 10.6) · TypeScript · agentic, agentic-ai, agentic-coding, agentic-commerce, agentic-engineering
 
 > Agent OS Protocol
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.3 based on:
-- ⭐ 4 stars
-- 🗓️ Last pushed: 2026-12-05
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.6 based on:
+- ⭐ 5 stars
+- 🗓️ Last pushed: 2026-12-07
 - 🏷️ Tags: agentic, agentic-ai, agentic-coding, agentic-commerce, agentic-engineering, agentic-workflow, agentic-workflows, agenticflow, claude, claude-ai, claude-api, claude-code, claude-desktop, claude-skill, claude-skills, open-source, openai, openai-api, opensource
 
 ## Best fit cue profiles

@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -24,19 +24,6 @@ Three free agent skills for websites people remember: cinematic-scroll builds di
 
 ```bash
 cue skills add MustBeSimo/web-design-studio --profile threejs
-```
-
----
-
-<a id="luccacerfz-code-built-character-skill"></a>
-## 💎 [luccacerfz/code-built-character-skill](https://github.com/luccacerfz/code-built-character-skill)
-
-**★ 0** · exceptional (score 8) · Python · tags: 3d-animation, blender, character-art, claude-code, claude-code-skill
-
-A Claude Code skill and runnable kit for building a rigged, animated 3D character entirely from code: SDF modelling, Blender Rigify, numeric gates, three.js and Unity renders, and a critic loop.
-
-```bash
-cue skills add luccacerfz/code-built-character-skill --profile threejs
 ```
 
 ---

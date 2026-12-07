@@ -1,29 +1,46 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "3 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="isamu-lab"></a>
-## ✨ [isamu/lab](https://github.com/isamu/lab)
+<a id="jimmysadek-video-fetcher-to-markdown"></a>
+## 💎 [JimmySadek/video-fetcher-to-markdown](https://github.com/JimmySadek/video-fetcher-to-markdown)
 
-**★ 2** · strong (score 7.5) · TypeScript · tags: agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill
+**★ 552** · exceptional (score 22.9) · Python · tags: agent-skills, claude-code, claude-code-skill, codex, instagram
 
-chaff: a prose linter for English and Japanese that finds what makes writing hard to read and never rewrites it. Runs as a CLI or as a Claude Code skill. Also scoria, a code quality assay for TypeScript.
+Portable AI-agent skill: turn YouTube, Instagram, TikTok, X and other video links into Obsidian-ready Markdown notes: captions or local Whisper transcripts, frames, metadata and timestamps
+
+✅ SKILL.md
 
 ```bash
-cue skills add isamu/lab --profile docs-writer
+cue skills add JimmySadek/video-fetcher-to-markdown --profile docs-writer
+```
+
+---
+
+<a id="rhino-ty-obsidian-write"></a>
+## 💎 [rhino-ty/obsidian-write](https://github.com/rhino-ty/obsidian-write)
+
+**★ 0** · exceptional (score 13.5) · Shell · tags: agent-skills, cjk, claude-code, claude-code-plugin, claude-skill
+
+Obsidian vault writing conventions SSoT — Heading rules, CommonMark flanking emphasis-breakage guard (Korean-optimized), 5-axis tag model, PARA, sticker frontmatter. Delegation interface for other Obsidian writing skills.
+
+✅ SKILL.md
+
+```bash
+cue skills add rhino-ty/obsidian-write --profile docs-writer
 ```
 
 ---
@@ -46,7 +63,7 @@ cue skills add juanje/codebase-documenter --profile docs-writer
 <a id="basitalisandhu-repo-engineering-skills"></a>
 ## ✨ [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
 
-**★ 1** · strong (score 5) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+**★ 1** · strong (score 5.3) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
 
 Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
 

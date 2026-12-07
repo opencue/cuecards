@@ -2,7 +2,7 @@
 title: "Claude Code Skills for nextjs"
 description: "1 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-04
+updated: 2026-12-07
 tags: [claude-code, nextjs, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,17 @@ tags: [claude-code, nextjs, skills, mcp, ai-agents]
 
 ---
 
-<a id="frankxai-library-os"></a>
-## 💎 [frankxai/library-os](https://github.com/frankxai/library-os)
+<a id="adigold-aat-tool"></a>
+## 💎 [adigold/AAT-Tool](https://github.com/adigold/AAT-Tool)
 
-**★ 2** · exceptional (score 10) · TypeScript · tags: ai-tools, book-intelligence, claude-code, claude-plugin, claude-skill
+**★ 4** · exceptional (score 13.8) · JavaScript · tags: ai-agents, annotation, claude-code, claude-code-skill, developer-tools
 
-The open-source Library Intelligence System — capture, extract, and publish every book you read into a permanent deep-dive on your own website.
+Admin Annotation Tool: pin or circle elements on your live Next.js app and get an agent-ready prompt with a marked screenshot. A Claude Code skill.
+
+✅ SKILL.md
 
 ```bash
-cue skills add frankxai/library-os --profile nextjs
+cue skills add adigold/AAT-Tool --profile nextjs
 ```
 
 ---

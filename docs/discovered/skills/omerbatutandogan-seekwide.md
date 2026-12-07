@@ -2,21 +2,21 @@
 title: "omerbatutandogan/seekwide — Claude Code skill discovered by cue"
 description: "Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing prev"
 layout: page
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [claude-code, skill, cybersecurity, creative-media]
 ---
 
 # 💎 [omerbatutandogan/seekwide](https://github.com/omerbatutandogan/seekwide)
 
-**★ 6** · exceptional (score 8.5) · JavaScript · broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
+**★ 6** · exceptional (score 10.5) · JavaScript · broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
 
 > Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing previews, app links, AI access and readiness, forms and contact paths and the search experience, with evidence for every finding and a client-ready report.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
 - ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-06
+- 🗓️ Last pushed: 2026-12-07
 - 🏷️ Tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo, mcp, mcp-server, robots-txt, security-headers, seo, seo-audit, site-audit, technical-seo, web-crawler, white-label
 
 ## Best fit cue profiles

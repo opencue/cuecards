@@ -1,59 +1,44 @@
 ---
 title: "Claude Code Skills for video"
-description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="dutifyai-dutify-hub-ai-skill"></a>
-## 💎 [dutifyai/dutify-hub-ai-skill](https://github.com/dutifyai/dutify-hub-ai-skill)
+<a id="jimmysadek-video-fetcher-to-markdown"></a>
+## 💎 [JimmySadek/video-fetcher-to-markdown](https://github.com/JimmySadek/video-fetcher-to-markdown)
 
-**★ 0** · exceptional (score 14.5) · Python · tags: ai-agents, call-recording, claude-code, claude-skill, dutify
+**★ 552** · exceptional (score 22.9) · Python · tags: agent-skills, claude-code, claude-code-skill, codex, instagram
 
-Claude Code skill for the Dutify Hub API — call recordings, transcripts, integrations and Lens chat
-
-✅ SKILL.md
-
-```bash
-cue skills add dutifyai/dutify-hub-ai-skill --profile video
-```
-
----
-
-<a id="haiderfarooq3-sketchnote"></a>
-## 💎 [haiderfarooq3/sketchnote](https://github.com/haiderfarooq3/sketchnote)
-
-**★ 0** · exceptional (score 12) · JavaScript · tags: agent-skills, ai-video, animation, claude-code, claude-code-skill
-
-Hand-drawn notebook explainer videos made in code: a grid-paper page fills with marker doodles, icons and little people while the narrator talks. Free, local Claude Code skill (Kokoro voice, whisper.cpp, ffmpeg).
+Portable AI-agent skill: turn YouTube, Instagram, TikTok, X and other video links into Obsidian-ready Markdown notes: captions or local Whisper transcripts, frames, metadata and timestamps
 
 ✅ SKILL.md
 
 ```bash
-cue skills add haiderfarooq3/sketchnote --profile video
+cue skills add JimmySadek/video-fetcher-to-markdown --profile video
 ```
 
 ---
 
-<a id="manitdangal-roblox-reel-studio"></a>
-## ✨ [manitdangal/roblox-reel-studio](https://github.com/manitdangal/roblox-reel-studio)
+<a id="farukencoded-claude-video-studio"></a>
+## 💎 [farukEncoded/claude-video-studio](https://github.com/farukEncoded/claude-video-studio)
 
-**★ 0** · strong (score 6) · Luau · tags: claude, claude-skill, roblox, roblox-studio, tiktok
+**★ 1** · exceptional (score 8.3) · JavaScript · tags: ads, agent-skills, captions, claude-code, claude-skill
 
-Make narrated vertical Roblox story reels with Roblox Studio + Claude: shot plan, Studio animation, screen recording, word captions, SFX. Includes a Claude skill and a paste-ready prompt.
+Make and edit videos by chatting with Claude: ads, promos, intros and captions in 31 languages, built on HyperFrames + FFmpeg. One-line install.
 
 ```bash
-cue skills add manitdangal/roblox-reel-studio --profile video
+cue skills add farukEncoded/claude-video-studio --profile video
 ```
 
 ---

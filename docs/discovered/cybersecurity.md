@@ -1,39 +1,24 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "6 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="7onez-cti-expert"></a>
-## 💎 [7onez/cti-expert](https://github.com/7onez/cti-expert)
-
-**★ 631** · exceptional (score 25.4) · Python · tags: claude-code, claude-code-skill, cti, cyber-threat-intelligence, digital-forensics
-
-CTI Expert — Cyber Threat Intelligence & OSINT analysis skill for Claude Code / Codex. 120+ commands, 57 techniques, 79 typed MCP tools, deterministic case pipeline + ICD-203 reports. No API keys required for core.
-
-✅ SKILL.md
-
-```bash
-cue skills add 7onez/cti-expert --profile cybersecurity
-```
-
----
-
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3250** · exceptional (score 10.9) · Python · tags: agentskills, claude, skills
+**★ 3254** · exceptional (score 10.9) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -56,6 +41,19 @@ cue skills add eriknewton/sanctuary-framework --profile cybersecurity
 
 ---
 
+<a id="omerbatutandogan-seekwide"></a>
+## 💎 [omerbatutandogan/seekwide](https://github.com/omerbatutandogan/seekwide)
+
+**★ 6** · exceptional (score 10.5) · JavaScript · tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
+
+Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing previews, app links, AI access and readiness, forms and contact paths and the search experience, with evidence for every finding and a client-ready report.
+
+```bash
+cue skills add omerbatutandogan/seekwide --profile cybersecurity
+```
+
+---
+
 <a id="philpaz-recusal"></a>
 ## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
 
@@ -69,28 +67,15 @@ cue skills add philpaz/recusal --profile cybersecurity
 
 ---
 
-<a id="omerbatutandogan-seekwide"></a>
-## 💎 [omerbatutandogan/seekwide](https://github.com/omerbatutandogan/seekwide)
+<a id="redsandr-fskill"></a>
+## ✨ [redsandr/fskill](https://github.com/redsandr/fskill)
 
-**★ 6** · exceptional (score 8.5) · JavaScript · tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
+**★ 1** · strong (score 7.8) · Python · tags: accounting, agent-skills, ai-agent, audit-trail, bookkeeping
 
-Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing previews, app links, AI access and readiness, forms and contact paths and the search experience, with evidence for every finding and a client-ready report.
-
-```bash
-cue skills add omerbatutandogan/seekwide --profile cybersecurity
-```
-
----
-
-<a id="hybridindie-comfyui-mcp"></a>
-## 💎 [hybridindie/comfyui_mcp](https://github.com/hybridindie/comfyui_mcp)
-
-**★ 2** · exceptional (score 8) · Python · tags: ai-tools, claude, comfyui, image-generation, mcp
-
-Secure MCP server for ComfyUI — workflow inspection, path sanitization, rate limiting, and audit logging. Generate images from Claude and other AI assistants with built-in security controls.
+Evidence-first finance skill for AI agents (Claude Code, Codex, ChatGPT): trace Excel and CSV ledger figures to source rows, prove each correction in a preview, and let an operator apply it. Reconciliation, close, migration checks and Askboss to-do lists.
 
 ```bash
-cue skills add hybridindie/comfyui_mcp --profile cybersecurity
+cue skills add redsandr/fskill --profile cybersecurity
 ```
 
 ---

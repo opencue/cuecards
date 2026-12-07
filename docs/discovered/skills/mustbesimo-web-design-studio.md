@@ -2,7 +2,7 @@
 title: "MustBeSimo/web-design-studio — Claude Code skill discovered by cue"
 description: "Three free agent skills for websites people remember: cinematic-scroll builds distinctive scroll, 3D and motion sites; scroll-audit scores any page; launch-page"
 layout: page
-updated: 2026-12-06
+updated: 2026-12-07
 tags: [claude-code, skill, frontend, threejs]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, frontend, threejs]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.6 based on:
 - ⭐ 60 stars
-- 🗓️ Last pushed: 2026-12-06
+- 🗓️ Last pushed: 2026-12-07
 - 🏷️ Tags: agent-skill, agent-skills, claude-skill, creative-coding, cursor, fal-ai, framer-motion, generative-ui, gsap, hermes-agent, landing-page, nextjs, openclaw, parallax, scroll-animation, scroll-driven-animation, threejs, web-animation, web-design, webgl
 
 ## Best fit cue profiles

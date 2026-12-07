@@ -2,7 +2,7 @@
 title: "losandes/pi-crust — Claude Code skill discovered by cue"
 description: "Run a structured SDLC of autonomous, specialist AI agents in your repo. Watch it run, ask it questions, and steer it in mid-flight with the included web app. Re"
 layout: page
-updated: 2026-12-04
+updated: 2026-12-07
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.7 based on:
 - ✅ Contains SKILL.md
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-04
+- 🗓️ Last pushed: 2026-12-07
 - 🏷️ Tags: ai-agents, ai-coding, claude-code, claude-code-plugin, claude-code-skill, pi, pi-coding-agent, pi-extension, pi-package
 
 ## Best fit cue profiles

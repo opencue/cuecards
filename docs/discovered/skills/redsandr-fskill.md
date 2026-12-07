@@ -1,27 +1,27 @@
 ---
 title: "redsandr/fskill — Claude Code skill discovered by cue"
-description: "Finance skill for AI agents: trace ledger and bank figures to source rows, check journals, and prepare corrections that change nothing until you approve."
+description: "Evidence-first finance skill for AI agents (Claude Code, Codex, ChatGPT): trace Excel and CSV ledger figures to source rows, prove each correction in a preview,"
 layout: page
-updated: 2026-12-05
-tags: [claude-code, skill, core]
+updated: 2026-12-07
+tags: [claude-code, skill, cybersecurity]
 ---
 
-# 💎 [redsandr/fskill](https://github.com/redsandr/fskill)
+# ✨ [redsandr/fskill](https://github.com/redsandr/fskill)
 
-**★ 1** · exceptional (score 8.8) · Python · accounting, ai-agent, bookkeeping, claude-skill, finance
+**★ 1** · strong (score 7.8) · Python · accounting, agent-skills, ai-agent, audit-trail, bookkeeping
 
-> Finance skill for AI agents: trace ledger and bank figures to source rows, check journals, and prepare corrections that change nothing until you approve.
+> Evidence-first finance skill for AI agents (Claude Code, Codex, ChatGPT): trace Excel and CSV ledger figures to source rows, prove each correction in a preview, and let an operator apply it. Reconciliation, close, migration checks and Askboss to-do lists.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-05
-- 🏷️ Tags: accounting, ai-agent, bookkeeping, claude-skill, finance, reconciliation
+- 🗓️ Last pushed: 2026-12-07
+- 🏷️ Tags: accounting, agent-skills, ai-agent, audit-trail, bookkeeping, claude-skill, excel, finance, reconciliation
 
 ## Best fit cue profiles
 
-[core](../core.md)
+[cybersecurity](../cybersecurity.md)
 
 
 
@@ -29,7 +29,7 @@ cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-
 
 ```bash
 npm install -g cue-ai
-cue skills add redsandr/fskill --profile core
+cue skills add redsandr/fskill --profile cybersecurity
 ```
 
 ## About
