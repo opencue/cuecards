@@ -796,7 +796,7 @@ skills:
     - repo: elementalsouls/Claude-OSINT
       skills: [Claude-OSINT]
     - repo: ljagiello/ctf-skills
-      pin: git@dd4ff9c794958019f3bc20ca0be02580bc813923
+      pin: git@dc851bc2769c118bc3445fc002ea0c7bc002d3e7
       skills: [ctf-osint]
     - repo: davila7/claude-code-templates # cue: hold-upstream; red-team workflow
       skills: [red-team-tools-and-methodology]
