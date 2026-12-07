@@ -51,7 +51,7 @@ skills:
       skills: [google-drive]
     # Drive automation patterns (323 installs).
     - repo: sickn33/agentic-awesome-skills
-      pin: git@c191c42cb7eb0fdfc07d6492baf7d40dc88f8526
+      pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [google-drive-automation]
 
 mcps:

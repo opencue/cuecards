@@ -104,10 +104,10 @@ skills:
       pin: git@02cbe6d880f35ad2fbbbff3cec42fa12057e011c
       skills: [postgres-best-practices]
     - repo: sickn33/agentic-awesome-skills
-      pin: git@c191c42cb7eb0fdfc07d6492baf7d40dc88f8526
+      pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [neon-postgres]
     - repo: jeffallan/claude-skills
-      pin: git@781572d084b03fdd9f048af030d1dd7c841a6e4b
+      pin: git@a18b83dc75227e1900e1cdd450d5834dd6cf7e9f
       skills: [shopify-expert]
 plugins:
   - claude-mem@thedotmack
