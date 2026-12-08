@@ -2446,7 +2446,7 @@ async function buildClaudeSettings(
   // account-scoped. Accounts under ~/.claude-accounts/<acct>/ often have no
   // settings.json (or one without statusLine), so a runtime built from them
   // silently loses the HUD. Fall back to the user's global ~/.claude one.
-  if (agent === "claude-code" && settings.statusLine === undefined) {
+  if (agent === "claude-code" && settings.statusLine == null) {
     try {
       const globalRaw = await readFile(
         join(process.env.HOME || homedir(), ".claude", "settings.json"),
