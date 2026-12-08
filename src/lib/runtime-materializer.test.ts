@@ -1215,6 +1215,45 @@ describe("materializeRuntime", () => {
     });
   });
 
+  test("statusLine: falls back to ~/.claude/settings.json when the account has none; account value wins", async () => {
+    const { mkdir, writeFile } = await import("node:fs/promises");
+    const fakeHome = join(root, "home");
+    await mkdir(join(fakeHome, ".claude"), { recursive: true });
+    const globalStatusLine = { type: "command", command: "/usr/bin/hud", refreshInterval: 1 };
+    await writeFile(
+      join(fakeHome, ".claude", "settings.json"),
+      JSON.stringify({ statusLine: globalStatusLine }),
+    );
+    const bare = join(root, "creds-bare"); // account without settings.json
+    const own = join(root, "creds-own");
+    await mkdir(bare, { recursive: true });
+    await mkdir(own, { recursive: true });
+    const ownStatusLine = { type: "command", command: "/usr/bin/own" };
+    await writeFile(join(own, "settings.json"), JSON.stringify({ statusLine: ownStatusLine }));
+
+    const origHome = process.env.HOME;
+    process.env.HOME = fakeHome;
+    try {
+      const build = async (credentialsSource: string, sub: string) => {
+        const out = await materializeRuntime({
+          profile: sampleProfile,
+          agent: "claude-code",
+          runtimeRoot: join(root, sub),
+          skillSourceLookup: async (id) => `/fake/source/${id}`,
+          mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+          userClaudeMd: "",
+          credentialsSource,
+        });
+        return JSON.parse(await readFile(join(out.runtimeDir, "settings.json"), "utf8"));
+      };
+      expect((await build(bare, "rt-bare")).statusLine).toEqual(globalStatusLine);
+      expect((await build(own, "rt-own")).statusLine).toEqual(ownStatusLine);
+    } finally {
+      if (origHome === undefined) delete process.env.HOME;
+      else process.env.HOME = origHome;
+    }
+  });
+
   test("credentialsSource: refreshes settings on cache hit + repoints symlinks on account switch", async () => {
     const credSrcA = join(root, "credsA");
     const credSrcB = join(root, "credsB");

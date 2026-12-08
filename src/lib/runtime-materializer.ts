@@ -2442,6 +2442,24 @@ async function buildClaudeSettings(
     settings.hooks = mergedHooks;
   }
 
+  // The status line (HUD) is a per-user UI setting, not profile- or
+  // account-scoped. Accounts under ~/.claude-accounts/<acct>/ often have no
+  // settings.json (or one without statusLine), so a runtime built from them
+  // silently loses the HUD. Fall back to the user's global ~/.claude one.
+  if (agent === "claude-code" && settings.statusLine === undefined) {
+    try {
+      const globalRaw = await readFile(
+        join(process.env.HOME || homedir(), ".claude", "settings.json"),
+        "utf8",
+      );
+      const globalStatusLine = (JSON.parse(globalRaw) as { statusLine?: unknown })
+        .statusLine;
+      if (globalStatusLine !== undefined) settings.statusLine = globalStatusLine;
+    } catch {
+      /* no global settings — keep Claude Code's default status line */
+    }
+  }
+
   // Surface an allowlisted subset of profile.env into settings.json `env` so
   // Claude Code's cost/runtime knobs actually reach the session. profile.env is
   // otherwise consumed only for MCP-placeholder substitution (mcp-materializer)
