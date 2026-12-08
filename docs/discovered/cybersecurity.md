@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "5 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,25 +18,12 @@ tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3254** · exceptional (score 10.9) · Python · tags: agentskills, claude, skills
+**★ 3259** · exceptional (score 10.8) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
 ```bash
 cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
-```
-
----
-
-<a id="eriknewton-sanctuary-framework"></a>
-## 💎 [eriknewton/sanctuary-framework](https://github.com/eriknewton/sanctuary-framework)
-
-**★ 10** · exceptional (score 10.5) · TypeScript · tags: agent-infrastructure, ai-agent-security, ai-agents, claude-code, decentralized-identity
-
-Open source security for AI agents: an OS-enforced egress wall on macOS, and on Ubuntu 24.04 x86-64 via a separate package; keys only the operator holds; a hash-chained audit record. One command wraps Claude Code, Cursor, Hermes, OpenClaw or Cline on tested config paths. No vendor in the path. Claims trace to the Assurance Matrix.
-
-```bash
-cue skills add eriknewton/sanctuary-framework --profile cybersecurity
 ```
 
 ---
@@ -54,6 +41,19 @@ cue skills add omerbatutandogan/seekwide --profile cybersecurity
 
 ---
 
+<a id="eriknewton-sanctuary-framework"></a>
+## 💎 [eriknewton/sanctuary-framework](https://github.com/eriknewton/sanctuary-framework)
+
+**★ 10** · exceptional (score 10.5) · TypeScript · tags: agent-infrastructure, ai-agent-security, ai-agents, claude-code, decentralized-identity
+
+Open source security for AI agents: an OS-enforced egress wall on macOS, and on Ubuntu 24.04 x86-64 via a separate package; keys only the operator holds; a hash-chained audit record. One command wraps Claude Code, Cursor, Hermes, OpenClaw or Cline on tested config paths. No vendor in the path. Claims trace to the Assurance Matrix.
+
+```bash
+cue skills add eriknewton/sanctuary-framework --profile cybersecurity
+```
+
+---
+
 <a id="philpaz-recusal"></a>
 ## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
 
@@ -63,19 +63,6 @@ Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph,
 
 ```bash
 cue skills add philpaz/recusal --profile cybersecurity
-```
-
----
-
-<a id="redsandr-fskill"></a>
-## ✨ [redsandr/fskill](https://github.com/redsandr/fskill)
-
-**★ 1** · strong (score 7.8) · Python · tags: accounting, agent-skills, ai-agent, audit-trail, bookkeeping
-
-Evidence-first finance skill for AI agents (Claude Code, Codex, ChatGPT): trace Excel and CSV ledger figures to source rows, prove each correction in a preview, and let an operator apply it. Reconciliation, close, migration checks and Askboss to-do lists.
-
-```bash
-cue skills add redsandr/fskill --profile cybersecurity
 ```
 
 ---

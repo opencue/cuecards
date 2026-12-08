@@ -1,22 +1,22 @@
 ---
 title: "xiaodou-official/xiaodou-open-platform — Claude Code skill discovered by cue"
-description: "个人支付接口：小豆支付开放平台——个人可申请的支付宝、微信支付接口。个人支付接口无需营业执照，身份证+银行卡即可接入；RSA2 签名、webhook 验签、持牌机构清算、次日中午前到账。China individual payment API: Alipay + WeChat Pay."
+description: "个人支付接口：小豆支付开放平台——个人支付接口无需营业执照，身份证+银行卡即可接入支付宝、微信支付接口；兼容易支付协议插件零代码迁移，支持聚合收款与分账，已兼容 Sub2API、New API（源码级核对）。RSA2 签名、webhook 验签、持牌机构清算、次日中午前到账。China individual payme"
 layout: page
-updated: 2026-11-20
+updated: 2026-12-08
 tags: [claude-code, skill, backend]
 ---
 
 # 💎 [xiaodou-official/xiaodou-open-platform](https://github.com/xiaodou-official/xiaodou-open-platform)
 
-**★ 540** · exceptional (score 13) · aggregate-payment, ai-agent, alipay, card-key, claude-skill
+**★ 831** · exceptional (score 13.8) · aggregate-payment, ai-agent, alipay, card-key, claude-skill
 
-> 个人支付接口：小豆支付开放平台——个人可申请的支付宝、微信支付接口。个人支付接口无需营业执照，身份证+银行卡即可接入；RSA2 签名、webhook 验签、持牌机构清算、次日中午前到账。China individual payment API: Alipay + WeChat Pay.
+> 个人支付接口：小豆支付开放平台——个人支付接口无需营业执照，身份证+银行卡即可接入支付宝、微信支付接口；兼容易支付协议插件零代码迁移，支持聚合收款与分账，已兼容 Sub2API、New API（源码级核对）。RSA2 签名、webhook 验签、持牌机构清算、次日中午前到账。China individual payment API: Alipay + WeChat Pay.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
-- ⭐ 540 stars
-- 🗓️ Last pushed: 2026-11-20
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.8 based on:
+- ⭐ 831 stars
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: aggregate-payment, ai-agent, alipay, card-key, claude-skill, epay, epay-protocol, faka, llm-tools, new-api, openapi, payment, payment-api, payment-gateway, payment-integration, rsa2, sub2api, virtual-goods, webhook, wechat-pay
 
 ## Best fit cue profiles

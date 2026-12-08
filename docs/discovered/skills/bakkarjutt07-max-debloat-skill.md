@@ -2,19 +2,19 @@
 title: "bakkarjutt07-max/debloat-skill — Claude Code skill discovered by cue"
 description: "skill-pipeline is an offline AI agent skill & rules management pipeline (Python CLI + native SKILL.md). Built for Claude Code, Cursor, Roo Code & Gemini CLI to "
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, skill, python]
 ---
 
 # 💎 [bakkarjutt07-max/debloat-skill](https://github.com/bakkarjutt07-max/debloat-skill)
 
-**★ 2** · exceptional (score 8.3) · Python
+**★ 2** · exceptional (score 8.2) · Python
 
 > skill-pipeline is an offline AI agent skill & rules management pipeline (Python CLI + native SKILL.md). Built for Claude Code, Cursor, Roo Code & Gemini CLI to scan prompt injections, catch dead paths & rule conflicts, deduplicate skills, and sync rule files.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.2 based on:
 - ✅ Contains SKILL.md
 - ⭐ 2 stars
 - 🗓️ Last pushed: 2026-12-01

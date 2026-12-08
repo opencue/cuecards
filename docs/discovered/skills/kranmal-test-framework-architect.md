@@ -2,7 +2,7 @@
 title: "kranmal/test-framework-architect — Claude Code skill discovered by cue"
 description: "Claude Code skill that guides you step by step through building a production-grade test automation framework"
 layout: page
-updated: 2026-11-22
+updated: 2026-12-08
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-22
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: ci-cd, claude-code, claude-code-skill, playwright, qa, test-automation, testing
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for fleet-control"
 description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 
 ---
 
-<a id="terryc21-crew-chief"></a>
-## 💎 [Terryc21/crew-chief](https://github.com/Terryc21/crew-chief)
+<a id="nuttaruj-rolepod"></a>
+## 💎 [nuttaruj/rolepod](https://github.com/nuttaruj/rolepod)
 
-**★ 2** · exceptional (score 8.5) · Python · tags: agent-orchestration, ai-agents, claude-code, claude-skill
+**★ 3** · exceptional (score 8.2) · Shell · tags: agent-orchestration, ai-agents, automation, claude-code, prompt-engineering
 
-Turns one Claude Code session into a coordinator: fresh side sessions per backlog row, re-measured reports, every decision in one place. Ships with carry-on.
+Universal AI dev-team workflow for 6 CLIs (Claude Code, Codex, Gemini, Cursor, Antigravity, opencode) — 16 specialist agents, lazy-load rules, parallel-safe by path/concern ownership
 
 ```bash
-cue skills add Terryc21/crew-chief --profile fleet-control
+cue skills add nuttaruj/rolepod --profile fleet-control
 ```
 
 ---

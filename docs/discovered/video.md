@@ -1,44 +1,76 @@
 ---
 title: "Claude Code Skills for video"
-description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="jimmysadek-video-fetcher-to-markdown"></a>
-## 💎 [JimmySadek/video-fetcher-to-markdown](https://github.com/JimmySadek/video-fetcher-to-markdown)
+<a id="zyziyun-reelfold"></a>
+## 💎 [zyziyun/reelfold](https://github.com/zyziyun/reelfold)
 
-**★ 552** · exceptional (score 22.9) · Python · tags: agent-skills, claude-code, claude-code-skill, codex, instagram
+**★ 4** · exceptional (score 13.8) · Python · tags: ai-video, batch-processing, claude-code, claude-skill, content-creation
 
-Portable AI-agent skill: turn YouTube, Instagram, TikTok, X and other video links into Obsidian-ready Markdown notes: captions or local Whisper transcripts, frames, metadata and timestamps
+Open-source creator workbench: turn footage or notes into batches of videos, captions and covers for every platform. Local editing on macOS, with your own AI.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add JimmySadek/video-fetcher-to-markdown --profile video
+cue skills add zyziyun/reelfold --profile video
 ```
 
 ---
 
-<a id="farukencoded-claude-video-studio"></a>
-## 💎 [farukEncoded/claude-video-studio](https://github.com/farukEncoded/claude-video-studio)
+<a id="vladasanadev-stop-motion-head"></a>
+## 💎 [vladasanadev/stop-motion-head](https://github.com/vladasanadev/stop-motion-head)
 
-**★ 1** · exceptional (score 8.3) · JavaScript · tags: ads, agent-skills, captions, claude-code, claude-skill
+**★ 1** · exceptional (score 13.3) · Python · tags: claude-code, claude-skill, ffmpeg, paper-cutout, pillow
 
-Make and edit videos by chatting with Claude: ads, promos, intros and captions in 31 languages, built on HyperFrames + FFmpeg. One-line install.
+Claude Code skill: turn 5 selfies into the viral paper cut-out stop-motion head, or a full 'Cooking with <App>' collage reel timed to your voiceover. Local, asset-free, 1080x1920 MP4.
+
+✅ SKILL.md
 
 ```bash
-cue skills add farukEncoded/claude-video-studio --profile video
+cue skills add vladasanadev/stop-motion-head --profile video
+```
+
+---
+
+<a id="onurrugur-sphyrex-video-skill"></a>
+## 💎 [OnurrUgur/sphyrex-video-skill](https://github.com/OnurrUgur/sphyrex-video-skill)
+
+**★ 0** · exceptional (score 13) · TypeScript · tags: claude-code, claude-skill, remotion, shorts, video-editing
+
+Claude Code skill: turn your own voice recording into a finished Shorts/Reels or YouTube video (Remotion, local whisper.cpp, frame and loudness checks)
+
+✅ SKILL.md
+
+```bash
+cue skills add OnurrUgur/sphyrex-video-skill --profile video
+```
+
+---
+
+<a id="jimbanks-podcast-structure"></a>
+## 💎 [jimbanks/podcast-structure](https://github.com/jimbanks/podcast-structure)
+
+**★ 0** · exceptional (score 13) · Python · tags: claude-code, claude-skill, obsidian, podcast, youtube
+
+Claude Code skill: break down how a video podcast episode is structured (YouTube, Apple Podcasts, Spotify), with Obsidian + Media Extended output
+
+✅ SKILL.md
+
+```bash
+cue skills add jimbanks/podcast-structure --profile video
 ```
 
 ---

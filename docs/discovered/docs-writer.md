@@ -1,47 +1,17 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="jimmysadek-video-fetcher-to-markdown"></a>
-## 💎 [JimmySadek/video-fetcher-to-markdown](https://github.com/JimmySadek/video-fetcher-to-markdown)
-
-**★ 552** · exceptional (score 22.9) · Python · tags: agent-skills, claude-code, claude-code-skill, codex, instagram
-
-Portable AI-agent skill: turn YouTube, Instagram, TikTok, X and other video links into Obsidian-ready Markdown notes: captions or local Whisper transcripts, frames, metadata and timestamps
-
-✅ SKILL.md
-
-```bash
-cue skills add JimmySadek/video-fetcher-to-markdown --profile docs-writer
-```
-
----
-
-<a id="rhino-ty-obsidian-write"></a>
-## 💎 [rhino-ty/obsidian-write](https://github.com/rhino-ty/obsidian-write)
-
-**★ 0** · exceptional (score 13.5) · Shell · tags: agent-skills, cjk, claude-code, claude-code-plugin, claude-skill
-
-Obsidian vault writing conventions SSoT — Heading rules, CommonMark flanking emphasis-breakage guard (Korean-optimized), 5-axis tag model, PARA, sticker frontmatter. Delegation interface for other Obsidian writing skills.
-
-✅ SKILL.md
-
-```bash
-cue skills add rhino-ty/obsidian-write --profile docs-writer
-```
 
 ---
 

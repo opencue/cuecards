@@ -2,7 +2,7 @@
 title: "liatrio-labs/ai-repo-readiness-audit — Claude Code skill discovered by cue"
 description: "Find out how ready a repository is for AI coding agents, and what to fix first. "
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-07
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: agent-skill, agent-skills, ai-agent-skill, ai-agent-skills, ai-agents, ai-agents-automation, ai-readiness, ai-readiness-assessment, claude-code, claude-code-plugin, claude-skill, claude-skills, codex, codex-skill, developer-tools
 
 ## Best fit cue profiles

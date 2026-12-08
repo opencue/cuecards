@@ -1,31 +1,29 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "5 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="pglejzer-kitvas"></a>
-## 💎 [pglejzer/kitvas](https://github.com/pglejzer/kitvas)
+<a id="shihaanhussain-odysseus"></a>
+## 💎 [shihaanhussain/odysseus](https://github.com/shihaanhussain/odysseus)
 
-**★ 2** · exceptional (score 13.5) · TypeScript · tags: accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins
+**★ 51** · exceptional (score 13) · JavaScript · tags: ai-art, ai-video, animation, animation-styles, art-styles
 
-Claude Code plugin: build UI prototypes from your own design system, check them automatically, and edit them visually in a local studio.
-
-✅ SKILL.md
+5,001 animation, motion and image styles with AI prompts, negative prompts and video plans. Free gallery and Claude skill.
 
 ```bash
-cue skills add pglejzer/kitvas --profile creative-media
+cue skills add shihaanhussain/odysseus --profile creative-media
 ```
 
 ---
@@ -39,19 +37,6 @@ Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core 
 
 ```bash
 cue skills add omerbatutandogan/seekwide --profile creative-media
-```
-
----
-
-<a id="shihaanhussain-odysseus"></a>
-## 💎 [shihaanhussain/odysseus](https://github.com/shihaanhussain/odysseus)
-
-**★ 19** · exceptional (score 9.5) · JavaScript · tags: ai-art, ai-video, animation, animation-styles, art-styles
-
-4,325 animation, motion and image styles with AI prompts, negative prompts and video plans. Free gallery and Claude skill.
-
-```bash
-cue skills add shihaanhussain/odysseus --profile creative-media
 ```
 
 ---

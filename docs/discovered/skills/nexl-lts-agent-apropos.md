@@ -2,21 +2,21 @@
 title: "NEXL-LTS/agent-apropos — Claude Code skill discovered by cue"
 description: "Deterministic binary that delivers the right documentation to the right moment — compiles convention-doc frontmatter into triggers, generates skill wrappers, an"
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, skill, core]
 ---
 
-# ✨ [NEXL-LTS/agent-apropos](https://github.com/NEXL-LTS/agent-apropos)
+# 🔹 [NEXL-LTS/agent-apropos](https://github.com/NEXL-LTS/agent-apropos)
 
-**★ 2** · strong (score 5) · Crystal
+**★ 1** · potential (score 4.8) · Crystal
 
 > Deterministic binary that delivers the right documentation to the right moment — compiles convention-doc frontmatter into triggers, generates skill wrappers, and injects path- and construct-scoped rules at edit time via Claude Code hooks.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5 based on:
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-07
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.8 based on:
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

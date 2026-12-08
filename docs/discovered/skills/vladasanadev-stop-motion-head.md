@@ -2,22 +2,22 @@
 title: "vladasanadev/stop-motion-head — Claude Code skill discovered by cue"
 description: "Claude Code skill: turn 5 selfies into the viral paper cut-out stop-motion head, or a full 'Cooking with <App>' collage reel timed to your voiceover. Local, ass"
 layout: page
-updated: 2026-11-30
+updated: 2026-12-08
 tags: [claude-code, skill, video]
 ---
 
 # 💎 [vladasanadev/stop-motion-head](https://github.com/vladasanadev/stop-motion-head)
 
-**★ 0** · exceptional (score 13) · Python · claude-code, claude-skill, ffmpeg, paper-cutout, pillow
+**★ 1** · exceptional (score 13.3) · Python · claude-code, claude-skill, ffmpeg, paper-cutout, pillow
 
 > Claude Code skill: turn 5 selfies into the viral paper cut-out stop-motion head, or a full 'Cooking with <App>' collage reel timed to your voiceover. Local, asset-free, 1080x1920 MP4.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.3 based on:
 - ✅ Contains SKILL.md
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-30
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: claude-code, claude-skill, ffmpeg, paper-cutout, pillow, reels, stop-motion, video-editing
 
 ## Best fit cue profiles

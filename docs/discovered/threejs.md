@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 
 ---
 
-<a id="mustbesimo-web-design-studio"></a>
-## 💎 [MustBeSimo/web-design-studio](https://github.com/MustBeSimo/web-design-studio)
+<a id="iart-ai-webgl-animation-skills"></a>
+## 💎 [iart-ai/webgl-animation-skills](https://github.com/iart-ai/webgl-animation-skills)
 
-**★ 60** · exceptional (score 15.6) · JavaScript · tags: agent-skill, agent-skills, claude-skill, creative-coding, cursor
+**★ 83** · exceptional (score 16.3) · HTML · tags: 3d-animation, agent-skills, ai-animation, claude-code, claude-skill
 
-Three free agent skills for websites people remember: cinematic-scroll builds distinctive scroll, 3D and motion sites; scroll-audit scores any page; launch-page-strategy decides what the page must say. 28 live examples. Formerly Cinematic Scroll.
+3D motion / WebGL skills for Claude Code — Three.js, GLSL shaders, particle systems, GPU render troubleshooting, and AI video direction, off the core 2D/Lottie path.
 
 ```bash
-cue skills add MustBeSimo/web-design-studio --profile threejs
+cue skills add iart-ai/webgl-animation-skills --profile threejs
 ```
 
 ---

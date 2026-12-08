@@ -2,7 +2,7 @@
 title: "ratevos/azure-sensei — Claude Code skill discovered by cue"
 description: "Claude skill for Microsoft cloud admins: implementation guides and least-privilege permissions for Entra ID, Conditional Access, Global Secure Access, Purview D"
 layout: page
-updated: 2026-11-02
+updated: 2026-12-08
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.3 based on:
 - ✅ Contains SKILL.md
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-02
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: azure, claude-code, claude-skill, conditional-access, dlp, microsoft-365, microsoft-entra, purview
 
 ## Best fit cue profiles

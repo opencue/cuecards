@@ -2,7 +2,7 @@
 title: "omerbatutandogan/seekwide — Claude Code skill discovered by cue"
 description: "Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing prev"
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, skill, cybersecurity, creative-media]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, cybersecurity, creative-media]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
 - ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-07
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo, mcp, mcp-server, robots-txt, security-headers, seo, seo-audit, site-audit, technical-seo, web-crawler, white-label
 
 ## Best fit cue profiles

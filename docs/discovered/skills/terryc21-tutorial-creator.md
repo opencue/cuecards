@@ -2,21 +2,21 @@
 title: "Terryc21/tutorial-creator — Claude Code skill discovered by cue"
 description: "Generate personalized coding lessons from your own codebase. A Claude Code skill: three surfaces (tutorial / vocab / status), six writing-to-learn entries, audi"
 layout: page
-updated: 2026-10-22
+updated: 2026-12-08
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [Terryc21/tutorial-creator](https://github.com/Terryc21/tutorial-creator)
 
-**★ 45** · exceptional (score 11.3) · Python · claude-code, claude-code-skill, code-reading, developer-education, learning
+**★ 49** · exceptional (score 11.5) · Python · claude-code, claude-code-skill, code-reading, developer-education, learning
 
 > Generate personalized coding lessons from your own codebase. A Claude Code skill: three surfaces (tutorial / vocab / status), six writing-to-learn entries, audience-facing path with six venue templates. v2.0.0 released 2026-05-10.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.3 based on:
-- ⭐ 45 stars
-- 🗓️ Last pushed: 2026-10-20
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.5 based on:
+- ⭐ 49 stars
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: claude-code, claude-code-skill, code-reading, developer-education, learning, learning-tools, productivity, python, rust, spaced-repetition, swift, swiftui, tutorial, tutorials, typescript, vocabulary
 
 ## Best fit cue profiles

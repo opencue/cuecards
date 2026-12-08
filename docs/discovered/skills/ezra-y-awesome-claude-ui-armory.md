@@ -2,21 +2,21 @@
 title: "ezra-y/awesome-claude-ui-armory — Claude Code skill discovered by cue"
 description: "Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory (links only)."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, skill, frontend]
 ---
 
 # 💎 [ezra-y/awesome-claude-ui-armory](https://github.com/ezra-y/awesome-claude-ui-armory)
 
-**★ 2** · exceptional (score 12.5) · Python · agent-skill, awesome-list, claude-code, claude-code-skill, claude-skill
+**★ 3** · exceptional (score 12.7) · Python · agent-skill, awesome-list, claude-code, claude-code-skill, claude-skill
 
 > Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory (links only).
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.5 based on:
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-07
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.7 based on:
+- ⭐ 3 stars
+- 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: agent-skill, awesome-list, claude-code, claude-code-skill, claude-skill, curated, design, design-system, frontend, react, shadcn, swiftui, tailwind, ui, ux
 
 ## Best fit cue profiles

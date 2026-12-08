@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "87 community Claude Code skills curated by cue across 12 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "91 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-08
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,25 +10,24 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **87 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **12 profiles**.
-> Last updated: 2026-12-07 · refreshed nightly via GitHub Code Search.
+> **91 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
+> Last updated: 2026-12-08 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 64 | `storybloq`, `Pixelbolt`, `easypay-skill` |
-| [**frontend**](./frontend.md) | 6 | `web-design-studio`, `ui-audit-method`, `AAT-Tool` |
-| [**creative-media**](./creative-media.md) | 5 | `kitvas`, `seekwide`, `odysseus` |
-| [**cybersecurity**](./cybersecurity.md) | 5 | `Claude-OSINT`, `sanctuary-framework`, `seekwide` |
-| [**docs-writer**](./docs-writer.md) | 4 | `video-fetcher-to-markdown`, `obsidian-write`, `codebase-documenter` |
-| [**video**](./video.md) | 2 | `video-fetcher-to-markdown`, `claude-video-studio` |
-| [**backend**](./backend.md) | 2 | `p6-mcp`, `redesigned-pancake` |
-| [**research**](./research.md) | 2 | `cosmosambassador`, `skillassay` |
-| [**threejs**](./threejs.md) | 1 | `web-design-studio` |
-| [**nextjs**](./nextjs.md) | 1 | `AAT-Tool` |
-| [**fleet-control**](./fleet-control.md) | 1 | `crew-chief` |
+| [**core**](./core.md) | 67 | `answer-me-with-html`, `jira-skill`, `draftseal` |
+| [**backend**](./backend.md) | 5 | `context-mode`, `xiaodou-open-platform`, `mcp-hub` |
+| [**video**](./video.md) | 4 | `reelfold`, `stop-motion-head`, `sphyrex-video-skill` |
+| [**creative-media**](./creative-media.md) | 4 | `odysseus`, `seekwide`, `cosmosambassador` |
+| [**cybersecurity**](./cybersecurity.md) | 4 | `Claude-OSINT`, `seekwide`, `sanctuary-framework` |
+| [**research**](./research.md) | 3 | `CVPR-Figure`, `cosmosambassador`, `skillassay` |
+| [**frontend**](./frontend.md) | 2 | `awesome-claude-ui-armory`, `nightly` |
+| [**docs-writer**](./docs-writer.md) | 2 | `codebase-documenter`, `repo-engineering-skills` |
+| [**threejs**](./threejs.md) | 1 | `webgl-animation-skills` |
 | [**python**](./python.md) | 1 | `debloat-skill` |
+| [**fleet-control**](./fleet-control.md) | 1 | `rolepod` |
 
 ## How scoring works
 
