@@ -4,9 +4,10 @@
  */
 
 import { describe, expect, test, beforeEach, afterEach } from "bun:test";
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 import { run as routerRun } from "./router";
 
@@ -24,6 +25,13 @@ beforeEach(async () => {
   await mkdir(profilesDir, { recursive: true });
   await mkdir(skillsRoot, { recursive: true });
   await mkdir(configsRoot, { recursive: true });
+  // profile-loader validates against <CUE_REPO_ROOT>/profiles/schema.json. Without a
+  // copy here the result depended on whether an earlier test file had already
+  // compiled the validator from the real repo (red on main, green on PRs).
+  await copyFile(
+    join(dirname(fileURLToPath(import.meta.url)), "..", "..", "profiles", "schema.json"),
+    join(profilesDir, "schema.json"),
+  );
   // Minimal sanitized registry — needed by profile-loader's resolver paths.
   await writeFile(
     join(configsRoot, "claude.sanitized.json"),
