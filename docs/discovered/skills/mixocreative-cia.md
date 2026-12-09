@@ -2,22 +2,22 @@
 title: "mixocreative/cia — Claude Code skill discovered by cue"
 description: "Code Integrity Auditor AI skill — audits the wiring of any codebase (dead controls, TOCTOU, fail-open, blind watchdogs, unrendered states) on Stafford Beer's Vi"
 layout: page
-updated: 2026-11-10
+updated: 2026-12-09
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [mixocreative/cia](https://github.com/mixocreative/cia)
 
-**★ 1** · exceptional (score 14.8) · Python · agent-skills, ai-agent, ai-agents, claude-code, claude-skill
+**★ 1** · exceptional (score 16.3) · Python · agent-skills, ai-agent, ai-agents, claude-code, claude-skill
 
 > Code Integrity Auditor AI skill — audits the wiring of any codebase (dead controls, TOCTOU, fail-open, blind watchdogs, unrendered states) on Stafford Beer's Viable System Model. Claude Code · Codex · Cursor.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.3 based on:
 - ✅ Contains SKILL.md
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-10
+- 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: agent-skills, ai-agent, ai-agents, claude-code, claude-skill, claude-skills, code-audit, code-integrity, code-review, codex, cursor, cybernetics, llm-tools, openai-codex, software-architecture, software-integrity, stafford-beer, static-analysis, testing, viable-system-model
 
 ## Best fit cue profiles

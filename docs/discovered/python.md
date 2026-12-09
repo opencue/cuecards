@@ -1,17 +1,32 @@
 ---
 title: "Claude Code Skills for python"
-description: "1 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `python`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="yeer0s-datacenter-data-remover-europe"></a>
+## 💎 [yeer0s/datacenter-data-remover-europe](https://github.com/yeer0s/datacenter-data-remover-europe)
+
+**★ 0** · exceptional (score 10) · Python · tags: agent-skills, ai-agents, claude-skill, data-brokers, data-removal
+
+Datacenter Data remover Europe — GDPR access, erasure and objection letters to EU data brokers, for one person, from their own mailbox. Offline, zero dependencies, hash-chained receipts, human-only consent gates, no CAPTCHA solving. Agent skill + pipeline for local LLMs. Never run against a real broker; not legal advice. MIT. Free, by mowei.pt
+
+✅ SKILL.md
+
+```bash
+cue skills add yeer0s/datacenter-data-remover-europe --profile python
+```
 
 ---
 
@@ -26,6 +41,19 @@ skill-pipeline is an offline AI agent skill & rules management pipeline (Python 
 
 ```bash
 cue skills add bakkarjutt07-max/debloat-skill --profile python
+```
+
+---
+
+<a id="anirudhlath-alfred"></a>
+## ✨ [anirudhlath/alfred](https://github.com/anirudhlath/alfred)
+
+**★ 2** · strong (score 5) · Python · tags: agentic-ai, claude, fastapi, home-automation, llm
+
+Local-first multi-agent voice assistant — dual-process architecture (local Ollama SLM fast path + Claude agentic tool-use loop), LLM-generated automation triggers, three-layer memory with embedding search, DeepEval evals. Python, FastAPI, Redis, MQTT.
+
+```bash
+cue skills add anirudhlath/alfred --profile python
 ```
 
 ---

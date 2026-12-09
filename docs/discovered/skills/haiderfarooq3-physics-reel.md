@@ -2,7 +2,7 @@
 title: "haiderfarooq3/physics-reel — Claude Code skill discovered by cue"
 description: "Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets."
 layout: page
-updated: 2026-12-04
+updated: 2026-12-09
 tags: [claude-code, skill, video, creative-media]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, video, creative-media]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-04
+- 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: agent-skills, ai-video, animation, canvas, claude-code, claude-code-skill, claude-skills, faceless-video, ffmpeg, free, generative-art, javascript, oddly-satisfying, open-source, physics-simulation, procedural-audio, satisfying, short-form-video, video-generation, youtube-shorts
 
 ## Best fit cue profiles

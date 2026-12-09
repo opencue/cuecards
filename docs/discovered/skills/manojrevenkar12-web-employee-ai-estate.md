@@ -2,7 +2,7 @@
 title: "manojrevenkar12-web/employee-ai-estate — Claude Code skill discovered by cue"
 description: "Runs the employee AI estate: a CrewAI crew on Vertex AI resolves IT requests and incidents in Slack and Jira through permission-aware MCP tools with approvals; "
 layout: page
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [claude-code, skill, core]
 ---
 

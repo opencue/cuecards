@@ -2,22 +2,22 @@
 title: "7onez/cinematic-slides — Claude Code skill discovered by cue"
 description: "AI skill that turns a topic into a cinematic, animated PowerPoint — Morph, video, Vietnamese + English. Works in Claude and ChatGPT/Codex. Made by ChongLuaDao ("
 layout: page
-updated: 2026-12-06
+updated: 2026-12-09
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [7onez/cinematic-slides](https://github.com/7onez/cinematic-slides)
 
-**★ 0** · exceptional (score 11) · Python · agent-skills, animation, chatgpt, chongluadao, claude-skill
+**★ 2** · exceptional (score 11.5) · Python · agent-skills, animation, chatgpt, chongluadao, claude-skill
 
 > AI skill that turns a topic into a cinematic, animated PowerPoint — Morph, video, Vietnamese + English. Works in Claude and ChatGPT/Codex. Made by ChongLuaDao (chongluadao.vn).
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.5 based on:
 - ✅ Contains SKILL.md
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-06
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: agent-skills, animation, chatgpt, chongluadao, claude-skill, codex, morph, powerpoint, pptx, presentation, slides, vietnamese
 
 ## Best fit cue profiles

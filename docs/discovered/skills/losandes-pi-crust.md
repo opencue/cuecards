@@ -2,22 +2,22 @@
 title: "losandes/pi-crust — Claude Code skill discovered by cue"
 description: "Run a structured SDLC of autonomous, specialist AI agents in your repo. Watch it run, ask it questions, and steer it in mid-flight with the included web app. Re"
 layout: page
-updated: 2026-12-07
+updated: 2026-12-09
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [losandes/pi-crust](https://github.com/losandes/pi-crust)
 
-**★ 3** · exceptional (score 12.7) · TypeScript · ai-agents, ai-coding, claude-code, claude-code-plugin, claude-code-skill
+**★ 4** · exceptional (score 12.8) · TypeScript · ai-agents, ai-coding, claude-code, claude-code-plugin, claude-code-skill
 
 > Run a structured SDLC of autonomous, specialist AI agents in your repo. Watch it run, ask it questions, and steer it in mid-flight with the included web app. Revisit past sessions, branch new ones, or dive into how it produced it's outcomes with SQLite traces and archived sessions files.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.8 based on:
 - ✅ Contains SKILL.md
-- ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-07
+- ⭐ 4 stars
+- 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: ai-agents, ai-coding, claude-code, claude-code-plugin, claude-code-skill, pi, pi-coding-agent, pi-extension, pi-package
 
 ## Best fit cue profiles

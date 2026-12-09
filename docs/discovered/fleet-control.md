@@ -1,17 +1,56 @@
 ---
 title: "Claude Code Skills for fleet-control"
-description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `fleet-control`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **fleet-control** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **fleet-control** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="vikashjeyaraman-opencouncil-contract-inspector"></a>
+## 💎 [vikashjeyaraman/opencouncil-contract-inspector](https://github.com/vikashjeyaraman/opencouncil-contract-inspector)
+
+**★ 125** · exceptional (score 15) · HTML · tags: agent-orchestration, ai-agents, ai-hallucination, ai-quality, anthropic
+
+Proven 2026 Multi-Agent AI Review System – Verdict-Driven Quality Control
+
+```bash
+cue skills add vikashjeyaraman/opencouncil-contract-inspector --profile fleet-control
+```
+
+---
+
+<a id="itguruhaseeb-software-factory"></a>
+## 💎 [itguruhaseeb/software-factory](https://github.com/itguruhaseeb/software-factory)
+
+**★ 3** · exceptional (score 8.7) · Python · tags: agent, agent-orchestration, agent-skills, agentic-ai, agents
+
+Autonomous open source software factory:  turn one Claude agent into a software factory. Planner, parallel builders, code gate, read-only inspector.
+
+```bash
+cue skills add itguruhaseeb/software-factory --profile fleet-control
+```
+
+---
+
+<a id="kele-dev-claude-orchestrator-skill"></a>
+## 💎 [kele-dev/Claude-Orchestrator-Skill](https://github.com/kele-dev/Claude-Orchestrator-Skill)
+
+**★ 16** · exceptional (score 8.4) · JavaScript · tags: claude-code-skill, claude-skill, claude-skills
+
+Claude Code plugin for token-saving multi-agent orchestration: Opus plans and verifies, Haiku executes, Sonnet escalates. Includes parallel team mode, autopilot, checkpoints, and self-maintained project lessons.
+
+```bash
+cue skills add kele-dev/Claude-Orchestrator-Skill --profile fleet-control
+```
 
 ---
 
@@ -24,6 +63,19 @@ Universal AI dev-team workflow for 6 CLIs (Claude Code, Codex, Gemini, Cursor, A
 
 ```bash
 cue skills add nuttaruj/rolepod --profile fleet-control
+```
+
+---
+
+<a id="iakacer-agent-hub"></a>
+## ✨ [iakacer/agent-hub](https://github.com/iakacer/agent-hub)
+
+**★ 1** · strong (score 5.3) · JavaScript · tags: agent-coordination, agent-memory, agents-md, ai-agents, claude-code
+
+Shared memory and coordination for parallel AI coding sessions on one project: claims, a change log, the owner's rules, path notes, build locks and guards. A Claude Code plugin, with AGENTS.md for other tools. | 让同一个项目里并行的多个 AI 编程 session 共用一套记忆和协作规则。
+
+```bash
+cue skills add iakacer/agent-hub --profile fleet-control
 ```
 
 ---

@@ -2,21 +2,21 @@
 title: "AaronWong1999/ccx — Claude Code skill discovered by cue"
 description: "Sync task context between Claude Code, Codex and Antigravity. Hit a limit? Switch agents and keep going."
 layout: page
-updated: 2026-11-23
+updated: 2026-12-09
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [AaronWong1999/ccx](https://github.com/AaronWong1999/ccx)
 
-**★ 17** · exceptional (score 10.4) · Python · agents, antigravity, claude, claude-code, claude-code-plugin
+**★ 23** · exceptional (score 10.6) · Python · agents, antigravity, claude, claude-code, claude-code-plugin
 
 > Sync task context between Claude Code, Codex and Antigravity. Hit a limit? Switch agents and keep going.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.4 based on:
-- ⭐ 17 stars
-- 🗓️ Last pushed: 2026-11-23
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.6 based on:
+- ⭐ 23 stars
+- 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: agents, antigravity, claude, claude-code, claude-code-plugin, claude-code-skill, codex, codex-plugin, codex-skill, context, context-handoff, gemini, magpie-plugin, mcp, plugins, sync
 
 ## Best fit cue profiles

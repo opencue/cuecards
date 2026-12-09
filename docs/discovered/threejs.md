@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -18,7 +18,7 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 <a id="iart-ai-webgl-animation-skills"></a>
 ## 💎 [iart-ai/webgl-animation-skills](https://github.com/iart-ai/webgl-animation-skills)
 
-**★ 83** · exceptional (score 16.3) · HTML · tags: 3d-animation, agent-skills, ai-animation, claude-code, claude-skill
+**★ 84** · exceptional (score 16.2) · HTML · tags: 3d-animation, agent-skills, ai-animation, claude-code, claude-skill
 
 3D motion / WebGL skills for Claude Code — Three.js, GLSL shaders, particle systems, GPU render troubleshooting, and AI video direction, off the core 2D/Lottie path.
 

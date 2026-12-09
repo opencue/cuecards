@@ -2,7 +2,7 @@
 title: "Claude Code Skills for video"
 description: "4 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
@@ -15,62 +15,58 @@ tags: [claude-code, video, skills, mcp, ai-agents]
 
 ---
 
-<a id="zyziyun-reelfold"></a>
-## 💎 [zyziyun/reelfold](https://github.com/zyziyun/reelfold)
+<a id="haiderfarooq3-physics-reel"></a>
+## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
 
-**★ 4** · exceptional (score 13.8) · Python · tags: ai-video, batch-processing, claude-code, claude-skill, content-creation
+**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
 
-Open-source creator workbench: turn footage or notes into batches of videos, captions and covers for every platform. Local editing on macOS, with your own AI.
+Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add zyziyun/reelfold --profile video
+cue skills add haiderfarooq3/physics-reel --profile video
 ```
 
 ---
 
-<a id="vladasanadev-stop-motion-head"></a>
-## 💎 [vladasanadev/stop-motion-head](https://github.com/vladasanadev/stop-motion-head)
+<a id="haiderfarooq3-story-copy"></a>
+## 💎 [haiderfarooq3/story-copy](https://github.com/haiderfarooq3/story-copy)
 
-**★ 1** · exceptional (score 13.3) · Python · tags: claude-code, claude-skill, ffmpeg, paper-cutout, pillow
+**★ 0** · exceptional (score 12) · JavaScript · tags: agent-skills, claude-code, claude-code-skill, claude-skills, content-creation
 
-Claude Code skill: turn 5 selfies into the viral paper cut-out stop-motion head, or a full 'Cooking with <App>' collage reel timed to your voiceover. Local, asset-free, 1080x1920 MP4.
+Claude Code skill: write video scripts as tight second-person stories (hook in 5 s, short present-tense lines, small physical tests, one payoff), with honesty rules for true stories and a no-dependency script checker.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add vladasanadev/stop-motion-head --profile video
+cue skills add haiderfarooq3/story-copy --profile video
 ```
 
 ---
 
-<a id="onurrugur-sphyrex-video-skill"></a>
-## 💎 [OnurrUgur/sphyrex-video-skill](https://github.com/OnurrUgur/sphyrex-video-skill)
+<a id="bnthrxrp-lore"></a>
+## 💎 [bnthrxrp/lore](https://github.com/bnthrxrp/lore)
 
-**★ 0** · exceptional (score 13) · TypeScript · tags: claude-code, claude-skill, remotion, shorts, video-editing
+**★ 2** · exceptional (score 8.5) · Python · tags: claude-code, claude-skill, claude-skills, documentary, faceless-youtube
 
-Claude Code skill: turn your own voice recording into a finished Shorts/Reels or YouTube video (Remotion, local whisper.cpp, frame and loudness checks)
-
-✅ SKILL.md
+Lore: skill do Claude Code para documentário longo de franquia (filme, série, game) que parece cinema, não slide. Método em 6 etapas e cama musical original.
 
 ```bash
-cue skills add OnurrUgur/sphyrex-video-skill --profile video
+cue skills add bnthrxrp/lore --profile video
 ```
 
 ---
 
-<a id="jimbanks-podcast-structure"></a>
-## 💎 [jimbanks/podcast-structure](https://github.com/jimbanks/podcast-structure)
+<a id="yenderfonseca-combfix"></a>
+## ✨ [yenderfonseca/combfix](https://github.com/yenderfonseca/combfix)
 
-**★ 0** · exceptional (score 13) · Python · tags: claude-code, claude-skill, obsidian, podcast, youtube
+**★ 0** · strong (score 6) · Python · tags: claude-skill, deflicker, ffmpeg, flicker, led
 
-Claude Code skill: break down how a video podcast episode is structured (YouTube, Apple Podcasts, Spotify), with Obsidian + Media Extended output
-
-✅ SKILL.md
+Remove LED flicker lines (rolling-shutter comb banding) from video. Measures first, never worse than the source.
 
 ```bash
-cue skills add jimbanks/podcast-structure --profile video
+cue skills add yenderfonseca/combfix --profile video
 ```
 
 ---

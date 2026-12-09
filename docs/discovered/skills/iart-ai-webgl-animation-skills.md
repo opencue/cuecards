@@ -2,20 +2,20 @@
 title: "iart-ai/webgl-animation-skills — Claude Code skill discovered by cue"
 description: "3D motion / WebGL skills for Claude Code — Three.js, GLSL shaders, particle systems, GPU render troubleshooting, and AI video direction, off the core 2D/Lottie "
 layout: page
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [claude-code, skill, threejs]
 ---
 
 # 💎 [iart-ai/webgl-animation-skills](https://github.com/iart-ai/webgl-animation-skills)
 
-**★ 83** · exceptional (score 16.3) · HTML · 3d-animation, agent-skills, ai-animation, claude-code, claude-skill
+**★ 84** · exceptional (score 16.2) · HTML · 3d-animation, agent-skills, ai-animation, claude-code, claude-skill
 
 > 3D motion / WebGL skills for Claude Code — Three.js, GLSL shaders, particle systems, GPU render troubleshooting, and AI video direction, off the core 2D/Lottie path.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.3 based on:
-- ⭐ 83 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.2 based on:
+- ⭐ 84 stars
 - 🗓️ Last pushed: 2026-12-08
 - 🏷️ Tags: 3d-animation, agent-skills, ai-animation, claude-code, claude-skill, claude-skills, codex, cursor, deepseek, glsl-shaders, motion-graphics, particle-system, threejs, webgl
 

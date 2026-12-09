@@ -1,43 +1,17 @@
 ---
 title: "Claude Code Skills for backend"
-description: "5 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-08
+updated: 2026-12-09
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="mksglu-context-mode"></a>
-## 💎 [mksglu/context-mode](https://github.com/mksglu/context-mode)
-
-**★ 35112** · exceptional (score 19.5) · JavaScript · tags: antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins
-
-Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
-
-```bash
-cue skills add mksglu/context-mode --profile backend
-```
-
----
-
-<a id="xiaodou-official-xiaodou-open-platform"></a>
-## 💎 [xiaodou-official/xiaodou-open-platform](https://github.com/xiaodou-official/xiaodou-open-platform)
-
-**★ 831** · exceptional (score 13.8) · tags: aggregate-payment, ai-agent, alipay, card-key, claude-skill
-
-个人支付接口：小豆支付开放平台——个人支付接口无需营业执照，身份证+银行卡即可接入支付宝、微信支付接口；兼容易支付协议插件零代码迁移，支持聚合收款与分账，已兼容 Sub2API、New API（源码级核对）。RSA2 签名、webhook 验签、持牌机构清算、次日中午前到账。China individual payment API: Alipay + WeChat Pay.
-
-```bash
-cue skills add xiaodou-official/xiaodou-open-platform --profile backend
-```
 
 ---
 
@@ -54,15 +28,15 @@ cue skills add ni-c/mcp-hub --profile backend
 
 ---
 
-<a id="zernio-dev-ad-conversion-tracking"></a>
-## 💎 [zernio-dev/ad-conversion-tracking](https://github.com/zernio-dev/ad-conversion-tracking)
+<a id="anirudhlath-alfred"></a>
+## ✨ [anirudhlath/alfred](https://github.com/anirudhlath/alfred)
 
-**★ 0** · exceptional (score 8) · tags: agent-skills, attribution, claude-code, claude-skill, consent-mode
+**★ 2** · strong (score 5) · Python · tags: agentic-ai, claude, fastapi, home-automation, llm
 
-Agent Skill: set up ad conversion tracking right - Meta CAPI, Google enhanced conversions & Data Manager API, TikTok, Pinterest, Snapchat, Reddit, LinkedIn, Microsoft, dedup and Consent Mode v2
+Local-first multi-agent voice assistant — dual-process architecture (local Ollama SLM fast path + Claude agentic tool-use loop), LLM-generated automation triggers, three-layer memory with embedding search, DeepEval evals. Python, FastAPI, Redis, MQTT.
 
 ```bash
-cue skills add zernio-dev/ad-conversion-tracking --profile backend
+cue skills add anirudhlath/alfred --profile backend
 ```
 
 ---
