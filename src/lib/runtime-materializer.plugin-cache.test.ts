@@ -475,6 +475,11 @@ describe("linkPluginCache — atomic swap", () => {
   });
 
   test("matches the d554c2c2 filesystem trace after zero-state detection", async () => {
+    // buildClaudeSettings falls back to $HOME/.claude/settings.json for the
+    // statusLine; pin HOME inside a normalised root so the trace is hermetic.
+    const originalHome = process.env.HOME;
+    process.env.HOME = src;
+    try {
     const input = runtimeInput(tgt, src);
     const { runtimeDir } = await materializeRuntime(input);
     const roots = { source: src, live: runtimeDir, runtime: dirname(runtimeDir) };
@@ -512,6 +517,7 @@ describe("linkPluginCache — atomic swap", () => {
       "readFile live/.cue-hash",
       "readFile source/settings.json",
       "readFile live/settings.json",
+      "readFile source/.claude/settings.json",
       "writeFile live/settings.json",
       "readdir source",
       "readFile source/.config.json",
@@ -529,6 +535,7 @@ describe("linkPluginCache — atomic swap", () => {
       "writeFile stage/.cue-skills",
       "readFile source/settings.json",
       "readFile live/settings.json",
+      "readFile source/.claude/settings.json",
       "writeFile stage/settings.json",
       "writeFile stage/CLAUDE.md",
       "writeFile stage/.cue-hash",
@@ -558,6 +565,10 @@ describe("linkPluginCache — atomic swap", () => {
       ...finish,
     ]);
     expect(await readdir(dirname(runtimeDir))).toEqual(["claude"]);
+    } finally {
+      if (originalHome === undefined) delete process.env.HOME;
+      else process.env.HOME = originalHome;
+    }
   });
 
   test("stages local plugins before the two consecutive renames and leaves no archive", async () => {
