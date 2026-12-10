@@ -2,23 +2,23 @@
 title: "AnayDhawan/Components — Claude Code skill discovered by cue"
 description: "Skill letting agents fetch proven animated React and Tailwind components live instead of hand-coding buggy UI from scratch."
 layout: page
-updated: 2026-06-21
+updated: 2026-12-10
 tags: [claude-code, skill, frontend]
 ---
 
 # 💎 [AnayDhawan/Components](https://github.com/AnayDhawan/Components)
 
-**★ 2** · exceptional (score 13.5) · aceternity, animation, claude-code, claude-skill, framer-motion
+**★ 20** · exceptional (score 20.9) · JavaScript · aceternity, ai-agent, animation, claude-code, claude-skill
 
 > Skill letting agents fetch proven animated React and Tailwind components live instead of hand-coding buggy UI from scratch.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 20.9 based on:
 - ✅ Contains SKILL.md
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-06-21
-- 🏷️ Tags: aceternity, animation, claude-code, claude-skill, framer-motion, magicui, react, shadcn-ui, tailwindcss, ui-components
+- ⭐ 20 stars
+- 🗓️ Last pushed: 2026-12-10
+- 🏷️ Tags: aceternity, ai-agent, animation, claude-code, claude-skill, developer-tools, framer-motion, magicui, react, shadcn-ui, skill-md, tailwindcss, ui-components
 
 ## Best fit cue profiles
 

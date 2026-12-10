@@ -2,7 +2,7 @@
 title: "Claude Code Skills for marketing"
 description: "1 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-10
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,15 @@ tags: [claude-code, marketing, skills, mcp, ai-agents]
 
 ---
 
-<a id="metawhisp-amazing-seo-skill"></a>
-## 💎 [metawhisp/amazing-seo-skill](https://github.com/metawhisp/amazing-seo-skill)
+<a id="calm-seo-seo-skills"></a>
+## ✨ [calm-seo/seo-skills](https://github.com/calm-seo/seo-skills)
 
-**★ 15** · exceptional (score 16.2) · Python · tags: aeo, ai-overviews, ai-seo, answer-engine-optimization, anthropic
+**★ 0** · strong (score 5) · tags: agent-skills, ai-seo, claude-cod, claude-code-plugi, claude-skill
 
-Comprehensive SEO + AEO + GEO audit skill for Claude Code. Real-browser Core Web Vitals, Schema.org validation, live LLM citation tracking across ChatGPT/Perplexity/Claude/Grok, internal link graph, hreflang, multi-page audits, growth opportunities. Works with any website.
-
-✅ SKILL.md
+SEO skills for Claude Code, Cursor, and Codex that run on your real Google Search Console data: next SEO fix, CTR title rewrites, content refreshes, cannibalization, indexing, keyword research, briefs, and competitor gaps.
 
 ```bash
-cue skills add metawhisp/amazing-seo-skill --profile marketing
+cue skills add calm-seo/seo-skills --profile marketing
 ```
 
 ---

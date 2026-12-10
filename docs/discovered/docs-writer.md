@@ -1,17 +1,30 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "2 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="mmgghh-persian-writing-skills"></a>
+## 💎 [mmgghh/persian-writing-skills](https://github.com/mmgghh/persian-writing-skills)
+
+**★ 0** · exceptional (score 9.5) · tags: agent-skills, claude-code, claude-code-plugin, claude-code-skill, claude-skills
+
+Claude Code plugin for formal and conversational Persian (Farsi) writing, including half-spaces, RTL formatting, and bilingual technical docs.
+
+```bash
+cue skills add mmgghh/persian-writing-skills --profile docs-writer
+```
 
 ---
 

@@ -2,20 +2,20 @@
 title: "PerryLink/dsh-permission-rules — Claude Code skill discovered by cue"
 description: "Claude Code-style declarative permission rules for DeepSeek Harness: ordered allow/deny/ask rules with tool-name, argument (glob/regex), and workspace-path matc"
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [PerryLink/dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)
 
-**★ 146** · exceptional (score 12.6) · TypeScript · ai-agent, ai-agents, ai-safety, allow-deny-ask, approval
+**★ 147** · exceptional (score 12.5) · TypeScript · ai-agent, ai-agents, ai-safety, allow-deny-ask, approval
 
 > Claude Code-style declarative permission rules for DeepSeek Harness: ordered allow/deny/ask rules with tool-name, argument (glob/regex), and workspace-path matching on the tools/pre-execute waterfall, session-log audit, and HMR reload.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.6 based on:
-- ⭐ 146 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.5 based on:
+- ⭐ 147 stars
 - 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: ai-agent, ai-agents, ai-safety, allow-deny-ask, approval, cordis, deepseek, deepseek-harness, developer-tools, dsh, dsh-plugin, network, network-policy, permission, policy, proxy, safety, sandbox
 

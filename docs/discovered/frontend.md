@@ -1,17 +1,32 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "1 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="anaydhawan-components"></a>
+## 💎 [AnayDhawan/Components](https://github.com/AnayDhawan/Components)
+
+**★ 20** · exceptional (score 20.9) · JavaScript · tags: aceternity, ai-agent, animation, claude-code, claude-skill
+
+Skill letting agents fetch proven animated React and Tailwind components live instead of hand-coding buggy UI from scratch.
+
+✅ SKILL.md
+
+```bash
+cue skills add AnayDhawan/Components --profile frontend
+```
 
 ---
 
@@ -24,6 +39,19 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
+```
+
+---
+
+<a id="gamemann-nightly"></a>
+## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
+
+**★ 8** · exceptional (score 8.7) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
+
+A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths, project and asset tooling for games, and the measurements that tell you whether a fix worked.
+
+```bash
+cue skills add gamemann/nightly --profile frontend
 ```
 
 ---

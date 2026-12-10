@@ -2,7 +2,7 @@
 title: "cosmosambassador/cosmosambassador — Claude Code skill discovered by cue"
 description: "Config files for my GitHub profile.Absolutely. I think JETservices should have its own blog inside the repository so it becomes the operational journal for your"
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, skill, research, creative-media]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, research, creative-media]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.8 based on:
 - ⭐ 4 stars
-- 🗓️ Last pushed: 2026-12-08
+- 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: config, github-config
 
 ## Best fit cue profiles

@@ -1,39 +1,24 @@
 ---
 title: "Claude Code Skills for python"
-description: "3 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `python`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="yeer0s-datacenter-data-remover-europe"></a>
-## 💎 [yeer0s/datacenter-data-remover-europe](https://github.com/yeer0s/datacenter-data-remover-europe)
-
-**★ 0** · exceptional (score 10) · Python · tags: agent-skills, ai-agents, claude-skill, data-brokers, data-removal
-
-Datacenter Data remover Europe — GDPR access, erasure and objection letters to EU data brokers, for one person, from their own mailbox. Offline, zero dependencies, hash-chained receipts, human-only consent gates, no CAPTCHA solving. Agent skill + pipeline for local LLMs. Never run against a real broker; not legal advice. MIT. Free, by mowei.pt
-
-✅ SKILL.md
-
-```bash
-cue skills add yeer0s/datacenter-data-remover-europe --profile python
-```
-
----
-
 <a id="bakkarjutt07-max-debloat-skill"></a>
 ## 💎 [bakkarjutt07-max/debloat-skill](https://github.com/bakkarjutt07-max/debloat-skill)
 
-**★ 2** · exceptional (score 8.2) · Python
+**★ 2** · exceptional (score 8.1) · Python
 
 skill-pipeline is an offline AI agent skill & rules management pipeline (Python CLI + native SKILL.md). Built for Claude Code, Cursor, Roo Code & Gemini CLI to scan prompt injections, catch dead paths & rule conflicts, deduplicate skills, and sync rule files.
 
@@ -45,15 +30,15 @@ cue skills add bakkarjutt07-max/debloat-skill --profile python
 
 ---
 
-<a id="anirudhlath-alfred"></a>
-## ✨ [anirudhlath/alfred](https://github.com/anirudhlath/alfred)
+<a id="dishantbhere-github-etl-engine-v2"></a>
+## ✨ [DishantBhere/GitHub-ETL-Engine-V2](https://github.com/DishantBhere/GitHub-ETL-Engine-V2)
 
-**★ 2** · strong (score 5) · Python · tags: agentic-ai, claude, fastapi, home-automation, llm
+**★ 1** · strong (score 7.3) · Python · tags: automation, claude, claude-code, claude-code-skill, claude-skills
 
-Local-first multi-agent voice assistant — dual-process architecture (local Ollama SLM fast path + Claude agentic tool-use loop), LLM-generated automation triggers, three-layer memory with embedding search, DeepEval evals. Python, FastAPI, Redis, MQTT.
+Automated Python ETL pipeline that tracks Top-Trending GitHub repositories daily using GitHub REST API. Extracts, cleans, and stores data in SQLite, generates interactive Excel dashboards,& delivers automated email reports using GitHub Actions and cron scheduling.
 
 ```bash
-cue skills add anirudhlath/alfred --profile python
+cue skills add DishantBhere/GitHub-ETL-Engine-V2 --profile python
 ```
 
 ---

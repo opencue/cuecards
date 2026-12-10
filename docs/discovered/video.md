@@ -1,72 +1,29 @@
 ---
 title: "Claude Code Skills for video"
-description: "4 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="haiderfarooq3-physics-reel"></a>
-## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
+<a id="suryansh-raven-dev-reel-maker"></a>
+## ✨ [suryansh-raven-dev/reel-maker](https://github.com/suryansh-raven-dev/reel-maker)
 
-**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
+**★ 0** · strong (score 6) · JavaScript · tags: captions, claude-skill, hindi, reels, video
 
-Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
-
-✅ SKILL.md
+A skill for Claude that makes YouTube Shorts and Instagram Reels from what you say you want: voice-over in English and Hindi, captions, motion, transitions, HD or 2K, SDR or HDR. Nothing paid.
 
 ```bash
-cue skills add haiderfarooq3/physics-reel --profile video
-```
-
----
-
-<a id="haiderfarooq3-story-copy"></a>
-## 💎 [haiderfarooq3/story-copy](https://github.com/haiderfarooq3/story-copy)
-
-**★ 0** · exceptional (score 12) · JavaScript · tags: agent-skills, claude-code, claude-code-skill, claude-skills, content-creation
-
-Claude Code skill: write video scripts as tight second-person stories (hook in 5 s, short present-tense lines, small physical tests, one payoff), with honesty rules for true stories and a no-dependency script checker.
-
-✅ SKILL.md
-
-```bash
-cue skills add haiderfarooq3/story-copy --profile video
-```
-
----
-
-<a id="bnthrxrp-lore"></a>
-## 💎 [bnthrxrp/lore](https://github.com/bnthrxrp/lore)
-
-**★ 2** · exceptional (score 8.5) · Python · tags: claude-code, claude-skill, claude-skills, documentary, faceless-youtube
-
-Lore: skill do Claude Code para documentário longo de franquia (filme, série, game) que parece cinema, não slide. Método em 6 etapas e cama musical original.
-
-```bash
-cue skills add bnthrxrp/lore --profile video
-```
-
----
-
-<a id="yenderfonseca-combfix"></a>
-## ✨ [yenderfonseca/combfix](https://github.com/yenderfonseca/combfix)
-
-**★ 0** · strong (score 6) · Python · tags: claude-skill, deflicker, ffmpeg, flicker, led
-
-Remove LED flicker lines (rolling-shutter comb banding) from video. Measures first, never worse than the source.
-
-```bash
-cue skills add yenderfonseca/combfix --profile video
+cue skills add suryansh-raven-dev/reel-maker --profile video
 ```
 
 ---

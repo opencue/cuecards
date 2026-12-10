@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "7 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 7 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,25 +18,12 @@ tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3271** · exceptional (score 10.8) · Python · tags: agentskills, claude, skills
+**★ 3280** · exceptional (score 10.8) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
 ```bash
 cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
-```
-
----
-
-<a id="omerbatutandogan-seekwide"></a>
-## 💎 [omerbatutandogan/seekwide](https://github.com/omerbatutandogan/seekwide)
-
-**★ 6** · exceptional (score 10.5) · JavaScript · tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
-
-Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing previews, app links, AI access and readiness, forms and contact paths and the search experience, with evidence for every finding and a client-ready report.
-
-```bash
-cue skills add omerbatutandogan/seekwide --profile cybersecurity
 ```
 
 ---
@@ -54,6 +41,19 @@ cue skills add eriknewton/sanctuary-framework --profile cybersecurity
 
 ---
 
+<a id="omerbatutandogan-seekwide"></a>
+## 💎 [omerbatutandogan/seekwide](https://github.com/omerbatutandogan/seekwide)
+
+**★ 6** · exceptional (score 10.4) · JavaScript · tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
+
+Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing previews, app links, AI access and readiness, forms and contact paths and the search experience, with evidence for every finding and a client-ready report.
+
+```bash
+cue skills add omerbatutandogan/seekwide --profile cybersecurity
+```
+
+---
+
 <a id="philpaz-recusal"></a>
 ## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
 
@@ -67,28 +67,15 @@ cue skills add philpaz/recusal --profile cybersecurity
 
 ---
 
-<a id="iamsdt-compliance-auditor"></a>
-## 💎 [Iamsdt/compliance-auditor](https://github.com/Iamsdt/compliance-auditor)
+<a id="hybridindie-comfyui-mcp"></a>
+## 💎 [hybridindie/comfyui_mcp](https://github.com/hybridindie/comfyui_mcp)
 
-**★ 0** · exceptional (score 9.5) · JavaScript · tags: agent-skill, agent-skills, antigravity-skill, ccpa, claude-code
+**★ 2** · exceptional (score 8) · Python · tags: ai-tools, claude, comfyui, image-generation, mcp
 
-Agent Skill that audits any codebase for GDPR, SOC 2, India DPDP and CCPA/CPRA compliance and generates a standalone HTML report per framework. Works with Claude Code, OpenAI Codex, Gemini CLI, Antigravity, Cursor and 40+ AI coding agents. Install: npx skills add Iamsdt/compliance-auditor
-
-```bash
-cue skills add Iamsdt/compliance-auditor --profile cybersecurity
-```
-
----
-
-<a id="2cey-rbx-audit"></a>
-## 💎 [2cey/rbx-audit](https://github.com/2cey/rbx-audit)
-
-**★ 0** · exceptional (score 8) · JavaScript · tags: claude-code, claude-skill, datastore, linter, luau
-
-rbx-audit: static audit for Roblox Luau. Finds exploitable remotes, DataStore data-loss bugs and ProcessReceipt bugs. Zero-dependency CLI + Claude Code skill.
+Secure MCP server for ComfyUI — workflow inspection, path sanitization, rate limiting, and audit logging. Generate images from Claude and other AI assistants with built-in security controls.
 
 ```bash
-cue skills add 2cey/rbx-audit --profile cybersecurity
+cue skills add hybridindie/comfyui_mcp --profile cybersecurity
 ```
 
 ---
@@ -96,7 +83,7 @@ cue skills add 2cey/rbx-audit --profile cybersecurity
 <a id="ibrahimabdallatif-appsec-review"></a>
 ## ✨ [ibrahimabdallatif/appsec-review](https://github.com/ibrahimabdallatif/appsec-review)
 
-**★ 3** · strong (score 5.7) · Python · tags: agent-skills, ai-agents, application-security, appsec, asvs
+**★ 3** · strong (score 5.6) · Python · tags: agent-skills, ai-agents, application-security, appsec, asvs
 
 AI skill for Claude Code, Cursor and Codex that finds real security bugs in your code (IDOR, auth bypass, injection, payment flaws) and tries to disprove each one before reporting it, with the exploit path, a fix, CVSS 4.0 and SARIF.
 

@@ -2,7 +2,7 @@
 title: "reillywalter/win-dev-doctor — Claude Code skill discovered by cue"
 description: "Fast, modular CLI & MCP doctor for Windows developers — audit PATH, kill stuck ports, check dev config, and connect to Claude Code / Cursor."
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.2 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-09
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: ai-agents, cache-cleaner, claude, claude-code, cli, cursor, developer-tools, devtools, diagnostics, good-first-issue, good-first-issues, mcp, mcp-server, open-source, ports, python, typer, uv, windows, windows-dev
 
 ## Best fit cue profiles

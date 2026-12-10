@@ -2,7 +2,7 @@
 title: "awesome-aeco/p6xer-mcp-server — Claude Code skill discovered by cue"
 description: "Read-only MCP server for Primavera P6 XER files: critical path, earned value, resource loading and DCMA-style schedule checks for Claude, Cursor and VS Code. In"
 layout: page
-updated: 2026-12-08
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.2 based on:
 - ⭐ 12 stars
-- 🗓️ Last pushed: 2026-12-07
+- 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: claude, construction, cpm, critical-path, dcma, earned-value, mcp, mcp-server, model-context-protocol, p6, primavera, primavera-p6, project-management, python, schedule-analysis, scheduling, xer
 
 ## Best fit cue profiles

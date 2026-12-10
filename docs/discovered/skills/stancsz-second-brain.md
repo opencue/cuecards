@@ -1,28 +1,28 @@
 ---
 title: "stancsz/second-brain — Claude Code skill discovered by cue"
-description: "Own your AI memory, don't rent it. A native Claude Code skill AND a standalone, zero-dependency MCP server over one local SQLite file. git clone and go — full-t"
+description: "Beta local-first multi-agent memory stored as Markdown with a rebuildable SQLite index; Agent Skill, CLI, and stdio MCP. Live host activation evidence varies."
 layout: page
-updated: 2026-06-24
-tags: [claude-code, skill, backend]
+updated: 2026-12-10
+tags: [claude-code, skill, core]
 ---
 
 # 💎 [stancsz/second-brain](https://github.com/stancsz/second-brain)
 
-**★ 1** · exceptional (score 14.8) · Python · agent-memory, agents, ai-memory, claude, claude-code
+**★ 9** · exceptional (score 15.9) · Python · agents, ai-memory, claude-code, claude-skill, knowledge-graph
 
-> Own your AI memory, don't rent it. A native Claude Code skill AND a standalone, zero-dependency MCP server over one local SQLite file. git clone and go — full-text knowledge graph, plain-markdown, you own the data.
+> Beta local-first multi-agent memory stored as Markdown with a rebuildable SQLite index; Agent Skill, CLI, and stdio MCP. Live host activation evidence varies.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.9 based on:
 - ✅ Contains SKILL.md
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-06-24
-- 🏷️ Tags: agent-memory, agents, ai-memory, claude, claude-code, claude-skill, knowledge-graph, llm, local-first, mcp, mcp-server, memory, model-context-protocol, note-taking, personal-knowledge-management, pkm, rag, second-brain, sqlite, zettelkasten
+- ⭐ 9 stars
+- 🗓️ Last pushed: 2026-12-10
+- 🏷️ Tags: agents, ai-memory, claude-code, claude-skill, knowledge-graph, local-first, mcp, note-taking, pkm, python, second-brain, sqlite, zettelkasten
 
 ## Best fit cue profiles
 
-[backend](../backend.md)
+[core](../core.md)
 
 
 
@@ -30,7 +30,7 @@ cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-
 
 ```bash
 npm install -g cue-ai
-cue skills add stancsz/second-brain --profile backend
+cue skills add stancsz/second-brain --profile core
 ```
 
 ## About

@@ -2,21 +2,21 @@
 title: "shihaanhussain/odysseus — Claude Code skill discovered by cue"
 description: "5,001 animation, motion and image styles with AI prompts, negative prompts and video plans. Free gallery and Claude skill."
 layout: page
-updated: 2026-12-08
+updated: 2026-12-10
 tags: [claude-code, skill, creative-media]
 ---
 
 # 💎 [shihaanhussain/odysseus](https://github.com/shihaanhussain/odysseus)
 
-**★ 51** · exceptional (score 13) · JavaScript · ai-art, ai-video, animation, animation-styles, art-styles
+**★ 71** · exceptional (score 14.1) · Python · ai-art, ai-video, animation, animation-styles, art-styles
 
 > 5,001 animation, motion and image styles with AI prompts, negative prompts and video plans. Free gallery and Claude skill.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
-- ⭐ 51 stars
-- 🗓️ Last pushed: 2026-12-08
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.1 based on:
+- ⭐ 71 stars
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: ai-art, ai-video, animation, animation-styles, art-styles, claude-code, claude-code-plugin, claude-skill, claude-skills, explainer-video, game-art, image-prompts, image-styles, motion-design, motion-graphics, negative-prompts, prompt-engineering, prompts, storytelling, style-guide
 
 ## Best fit cue profiles

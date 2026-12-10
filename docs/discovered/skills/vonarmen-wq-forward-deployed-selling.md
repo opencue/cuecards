@@ -2,21 +2,21 @@
 title: "vonarmen-wq/forward-deployed-selling — Claude Code skill discovered by cue"
 description: "Forward Deployed Selling: the enterprise sales doctrine for the AI era, as a Claude Code plugin. Thirteen /fds commands, enforcing hooks, reviewing agents, type"
 layout: page
-updated: 2026-12-01
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [vonarmen-wq/forward-deployed-selling](https://github.com/vonarmen-wq/forward-deployed-selling)
 
-**★ 76** · exceptional (score 18.7) · Shell · account-research, agent-skill, agent-skills, ai-agents, ai-sales
+**★ 77** · exceptional (score 18.8) · Python · account-research, agent-skill, agent-skills, ai-agents, ai-sales
 
 > Forward Deployed Selling: the enterprise sales doctrine for the AI era, as a Claude Code plugin. Thirteen /fds commands, enforcing hooks, reviewing agents, typed records, evals.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18.7 based on:
-- ⭐ 76 stars
-- 🗓️ Last pushed: 2026-12-01
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18.8 based on:
+- ⭐ 77 stars
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: account-research, agent-skill, agent-skills, ai-agents, ai-sales, anthropic, b2b-sales, claude, claude-code, claude-plugin, claude-skill, enterprise-sales, forward-deployed, gtm, llm-tool, prompt-engineering, sales-enablement, sales-methodology
 
 ## Best fit cue profiles

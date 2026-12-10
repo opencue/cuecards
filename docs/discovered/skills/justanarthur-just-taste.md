@@ -2,7 +2,7 @@
 title: "justAnArthur/just-taste — Claude Code skill discovered by cue"
 description: "A design reference library an agent keeps filling with great websites, sections and interactions, plus private saves, an MCP server and a Claude skill."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-07
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: ai-agents, claude-skill, design, design-inspiration, mcp, nextjs, pgvector
 
 ## Best fit cue profiles

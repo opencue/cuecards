@@ -2,7 +2,7 @@
 title: "mistif/mistif — Claude Code skill discovered by cue"
 description: "Workflow skills, commands and cost/effort mods for Claude Code: interview, build, test, review, ship, design, decide."
 layout: page
-updated: 2026-10-26
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-10-26
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: agent-skills, ai-coding, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, developer-tools
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "avencera/homebased — Claude Code skill discovered by cue"
 description: "Orchestration for long-running tasks and agent runs managed by Codex and Claude Code"
 layout: page
-updated: 2026-11-08
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-08
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: ai, ai-agents, claude-code, claude-code-skill, codex, codex-skill
 
 ## Best fit cue profiles

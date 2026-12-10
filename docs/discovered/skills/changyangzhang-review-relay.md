@@ -2,7 +2,7 @@
 title: "changyangzhang/review-relay — Claude Code skill discovered by cue"
 description: "Review pull requests with a pipeline of Claude agents: find issues, verify each one with a fresh agent, draft the GitHub review, and get a merge verdict from a "
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-09
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: ai-agents, claude-agent-sdk, claude-code, code-review, developer-tools, github-cli, pull-requests
 
 ## Best fit cue profiles

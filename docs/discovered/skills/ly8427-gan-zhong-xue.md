@@ -2,21 +2,21 @@
 title: "ly8427/gan-zhong-xue — Claude Code skill discovered by cue"
 description: "干中学 (Learning by Doing) — a Claude Code skill that cures vibe-coding: turns AI-shipped changes you didn't truly understand into understanding you can restate an"
 layout: page
-updated: 2026-11-24
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [ly8427/gan-zhong-xue](https://github.com/ly8427/gan-zhong-xue)
 
-**★ 12** · exceptional (score 10) · Python · ai-coding, claude-code, claude-code-plugin, claude-code-skill, learning
+**★ 12** · exceptional (score 10.1) · ai-coding, claude-code, claude-code-plugin, claude-code-skill, learning
 
 > 干中学 (Learning by Doing) — a Claude Code skill that cures vibe-coding: turns AI-shipped changes you didn't truly understand into understanding you can restate and transfer.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.1 based on:
 - ⭐ 12 stars
-- 🗓️ Last pushed: 2026-11-24
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: ai-coding, claude-code, claude-code-plugin, claude-code-skill, learning, skills, socratic, vibe-coding
 
 ## Best fit cue profiles

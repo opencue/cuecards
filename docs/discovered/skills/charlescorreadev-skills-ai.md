@@ -2,21 +2,21 @@
 title: "CharlesCorreaDev/skills-ai — Claude Code skill discovered by cue"
 description: "AI Skills Ecosystem & MCP Servers — High-performance, token-efficient modular knowledge bases, visual reverse engineering & dev companions for AI Agents (Antigr"
 layout: page
-updated: 2026-10-25
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
-# ✨ [CharlesCorreaDev/skills-ai](https://github.com/CharlesCorreaDev/skills-ai)
+# 💎 [CharlesCorreaDev/skills-ai](https://github.com/CharlesCorreaDev/skills-ai)
 
-**★ 0** · strong (score 7) · Python · ai-agents, ai-agents-mcp, automation, claude-code, claude-code-skill
+**★ 0** · exceptional (score 8.5) · HTML · ai-agents, ai-agents-mcp, automation, claude-code, claude-code-skill
 
 > AI Skills Ecosystem & MCP Servers — High-performance, token-efficient modular knowledge bases, visual reverse engineering & dev companions for AI Agents (Antigravity, Claude Code, Copilot, Cursor). Built by Charles Corrêa.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-10-25
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: ai-agents, ai-agents-mcp, automation, claude-code, claude-code-skill, foundryvtt, foundryvtt-rpg, ia-skills, php, php8, reverse-engineering-tools
 
 ## Best fit cue profiles

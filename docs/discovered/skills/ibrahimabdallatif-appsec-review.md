@@ -2,19 +2,19 @@
 title: "ibrahimabdallatif/appsec-review — Claude Code skill discovered by cue"
 description: "AI skill for Claude Code, Cursor and Codex that finds real security bugs in your code (IDOR, auth bypass, injection, payment flaws) and tries to disprove each o"
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, skill, cybersecurity]
 ---
 
 # ✨ [ibrahimabdallatif/appsec-review](https://github.com/ibrahimabdallatif/appsec-review)
 
-**★ 3** · strong (score 5.7) · Python · agent-skills, ai-agents, application-security, appsec, asvs
+**★ 3** · strong (score 5.6) · Python · agent-skills, ai-agents, application-security, appsec, asvs
 
 > AI skill for Claude Code, Cursor and Codex that finds real security bugs in your code (IDOR, auth bypass, injection, payment flaws) and tries to disprove each one before reporting it, with the exploit path, a fix, CVSS 4.0 and SARIF.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.6 based on:
 - ⭐ 3 stars
 - 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: agent-skills, ai-agents, application-security, appsec, asvs, claude-code, code-review, codex, cursor, cvss, devsecops, llm-security, masvs, owasp, pentesting, sarif, sast, secure-code-review, security-review, threat-modeling

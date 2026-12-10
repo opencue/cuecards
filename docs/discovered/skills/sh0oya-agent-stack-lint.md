@@ -2,20 +2,20 @@
 title: "Sh0oya/agent-stack-lint — Claude Code skill discovered by cue"
 description: "Read-only linter for Claude Code, Cursor and Codex config: duplicate MCP servers, unused skills, contradicting CLAUDE.md and AGENTS.md rules, stale paths. CLI a"
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [Sh0oya/agent-stack-lint](https://github.com/Sh0oya/agent-stack-lint)
 
-**★ 2** · strong (score 5.4) · Python · agents-md, ai-agents, claude-code, claude-md, codex
+**★ 3** · strong (score 5.5) · Python · agents-md, ai-agents, claude-code, claude-md, codex
 
 > Read-only linter for Claude Code, Cursor and Codex config: duplicate MCP servers, unused skills, contradicting CLAUDE.md and AGENTS.md rules, stale paths. CLI and GitHub Action that comments on the PR.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.4 based on:
-- ⭐ 2 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.5 based on:
+- ⭐ 3 stars
 - 🗓️ Last pushed: 2026-12-07
 - 🏷️ Tags: agents-md, ai-agents, claude-code, claude-md, codex, cursor, github-actions, linter, mcp, python
 

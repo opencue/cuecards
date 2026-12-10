@@ -2,19 +2,19 @@
 title: "Hemanthkaruturi/GroundWork — Claude Code skill discovered by cue"
 description: "Groundwork: an open-source Claude Code plugin that makes coding agents work from a shared written plan instead of improvising. It defines standard documents (RF"
 layout: page
-updated: 2026-12-09
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
-# ✨ [Hemanthkaruturi/GroundWork](https://github.com/Hemanthkaruturi/GroundWork)
+# 🔹 [Hemanthkaruturi/GroundWork](https://github.com/Hemanthkaruturi/GroundWork)
 
-**★ 5** · strong (score 5) · Python
+**★ 5** · potential (score 4.9) · Python
 
 > Groundwork: an open-source Claude Code plugin that makes coding agents work from a shared written plan instead of improvising. It defines standard documents (RFC → spec → plan → tasks → evals), a mandatory path from idea to code, and human approval gates. A model-free groundwork check enforces conformance locally, in git hooks and in CI.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.9 based on:
 - ⭐ 5 stars
 - 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: (none)

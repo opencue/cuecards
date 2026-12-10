@@ -2,7 +2,7 @@
 title: "shiran-yu/baton — Claude Code skill discovered by cue"
 description: "Claude Code leads, Codex and Antigravity work: briefs in, verified JSON results out, live agent-panel rows, quota-aware routing. One Rust binary for three agent"
 layout: page
-updated: 2026-12-05
+updated: 2026-12-10
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-05
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: antigravity, claude-code, claude-code-plugin, claude-skill, codex, multi-agent, rust
 
 ## Best fit cue profiles
