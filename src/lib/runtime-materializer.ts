@@ -1772,6 +1772,17 @@ async function overlaySourceState(
   // below is a no-op when the files agree, and refusing to compare would put us
   // back on the unconditional stamp this guard exists to prevent.
   const sameAccount = !srcAccount || !dstAccount || srcAccount === dstAccount;
+  const accountSessionsDir = dirname(sourceResolved);
+  const accountSessionsRoot = dirname(accountSessionsDir);
+  const authmuxProjects =
+    basename(accountSessionsRoot) === ".claude-accounts-sessions"
+      ? join(
+          dirname(accountSessionsRoot),
+          ".claude-accounts",
+          basename(accountSessionsDir),
+          "projects",
+        )
+      : undefined;
 
   for (const name of entries) {
     if (CUE_MANAGED_ENTRIES.has(name)) continue;
@@ -1829,31 +1840,33 @@ async function overlaySourceState(
       continue; // cue override — don't touch
     }
 
-    if (name === "projects") {
-      // Authmux's per-launch projects link points at the durable account store.
-      // Bypass the temporary link so another launch's exit can't break transcripts.
-      try {
-        const linkTarget = (await lstat(sourcePath)).isSymbolicLink()
-          ? await realpath(sourcePath)
-          : sourcePath;
-        if (
-          existingType === "symlink" &&
-          (await readlink(targetPath)) === linkTarget
-        ) {
-          continue;
-        }
-        const staged = `${targetPath}.cue-tmp-${randomUUID()}`;
+    if (name === "projects" && authmuxProjects) {
+      // Bypass only Authmux's disposable link, not any user storage alias.
+      const sourceLink = await readlink(sourcePath).catch(() => undefined);
+      if (
+        sourceLink &&
+        resolvePath(sourceResolved, sourceLink) === authmuxProjects
+      ) {
         try {
-          await symlink(linkTarget, staged, "dir");
-          // Warm launches share this path with live sessions; don't unlink first.
-          await rename(staged, targetPath);
-        } finally {
-          await rm(staged, { force: true });
+          if (
+            existingType === "symlink" &&
+            (await readlink(targetPath)) === authmuxProjects
+          ) {
+            continue;
+          }
+          const staged = `${targetPath}.cue-tmp-${randomUUID()}`;
+          try {
+            await symlink(authmuxProjects, staged, "dir");
+            // Warm launches share this path with live sessions; don't unlink first.
+            await rename(staged, targetPath);
+          } finally {
+            await rm(staged, { force: true });
+          }
+        } catch {
+          /* race or permission — keep the current entry */
         }
-      } catch {
-        /* unavailable source or race — keep the current entry */
+        continue;
       }
-      continue;
     }
 
     // Freshness guard on the rotated OAuth token. Anthropic rotates the refresh
