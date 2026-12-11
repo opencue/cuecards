@@ -2,7 +2,7 @@
 title: "SenjuWoo/Ultimate-AI-Starter-Bundle — Claude Code skill discovered by cue"
 description: "One Windows installer that gives Claude Code, Codex, Grok, Kimi, Hermes and Google Antigravity the same skills, MCPs and project knowledge. Skills load on deman"
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
 - ⭐ 11 stars
-- 🗓️ Last pushed: 2026-12-10
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: ai-agents, ai-automation, ai-autonomy, antigravity, automation, claude, claude-code, claude-code-plugin, claude-code-skill, claude-desktop, claude-skills, codex, developer-tools, gemini, hermes-agent, llm, mcp, multi-provider, openai, prompt-engineering
 
 ## Best fit cue profiles

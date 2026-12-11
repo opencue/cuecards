@@ -1,22 +1,22 @@
 ---
 title: "BeedoElOmda/Beedo-Trade — Claude Code skill discovered by cue"
-description: "Claude skill for Egyptian Exchange (EGX) technical analysis: 11-step course checklist (S/R, trend, MA 5/9/18, RSI, volume, candles, gaps, patterns) giving Alarm"
+description: "Gold & Silver, Egyptian Exchange (EGX) technical analysis: 12- indicators checklist (S/R, trend, MA 5/9/18, RSI, volume, candles, gaps, patterns, MCAD) giving A"
 layout: page
-updated: 2026-11-21
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [BeedoElOmda/Beedo-Trade](https://github.com/BeedoElOmda/Beedo-Trade)
 
-**★ 4** · strong (score 5.8) · Python · claude-skill, egx, egyptian-exchange, mcp, moving-average
+**★ 5** · strong (score 5.9) · Python · claude-skill, egx, egyptian-exchange, mcp, moving-average
 
-> Claude skill for Egyptian Exchange (EGX) technical analysis: 11-step course checklist (S/R, trend, MA 5/9/18, RSI, volume, candles, gaps, patterns) giving Alarm/First/Confirm Buy or Sell signals. Includes installers and EGX MCP setup.
+> Gold & Silver, Egyptian Exchange (EGX) technical analysis: 12- indicators checklist (S/R, trend, MA 5/9/18, RSI, volume, candles, gaps, patterns, MCAD) giving Alarm/First/Confirm Buy or Sell signals. Includes installers and EGX MCP setup.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.8 based on:
-- ⭐ 4 stars
-- 🗓️ Last pushed: 2026-11-21
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.9 based on:
+- ⭐ 5 stars
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: claude-skill, egx, egyptian-exchange, mcp, moving-average, rsi, stock-market, technical-analysis, trading
 
 ## Best fit cue profiles

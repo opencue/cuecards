@@ -2,7 +2,7 @@
 title: "nurullahanildal-ops/ROADMAP — Claude Code skill discovered by cue"
 description: "Claude Code için yol haritası skill'i: Obsidian notlarından sıradaki işi, kaldığın yeri ve sorunları çıkarır. Her işi kanıtla kapatır, oturum sonunda SONRAKİ AD"
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-10
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: ai-agents, claude-code, claude-skill, obsidian, project-management, python, roadmap
 
 ## Best fit cue profiles

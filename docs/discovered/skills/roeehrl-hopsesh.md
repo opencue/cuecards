@@ -2,21 +2,21 @@
 title: "roeehrl/hopsesh — Claude Code skill discovered by cue"
 description: "Move a Claude Code or Codex session to another computer, or continue it in the other agent and back. Resume where you left off over SSH/Tailscale: repo, worktre"
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [roeehrl/hopsesh](https://github.com/roeehrl/hopsesh)
 
-**★ 7** · strong (score 7.2) · Go · agent-sessions, ai-agents, ai-coding, bubbletea, claude
+**★ 7** · strong (score 7.1) · Go · agent-sessions, ai-agents, ai-coding, bubbletea, claude
 
 > Move a Claude Code or Codex session to another computer, or continue it in the other agent and back. Resume where you left off over SSH/Tailscale: repo, worktree and paths fixed up, with undo. CLI, TUI and desktop app (macOS, Windows, Linux CLI).
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.2 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.1 based on:
 - ⭐ 7 stars
-- 🗓️ Last pushed: 2026-12-10
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: agent-sessions, ai-agents, ai-coding, bubbletea, claude, claude-code, cli, codex, coding-agent, developer-tools, git-worktree, golang, macos, openai-codex, session-manager, ssh, tailscale, tui, wails, windows
 
 ## Best fit cue profiles

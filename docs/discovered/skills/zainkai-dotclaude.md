@@ -2,7 +2,7 @@
 title: "zainkai/dotclaude — Claude Code skill discovered by cue"
 description: "My collection of claude skills and CLAUDE.md file"
 layout: page
-updated: 2026-12-01
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-01
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: claude-skill
 
 ## Best fit cue profiles

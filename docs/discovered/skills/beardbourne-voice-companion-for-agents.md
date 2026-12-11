@@ -2,7 +2,7 @@
 title: "BeardBourne/voice-companion-for-agents — Claude Code skill discovered by cue"
 description: "Hear your coding agent: replies read aloud on your Mac, with rules that make code, paths and tables worth listening to. A Claude Code plugin."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-07
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: accessibility, ai-agents, claude-code, claude-code-plugin, macos, text-to-speech, tts, voice
 
 ## Best fit cue profiles

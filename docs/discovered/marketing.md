@@ -2,7 +2,7 @@
 title: "Claude Code Skills for marketing"
 description: "1 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, marketing, skills, mcp, ai-agents]
 
 ---
 
-<a id="calm-seo-seo-skills"></a>
-## ✨ [calm-seo/seo-skills](https://github.com/calm-seo/seo-skills)
+<a id="yawarabbassss-surfaceo-ai-seo-agent"></a>
+## 💎 [yawarabbassss/surfaceo-ai-seo-agent](https://github.com/yawarabbassss/surfaceo-ai-seo-agent)
 
-**★ 0** · strong (score 5) · tags: agent-skills, ai-seo, claude-cod, claude-code-plugi, claude-skill
+**★ 0** · exceptional (score 8) · Python · tags: aeo, ai, ai-seo, claude-code, claude-code-skill
 
-SEO skills for Claude Code, Cursor, and Codex that run on your real Google Search Console data: next SEO fix, CTR title rewrites, content refreshes, cannibalization, indexing, keyword research, briefs, and competitor gaps.
+Open-source AI SEO, GEO & AEO agent for Claude Code, ChatGPT & MCP: audits, fixes, local SEO, schema and AI visibility tracking.
 
 ```bash
-cue skills add calm-seo/seo-skills --profile marketing
+cue skills add yawarabbassss/surfaceo-ai-seo-agent --profile marketing
 ```
 
 ---

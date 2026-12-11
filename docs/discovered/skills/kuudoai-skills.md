@@ -2,21 +2,21 @@
 title: "KuudoAI/skills — Claude Code skill discovered by cue"
 description: "Amazon Skills are guided, multi-step automations for the Amazon Ads and Amazon Seller workflows your team runs repeatedly: AMC, Sponsored Products, DSP, listing"
 layout: page
-updated: 2026-11-30
+updated: 2026-12-11
 tags: [claude-code, skill, medusa-dev]
 ---
 
-# ✨ [KuudoAI/skills](https://github.com/KuudoAI/skills)
+# 💎 [KuudoAI/skills](https://github.com/KuudoAI/skills)
 
-**★ 4** · strong (score 5.8) · Python · agent-skills, amazon-ads-skills, amazon-ai-automation, amazon-ai-workflows, amazon-fba-skills
+**★ 5** · exceptional (score 9.5) · Python · agent-skills, amazon-ads-skills, amazon-ai-automation, amazon-ai-workflows, amazon-fba-skills
 
 > Amazon Skills are guided, multi-step automations for the Amazon Ads and Amazon Seller workflows your team runs repeatedly: AMC, Sponsored Products, DSP, listings, returns, Sales & Traffic, and SQP. Run them from chat, code, or a CLI. The heavy lifting is already encoded.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.8 based on:
-- ⭐ 4 stars
-- 🗓️ Last pushed: 2026-11-30
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.5 based on:
+- ⭐ 5 stars
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: agent-skills, amazon-ads-skills, amazon-ai-automation, amazon-ai-workflows, amazon-fba-skills, amazon-ppc-skills, amazon-seller, amazon-seller-skills, amazon-seller-tools, amazon-skills, anthropic-skill, claude-agent-skill, claude-code-plugins, claude-code-skill, claude-code-skills, claude-skills, codex-skills, gemini-cli-extension
 
 ## Best fit cue profiles

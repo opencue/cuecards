@@ -2,7 +2,7 @@
 title: "oberon-systems/enggraph — Claude Code skill discovered by cue"
 description: "Engineering Graph for AI coding agents. Code intelligence, persistent memory, plans and multi-project context over MCP."
 layout: page
-updated: 2026-11-28
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-28
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: ai-agents, ai-agents-and-tools, ai-agents-mcp, claude-code, claude-code-skill, claude-code-skills, code-intelligence, code-intelligence-platform, code-search, context-engine, engineering-graph, gemini-cli, gemini-cli-skills, graphrag, mcp, mcp-tools
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for research"
 description: "3 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, research, skills, mcp, ai-agents]
 
 ---
 
-<a id="usama-shiranai90-research-paper-reverse-engineering-skill"></a>
-## 💎 [usama-shiranai90/research-paper-reverse-engineering-skill](https://github.com/usama-shiranai90/research-paper-reverse-engineering-skill)
+<a id="thestructurejunkie-engineering-study-coach"></a>
+## ✨ [thestructurejunkie/engineering-study-coach](https://github.com/thestructurejunkie/engineering-study-coach)
 
-**★ 2** · exceptional (score 9) · JavaScript · tags: agent-skills, claude-code, claude-skill, claude-skills, llm-agents
+**★ 0** · strong (score 7) · tags: ai-tutor, claude, claude-code, claude-code-plugin, claude-skill
 
-Claude skill that reverse-engineers research papers. Checks the math, statistics, figures and experimental design, compares the authors' GitHub code to the paper line by line, rebuilds missing code, and grades each claim with evidence
+Free Claude plugin: a visual, hands-on study coach for engineering students. Starts with the machine, not the textbook. Prove-it questions, deadline radar, study schedules, past-paper analysis, lab and drawing help. Never does your thinking for you.
 
 ```bash
-cue skills add usama-shiranai90/research-paper-reverse-engineering-skill --profile research
+cue skills add thestructurejunkie/engineering-study-coach --profile research
 ```
 
 ---

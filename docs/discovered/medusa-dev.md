@@ -2,7 +2,7 @@
 title: "Claude Code Skills for medusa-dev"
 description: "1 community Claude Code skills curated by cue for the medusa-dev profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-11
 tags: [claude-code, medusa-dev, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, medusa-dev, skills, mcp, ai-agents]
 
 ---
 
-<a id="daizedong-shopping-aggregator"></a>
-## 💎 [DaizeDong/shopping-aggregator](https://github.com/DaizeDong/shopping-aggregator)
+<a id="kuudoai-skills"></a>
+## 💎 [KuudoAI/skills](https://github.com/KuudoAI/skills)
 
-**★ 9** · exceptional (score 12.4) · Python · tags: agent, ai, ai-agent, amazon, claude
+**★ 5** · exceptional (score 9.5) · Python · tags: agent-skills, amazon-ads-skills, amazon-ai-automation, amazon-ai-workflows, amazon-fba-skills
 
-Thin orchestration Claude skill for consumer shopping price comparison — Amazon / eBay / Walmart / Target / Taobao / JD + price-history (Keepa / Camelcamelcamel / 慢慢买) + coupon stacks (Capital One Shopping / Karma / 购物党). Sister skill to market-intel.
+Amazon Skills are guided, multi-step automations for the Amazon Ads and Amazon Seller workflows your team runs repeatedly: AMC, Sponsored Products, DSP, listings, returns, Sales & Traffic, and SQP. Run them from chat, code, or a CLI. The heavy lifting is already encoded.
 
 ```bash
-cue skills add DaizeDong/shopping-aggregator --profile medusa-dev
+cue skills add KuudoAI/skills --profile medusa-dev
 ```
 
 ---

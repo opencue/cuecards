@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for python"
-description: "2 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `python`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -26,19 +26,6 @@ skill-pipeline is an offline AI agent skill & rules management pipeline (Python 
 
 ```bash
 cue skills add bakkarjutt07-max/debloat-skill --profile python
-```
-
----
-
-<a id="dishantbhere-github-etl-engine-v2"></a>
-## ✨ [DishantBhere/GitHub-ETL-Engine-V2](https://github.com/DishantBhere/GitHub-ETL-Engine-V2)
-
-**★ 1** · strong (score 7.3) · Python · tags: automation, claude, claude-code, claude-code-skill, claude-skills
-
-Automated Python ETL pipeline that tracks Top-Trending GitHub repositories daily using GitHub REST API. Extracts, cleans, and stores data in SQLite, generates interactive Excel dashboards,& delivers automated email reports using GitHub Actions and cron scheduling.
-
-```bash
-cue skills add DishantBhere/GitHub-ETL-Engine-V2 --profile python
 ```
 
 ---

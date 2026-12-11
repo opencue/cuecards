@@ -1,29 +1,42 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "3 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="mmgghh-persian-writing-skills"></a>
-## 💎 [mmgghh/persian-writing-skills](https://github.com/mmgghh/persian-writing-skills)
+<a id="lufox-digital-typo3-docs-skill"></a>
+## 💎 [lufox-digital/typo3-docs-skill](https://github.com/lufox-digital/typo3-docs-skill)
 
-**★ 0** · exceptional (score 9.5) · tags: agent-skills, claude-code, claude-code-plugin, claude-code-skill, claude-skills
+**★ 6** · exceptional (score 11.3) · Shell · tags: agent-skills, ai-agent, claude-code-skill, documentation, documentation-generator
 
-Claude Code plugin for formal and conversational Persian (Farsi) writing, including half-spaces, RTL formatting, and bilingual technical docs.
+Agent Skill for creating and maintaining TYPO3 extension documentation | Claude Code compatible
 
 ```bash
-cue skills add mmgghh/persian-writing-skills --profile docs-writer
+cue skills add lufox-digital/typo3-docs-skill --profile docs-writer
+```
+
+---
+
+<a id="weiwenlan-skimmable"></a>
+## 💎 [weiwenlan/skimmable](https://github.com/weiwenlan/skimmable)
+
+**★ 0** · exceptional (score 10.5) · Python · tags: agent-skill, agent-skills, chinese, claude-code, claude-code-plugins
+
+Make any long page skimmable. Agent Skill that marks one key sentence per paragraph, the numbers that matter, and key terms — into your HTML or Markdown, without changing a word. 中文/English.
+
+```bash
+cue skills add weiwenlan/skimmable --profile docs-writer
 ```
 
 ---
@@ -46,7 +59,7 @@ cue skills add juanje/codebase-documenter --profile docs-writer
 <a id="basitalisandhu-repo-engineering-skills"></a>
 ## ✨ [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
 
-**★ 1** · strong (score 5.2) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+**★ 1** · strong (score 5.1) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
 
 Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
 

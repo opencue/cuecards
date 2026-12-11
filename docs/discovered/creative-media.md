@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "5 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,7 +18,7 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 <a id="shihaanhussain-odysseus"></a>
 ## 💎 [shihaanhussain/odysseus](https://github.com/shihaanhussain/odysseus)
 
-**★ 71** · exceptional (score 14.1) · Python · tags: ai-art, ai-video, animation, animation-styles, art-styles
+**★ 84** · exceptional (score 13.2) · Python · tags: ai-art, ai-video, animation, animation-styles, art-styles
 
 5,001 animation, motion and image styles with AI prompts, negative prompts and video plans. Free gallery and Claude skill.
 
@@ -31,25 +31,12 @@ cue skills add shihaanhussain/odysseus --profile creative-media
 <a id="omerbatutandogan-seekwide"></a>
 ## 💎 [omerbatutandogan/seekwide](https://github.com/omerbatutandogan/seekwide)
 
-**★ 6** · exceptional (score 10.4) · JavaScript · tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
+**★ 6** · exceptional (score 10.5) · JavaScript · tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
 
 Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing previews, app links, AI access and readiness, forms and contact paths and the search experience, with evidence for every finding and a client-ready report.
 
 ```bash
 cue skills add omerbatutandogan/seekwide --profile creative-media
-```
-
----
-
-<a id="dannychung1-brand-photo-director"></a>
-## ✨ [dannychung1/brand-photo-director](https://github.com/dannychung1/brand-photo-director)
-
-**★ 1** · strong (score 6.3) · tags: ai-photography, ai-photography-tool, art-direction, b2b-marketing, brand-design
-
-Un-slop your brand photography. A Claude skill for candid lifestyle photography for B2B brands, capturing winning moments at work.
-
-```bash
-cue skills add dannychung1/brand-photo-director --profile creative-media
 ```
 
 ---

@@ -2,7 +2,7 @@
 title: "Sh0oya/agent-stack-lint — Claude Code skill discovered by cue"
 description: "Read-only linter for Claude Code, Cursor and Codex config: duplicate MCP servers, unused skills, contradicting CLAUDE.md and AGENTS.md rules, stale paths. CLI a"
 layout: page
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 

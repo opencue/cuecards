@@ -2,7 +2,7 @@
 title: "pixel-noir/fluff-be-gone — Claude Code skill discovered by cue"
 description: "Agent skill that strips filler from replies while keeping full sentences. Claude Code plugin."
 layout: page
-updated: 2026-11-29
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-29
+- 🗓️ Last pushed: 2026-12-11
 - 🏷️ Tags: agent-skills, anthropic, brevity, claude, claude-code, claude-code-plugin, claude-code-skill, claude-skills, concise-output, no-fluff, output-style, prompt-engineering, response-style, skill-md, token-saving
 
 ## Best fit cue profiles

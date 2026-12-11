@@ -2,21 +2,21 @@
 title: "SelmanBoray/RepoFinder — Claude Code skill discovered by cue"
 description: "Ask a GitHub repo \"where is feature X implemented?\" and get path:start-end cited answers plus an architecture map. BM25F code search, Claude answers, Python and"
 layout: page
-updated: 2026-11-16
+updated: 2026-12-11
 tags: [claude-code, skill, core]
 ---
 
 # 🔹 [SelmanBoray/RepoFinder](https://github.com/SelmanBoray/RepoFinder)
 
-**★ 1** · potential (score 4.3) · Python · bm25, claude, cli, code-navigation, code-search
+**★ 2** · potential (score 4.5) · Python · bm25, claude, cli, code-navigation, code-search
 
 > Ask a GitHub repo "where is feature X implemented?" and get path:start-end cited answers plus an architecture map. BM25F code search, Claude answers, Python and TypeScript.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.3 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-15
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.5 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-10
 - 🏷️ Tags: bm25, claude, cli, code-navigation, code-search, developer-tools, llm, python, tree-sitter, typescript
 
 ## Best fit cue profiles
