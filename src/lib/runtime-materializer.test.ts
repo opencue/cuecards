@@ -9,6 +9,7 @@ import {
   lstat,
   rm,
   readlink,
+  realpath,
   symlink,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -1288,6 +1289,52 @@ describe("materializeRuntime", () => {
       join(credSrc, "projects"),
     );
   });
+
+  for (const rebuild of [false, true]) {
+    test(`Authmux projects survive the latest session exiting (${rebuild ? "rebuild" : "cache hit"})`, async () => {
+      const projects = join(root, ".claude-accounts", "account", "projects");
+      const sessions = join(root, ".claude-accounts-sessions", "account");
+      const firstSource = join(sessions, "first");
+      const secondSource = join(sessions, "second");
+      await mkdir(projects, { recursive: true });
+      for (const source of [firstSource, secondSource]) {
+        await mkdir(join(source, "sessions"), { recursive: true });
+        await symlink(projects, join(source, "projects"), "dir");
+      }
+
+      const opts = {
+        profile: sampleProfile,
+        agent: "claude-code" as const,
+        runtimeRoot: join(root, "runtime"),
+        skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+        mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+        userClaudeMd: "",
+      };
+      const first = await materializeRuntime({
+        ...opts,
+        credentialsSource: firstSource,
+      });
+      const transcript = join(first.runtimeDir, "projects", "first.jsonl");
+      await writeFile(transcript, "before\n");
+
+      const second = await materializeRuntime({
+        ...opts,
+        profile: rebuild ? { ...sampleProfile, description: "force rebuild" } : sampleProfile,
+        credentialsSource: secondSource,
+      });
+      expect(second.rebuilt).toBe(rebuild);
+      expect(await readlink(join(second.runtimeDir, "sessions"))).toBe(
+        join(secondSource, "sessions"),
+      );
+      await rm(secondSource, { recursive: true });
+
+      await writeFile(transcript, "after\n", { flag: "a" });
+      expect(await readFile(join(projects, "first.jsonl"), "utf8")).toBe("before\nafter\n");
+      expect(await readlink(join(first.runtimeDir, "projects"))).toBe(
+        await realpath(projects),
+      );
+    });
+  }
 
   test("credentialsSource: preserves account-level settings but isolates MCPs + plugins per profile", async () => {
     const credSrc = join(root, "creds");

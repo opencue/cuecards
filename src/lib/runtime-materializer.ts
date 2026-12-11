@@ -7,7 +7,7 @@
  * module can be tested without touching ~/.claude or ~/.codex.
  */
 
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import type { UserSkill } from "./user-skills";
 import http from "node:http";
 import https from "node:https";
@@ -1828,6 +1828,34 @@ async function overlaySourceState(
       }
       continue; // cue override — don't touch
     }
+
+    if (name === "projects") {
+      // Authmux's per-launch projects link points at the durable account store.
+      // Bypass the temporary link so another launch's exit can't break transcripts.
+      try {
+        const linkTarget = (await lstat(sourcePath)).isSymbolicLink()
+          ? await realpath(sourcePath)
+          : sourcePath;
+        if (
+          existingType === "symlink" &&
+          (await readlink(targetPath)) === linkTarget
+        ) {
+          continue;
+        }
+        const staged = `${targetPath}.cue-tmp-${randomUUID()}`;
+        try {
+          await symlink(linkTarget, staged, "dir");
+          // Warm launches share this path with live sessions; don't unlink first.
+          await rename(staged, targetPath);
+        } finally {
+          await rm(staged, { force: true });
+        }
+      } catch {
+        /* unavailable source or race — keep the current entry */
+      }
+      continue;
+    }
+
     // Freshness guard on the rotated OAuth token. Anthropic rotates the refresh
     // token on every refresh, so only the copy with the highest expiresAt still
     // holds a LIVE one. This overlay runs on every cache-hit launch — and via
