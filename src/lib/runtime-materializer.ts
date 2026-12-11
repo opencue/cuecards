@@ -1841,12 +1841,9 @@ async function overlaySourceState(
     }
 
     if (name === "projects" && authmuxProjects) {
-      // Bypass only Authmux's disposable link, not any user storage alias.
+      // Authmux creates this absolute link; leave all custom aliases untouched.
       const sourceLink = await readlink(sourcePath).catch(() => undefined);
-      if (
-        sourceLink &&
-        resolvePath(sourceResolved, sourceLink) === authmuxProjects
-      ) {
+      if (sourceLink === authmuxProjects) {
         try {
           if (
             existingType === "symlink" &&
