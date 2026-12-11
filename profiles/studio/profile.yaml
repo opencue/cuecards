@@ -56,10 +56,10 @@ skills:
       pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: nextlevelbuilder/ui-ux-pro-max-skill
-      pin: git@10c940056cce709c05df020b40e7113d62b3a30e
+      pin: git@ad81b313fe9708039bde40a286605540bab736e9
       skills: [ui-ux-pro-max]
     - repo: sickn33/agentic-awesome-skills
-      pin: git@c191c42cb7eb0fdfc07d6492baf7d40dc88f8526
+      pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [ui-ux-designer]
     - repo: OSideMedia/higgsfield-ai-prompt-skill
       skills: [higgsfield-ai-prompt-skill]
@@ -84,7 +84,7 @@ skills:
       pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
-      pin: git@d493a68c765801dc4dd656f023d30534df41f51a
+      pin: git@bba73a8115d619bf7b48256b1bf81d5351f26463
       skills: [diagram-design]
 plugins:
   - claude-mem@thedotmack
