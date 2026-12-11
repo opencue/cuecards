@@ -1086,7 +1086,9 @@ async function resolveAndLinkSkills(
   }
   // User skills (~/.config/cue/user-skills) join every profile; the profile's own skill keeps a shared slug.
   for (const { slug, src } of input.userSkills ?? []) {
-    if (slugToSrc.has(slug)) continue;
+    // The deferred index is written (not linked) at skills/cue-deferred-skills: a user link there would make
+    // that write land in the user's own SKILL.md.
+    if (slugToSrc.has(slug) || slug === "cue-deferred-skills") continue;
     slugToSrc.set(slug, src);
     loadedSkillIds.push(`user/${slug}`);
   }
@@ -1212,9 +1214,12 @@ async function materializeRuntimeUnlocked(
       : "";
   // Adding or removing a user skill must rebuild the runtime, not keep serving the old skills dir.
   const userSkillsText = effectiveInput.userSkills?.length ? JSON.stringify(effectiveInput.userSkills) : "";
+  // Real targets too: retargeting a `.agents/skills` link changes which outside paths stay disabled
+  // (see the realpath check in the Codex config step) without changing the path strings.
   const codexSkillScopeText =
     agent === "codex" && effectiveInput.codexExternalSkillPaths
-      ? JSON.stringify([...effectiveInput.codexExternalSkillPaths].sort())
+      ? JSON.stringify(await Promise.all([...effectiveInput.codexExternalSkillPaths].sort()
+          .map(async (path) => [path, await realpath(path).catch(() => null)])))
       : "";
   // Collect profile MCP entries once. Codex embeds these in config.toml, so the
   // effective registry must participate in its runtime hash: installing or

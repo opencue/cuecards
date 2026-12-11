@@ -325,3 +325,24 @@ describe("[skills] table", () => {
     expect(toml.skills.config).toHaveLength(1);
   });
 });
+
+describe("[skills] normalization", () => {
+  test("a top-level dotted skills.include_instructions becomes the [skills] table, valid next to [[skills.config]]", () => {
+    const base = 'skills.include_instructions = true\nmodel = "m"\n\n[[skills.config]]\nname = "a"\nenabled = false\n';
+    const parsed = parseBaseCodexConfig(base);
+    expect(parsed.top["skills.include_instructions"]).toBeUndefined();
+    expect(parsed.skills).toEqual({ include_instructions: "true" });
+    const toml = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/x/SKILL.md"] })) as {
+      skills: { include_instructions: boolean; config: unknown[] };
+    };
+    expect(toml.skills.include_instructions).toBe(true);
+    expect(toml.skills.config).toHaveLength(2);
+  });
+
+  test("an array-form `config = [...]` in [skills] is not inherited (it would clash with [[skills.config]])", () => {
+    const base = '[skills]\ninclude_instructions = true\nconfig = [{ name = "a", enabled = false }]\n';
+    expect(parseBaseCodexConfig(base).skills).toEqual({ include_instructions: "true" });
+    const out = buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/x/SKILL.md"] });
+    expect(() => Bun.TOML.parse(out)).not.toThrow();
+  });
+});

@@ -245,9 +245,14 @@ export function parseBaseCodexConfig(text: string): BaseCodexConfig {
       value += "\n" + next;
       depth += structuralDepth(next);
     }
+    // `skills.include_instructions = true` (dotted, top level) is the same setting as `[skills] include_instructions`.
+    const dotted = table === null && key.startsWith("skills.") ? key.slice("skills.".length) : null;
     if (table === "features") features[key] = value;
-    else if (table === "skills") skills[key] = value;
-    else top[key] = value;
+    else if (table === "skills" || dotted !== null) {
+      const name = dotted ?? key;
+      // Array-form `config = [...]` would clash with the generated [[skills.config]] entries; only scalars inherit.
+      if (name !== "config" && !name.includes(".")) skills[name] = value;
+    } else top[key] = value;
   }
   return { top, features, skills, skillsConfig };
 }

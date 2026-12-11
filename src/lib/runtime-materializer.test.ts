@@ -231,6 +231,45 @@ describe("materializeRuntime", () => {
     expect(disabled).toEqual([join(agents, "other-skill", "SKILL.md")]);
   });
 
+  test("never links a user skill over the reserved deferred-index slug", async () => {
+    const own = join(root, "own-index");
+    await mkdir(own, { recursive: true });
+    await writeFile(join(own, "SKILL.md"), "mine\n");
+    const out = await materializeRuntime({
+      profile: { ...sampleProfile, skills: { local: [], npx: [] }, mcps: [], plugins: [] },
+      agent: "codex",
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async () => { throw new Error("unused"); },
+      mcpRegistry: {},
+      userClaudeMd: "",
+      userSkills: [{ slug: "cue-deferred-skills", src: own }],
+    });
+    expect(await readFile(join(own, "SKILL.md"), "utf8")).toBe("mine\n");
+    await expect(readlink(join(out.runtimeDir, "skills", "cue-deferred-skills"))).rejects.toThrow();
+  });
+
+  test("rebuilds when an outside skill link is retargeted", async () => {
+    const a = join(root, "a"); const b = join(root, "b");
+    for (const d of [a, b]) { await mkdir(d, { recursive: true }); await writeFile(join(d, "SKILL.md"), "x\n"); }
+    const agents = join(root, "agents");
+    await mkdir(agents, { recursive: true });
+    const link = join(agents, "s");
+    await symlink(a, link);
+    const run = () => materializeRuntime({
+      profile: { ...sampleProfile, skills: { local: [], npx: [] }, mcps: [], plugins: [] },
+      agent: "codex",
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async () => { throw new Error("unused"); },
+      mcpRegistry: {},
+      userClaudeMd: "",
+      codexExternalSkillPaths: [join(link, "SKILL.md")],
+    });
+    const first = await run();
+    await rm(link);
+    await symlink(b, link);
+    expect((await run()).hash).not.toBe(first.hash);
+  });
+
   test("shortens oversized composite profile names to a stable runtime key", async () => {
     const profile = {
       ...sampleProfile,
