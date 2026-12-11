@@ -239,16 +239,31 @@ function readInlineValue(text: string): InlineValue | undefined {
       if (text[i] === "}") { i++; return obj; }
       for (;;) {
         ws();
-        const km = /^(?:"((?:[^"\\]|\\.)*)"|([A-Za-z0-9_-]+))/.exec(text.slice(i));
-        if (!km) return undefined;
-        i += km[0].length;
-        const key = km[1] ?? km[2]!;
-        ws();
+        // A key is one or more dot-separated parts, bare or quoted (`bundled.enabled`, `"odd key"`). Quoted parts
+        // keep their quotes unless they are bare-safe, so they render back as valid TOML.
+        const parts: string[] = [];
+        for (;;) {
+          ws();
+          const km = /^(?:"((?:[^"\\]|\\.)*)"|'([^']*)'|([A-Za-z0-9_-]+))/.exec(text.slice(i));
+          if (!km) return undefined;
+          i += km[0].length;
+          const raw = km[1] ?? km[2] ?? km[3]!;
+          parts.push(km[3] !== undefined || /^[A-Za-z0-9_-]+$/.test(raw) ? raw : km[0]);
+          ws();
+          if (text[i] !== ".") break;
+          i++;
+        }
         if (text[i] !== "=") return undefined;
         i++;
         const v = value();
         if (v === undefined) return undefined;
-        obj[key] = v;
+        let target = obj;
+        for (const part of parts.slice(0, -1)) {
+          const next = target[part];
+          if (!next || typeof next !== "object" || Array.isArray(next)) target[part] = {};
+          target = target[part] as { [key: string]: InlineValue };
+        }
+        target[parts.at(-1)!] = v;
         ws();
         if (text[i] === ",") { i++; continue; }
         if (text[i] === "}") { i++; return obj; }

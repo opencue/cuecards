@@ -398,3 +398,13 @@ test("a multi-line skills.config array with comments keeps its rules", () => {
   };
   expect(t.skills.config).toContainEqual({ name: "example", enabled: false });
 });
+
+test("inline tables with dotted and quoted keys are kept and render as valid TOML", () => {
+  const base = 'skills = { bundled.enabled = false, include_instructions = true, "odd key" = 1 }\n';
+  const t = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/x/SKILL.md"] })) as {
+    skills: Record<string, unknown>;
+  };
+  expect(t.skills.include_instructions).toBe(true);
+  expect(t.skills.bundled).toEqual({ enabled: false });
+  expect(t.skills["odd key"]).toBe(1);
+});

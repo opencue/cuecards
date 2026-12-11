@@ -26,3 +26,9 @@ test("codex.skills rejects null values at the profile boundary", async () => {
   p.codex.skills = { config: null };
   await expect(validateProfileData("core", p)).rejects.toThrow();
 });
+
+test("codex.skills rejects nulls nested in objects and arrays", async () => {
+  const p = core();
+  p.codex.skills = { config: [{ path: "/x/SKILL.md", enabled: null }] };
+  await expect(validateProfileData("core", p)).rejects.toThrow();
+});
