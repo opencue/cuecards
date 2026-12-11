@@ -20,3 +20,9 @@ test("codex rejects dotted skills.* keys (one spelling, so inheritance precedenc
   p.codex["skills.include_instructions"] = false;
   await expect(validateProfileData("core", p)).rejects.toThrow();
 });
+
+test("codex.skills rejects null values at the profile boundary", async () => {
+  const p = core();
+  p.codex.skills = { config: null };
+  await expect(validateProfileData("core", p)).rejects.toThrow();
+});

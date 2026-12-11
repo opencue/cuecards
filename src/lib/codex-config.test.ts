@@ -390,3 +390,11 @@ describe("[skills] — nested keys and config arrays", () => {
     expect(t.skills.config).toHaveLength(2);
   });
 });
+
+test("a multi-line skills.config array with comments keeps its rules", () => {
+  const base = '[skills]\ninclude_instructions = true\nconfig = [\n  # keep this one off\n  { name = "example", enabled = false }, # trailing\n]\n';
+  const t = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/x/SKILL.md"] })) as {
+    skills: { config: { name?: string; enabled: boolean }[] };
+  };
+  expect(t.skills.config).toContainEqual({ name: "example", enabled: false });
+});

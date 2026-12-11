@@ -97,6 +97,19 @@ describe("loadProfile", () => {
     expect(resolved.inheritanceChain).toEqual(["minimal"]);
   });
 
+  test("codex.skills merges key by key down the inheritance chain", async () => {
+    await writeProfile("skills-parent", [
+      "name: skills-parent", "description: p", "codex:", "  skills:", "    include_instructions: true",
+      "    bundled:", "      enabled: true", "      source: a", "",
+    ].join("\n"));
+    await writeProfile("skills-child", [
+      "name: skills-child", "description: c", "inherits: skills-parent", "codex:", "  skills:", "    bundled:",
+      "      enabled: false", "",
+    ].join("\n"));
+    const resolved = await loadProfile("skills-child");
+    expect(resolved.codex?.skills).toEqual({ include_instructions: true, bundled: { enabled: false, source: "a" } });
+  });
+
   test("catalog metadata validates and survives profile resolution", async () => {
     await writeProfile(
       "catalogued",

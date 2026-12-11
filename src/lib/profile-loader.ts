@@ -436,7 +436,27 @@ function mergeCodexConfig(
   if (parent.features || child.features) {
     merged.features = { ...(parent.features ?? {}), ...(child.features ?? {}) };
   }
+  // The [skills] table merges key by key at every depth: a child setting only `bundled.enabled` must not
+  // drop the inherited `include_instructions`. Arrays and scalars are replaced.
+  if (parent.skills || child.skills) {
+    merged.skills = deepMergeTables(
+      (parent.skills ?? {}) as Record<string, unknown>,
+      (child.skills ?? {}) as Record<string, unknown>,
+    );
+  }
   return merged;
+}
+
+function deepMergeTables(a: Record<string, unknown>, b: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = { ...a };
+  for (const [k, v] of Object.entries(b)) {
+    const prev = out[k];
+    const isTable = (x: unknown) => !!x && typeof x === "object" && !Array.isArray(x);
+    out[k] = isTable(prev) && isTable(v)
+      ? deepMergeTables(prev as Record<string, unknown>, v as Record<string, unknown>)
+      : v;
+  }
+  return out;
 }
 
 /**

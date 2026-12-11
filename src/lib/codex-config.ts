@@ -221,7 +221,14 @@ function structuralDepth(text: string): number {
 type InlineValue = string | InlineValue[] | { [key: string]: InlineValue };
 function readInlineValue(text: string): InlineValue | undefined {
   let i = 0;
-  const ws = () => { while (i < text.length && /[\s]/.test(text[i]!)) i++; };
+  // Whitespace, newlines and `# comments` (allowed between multi-line array entries).
+  const ws = () => {
+    for (;;) {
+      while (i < text.length && /\s/.test(text[i]!)) i++;
+      if (text[i] !== "#") return;
+      while (i < text.length && text[i] !== "\n") i++;
+    }
+  };
   const value = (): InlineValue | undefined => {
     ws();
     const ch = text[i];

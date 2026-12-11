@@ -236,6 +236,7 @@
         },
         "skills": {
           "type": "object",
+          "additionalProperties": { "type": ["string", "number", "boolean", "object", "array"] },
           "description": "Codex [skills] table, e.g. include_instructions (without it Codex sends no skill list) or nested keys like bundled.enabled. Rendered as one [skills] table before [[skills.config]]; write it here, not as dotted `skills.*` keys."
         }
       },
