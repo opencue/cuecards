@@ -12,7 +12,7 @@ import {
   symlink,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, join, sep } from "node:path";
 
 import { utimes } from "node:fs/promises";
 
@@ -1339,12 +1339,14 @@ describe("materializeRuntime", () => {
   }
 
   test("preserves custom transcript links that appear or change after launch", async () => {
-    const source = join(root, "custom-config");
+    const source = join(root, ".claude-accounts-sessions", "account", "launch");
+    const account = join(root, ".claude-accounts", "account");
     const firstStore = join(root, "first-store");
     const secondStore = join(root, "second-store");
     const sourceLink = join(source, "projects");
-    await mkdir(source);
-    await symlink(firstStore, sourceLink, "dir");
+    await mkdir(source, { recursive: true });
+    // This looks like the Authmux default after lexical normalization only.
+    await symlink([account, "alias", "..", "projects"].join(sep), sourceLink, "dir");
     const { runtimeDir } = await materializeRuntime({
       profile: sampleProfile,
       agent: "claude-code",
@@ -1355,7 +1357,11 @@ describe("materializeRuntime", () => {
       credentialsSource: source,
     });
 
-    const transcript = join(runtimeDir, "projects", "session.jsonl");
+    const runtimeProjects = join(runtimeDir, "projects");
+    expect(await readlink(runtimeProjects)).toBe(sourceLink);
+    const transcript = join(runtimeProjects, "session.jsonl");
+    await rm(sourceLink);
+    await symlink(firstStore, sourceLink, "dir");
     await mkdir(firstStore);
     await writeFile(transcript, "first\n");
     await mkdir(secondStore);

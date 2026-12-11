@@ -1709,7 +1709,7 @@ function sameResolvedPath(a: string, b: string): boolean {
  * Existing real files/dirs (cue overrides like settings.json, skills/) are
  * left alone. Existing symlinks are replaced — supports account switching
  * on cache hit, where the previous symlinks point to a different source.
- * Errors per-entry are non-fatal.
+ * Errors per-entry are non-fatal, except a failed Authmux transcript link.
  */
 /**
  * @param staggerKey Stable identity for the runtime being built. The fresh path
@@ -1844,23 +1844,19 @@ async function overlaySourceState(
       // Authmux creates this absolute link; leave all custom aliases untouched.
       const sourceLink = await readlink(sourcePath).catch(() => undefined);
       if (sourceLink === authmuxProjects) {
+        if (
+          existingType === "symlink" &&
+          (await readlink(targetPath).catch(() => undefined)) === authmuxProjects
+        ) {
+          continue;
+        }
+        const staged = `${targetPath}.cue-tmp-${randomUUID()}`;
         try {
-          if (
-            existingType === "symlink" &&
-            (await readlink(targetPath)) === authmuxProjects
-          ) {
-            continue;
-          }
-          const staged = `${targetPath}.cue-tmp-${randomUUID()}`;
-          try {
-            await symlink(authmuxProjects, staged, "dir");
-            // Warm launches share this path with live sessions; don't unlink first.
-            await rename(staged, targetPath);
-          } finally {
-            await rm(staged, { force: true });
-          }
-        } catch {
-          /* race or permission — keep the current entry */
+          await symlink(authmuxProjects, staged, "dir");
+          // Warm launches share this path with live sessions; don't unlink first.
+          await rename(staged, targetPath);
+        } finally {
+          await rm(staged, { force: true }).catch(() => {});
         }
         continue;
       }
