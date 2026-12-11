@@ -213,6 +213,16 @@ function structuralDepth(text: string): number {
  * the rest (`[projects.*]`, `[model_providers.*]`, …) is machine-local state we
  * don't want fanned out into every profile runtime.
  */
+/** Scalar `key = value` pairs of a one-line inline table (`{ a = true, b = "x" }`); nested values are skipped. */
+function inlineTableScalars(value: string): [string, string][] {
+  const body = value.trim().replace(/^\{/, "").replace(/\}\s*(#.*)?$/, "");
+  const out: [string, string][] = [];
+  for (const m of body.matchAll(/([A-Za-z0-9_-]+)\s*=\s*("(?:[^"\\]|\\.)*"|'[^']*'|true|false|[-+]?[0-9][0-9_.eE+-]*)\s*(?:,|$)/g)) {
+    out.push([m[1]!, m[2]!]);
+  }
+  return out;
+}
+
 export function parseBaseCodexConfig(text: string): BaseCodexConfig {
   const top: Record<string, string> = {};
   const features: Record<string, string> = {};
@@ -247,6 +257,11 @@ export function parseBaseCodexConfig(text: string): BaseCodexConfig {
     }
     // `skills.include_instructions = true` (dotted, top level) is the same setting as `[skills] include_instructions`.
     const dotted = table === null && key.startsWith("skills.") ? key.slice("skills.".length) : null;
+    if (table === null && key === "skills") {
+      // Inline `skills = { include_instructions = true }`: keep its scalars, as the [skills] table.
+      for (const [k, v] of inlineTableScalars(value)) if (k !== "config") skills[k] = v;
+      continue;
+    }
     if (table === "features") features[key] = value;
     else if (table === "skills" || dotted !== null) {
       const name = dotted ?? key;
@@ -391,6 +406,12 @@ export function buildCodexConfigToml(input: BuildCodexConfigInput): string {
   const skills = new Map<string, string>(Object.entries(base.skills));
   for (const [key, value] of Object.entries(overrides)) {
     if (value === undefined) continue;
+    // `codex: { "skills.include_instructions": false }` is the same [skills] setting; a dotted top-level line
+    // next to the [skills] table would declare `skills` twice.
+    if (key.startsWith("skills.") && !key.slice(7).includes(".") && key !== "skills.config") {
+      skills.set(key.slice(7), tomlValue(value));
+      continue;
+    }
     // `codex: { skills: { include_instructions: true } }` is the `[skills]` table. Rendered as a top-level inline
     // table it would collide with the `[[skills.config]]` entries below and make the whole file invalid TOML.
     if (key === "skills" && value && typeof value === "object" && !Array.isArray(value)) {

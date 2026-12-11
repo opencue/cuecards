@@ -1085,10 +1085,17 @@ async function resolveAndLinkSkills(
     }
   }
   // User skills (~/.config/cue/user-skills) join every profile; the profile's own skill keeps a shared slug.
+  // Taken names, compared case-insensitively (macOS/Windows file systems): the profile's linked AND deferred
+  // skills (profile-first, even when the loadout defers one), plus the generated deferred index, which is
+  // written (not linked) — a user link there would make that write land in the user's own SKILL.md.
+  const taken = new Set<string>([
+    "cue-deferred-skills",
+    ...[...slugToSrc.keys()],
+    ...(profile.deferredSkills ?? []).map((d) => basename(d.id)),
+  ].map((s) => s.toLowerCase()));
   for (const { slug, src } of input.userSkills ?? []) {
-    // The deferred index is written (not linked) at skills/cue-deferred-skills: a user link there would make
-    // that write land in the user's own SKILL.md.
-    if (slugToSrc.has(slug) || slug === "cue-deferred-skills") continue;
+    if (taken.has(slug.toLowerCase())) continue;
+    taken.add(slug.toLowerCase());
     slugToSrc.set(slug, src);
     loadedSkillIds.push(`user/${slug}`);
   }
@@ -1105,6 +1112,8 @@ async function resolveAndLinkSkills(
     const { DEFERRED_INDEX_SLUG, generateDeferredIndexSkill } =
       await import("./lazy-skills");
     const indexDir = join(skillsDir, DEFERRED_INDEX_SLUG);
+    // Never write through a link that ended up at this path: drop the link itself (rm does not follow it).
+    await rm(indexDir, { recursive: true, force: true });
     await mkdir(indexDir, { recursive: true });
     await writeFile(
       join(indexDir, "SKILL.md"),
@@ -1213,7 +1222,12 @@ async function materializeRuntimeUnlocked(
       ? await readFile(effectiveInput.codexBaseConfig, "utf8").catch(() => "")
       : "";
   // Adding or removing a user skill must rebuild the runtime, not keep serving the old skills dir.
-  const userSkillsText = effectiveInput.userSkills?.length ? JSON.stringify(effectiveInput.userSkills) : "";
+  // The resolved SKILL.md too: a link inside the user's skill (e.g. a `current` symlink) can move without the
+  // directory path changing, and the Codex disable list is decided by resolved files.
+  const userSkillsText = effectiveInput.userSkills?.length
+    ? JSON.stringify(await Promise.all(effectiveInput.userSkills.map(async (u) =>
+        [u.slug, u.src, await realpath(join(u.src, "SKILL.md")).catch(() => null)])))
+    : "";
   // Real targets too: retargeting a `.agents/skills` link changes which outside paths stay disabled
   // (see the realpath check in the Codex config step) without changing the path strings.
   const codexSkillScopeText =

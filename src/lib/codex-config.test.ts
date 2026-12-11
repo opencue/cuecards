@@ -346,3 +346,23 @@ describe("[skills] normalization", () => {
     expect(() => Bun.TOML.parse(out)).not.toThrow();
   });
 });
+
+describe("[skills] — every form renders one table", () => {
+  const enabled = ["/r/x/SKILL.md"];
+  const parse = (out: string) => Bun.TOML.parse(out) as { skills: { include_instructions: boolean; config: unknown[] } };
+  test("a dotted profile override wins over the base table and stays valid TOML", () => {
+    const out = buildCodexConfigToml({
+      baseText: "[skills]\ninclude_instructions = true\n",
+      overrides: { "skills.include_instructions": false },
+      mcpServers: {},
+      enabledSkillPaths: enabled,
+    });
+    expect(parse(out).skills.include_instructions).toBe(false);
+  });
+  test("an inline `skills = {...}` base becomes the table", () => {
+    const base = 'skills = { include_instructions = true, config = [] }\nmodel = "m"\n';
+    expect(parseBaseCodexConfig(base).skills).toEqual({ include_instructions: "true" });
+    expect(parseBaseCodexConfig(base).top.skills).toBeUndefined();
+    expect(parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: enabled })).skills.include_instructions).toBe(true);
+  });
+});

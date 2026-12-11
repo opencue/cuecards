@@ -1,6 +1,7 @@
 import { describe, expect, test, beforeEach, afterEach } from "bun:test";
 import {
   mkdtemp,
+  readdir,
   mkdir,
   writeFile,
   readFile,
@@ -268,6 +269,34 @@ describe("materializeRuntime", () => {
     await rm(link);
     await symlink(b, link);
     expect((await run()).hash).not.toBe(first.hash);
+  });
+
+  test("a deferred profile skill keeps its name, and case variants of taken names are not linked", async () => {
+    const own = join(root, "own2");
+    await mkdir(own, { recursive: true });
+    await writeFile(join(own, "SKILL.md"), "mine\n");
+    const out = await materializeRuntime({
+      profile: {
+        ...sampleProfile,
+        skills: { local: [], npx: [] },
+        mcps: [],
+        plugins: [],
+        deferredSkills: [{ id: "marketing/pricing", description: "d", path: "/opt/pricing/SKILL.md" }],
+      },
+      agent: "codex",
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async () => { throw new Error("unused"); },
+      mcpRegistry: {},
+      userClaudeMd: "",
+      userSkills: [
+        { slug: "pricing", src: own },
+        { slug: "Cue-Deferred-Skills", src: own },
+        { slug: "fine", src: own },
+      ],
+    });
+    const linked = (await readdir(join(out.runtimeDir, "skills"))).sort();
+    expect(linked).toEqual(["cue-deferred-skills", "fine"]);
+    expect(await readFile(join(own, "SKILL.md"), "utf8")).toBe("mine\n");
   });
 
   test("shortens oversized composite profile names to a stable runtime key", async () => {
