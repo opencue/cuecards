@@ -123,6 +123,13 @@ The Codex `config.toml` inherits the top-level keys, `[features]`, the `[skills]
 table (e.g. `include_instructions`) and `[[skills.config]]` from
 `~/.codex/config.toml`. Without `skills.include_instructions = true` Codex sends
 no skill list at all, so the core profile sets it in its `codex:` block.
+In a profile write it as a table (`codex: { skills: { include_instructions: true } }`);
+dotted `skills.*` keys are rejected so inheritance precedence stays unambiguous.
+
+Outside skills Codex would find on its own (`~/.agents/skills`, a repo's
+`.agents/skills`) are disabled unless they resolve to a skill this runtime
+enables. If you retarget a profile skill's own source link without any other
+change, run `cue launch codex --rematerialize` once to refresh that list.
 
 ### User skills
 

@@ -366,3 +366,27 @@ describe("[skills] — every form renders one table", () => {
     expect(parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: enabled })).skills.include_instructions).toBe(true);
   });
 });
+
+describe("[skills] — nested keys and config arrays", () => {
+  type T = { skills: { include_instructions?: boolean; bundled?: { enabled: boolean }; config: { name?: string; path?: string; enabled: boolean }[] } };
+  const enabled = ["/r/x/SKILL.md"];
+  test("a nested profile override renders inside the one [skills] table", () => {
+    const out = buildCodexConfigToml({ overrides: { skills: { include_instructions: true, bundled: { enabled: false } } }, mcpServers: {}, enabledSkillPaths: enabled });
+    const t = Bun.TOML.parse(out) as T;
+    expect(t.skills.bundled?.enabled).toBe(false);
+    expect(t.skills.include_instructions).toBe(true);
+  });
+  test("[skills.sub] tables and dotted base keys are kept, not dropped", () => {
+    const base = "skills.include_instructions = true\n\n[skills.bundled]\nenabled = false\n";
+    const t = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: enabled })) as T;
+    expect(t.skills.include_instructions).toBe(true);
+    expect(t.skills.bundled?.enabled).toBe(false);
+  });
+  test("an inline config array keeps its rules as [[skills.config]] entries", () => {
+    const base = 'skills = { include_instructions = true, config = [{ name = "example", enabled = false }] }\n';
+    const t = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: enabled })) as T;
+    expect(t.skills.include_instructions).toBe(true);
+    expect(t.skills.config).toContainEqual({ name: "example", enabled: false });
+    expect(t.skills.config).toHaveLength(2);
+  });
+});
