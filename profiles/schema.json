@@ -233,8 +233,14 @@
         "hooks": {
           "type": "object",
           "description": "Native Codex lifecycle hooks keyed by event name (SessionStart, UserPromptSubmit, Stop, PreCompact, SessionEnd, etc.)."
+        },
+        "skills": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/codexSkillValue" },
+          "description": "Codex [skills] table, e.g. include_instructions (without it Codex sends no skill list) or nested keys like bundled.enabled. Rendered as one [skills] table before [[skills.config]]; write it here, not as dotted `skills.*` keys."
         }
       },
+      "propertyNames": { "not": { "pattern": "^skills\\." } },
       "additionalProperties": {
         "type": ["string", "number", "boolean"]
       }
@@ -253,6 +259,12 @@
     }
   },
   "$defs": {
+    "codexSkillValue": {
+      "description": "A TOML-renderable [skills] value: no nulls at any depth.",
+      "type": ["string", "number", "boolean", "object", "array"],
+      "additionalProperties": { "$ref": "#/$defs/codexSkillValue" },
+      "items": { "$ref": "#/$defs/codexSkillValue" }
+    },
     "AgentKind": {
       "enum": ["claude-code", "codex", "cursor", "cline", "windsurf", "gemini", "antigravity", "copilot", "roo", "amp", "aider"]
     },

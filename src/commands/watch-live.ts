@@ -5,6 +5,7 @@
  * On change: re-runs materialization with 500ms debounce.
  */
 
+import { readUserSkills } from "../lib/user-skills";
 import { watch, existsSync, } from "node:fs";
 import { join } from "node:path";
 
@@ -97,6 +98,7 @@ Press Ctrl+C to stop.
       await materializeRuntime({
         profile: freshProfile,
         agent: "claude-code",
+        userSkills: readUserSkills(),
         runtimeRoot,
         skillSourceLookup: async (id) => {
           return await resolveLocalSkill(id);

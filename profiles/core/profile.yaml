@@ -27,6 +27,10 @@ codex:
   # current chat to xhigh before a genuinely hard turn; the agent cannot safely
   # mutate the effort of a turn that is already running.
   model_reasoning_effort: high
+  # Without this Codex sends no skill list (`codex exec` defaults it off), so the
+  # profile's skills would be linked but never offered to the model.
+  skills:
+    include_instructions: true
   # Automatic, bounded cross-session continuity. Codex feeds lifecycle payloads
   # to `cue handoff hook`; the command stores per-repo/profile/session state and
   # injects only the newest matching checkpoint at a later startup/resume.

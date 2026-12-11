@@ -21,6 +21,7 @@
  */
 
 import { spawn, spawnSync } from "node:child_process";
+import { readUserSkills } from "../lib/user-skills";
 import { readFile } from "node:fs/promises";
 import { copyFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
@@ -2974,6 +2975,7 @@ export async function run(args: string[]): Promise<number> {
       credentialsSource,
       codexBaseConfig: canonicalCodexConfigPath(),
       codexExternalSkillPaths,
+      userSkills: readUserSkills(),
       disabledMcpIds: mcpDisabledIds,
     });
   } finally {

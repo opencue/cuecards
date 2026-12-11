@@ -286,3 +286,125 @@ describe("discoverCodexSkillFiles", () => {
     }
   });
 });
+
+describe("[skills] table", () => {
+  const base = [
+    'model = "m"',
+    "",
+    "[skills]",
+    "include_instructions = true",
+    "",
+    "[[skills.config]]",
+    'name = "old"',
+    "enabled = false",
+    "",
+  ].join("\n");
+
+  test("parseBaseCodexConfig keeps [skills] scalars apart from top-level keys", () => {
+    const parsed = parseBaseCodexConfig(base);
+    expect(parsed.skills).toEqual({ include_instructions: "true" });
+    expect(parsed.top.include_instructions).toBeUndefined();
+  });
+
+  test("the runtime config carries include_instructions and stays valid TOML next to [[skills.config]]", () => {
+    const out = buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/skills/x/SKILL.md"] });
+    const toml = Bun.TOML.parse(out) as { skills: { include_instructions: boolean; config: unknown[] } };
+    expect(toml.skills.include_instructions).toBe(true);
+    expect(toml.skills.config).toHaveLength(2);
+  });
+
+  test("a profile `codex: skills:` block becomes the [skills] table, not a colliding inline table", () => {
+    const out = buildCodexConfigToml({
+      overrides: { skills: { include_instructions: true } },
+      mcpServers: {},
+      enabledSkillPaths: ["/r/skills/x/SKILL.md"],
+    });
+    expect(out).not.toMatch(/^skills = /m);
+    const toml = Bun.TOML.parse(out) as { skills: { include_instructions: boolean; config: unknown[] } };
+    expect(toml.skills.include_instructions).toBe(true);
+    expect(toml.skills.config).toHaveLength(1);
+  });
+});
+
+describe("[skills] normalization", () => {
+  test("a top-level dotted skills.include_instructions becomes the [skills] table, valid next to [[skills.config]]", () => {
+    const base = 'skills.include_instructions = true\nmodel = "m"\n\n[[skills.config]]\nname = "a"\nenabled = false\n';
+    const parsed = parseBaseCodexConfig(base);
+    expect(parsed.top["skills.include_instructions"]).toBeUndefined();
+    expect(parsed.skills).toEqual({ include_instructions: "true" });
+    const toml = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/x/SKILL.md"] })) as {
+      skills: { include_instructions: boolean; config: unknown[] };
+    };
+    expect(toml.skills.include_instructions).toBe(true);
+    expect(toml.skills.config).toHaveLength(2);
+  });
+
+  test("an array-form `config = [...]` in [skills] is not inherited (it would clash with [[skills.config]])", () => {
+    const base = '[skills]\ninclude_instructions = true\nconfig = [{ name = "a", enabled = false }]\n';
+    expect(parseBaseCodexConfig(base).skills).toEqual({ include_instructions: "true" });
+    const out = buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/x/SKILL.md"] });
+    expect(() => Bun.TOML.parse(out)).not.toThrow();
+  });
+});
+
+describe("[skills] — every form renders one table", () => {
+  const enabled = ["/r/x/SKILL.md"];
+  const parse = (out: string) => Bun.TOML.parse(out) as { skills: { include_instructions: boolean; config: unknown[] } };
+  test("a dotted profile override wins over the base table and stays valid TOML", () => {
+    const out = buildCodexConfigToml({
+      baseText: "[skills]\ninclude_instructions = true\n",
+      overrides: { "skills.include_instructions": false },
+      mcpServers: {},
+      enabledSkillPaths: enabled,
+    });
+    expect(parse(out).skills.include_instructions).toBe(false);
+  });
+  test("an inline `skills = {...}` base becomes the table", () => {
+    const base = 'skills = { include_instructions = true, config = [] }\nmodel = "m"\n';
+    expect(parseBaseCodexConfig(base).skills).toEqual({ include_instructions: "true" });
+    expect(parseBaseCodexConfig(base).top.skills).toBeUndefined();
+    expect(parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: enabled })).skills.include_instructions).toBe(true);
+  });
+});
+
+describe("[skills] — nested keys and config arrays", () => {
+  type T = { skills: { include_instructions?: boolean; bundled?: { enabled: boolean }; config: { name?: string; path?: string; enabled: boolean }[] } };
+  const enabled = ["/r/x/SKILL.md"];
+  test("a nested profile override renders inside the one [skills] table", () => {
+    const out = buildCodexConfigToml({ overrides: { skills: { include_instructions: true, bundled: { enabled: false } } }, mcpServers: {}, enabledSkillPaths: enabled });
+    const t = Bun.TOML.parse(out) as T;
+    expect(t.skills.bundled?.enabled).toBe(false);
+    expect(t.skills.include_instructions).toBe(true);
+  });
+  test("[skills.sub] tables and dotted base keys are kept, not dropped", () => {
+    const base = "skills.include_instructions = true\n\n[skills.bundled]\nenabled = false\n";
+    const t = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: enabled })) as T;
+    expect(t.skills.include_instructions).toBe(true);
+    expect(t.skills.bundled?.enabled).toBe(false);
+  });
+  test("an inline config array keeps its rules as [[skills.config]] entries", () => {
+    const base = 'skills = { include_instructions = true, config = [{ name = "example", enabled = false }] }\n';
+    const t = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: enabled })) as T;
+    expect(t.skills.include_instructions).toBe(true);
+    expect(t.skills.config).toContainEqual({ name: "example", enabled: false });
+    expect(t.skills.config).toHaveLength(2);
+  });
+});
+
+test("a multi-line skills.config array with comments keeps its rules", () => {
+  const base = '[skills]\ninclude_instructions = true\nconfig = [\n  # keep this one off\n  { name = "example", enabled = false }, # trailing\n]\n';
+  const t = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/x/SKILL.md"] })) as {
+    skills: { config: { name?: string; enabled: boolean }[] };
+  };
+  expect(t.skills.config).toContainEqual({ name: "example", enabled: false });
+});
+
+test("inline tables with dotted and quoted keys are kept and render as valid TOML", () => {
+  const base = 'skills = { bundled.enabled = false, include_instructions = true, "odd key" = 1 }\n';
+  const t = Bun.TOML.parse(buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/x/SKILL.md"] })) as {
+    skills: Record<string, unknown>;
+  };
+  expect(t.skills.include_instructions).toBe(true);
+  expect(t.skills.bundled).toEqual({ enabled: false });
+  expect(t.skills["odd key"]).toBe(1);
+});

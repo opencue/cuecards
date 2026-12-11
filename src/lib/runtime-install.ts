@@ -6,6 +6,7 @@
  * Keeping it here avoids the installer drifting from the hot launch path.
  */
 
+import { readUserSkills } from "./user-skills";
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { basename, join, resolve, sep } from "node:path";
@@ -296,6 +297,8 @@ export async function prepareRuntime(
   return materializeRuntime({
     profile: options.profile,
     agent: options.agent,
+    // Same user skills as `cue launch`, so a sync/install rebuild does not drop their links.
+    userSkills: readUserSkills(),
     runtimeRoot: join(configDir(), "runtime"),
     runtimeKey: options.runtimeKey,
     skillSourceLookup: createLocalSkillResolver(),

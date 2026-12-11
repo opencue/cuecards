@@ -112,6 +112,8 @@ export function canonicalCodexAuthPath(
 export interface BaseCodexConfig {
   top: Record<string, string>;
   features: Record<string, string>;
+  /** Scalars of the `[skills]` table, e.g. `include_instructions` (without it Codex sends no skill list). */
+  skills: Record<string, string>;
   /** Verbatim `[[skills.config]]` blocks from the user's canonical config. */
   skillsConfig: string[];
 }
@@ -206,14 +208,129 @@ function structuralDepth(text: string): number {
 
 /**
  * Extract the inheritable slice of a `config.toml`: top-level keys (everything
- * before the first table header), `[features]`, and `[[skills.config]]`. Every
+ * before the first table header), `[features]`, `[skills]` scalars, and `[[skills.config]]`. Every
  * other table is dropped on purpose — `[mcp_servers.*]` stays cue-owned, and
  * the rest (`[projects.*]`, `[model_providers.*]`, …) is machine-local state we
  * don't want fanned out into every profile runtime.
  */
+/**
+ * Minimal structural reader for TOML inline values (`{ a = true, b = { c = 1 }, config = [{ … }] }`, arrays, strings,
+ * booleans, numbers). Leaves are kept as their raw TOML text so they render back verbatim. Returns undefined on
+ * anything it does not understand, so the caller can fall back instead of guessing.
+ */
+type InlineValue = string | InlineValue[] | { [key: string]: InlineValue };
+function readInlineValue(text: string): InlineValue | undefined {
+  let i = 0;
+  // Whitespace, newlines and `# comments` (allowed between multi-line array entries).
+  const ws = () => {
+    for (;;) {
+      while (i < text.length && /\s/.test(text[i]!)) i++;
+      if (text[i] !== "#") return;
+      while (i < text.length && text[i] !== "\n") i++;
+    }
+  };
+  const value = (): InlineValue | undefined => {
+    ws();
+    const ch = text[i];
+    if (ch === "{") {
+      i++;
+      const obj: { [key: string]: InlineValue } = {};
+      ws();
+      if (text[i] === "}") { i++; return obj; }
+      for (;;) {
+        ws();
+        // A key is one or more dot-separated parts, bare or quoted (`bundled.enabled`, `"odd key"`). Quoted parts
+        // keep their quotes unless they are bare-safe, so they render back as valid TOML.
+        const parts: string[] = [];
+        for (;;) {
+          ws();
+          const km = /^(?:"((?:[^"\\]|\\.)*)"|'([^']*)'|([A-Za-z0-9_-]+))/.exec(text.slice(i));
+          if (!km) return undefined;
+          i += km[0].length;
+          const raw = km[1] ?? km[2] ?? km[3]!;
+          parts.push(km[3] !== undefined || /^[A-Za-z0-9_-]+$/.test(raw) ? raw : km[0]);
+          ws();
+          if (text[i] !== ".") break;
+          i++;
+        }
+        if (text[i] !== "=") return undefined;
+        i++;
+        const v = value();
+        if (v === undefined) return undefined;
+        let target = obj;
+        for (const part of parts.slice(0, -1)) {
+          const next = target[part];
+          if (!next || typeof next !== "object" || Array.isArray(next)) target[part] = {};
+          target = target[part] as { [key: string]: InlineValue };
+        }
+        target[parts.at(-1)!] = v;
+        ws();
+        if (text[i] === ",") { i++; continue; }
+        if (text[i] === "}") { i++; return obj; }
+        return undefined;
+      }
+    }
+    if (ch === "[") {
+      i++;
+      const arr: InlineValue[] = [];
+      for (;;) {
+        ws();
+        if (text[i] === "]") { i++; return arr; }
+        const v = value();
+        if (v === undefined) return undefined;
+        arr.push(v);
+        ws();
+        if (text[i] === ",") { i++; continue; }
+        if (text[i] === "]") { i++; return arr; }
+        return undefined;
+      }
+    }
+    const lm = /^("(?:[^"\\]|\\.)*"|'[^']*'|true|false|[-+]?[0-9][0-9_.eE+:TZ-]*)/.exec(text.slice(i));
+    if (!lm) return undefined;
+    i += lm[0].length;
+    return lm[0];
+  };
+  const out = value();
+  ws();
+  if (i < text.length && text[i] !== "#") return undefined;
+  return out;
+}
+
+/** Flatten a `[skills]` value into dotted keys (`bundled.enabled`) and `[[skills.config]]` blocks for `config` arrays. */
+function addSkillsValue(
+  prefix: string,
+  value: InlineValue,
+  skills: Record<string, string>,
+  blocks: string[],
+): void {
+  if (prefix === "config") {
+    if (!Array.isArray(value)) return;
+    for (const entry of value) {
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+      const lines = ["[[skills.config]]"];
+      for (const [k, v] of Object.entries(entry)) if (typeof v === "string") lines.push(`${k} = ${v}`);
+      blocks.push(lines.join("\n"));
+    }
+    return;
+  }
+  if (typeof value === "string" || Array.isArray(value)) {
+    skills[prefix] = typeof value === "string" ? value : renderInline(value);
+    return;
+  }
+  for (const [k, v] of Object.entries(value)) addSkillsValue(prefix ? `${prefix}.${k}` : k, v, skills, blocks);
+}
+
+function renderInline(value: InlineValue): string {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) return `[${value.map(renderInline).join(", ")}]`;
+  return `{ ${Object.entries(value).map(([k, v]) => `${k} = ${renderInline(v)}`).join(", ")} }`;
+}
+
 export function parseBaseCodexConfig(text: string): BaseCodexConfig {
   const top: Record<string, string> = {};
   const features: Record<string, string> = {};
+  const skills: Record<string, string> = {};
+  const extraSkillsConfig: string[] = [];
   const skillsConfig = extractSkillsConfigBlocks(text);
   const lines = text.split("\n");
   let table: string | null = null; // null = top-level region
@@ -228,7 +345,7 @@ export function parseBaseCodexConfig(text: string): BaseCodexConfig {
       table = header[1]!;
       continue;
     }
-    if (table !== null && table !== "features") continue;
+    if (table !== null && table !== "features" && table !== "skills" && !(table.startsWith("skills.") && table !== "skills.config")) continue;
 
     const kv = KEY_VALUE.exec(line);
     if (!kv) continue;
@@ -242,10 +359,26 @@ export function parseBaseCodexConfig(text: string): BaseCodexConfig {
       value += "\n" + next;
       depth += structuralDepth(next);
     }
+    // `skills.include_instructions = true` (dotted, top level) is the same setting as `[skills] include_instructions`.
+    const dotted = table === null && key.startsWith("skills.") ? key.slice("skills.".length) : null;
+    // Every spelling of the skills table — `[skills]`, `[skills.sub]`, top-level `skills.x = …`, inline
+    // `skills = { … }` — lands in ONE map rendered as one `[skills]` table; `config` arrays become
+    // `[[skills.config]]` blocks. Two spellings side by side would declare `skills` twice (invalid TOML).
+    const skillsPrefix =
+      table === "skills" ? "" :
+      table !== null && table.startsWith("skills.") && table !== "skills.config" ? table.slice("skills.".length) :
+      table === null && key === "skills" ? "" :
+      dotted !== null ? null : undefined;
+    if (skillsPrefix !== undefined) {
+      const name = skillsPrefix === null ? dotted! : table === null && key === "skills" ? "" : skillsPrefix ? `${skillsPrefix}.${key}` : key;
+      const parsedValue = readInlineValue(value);
+      if (parsedValue !== undefined) addSkillsValue(name, parsedValue, skills, extraSkillsConfig);
+      continue;
+    }
     if (table === "features") features[key] = value;
     else top[key] = value;
   }
-  return { top, features, skillsConfig };
+  return { top, features, skills, skillsConfig: [...skillsConfig, ...extraSkillsConfig] };
 }
 
 export interface DiscoverCodexSkillFilesInput {
@@ -374,13 +507,33 @@ export interface BuildCodexConfigInput {
 export function buildCodexConfigToml(input: BuildCodexConfigInput): string {
   const base = input.baseText
     ? parseBaseCodexConfig(input.baseText)
-    : { top: {}, features: {}, skillsConfig: [] };
+    : { top: {}, features: {}, skills: {}, skillsConfig: [] };
   const overrides = input.overrides ?? {};
 
   const top = new Map<string, string>(Object.entries(base.top));
   const features = new Map<string, string>(Object.entries(base.features));
+  const skills = new Map<string, string>(Object.entries(base.skills));
+  const overrideSkillsConfig: string[] = [];
   for (const [key, value] of Object.entries(overrides)) {
     if (value === undefined) continue;
+    // `codex: { skills: { include_instructions: true } }` is the `[skills]` table. Rendered as a top-level inline
+    // table it would collide with the `[[skills.config]]` entries below and make the whole file invalid TOML.
+    // Profiles must use `skills: {…}` (the schema rejects `skills.*` keys, whose precedence against the table
+    // form is ambiguous across inheritance); a programmatic dotted key still lands in the same table.
+    if (key.startsWith("skills.")) {
+      const flat: Record<string, string> = {};
+      const parsedValue = readInlineValue(tomlValue(value));
+      if (parsedValue !== undefined) addSkillsValue(key.slice("skills.".length), parsedValue, flat, overrideSkillsConfig);
+      for (const [k, v] of Object.entries(flat)) skills.set(k, v);
+      continue;
+    }
+    if (key === "skills" && value && typeof value === "object" && !Array.isArray(value)) {
+      const flat: Record<string, string> = {};
+      const parsedValue = readInlineValue(tomlValue(value));
+      if (parsedValue !== undefined) addSkillsValue("", parsedValue, flat, overrideSkillsConfig);
+      for (const [k, v] of Object.entries(flat)) skills.set(k, v);
+      continue;
+    }
     if (key === "features") {
       for (const [flag, on] of Object.entries(value as Record<string, boolean>)) {
         features.set(flag, tomlValue(on));
@@ -398,7 +551,12 @@ export function buildCodexConfigToml(input: BuildCodexConfigInput): string {
     for (const [key, value] of features) out.push(`${key} = ${value}`);
     out.push("");
   }
-  for (const block of base.skillsConfig) {
+  if (skills.size > 0) {
+    out.push("[skills]");
+    for (const [key, value] of skills) out.push(`${key} = ${value}`);
+    out.push("");
+  }
+  for (const block of [...base.skillsConfig, ...overrideSkillsConfig]) {
     out.push(block, "");
   }
   const enabledSkillPaths = new Set(input.enabledSkillPaths ?? []);
