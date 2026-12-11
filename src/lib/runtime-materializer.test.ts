@@ -174,6 +174,63 @@ describe("materializeRuntime", () => {
     expect(await readlink(join(next.runtimeDir, "skills", "blog-brief"))).toBe("/opt/catalog/next");
   });
 
+  test("links user skills into every runtime, rebuilds when they change, and lets the profile keep a shared slug", async () => {
+    const profile: ResolvedProfile = {
+      ...sampleProfile,
+      skills: { local: [{ id: "catalog/blog-brief" }], npx: [] },
+      mcps: [],
+      plugins: [],
+    };
+    const materialize = (userSkills: { slug: string; src: string }[]) => materializeRuntime({
+      profile,
+      agent: "codex",
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async () => "/opt/catalog/blog-brief",
+      mcpRegistry: {},
+      userClaudeMd: "",
+      userSkills,
+    });
+    const first = await materialize([]);
+    const out = await materialize([
+      { slug: "pricing-strategist", src: "/opt/user/pricing" },
+      { slug: "blog-brief", src: "/opt/user/blog-brief" },
+    ]);
+    expect(out.hash).not.toBe(first.hash);
+    expect(await readlink(join(out.runtimeDir, "skills", "pricing-strategist"))).toBe("/opt/user/pricing");
+    // The profile's own skill wins the shared slug.
+    expect(await readlink(join(out.runtimeDir, "skills", "blog-brief"))).toBe("/opt/catalog/blog-brief");
+    const config = await readFile(join(out.runtimeDir, "config.toml"), "utf8");
+    expect(config).toContain(join(out.runtimeDir, "skills", "pricing-strategist", "SKILL.md"));
+  });
+
+  test("does not disable an outside skill path that resolves to a skill the runtime enables", async () => {
+    const clone = join(root, "clone", "pricing");
+    await mkdir(clone, { recursive: true });
+    await writeFile(join(clone, "SKILL.md"), "---\nname: pricing\n---\n");
+    const agents = join(root, "home", ".agents", "skills");
+    await mkdir(agents, { recursive: true });
+    await symlink(clone, join(agents, "pricing-strategist"));
+    const other = join(root, "other");
+    await mkdir(other, { recursive: true });
+    await writeFile(join(other, "SKILL.md"), "---\nname: other\n---\n");
+    await symlink(other, join(agents, "other-skill"));
+    const out = await materializeRuntime({
+      profile: { ...sampleProfile, skills: { local: [], npx: [] }, mcps: [], plugins: [] },
+      agent: "codex",
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async () => { throw new Error("unused"); },
+      mcpRegistry: {},
+      userClaudeMd: "",
+      userSkills: [{ slug: "pricing-strategist", src: clone }],
+      codexExternalSkillPaths: [join(agents, "pricing-strategist", "SKILL.md"), join(agents, "other-skill", "SKILL.md")],
+    });
+    const config = Bun.TOML.parse(await readFile(join(out.runtimeDir, "config.toml"), "utf8")) as {
+      skills: { config: { path: string; enabled: boolean }[] };
+    };
+    const disabled = config.skills.config.filter((e) => !e.enabled).map((e) => e.path);
+    expect(disabled).toEqual([join(agents, "other-skill", "SKILL.md")]);
+  });
+
   test("shortens oversized composite profile names to a stable runtime key", async () => {
     const profile = {
       ...sampleProfile,

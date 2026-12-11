@@ -119,6 +119,26 @@ uncached skills. Cold or invalidated runtimes still fetch as usual. To fetch
 missing skills on the next launch, run `CUE_NPX_FORCE=1 cue launch codex` from
 the project (or rematerialize with `cue launch codex --rematerialize`).
 
+The Codex `config.toml` inherits the top-level keys, `[features]`, the `[skills]`
+table (e.g. `include_instructions`) and `[[skills.config]]` from
+`~/.codex/config.toml`. Without `skills.include_instructions = true` Codex sends
+no skill list at all, so the core profile sets it in its `codex:` block.
+
+### User skills
+
+Skills you keep outside cue's library (for example cloned from GitHub) can join
+every profile: link each skill directory into `~/.config/cue/user-skills/`.
+
+```bash
+mkdir -p ~/.config/cue/user-skills
+ln -s ~/src/founder-skills/skills/pricing-strategist ~/.config/cue/user-skills/
+```
+
+Every entry whose target holds a `SKILL.md` is linked into the runtime's flat
+`skills/` dir for Claude Code and Codex alike. A profile skill with the same
+name wins. Adding or removing a link rebuilds the runtime on the next launch.
+The folder is machine-local; shipped profiles never reference it.
+
 When `CUE_REAL_CODEX` wraps a materialized Codex launch in Oh My Codex, Cue
 declares that it owns this runtime. An OMX version that supports
 `OMX_DEFERRED_UPDATE_SETUP=external` still updates after you accept and exit,

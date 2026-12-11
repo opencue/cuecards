@@ -233,6 +233,11 @@
         "hooks": {
           "type": "object",
           "description": "Native Codex lifecycle hooks keyed by event name (SessionStart, UserPromptSubmit, Stop, PreCompact, SessionEnd, etc.)."
+        },
+        "skills": {
+          "type": "object",
+          "additionalProperties": { "type": ["string", "number", "boolean"] },
+          "description": "Codex [skills] table scalars, e.g. include_instructions (without it Codex sends no skill list). Rendered as the [skills] table before [[skills.config]]."
         }
       },
       "additionalProperties": {

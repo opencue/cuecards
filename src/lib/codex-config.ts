@@ -112,6 +112,8 @@ export function canonicalCodexAuthPath(
 export interface BaseCodexConfig {
   top: Record<string, string>;
   features: Record<string, string>;
+  /** Scalars of the `[skills]` table, e.g. `include_instructions` (without it Codex sends no skill list). */
+  skills: Record<string, string>;
   /** Verbatim `[[skills.config]]` blocks from the user's canonical config. */
   skillsConfig: string[];
 }
@@ -206,7 +208,7 @@ function structuralDepth(text: string): number {
 
 /**
  * Extract the inheritable slice of a `config.toml`: top-level keys (everything
- * before the first table header), `[features]`, and `[[skills.config]]`. Every
+ * before the first table header), `[features]`, `[skills]` scalars, and `[[skills.config]]`. Every
  * other table is dropped on purpose — `[mcp_servers.*]` stays cue-owned, and
  * the rest (`[projects.*]`, `[model_providers.*]`, …) is machine-local state we
  * don't want fanned out into every profile runtime.
@@ -214,6 +216,7 @@ function structuralDepth(text: string): number {
 export function parseBaseCodexConfig(text: string): BaseCodexConfig {
   const top: Record<string, string> = {};
   const features: Record<string, string> = {};
+  const skills: Record<string, string> = {};
   const skillsConfig = extractSkillsConfigBlocks(text);
   const lines = text.split("\n");
   let table: string | null = null; // null = top-level region
@@ -228,7 +231,7 @@ export function parseBaseCodexConfig(text: string): BaseCodexConfig {
       table = header[1]!;
       continue;
     }
-    if (table !== null && table !== "features") continue;
+    if (table !== null && table !== "features" && table !== "skills") continue;
 
     const kv = KEY_VALUE.exec(line);
     if (!kv) continue;
@@ -243,9 +246,10 @@ export function parseBaseCodexConfig(text: string): BaseCodexConfig {
       depth += structuralDepth(next);
     }
     if (table === "features") features[key] = value;
+    else if (table === "skills") skills[key] = value;
     else top[key] = value;
   }
-  return { top, features, skillsConfig };
+  return { top, features, skills, skillsConfig };
 }
 
 export interface DiscoverCodexSkillFilesInput {
@@ -374,13 +378,22 @@ export interface BuildCodexConfigInput {
 export function buildCodexConfigToml(input: BuildCodexConfigInput): string {
   const base = input.baseText
     ? parseBaseCodexConfig(input.baseText)
-    : { top: {}, features: {}, skillsConfig: [] };
+    : { top: {}, features: {}, skills: {}, skillsConfig: [] };
   const overrides = input.overrides ?? {};
 
   const top = new Map<string, string>(Object.entries(base.top));
   const features = new Map<string, string>(Object.entries(base.features));
+  const skills = new Map<string, string>(Object.entries(base.skills));
   for (const [key, value] of Object.entries(overrides)) {
     if (value === undefined) continue;
+    // `codex: { skills: { include_instructions: true } }` is the `[skills]` table. Rendered as a top-level inline
+    // table it would collide with the `[[skills.config]]` entries below and make the whole file invalid TOML.
+    if (key === "skills" && value && typeof value === "object" && !Array.isArray(value)) {
+      for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+        if (v !== undefined) skills.set(k, tomlValue(v));
+      }
+      continue;
+    }
     if (key === "features") {
       for (const [flag, on] of Object.entries(value as Record<string, boolean>)) {
         features.set(flag, tomlValue(on));
@@ -396,6 +409,11 @@ export function buildCodexConfigToml(input: BuildCodexConfigInput): string {
   if (features.size > 0) {
     out.push("[features]");
     for (const [key, value] of features) out.push(`${key} = ${value}`);
+    out.push("");
+  }
+  if (skills.size > 0) {
+    out.push("[skills]");
+    for (const [key, value] of skills) out.push(`${key} = ${value}`);
     out.push("");
   }
   for (const block of base.skillsConfig) {

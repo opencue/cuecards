@@ -286,3 +286,42 @@ describe("discoverCodexSkillFiles", () => {
     }
   });
 });
+
+describe("[skills] table", () => {
+  const base = [
+    'model = "m"',
+    "",
+    "[skills]",
+    "include_instructions = true",
+    "",
+    "[[skills.config]]",
+    'name = "old"',
+    "enabled = false",
+    "",
+  ].join("\n");
+
+  test("parseBaseCodexConfig keeps [skills] scalars apart from top-level keys", () => {
+    const parsed = parseBaseCodexConfig(base);
+    expect(parsed.skills).toEqual({ include_instructions: "true" });
+    expect(parsed.top.include_instructions).toBeUndefined();
+  });
+
+  test("the runtime config carries include_instructions and stays valid TOML next to [[skills.config]]", () => {
+    const out = buildCodexConfigToml({ baseText: base, mcpServers: {}, enabledSkillPaths: ["/r/skills/x/SKILL.md"] });
+    const toml = Bun.TOML.parse(out) as { skills: { include_instructions: boolean; config: unknown[] } };
+    expect(toml.skills.include_instructions).toBe(true);
+    expect(toml.skills.config).toHaveLength(2);
+  });
+
+  test("a profile `codex: skills:` block becomes the [skills] table, not a colliding inline table", () => {
+    const out = buildCodexConfigToml({
+      overrides: { skills: { include_instructions: true } },
+      mcpServers: {},
+      enabledSkillPaths: ["/r/skills/x/SKILL.md"],
+    });
+    expect(out).not.toMatch(/^skills = /m);
+    const toml = Bun.TOML.parse(out) as { skills: { include_instructions: boolean; config: unknown[] } };
+    expect(toml.skills.include_instructions).toBe(true);
+    expect(toml.skills.config).toHaveLength(1);
+  });
+});

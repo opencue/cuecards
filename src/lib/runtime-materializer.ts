@@ -8,6 +8,7 @@
  */
 
 import { createHash } from "node:crypto";
+import type { UserSkill } from "./user-skills";
 import http from "node:http";
 import https from "node:https";
 import {
@@ -142,6 +143,9 @@ export interface MaterializeInput {
   /** Codex only: user/repo skill files that bypass `$CODEX_HOME/skills` and
    *  must be disabled so the cue profile remains the source of truth. */
   codexExternalSkillPaths?: string[];
+  /** Skills from `~/.config/cue/user-skills` (lib/user-skills.ts), linked into every profile after its own skills.
+   *  A profile skill with the same slug wins. Omit for none (what tests do). */
+  userSkills?: UserSkill[];
   /** Lazy-MCP: ids the launcher disabled — removed from the runtime .claude.json
    *  even though the rebuild preserves the old file. Profile.mcps is already
    *  pruned to the kept set; this just evicts the stale keys. */
@@ -1036,7 +1040,7 @@ async function resolveAndLinkSkills(
   tmpDir: string,
   profile: ResolvedProfile,
   activeSkills: ResolvedProfile["skills"]["local"],
-  input: Pick<MaterializeInput, "skillSourceLookup">,
+  input: Pick<MaterializeInput, "skillSourceLookup" | "userSkills">,
 ): Promise<{ slugToSrc: Map<string, string>; deferredSkills: DeferredSkillEntry[] }> {
   // 1. Skills — missing refs are warned + skipped, not fatal. A profile that
   // lists 20 skills and has 1 broken ref shouldn't crash the entire launch.
@@ -1079,6 +1083,12 @@ async function resolveAndLinkSkills(
     } catch {
       skippedSkills.push(skill.id);
     }
+  }
+  // User skills (~/.config/cue/user-skills) join every profile; the profile's own skill keeps a shared slug.
+  for (const { slug, src } of input.userSkills ?? []) {
+    if (slugToSrc.has(slug)) continue;
+    slugToSrc.set(slug, src);
+    loadedSkillIds.push(`user/${slug}`);
   }
   for (const [slug, src] of slugToSrc) {
     await symlink(src, join(skillsDir, slug));
@@ -1200,6 +1210,8 @@ async function materializeRuntimeUnlocked(
     agent === "codex" && effectiveInput.codexBaseConfig
       ? await readFile(effectiveInput.codexBaseConfig, "utf8").catch(() => "")
       : "";
+  // Adding or removing a user skill must rebuild the runtime, not keep serving the old skills dir.
+  const userSkillsText = effectiveInput.userSkills?.length ? JSON.stringify(effectiveInput.userSkills) : "";
   const codexSkillScopeText =
     agent === "codex" && effectiveInput.codexExternalSkillPaths
       ? JSON.stringify([...effectiveInput.codexExternalSkillPaths].sort())
@@ -1231,7 +1243,7 @@ async function materializeRuntimeUnlocked(
   const hash = computeHash(
     profile,
     agent,
-    `${codexBaseText}\n${codexSkillScopeText}\n${codexMcpText}\n${personaIncludesText}`,
+    `${codexBaseText}\n${codexSkillScopeText}\n${codexMcpText}\n${personaIncludesText}\n${userSkillsText}`,
     effectiveInput.skillSourceFingerprint,
     conditionalSkills.length ? conditionalSkills : undefined,
   );
@@ -1364,11 +1376,22 @@ async function materializeRuntimeUnlocked(
     // [features]) and its skill overrides or the session silently diverges from
     // the user's canonical Codex setup.
     const overrides = effectiveCodexOverrides(profile) ?? {};
+    // Codex matches [[skills.config]] entries by the real file: disabling `~/.agents/skills/x/SKILL.md` also
+    // disables the runtime's `skills/x` link to the same file, even with a later `enabled = true` entry. Keep the
+    // disable only for outside skills this runtime does not itself enable.
+    const realOf = (path: string) => realpath(path).catch(() => path);
+    const enabledReal = new Set(
+      await Promise.all([...slugToSrc.values()].map((src) => realOf(join(src, "SKILL.md")))),
+    );
+    const outsideSkillPaths: string[] = [];
+    for (const path of effectiveInput.codexExternalSkillPaths ?? []) {
+      if (!enabledReal.has(await realOf(path))) outsideSkillPaths.push(path);
+    }
     let config = buildCodexConfigToml({
       baseText: codexBaseText,
       overrides,
       mcpServers,
-      disabledSkillPaths: effectiveInput.codexExternalSkillPaths,
+      disabledSkillPaths: outsideSkillPaths,
       enabledSkillPaths: [
         ...slugToSrc.keys(),
         ...(deferredSkills.length > 0 ? ["cue-deferred-skills"] : []),
