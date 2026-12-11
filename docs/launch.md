@@ -106,6 +106,10 @@ last run, materialize is a no-op (sub-millisecond). When the profile changes,
 cue writes to a sibling `.tmp` directory and atomically swaps it in, so a
 concurrent running session never sees a partial state.
 
+With Authmux, Claude's runtime `projects/` link resolves directly to the
+account's transcript directory, so another launch's temporary config can be
+removed on exit without interrupting active sessions' transcript writes.
+
 In an interactive terminal, Cue waits 250 ms before drawing a progress line.
 That line updates in place, fits the terminal width, and is cleared before
 warnings or agent output appear. Fast launches and non-interactive runs do not

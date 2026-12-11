@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeEach, afterEach } from "bun:test";
-import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -113,5 +113,33 @@ describe("per-account runtime isolation (materializeRuntime runtimeKey)", () => 
       skillSourceLookup: opts.skillSourceLookup, mcpRegistry: opts.mcpRegistry, userClaudeMd: opts.userClaudeMd,
     });
     expect(rt.runtimeDir).toBe(join(root, "runtime", "core", "claude"));
+  });
+
+  test("two Authmux accounts keep writing only to their own transcript stores", async () => {
+    async function launchAccount(name: string) {
+      const source = join(root, ".claude-accounts-sessions", name, "launch");
+      const projects = join(root, ".claude-accounts", name, "projects");
+      await mkdir(source, { recursive: true });
+      await mkdir(projects, { recursive: true });
+      await symlink(projects, join(source, "projects"), "dir");
+      // Match the CLI's profile + account routing.
+      const tag = authmuxAccountTag(source, root);
+      const { runtimeDir } = await materializeRuntime({
+        ...opts, profile, runtimeRoot: opts.runtimeRoot(),
+        runtimeKey: `${profile.name}@${tag}`, credentialsSource: source,
+      });
+      return { source, projects, transcript: join(runtimeDir, "projects", "session.jsonl") };
+    }
+
+    const first = await launchAccount("account1");
+    await writeFile(first.transcript, "first\n");
+    const second = await launchAccount("account2");
+    await writeFile(second.transcript, "second\n");
+    await rm(second.source, { recursive: true });
+    await writeFile(first.transcript, "still first\n", { flag: "a" });
+    await writeFile(second.transcript, "still second\n", { flag: "a" });
+
+    expect(await readFile(join(first.projects, "session.jsonl"), "utf8")).toBe("first\nstill first\n");
+    expect(await readFile(join(second.projects, "session.jsonl"), "utf8")).toBe("second\nstill second\n");
   });
 });
