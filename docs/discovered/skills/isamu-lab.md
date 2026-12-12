@@ -2,21 +2,21 @@
 title: "isamu/lab — Claude Code skill discovered by cue"
 description: "chaff: a prose linter for English and Japanese that finds what makes writing hard to read and never rewrites it. Runs as a CLI or as a Claude Code skill. Also s"
 layout: page
-updated: 2026-12-06
+updated: 2026-12-12
 tags: [claude-code, skill, docs-writer]
 ---
 
-# ✨ [isamu/lab](https://github.com/isamu/lab)
+# 💎 [isamu/lab](https://github.com/isamu/lab)
 
-**★ 2** · strong (score 7.5) · TypeScript · agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill
+**★ 2** · exceptional (score 9) · TypeScript · agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill
 
 > chaff: a prose linter for English and Japanese that finds what makes writing hard to read and never rewrites it. Runs as a CLI or as a Claude Code skill. Also scoria, a code quality assay for TypeScript.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-06
+- 🗓️ Last pushed: 2026-12-12
 - 🏷️ Tags: agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill, cli, code-quality, codex, cursor, english, japanese, linter, llm-evals, markdown, prose, static-analysis, style-guide, technical-writing, typescript, writing
 
 ## Best fit cue profiles

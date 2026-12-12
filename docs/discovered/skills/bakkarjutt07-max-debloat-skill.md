@@ -2,7 +2,7 @@
 title: "bakkarjutt07-max/debloat-skill — Claude Code skill discovered by cue"
 description: "skill-pipeline is an offline AI agent skill & rules management pipeline (Python CLI + native SKILL.md). Built for Claude Code, Cursor, Roo Code & Gemini CLI to "
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, skill, python]
 ---
 

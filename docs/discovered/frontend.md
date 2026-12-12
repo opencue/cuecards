@@ -2,7 +2,7 @@
 title: "Claude Code Skills for frontend"
 description: "2 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
@@ -15,19 +15,6 @@ tags: [claude-code, frontend, skills, mcp, ai-agents]
 
 ---
 
-<a id="blackburn-labs-wiremark"></a>
-## 💎 [Blackburn-Labs/wiremark](https://github.com/Blackburn-Labs/wiremark)
-
-**★ 18** · exceptional (score 13.8) · JavaScript · tags: agent-skill, claude-code-skill, claude-skill, claude-skills, design-tools
-
-Text-based wireframing format that embeds in markdown like Mermaid. Familiar component names, indented to show containment, rendered in a hand-drawn style. Agent-first — trivial for LLMs to read and write.
-
-```bash
-cue skills add Blackburn-Labs/wiremark --profile frontend
-```
-
----
-
 <a id="ezra-y-awesome-claude-ui-armory"></a>
 ## 💎 [ezra-y/awesome-claude-ui-armory](https://github.com/ezra-y/awesome-claude-ui-armory)
 
@@ -37,6 +24,21 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
+```
+
+---
+
+<a id="kingardor-arcadeify"></a>
+## 💎 [kingardor/arcadeify](https://github.com/kingardor/arcadeify)
+
+**★ 0** · exceptional (score 12) · tags: agent-skills, claude-code, claude-skill, codex, creative-coding
+
+An agent skill (Claude Code, Codex, Antigravity, Cursor, Copilot…) that rebuilds a website as one loud, fully committed world: a fighting game, a boxed collectible. From akashjames.com's Versus and Mint in Box.
+
+✅ SKILL.md
+
+```bash
+cue skills add kingardor/arcadeify --profile frontend
 ```
 
 ---

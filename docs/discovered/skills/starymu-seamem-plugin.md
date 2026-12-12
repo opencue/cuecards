@@ -2,7 +2,7 @@
 title: "StaryMu/Seamem-Plugin — Claude Code skill discovered by cue"
 description: "Evidence-first long-term memory for Claude Code, Codex and MCP-capable harnesses. Past sessions are  recalled as original text with provenance; zero model calls"
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-11
+- 🗓️ Last pushed: 2026-12-12
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

@@ -1,23 +1,23 @@
 ---
 title: "myekini/drft-skill — Claude Code skill discovered by cue"
-description: "Tailor your resume to any job with Claude or Codex, without the AI making things up. A zero-token checker blocks invented numbers, skills and titles."
+description: "A resume editor for Claude and Codex. Tailors your resume to any job the way a resume expert would, in your voice, and never invents facts. Free, open source, w"
 layout: page
-updated: 2026-12-10
+updated: 2026-12-12
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [myekini/drft-skill](https://github.com/myekini/drft-skill)
 
-**★ 0** · exceptional (score 8) · JavaScript · agent-skills, ai-slop, ats, claude-code, claude-skill
+**★ 0** · exceptional (score 8) · JavaScript · agent-skills, ai-resume, ats, ats-resume, career
 
-> Tailor your resume to any job with Claude or Codex, without the AI making things up. A zero-token checker blocks invented numbers, skills and titles.
+> A resume editor for Claude and Codex. Tailors your resume to any job the way a resume expert would, in your voice, and never invents facts. Free, open source, with a zero-token checker.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-10
-- 🏷️ Tags: agent-skills, ai-slop, ats, claude-code, claude-skill, codex, cv, job-search, resume
+- 🗓️ Last pushed: 2026-12-12
+- 🏷️ Tags: agent-skills, ai-resume, ats, ats-resume, career, claude, claude-code, claude-code-plugin, claude-skill, codex, cv, job-search, openai-codex, resume, resume-builder, resume-checker, resume-tailoring
 
 ## Best fit cue profiles
 

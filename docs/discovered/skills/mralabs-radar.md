@@ -2,21 +2,21 @@
 title: "mralabs/radar — Claude Code skill discovered by cue"
 description: "Agent skill that watches the tools your repo cares about — competitors, upstream projects, dependencies — and tells you what matters. Works with 45+ coding agen"
 layout: page
-updated: 2026-08-05
+updated: 2026-12-12
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [mralabs/radar](https://github.com/mralabs/radar)
 
-**★ 0** · exceptional (score 10.5) · TypeScript · agent-skill, agent-skills, anthropic, changelog, claude
+**★ 1** · exceptional (score 12.3) · TypeScript · agent-skill, agent-skills, anthropic, changelog, claude
 
 > Agent skill that watches the tools your repo cares about — competitors, upstream projects, dependencies — and tells you what matters. Works with 45+ coding agents.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-08-05
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.3 based on:
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-12
 - 🏷️ Tags: agent-skill, agent-skills, anthropic, changelog, claude, claude-code, claude-code-plugin, claude-code-skill, codex, competitive-analysis, competitive-intelligence, cursor, dependency-management, developer-tools, gemini-cli, github-copilot, release-notes, release-tracking
 
 ## Best fit cue profiles

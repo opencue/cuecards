@@ -2,7 +2,7 @@
 title: "adewalegeorge/zero-hero-fde — Claude Code skill discovered by cue"
 description: "Self-paced study environment for the Claude forward deployed engineer path: 21 lessons, offline Python labs with tests, mock exams, and a local dashboard. Unoff"
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, skill, backend]
 ---
 

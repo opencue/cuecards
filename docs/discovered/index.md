@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "90 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "89 community Claude Code skills curated by cue across 9 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,24 +10,22 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **90 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
-> Last updated: 2026-12-11 · refreshed nightly via GitHub Code Search.
+> **89 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **9 profiles**.
+> Last updated: 2026-12-12 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 68 | `jira-skill`, `100x-engineer-skill`, `solariego` |
-| [**backend**](./backend.md) | 4 | `context-mode`, `mcp-hub`, `zero-hero-fde` |
-| [**creative-media**](./creative-media.md) | 4 | `odysseus`, `seekwide`, `cosmosambassador` |
-| [**docs-writer**](./docs-writer.md) | 4 | `typo3-docs-skill`, `skimmable`, `codebase-documenter` |
-| [**cybersecurity**](./cybersecurity.md) | 4 | `Claude-OSINT`, `seekwide`, `sanctuary-framework` |
-| [**research**](./research.md) | 3 | `engineering-study-coach`, `cosmosambassador`, `skillassay` |
-| [**frontend**](./frontend.md) | 2 | `wiremark`, `awesome-claude-ui-armory` |
-| [**medusa-dev**](./medusa-dev.md) | 1 | `skills` |
+| [**core**](./core.md) | 70 | `jusmanizer`, `humanizer-ru`, `vexjoy-agent` |
+| [**cybersecurity**](./cybersecurity.md) | 5 | `Claude-OSINT`, `sanctuary-framework`, `seekwide` |
+| [**docs-writer**](./docs-writer.md) | 4 | `typo3-docs-skill`, `lab`, `codebase-documenter` |
+| [**research**](./research.md) | 3 | `synthetic-consumer-panel`, `cosmosambassador`, `skillassay` |
+| [**creative-media**](./creative-media.md) | 3 | `seekwide`, `cosmosambassador`, `redesigned-pancake` |
+| [**backend**](./backend.md) | 3 | `GitHub-ETL-Engine-V2`, `zero-hero-fde`, `redesigned-pancake` |
+| [**frontend**](./frontend.md) | 2 | `awesome-claude-ui-armory`, `arcadeify` |
+| [**python**](./python.md) | 2 | `debloat-skill`, `GitHub-ETL-Engine-V2` |
 | [**fleet-control**](./fleet-control.md) | 1 | `rolepod` |
-| [**python**](./python.md) | 1 | `debloat-skill` |
-| [**marketing**](./marketing.md) | 1 | `surfaceo-ai-seo-agent` |
 
 ## How scoring works
 

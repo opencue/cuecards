@@ -1,30 +1,17 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="shihaanhussain-odysseus"></a>
-## 💎 [shihaanhussain/odysseus](https://github.com/shihaanhussain/odysseus)
-
-**★ 84** · exceptional (score 13.2) · Python · tags: ai-art, ai-video, animation, animation-styles, art-styles
-
-5,001 animation, motion and image styles with AI prompts, negative prompts and video plans. Free gallery and Claude skill.
-
-```bash
-cue skills add shihaanhussain/odysseus --profile creative-media
-```
 
 ---
 

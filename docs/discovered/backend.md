@@ -1,42 +1,29 @@
 ---
 title: "Claude Code Skills for backend"
-description: "4 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="mksglu-context-mode"></a>
-## 💎 [mksglu/context-mode](https://github.com/mksglu/context-mode)
+<a id="dishantbhere-github-etl-engine-v2"></a>
+## ✨ [DishantBhere/GitHub-ETL-Engine-V2](https://github.com/DishantBhere/GitHub-ETL-Engine-V2)
 
-**★ 36605** · exceptional (score 19.5) · JavaScript · tags: antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins
+**★ 1** · strong (score 7.3) · Python · tags: automation, claude, claude-code, claude-code-skill, claude-skills
 
-Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
-
-```bash
-cue skills add mksglu/context-mode --profile backend
-```
-
----
-
-<a id="ni-c-mcp-hub"></a>
-## 💎 [ni-c/mcp-hub](https://github.com/ni-c/mcp-hub)
-
-**★ 6** · exceptional (score 13.1) · TypeScript · tags: ai, chatgpt, claude, claude-code, docker
-
-Serve multiple stdio MCP servers from one container: path routing, hub meta-tools, OAuth 2.1 + API tokens for ChatGPT, Claude, Cursor and other MCP clients
+Automated Python ETL pipeline that tracks Top-Trending GitHub repositories daily using GitHub REST API. Extracts, cleans, and stores data in SQLite, generates interactive Excel dashboards,& delivers automated email reports using GitHub Actions and cron scheduling.
 
 ```bash
-cue skills add ni-c/mcp-hub --profile backend
+cue skills add DishantBhere/GitHub-ETL-Engine-V2 --profile backend
 ```
 
 ---

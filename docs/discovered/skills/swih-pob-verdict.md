@@ -2,7 +2,7 @@
 title: "Swih/pob-verdict — Claude Code skill discovered by cue"
 description: "Settle Path of Exile 2 build decisions with the Path of Building you already use. Local MCP server for Claude: gear choices under constraints, what-ifs, passive"
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, skill, core]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for docs-writer"
 description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
@@ -28,15 +28,15 @@ cue skills add lufox-digital/typo3-docs-skill --profile docs-writer
 
 ---
 
-<a id="weiwenlan-skimmable"></a>
-## 💎 [weiwenlan/skimmable](https://github.com/weiwenlan/skimmable)
+<a id="isamu-lab"></a>
+## 💎 [isamu/lab](https://github.com/isamu/lab)
 
-**★ 0** · exceptional (score 10.5) · Python · tags: agent-skill, agent-skills, chinese, claude-code, claude-code-plugins
+**★ 2** · exceptional (score 9) · TypeScript · tags: agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill
 
-Make any long page skimmable. Agent Skill that marks one key sentence per paragraph, the numbers that matter, and key terms — into your HTML or Markdown, without changing a word. 中文/English.
+chaff: a prose linter for English and Japanese that finds what makes writing hard to read and never rewrites it. Runs as a CLI or as a Claude Code skill. Also scoria, a code quality assay for TypeScript.
 
 ```bash
-cue skills add weiwenlan/skimmable --profile docs-writer
+cue skills add isamu/lab --profile docs-writer
 ```
 
 ---

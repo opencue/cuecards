@@ -2,21 +2,21 @@
 title: "grayslawson/exile-mcp — Claude Code skill discovered by cue"
 description: "Drop-in MIT Path of Exile 2 (1.0) intelligence engine for any AI agent — 29 MCP tools, CLI, OpenAPI 3.1 REST, Claude/Hermes/OpenClaw/Grokbot plugins, Docker, Ni"
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [grayslawson/exile-mcp](https://github.com/grayslawson/exile-mcp)
 
-**★ 2** · exceptional (score 9) · TypeScript · ai-agent, claude-code, helm, hermes, mcp
+**★ 3** · exceptional (score 9.2) · TypeScript · ai-agent, claude-code, helm, hermes, mcp
 
 > Drop-in MIT Path of Exile 2 (1.0) intelligence engine for any AI agent — 29 MCP tools, CLI, OpenAPI 3.1 REST, Claude/Hermes/OpenClaw/Grokbot plugins, Docker, Nix & Helm
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9 based on:
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-11
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.2 based on:
+- ⭐ 3 stars
+- 🗓️ Last pushed: 2026-12-12
 - 🏷️ Tags: ai-agent, claude-code, helm, hermes, mcp, openclaw, path-of-exile-2, poe2, typescript
 
 ## Best fit cue profiles

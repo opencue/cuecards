@@ -2,7 +2,7 @@
 title: "CodeMitVishal/ai-from-zero-to-hero — Claude Code skill discovered by cue"
 description: "Learn AI visually: 137 free animated lessons, from your first line of Python to AI agents and AI security. 12 learning paths: Python, AI Engineer, ML Engineer, "
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, skill, core]
 ---
 

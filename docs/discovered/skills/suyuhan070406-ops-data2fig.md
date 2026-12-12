@@ -2,7 +2,7 @@
 title: "suyuhan070406-ops/data2fig — Claude Code skill discovered by cue"
 description: "A Claude skill that turns your data into one R script for a Nature-standard figure, and refuses to save if any rule fails."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-12
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
 - ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-07
+- 🗓️ Last pushed: 2026-12-12
 - 🏷️ Tags: claude-skill, data-visualization, duckdb, ggplot2, r, scientific-figures, sql
 
 ## Best fit cue profiles

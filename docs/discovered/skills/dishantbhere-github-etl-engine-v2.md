@@ -2,7 +2,7 @@
 title: "DishantBhere/GitHub-ETL-Engine-V2 — Claude Code skill discovered by cue"
 description: "Automated Python ETL pipeline that tracks Top-Trending GitHub repositories daily using GitHub REST API. Extracts, cleans, and stores data in SQLite, generates i"
 layout: page
-updated: 2026-12-10
+updated: 2026-12-12
 tags: [claude-code, skill, backend, python]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, backend, python]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-10
+- 🗓️ Last pushed: 2026-12-12
 - 🏷️ Tags: automation, claude, claude-code, claude-code-skill, claude-skills, data-analysis, data-engineering, data-visualization, etl, etl-framework, etl-pipeline, github-actions, github-api, pandas, sqlite
 
 ## Best fit cue profiles

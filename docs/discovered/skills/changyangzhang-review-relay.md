@@ -2,7 +2,7 @@
 title: "changyangzhang/review-relay — Claude Code skill discovered by cue"
 description: "Review pull requests with a pipeline of Claude agents: find issues, verify each one with a fresh agent, draft the GitHub review, and get a merge verdict from a "
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, skill, core]
 ---
 

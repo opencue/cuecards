@@ -2,7 +2,7 @@
 title: "Claude Code Skills for research"
 description: "3 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-12
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,17 @@ tags: [claude-code, research, skills, mcp, ai-agents]
 
 ---
 
-<a id="thestructurejunkie-engineering-study-coach"></a>
-## ✨ [thestructurejunkie/engineering-study-coach](https://github.com/thestructurejunkie/engineering-study-coach)
+<a id="drox1o1-synthetic-consumer-panel"></a>
+## 💎 [drox1o1/synthetic-consumer-panel](https://github.com/drox1o1/synthetic-consumer-panel)
 
-**★ 0** · strong (score 7) · tags: ai-tutor, claude, claude-code, claude-code-plugin, claude-skill
+**★ 0** · exceptional (score 13) · Python · tags: claude-code, claude-skill, concept-testing, market-research, synthetic-consumers
 
-Free Claude plugin: a visual, hands-on study coach for engineering students. Starts with the machine, not the textbook. Prove-it questions, deadline radar, study schedules, past-paper analysis, lab and drawing help. Never does your thinking for you.
+Claude skill that tests product ideas on simulated customers, using the SSR method from arXiv:2510.08338
+
+✅ SKILL.md
 
 ```bash
-cue skills add thestructurejunkie/engineering-study-coach --profile research
+cue skills add drox1o1/synthetic-consumer-panel --profile research
 ```
 
 ---
