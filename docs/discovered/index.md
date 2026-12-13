@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "89 community Claude Code skills curated by cue across 9 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "86 community Claude Code skills curated by cue across 10 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,22 +10,23 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **89 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **9 profiles**.
-> Last updated: 2026-12-12 · refreshed nightly via GitHub Code Search.
+> **86 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **10 profiles**.
+> Last updated: 2026-12-13 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 70 | `jusmanizer`, `humanizer-ru`, `vexjoy-agent` |
-| [**cybersecurity**](./cybersecurity.md) | 5 | `Claude-OSINT`, `sanctuary-framework`, `seekwide` |
-| [**docs-writer**](./docs-writer.md) | 4 | `typo3-docs-skill`, `lab`, `codebase-documenter` |
-| [**research**](./research.md) | 3 | `synthetic-consumer-panel`, `cosmosambassador`, `skillassay` |
-| [**creative-media**](./creative-media.md) | 3 | `seekwide`, `cosmosambassador`, `redesigned-pancake` |
-| [**backend**](./backend.md) | 3 | `GitHub-ETL-Engine-V2`, `zero-hero-fde`, `redesigned-pancake` |
-| [**frontend**](./frontend.md) | 2 | `awesome-claude-ui-armory`, `arcadeify` |
-| [**python**](./python.md) | 2 | `debloat-skill`, `GitHub-ETL-Engine-V2` |
-| [**fleet-control**](./fleet-control.md) | 1 | `rolepod` |
+| [**core**](./core.md) | 63 | `claude-ai-music-skills`, `hypergrok-trading-desk`, `jusmanizer` |
+| [**creative-media**](./creative-media.md) | 7 | `muriel`, `rossark-minimal-visual-explainer`, `visualkan` |
+| [**backend**](./backend.md) | 3 | `context-mode`, `terser`, `redesigned-pancake` |
+| [**frontend**](./frontend.md) | 3 | `turbo-computer-use`, `awesome-claude-ui-armory`, `nightly` |
+| [**docs-writer**](./docs-writer.md) | 3 | `german-technical-writing-skill`, `codebase-documenter`, `repo-engineering-skills` |
+| [**cybersecurity**](./cybersecurity.md) | 3 | `Claude-OSINT`, `sanctuary-framework`, `recusal` |
+| [**research**](./research.md) | 3 | `engineering-study-coach`, `cosmosambassador`, `skillassay` |
+| [**video**](./video.md) | 2 | `skip-ads-skill`, `cartoon-3d-video` |
+| [**threejs**](./threejs.md) | 2 | `cartoon-3d-video`, `homeplot` |
+| [**python**](./python.md) | 1 | `debloat-skill` |
 
 ## How scoring works
 

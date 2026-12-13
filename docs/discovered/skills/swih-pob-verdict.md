@@ -2,21 +2,21 @@
 title: "Swih/pob-verdict — Claude Code skill discovered by cue"
 description: "Settle Path of Exile 2 build decisions with the Path of Building you already use. Local MCP server for Claude: gear choices under constraints, what-ifs, passive"
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [Swih/pob-verdict](https://github.com/Swih/pob-verdict)
 
-**★ 1** · strong (score 5.3) · Lua · claude, claude-desktop, mcp, mcp-server, mcpb
+**★ 2** · strong (score 5.5) · Lua · claude, claude-desktop, mcp, mcp-server, mcpb
 
 > Settle Path of Exile 2 build decisions with the Path of Building you already use. Local MCP server for Claude: gear choices under constraints, what-ifs, passive suggestions. No account, no cookies, no trade requests.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.3 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-11
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.5 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-13
 - 🏷️ Tags: claude, claude-desktop, mcp, mcp-server, mcpb, model-context-protocol, path-of-building, path-of-exile-2, poe2, theorycrafting
 
 ## Best fit cue profiles

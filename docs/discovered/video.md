@@ -1,29 +1,44 @@
 ---
 title: "Claude Code Skills for video"
-description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-10
+updated: 2026-12-13
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="suryansh-raven-dev-reel-maker"></a>
-## ✨ [suryansh-raven-dev/reel-maker](https://github.com/suryansh-raven-dev/reel-maker)
+<a id="olawils-skip-ads-skill"></a>
+## 💎 [olawils/skip-ads-skill](https://github.com/olawils/skip-ads-skill)
 
-**★ 0** · strong (score 6) · JavaScript · tags: captions, claude-skill, hindi, reels, video
+**★ 0** · exceptional (score 12) · JavaScript · tags: agent-skills, ai-agents, browser-automation, chrome-devtools-protocol, claude-code
 
-A skill for Claude that makes YouTube Shorts and Instagram Reels from what you say you want: voice-over in English and Hindi, captions, motion, transitions, HD or 2K, SDR or HDR. Nothing paid.
+Agent skill + injectable script that helps browser-driving AI agents (Claude in Chrome, Playwright, Puppeteer, CDP) skip video ads and close cookie banners and pop-ups using the site's own buttons - no ad clicks, no paywall bypass.
+
+✅ SKILL.md
 
 ```bash
-cue skills add suryansh-raven-dev/reel-maker --profile video
+cue skills add olawils/skip-ads-skill --profile video
+```
+
+---
+
+<a id="toscalefacts-cartoon-3d-video"></a>
+## 💎 [toscalefacts/cartoon-3d-video](https://github.com/toscalefacts/cartoon-3d-video)
+
+**★ 1** · exceptional (score 8.3) · JavaScript · tags: animation, cartoon, claude-code, claude-skill, shorts
+
+Claude skill: animated cartoon videos (Shorts & YouTube) with original characters in 2.5D/3D worlds, voice, lip-sync, captions, music and SFX
+
+```bash
+cue skills add toscalefacts/cartoon-3d-video --profile video
 ```
 
 ---

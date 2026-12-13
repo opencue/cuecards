@@ -2,21 +2,21 @@
 title: "haiggoh/mac-claude-migration — Claude Code skill discovered by cue"
 description: "📦 Move your whole Claude Code setup to a new Mac (or create a safety backup 💾): package what cannot be redownloaded, reinstall everything that can. Private — "
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, skill, core]
 ---
 
-# 🔹 [haiggoh/mac-claude-migration](https://github.com/haiggoh/mac-claude-migration)
+# ✨ [haiggoh/mac-claude-migration](https://github.com/haiggoh/mac-claude-migration)
 
-**★ 1** · potential (score 4.3) · Shell
+**★ 1** · strong (score 5.8) · Shell
 
 > 📦 Move your whole Claude Code setup to a new Mac (or create a safety backup 💾): package what cannot be redownloaded, reinstall everything that can. Private — embeds machine-specific paths.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-11
+- 🗓️ Last pushed: 2026-12-13
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

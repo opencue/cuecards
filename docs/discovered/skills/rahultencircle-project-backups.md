@@ -1,23 +1,23 @@
 ---
 title: "rahultencircle/project-backups — Claude Code skill discovered by cue"
-description: "Daily private GitHub backups of your Claude Code setup, with a guided restore on a new Mac."
+description: "Back up and restore your Claude Code setup (memory, CLAUDE.md, rules, skills, hooks, MCP servers) to your own private GitHub repo. macOS plugin with secret scan"
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [rahultencircle/project-backups](https://github.com/rahultencircle/project-backups)
 
-**★ 0** · exceptional (score 8) · Shell · backup, claude-code, claude-plugin, claude-skill, developer-tools
+**★ 1** · exceptional (score 8.3) · Shell · anthropic, backup, claude, claude-code, claude-code-plugin
 
-> Daily private GitHub backups of your Claude Code setup, with a guided restore on a new Mac.
+> Back up and restore your Claude Code setup (memory, CLAUDE.md, rules, skills, hooks, MCP servers) to your own private GitHub repo. macOS plugin with secret scanning.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-12
-- 🏷️ Tags: backup, claude-code, claude-plugin, claude-skill, developer-tools, github, launchd, macos, restore
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-13
+- 🏷️ Tags: anthropic, backup, claude, claude-code, claude-code-plugin, claude-plugin, claude-skill, developer-tools, disaster-recovery, github, launchd, macos, mcp, restore, secret-scanning
 
 ## Best fit cue profiles
 

@@ -1,17 +1,32 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "2 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="4ballpurple-turbo-computer-use"></a>
+## 💎 [4ballpurple/turbo-computer-use](https://github.com/4ballpurple/turbo-computer-use)
+
+**★ 0** · exceptional (score 13) · Python · tags: ai-agents, automation, browser-automation, claude, claude-code
+
+Claude skill for fast computer use on Windows: UI Automation instead of screenshots, batched actions, one-call page readers for Claude in Chrome. 2.3x faster on 10 everyday tasks.
+
+✅ SKILL.md
+
+```bash
+cue skills add 4ballpurple/turbo-computer-use --profile frontend
+```
 
 ---
 
@@ -28,17 +43,15 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="kingardor-arcadeify"></a>
-## 💎 [kingardor/arcadeify](https://github.com/kingardor/arcadeify)
+<a id="gamemann-nightly"></a>
+## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
 
-**★ 0** · exceptional (score 12) · tags: agent-skills, claude-code, claude-skill, codex, creative-coding
+**★ 8** · exceptional (score 8.7) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
 
-An agent skill (Claude Code, Codex, Antigravity, Cursor, Copilot…) that rebuilds a website as one loud, fully committed world: a fighting game, a boxed collectible. From akashjames.com's Versus and Mint in Box.
-
-✅ SKILL.md
+A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths, project and asset tooling for games, and the measurements that tell you whether a fix worked.
 
 ```bash
-cue skills add kingardor/arcadeify --profile frontend
+cue skills add gamemann/nightly --profile frontend
 ```
 
 ---

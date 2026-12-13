@@ -2,13 +2,13 @@
 title: "reddiana/AriadneNSD — Claude Code skill discovered by cue"
 description: "Free, open-source editor for Nassi–Shneiderman diagrams (NS diagrams) in the browser. Draw by structural editing — select blocks and wrap them. Files are .ns.sv"
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [reddiana/AriadneNSD](https://github.com/reddiana/AriadneNSD)
 
-**★ 3** · strong (score 5.7) · HTML · algorithm-visualization, claude-skill, diagram-editor, nassi-shneiderman, ns-diagram
+**★ 3** · strong (score 5.7) · HTML · algorithm-visualization, claude-skill, diagram-editor, nassi-shneiderman, nassi-shneiderman-diagrams
 
 > Free, open-source editor for Nassi–Shneiderman diagrams (NS diagrams) in the browser. Draw by structural editing — select blocks and wrap them. Files are .ns.svg: picture and source in one. Obsidian plugin and Claude skill in beta.
 
@@ -16,8 +16,8 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.7 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-12
-- 🏷️ Tags: algorithm-visualization, claude-skill, diagram-editor, nassi-shneiderman, ns-diagram, obsidian-plugin, open-source, structogram, struktogramm
+- 🗓️ Last pushed: 2026-12-13
+- 🏷️ Tags: algorithm-visualization, claude-skill, diagram-editor, nassi-shneiderman, nassi-shneiderman-diagrams, ns-diagram, obsidian-plugin, open-source, structogram, struktogramm
 
 ## Best fit cue profiles
 

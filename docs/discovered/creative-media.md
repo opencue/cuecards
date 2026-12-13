@@ -1,29 +1,83 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "3 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "7 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 7 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="omerbatutandogan-seekwide"></a>
-## 💎 [omerbatutandogan/seekwide](https://github.com/omerbatutandogan/seekwide)
+<a id="andyed-muriel"></a>
+## 💎 [andyed/muriel](https://github.com/andyed/muriel)
 
-**★ 6** · exceptional (score 10.5) · JavaScript · tags: broken-links, claude-code, claude-code-plugin, core-web-vitals, image-seo
+**★ 20** · exceptional (score 11.4) · Python · tags: brand-guidelines, claude-code, claude-skill, design-system, design-tokens
 
-Claude Code plugin for site audits you can re-run and trust: scripted SEO, Core Web Vitals, links, signs of a hacked site, images and video, social sharing previews, app links, AI access and readiness, forms and contact paths and the search experience, with evidence for every finding and a client-ready report.
+Design skill for coding agents. It translates between design languages, expresses them in a multitude of mediums, juries its own work, and keeps every piece on brand and readable.
 
 ```bash
-cue skills add omerbatutandogan/seekwide --profile creative-media
+cue skills add andyed/muriel --profile creative-media
+```
+
+---
+
+<a id="rossark0-rossark-minimal-visual-explainer"></a>
+## 💎 [rossark0/rossark-minimal-visual-explainer](https://github.com/rossark0/rossark-minimal-visual-explainer)
+
+**★ 1** · exceptional (score 11.3) · HTML · tags: anthropic, claude, claude-skill, design, explainer
+
+A Claude skill for quiet, minimal one-page visual explainers
+
+✅ SKILL.md
+
+```bash
+cue skills add rossark0/rossark-minimal-visual-explainer --profile creative-media
+```
+
+---
+
+<a id="dapih-visualkan"></a>
+## 💎 [dapih/visualkan](https://github.com/dapih/visualkan)
+
+**★ 2** · exceptional (score 8) · Python · tags: ai-agents, ai-skills, antigravity-skills, claude-skill, codex-skills
+
+AI agent skills for generating visual explanations through diagrams, infographics, whiteboards, and UI mockups.
+
+```bash
+cue skills add dapih/visualkan --profile creative-media
+```
+
+---
+
+<a id="nezirer-homeplot"></a>
+## ✨ [nezirer/homeplot](https://github.com/nezirer/homeplot)
+
+**★ 1** · strong (score 7.8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+
+Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
+
+```bash
+cue skills add nezirer/homeplot --profile creative-media
+```
+
+---
+
+<a id="thevibegarage-geo-visibility-skill"></a>
+## ✨ [thevibegarage/geo-visibility-skill](https://github.com/thevibegarage/geo-visibility-skill)
+
+**★ 2** · strong (score 7.5) · Python · tags: aeo, ai-search, claude, claude-ai, claude-code
+
+Claude skill for Generative Engine Optimization (GEO): audit and improve how your brand gets found, cited and recommended in ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews. Prompt-set audits, crawler/schema fixes, and measurement scripts. MIT, by Garage Labs Technologies.
+
+```bash
+cue skills add thevibegarage/geo-visibility-skill --profile creative-media
 ```
 
 ---

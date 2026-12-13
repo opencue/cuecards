@@ -2,7 +2,7 @@
 title: "thestructurejunkie/engineering-study-coach — Claude Code skill discovered by cue"
 description: "Free Claude plugin: a visual, hands-on study coach for engineering students. Starts with the machine, not the textbook. Prove-it questions, deadline radar, stud"
 layout: page
-updated: 2026-12-11
+updated: 2026-12-13
 tags: [claude-code, skill, research]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, research]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-11
+- 🗓️ Last pushed: 2026-12-13
 - 🏷️ Tags: ai-tutor, claude, claude-code, claude-code-plugin, claude-skill, claude-skills, codex, codex-skill, engineering, engineering-maths, engineering-students, exam-prep, marine-engineering, mechanical-engineering, neurodivergent, past-papers, stem, study-coach, study-skills, visual-learning
 
 ## Best fit cue profiles

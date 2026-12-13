@@ -2,13 +2,13 @@
 title: "brunoflma/jusmanizer — Claude Code skill discovered by cue"
 description: "Legal Tech · Revisão de estilo e de língua para texto jurídico em português. Skill com 34 padrões, verificador em Python e exemplos para a rotina da advocacia."
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [brunoflma/jusmanizer](https://github.com/brunoflma/jusmanizer)
 
-**★ 22** · exceptional (score 17.4) · Python · advocacia, agent-skills, ai-writing, brasil, claude-code
+**★ 25** · exceptional (score 17.4) · Python · advocacia, agent-skills, ai-writing, brasil, claude-code
 
 > Legal Tech · Revisão de estilo e de língua para texto jurídico em português. Skill com 34 padrões, verificador em Python e exemplos para a rotina da advocacia.
 
@@ -16,8 +16,8 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 17.4 based on:
 - ✅ Contains SKILL.md
-- ⭐ 22 stars
-- 🗓️ Last pushed: 2026-12-12
+- ⭐ 25 stars
+- 🗓️ Last pushed: 2026-12-13
 - 🏷️ Tags: advocacia, agent-skills, ai-writing, brasil, claude-code, claude-skill, direito, escrita-juridica, humanizer, inteligencia-artificial, juridico, legal-writing, peticao, portugues, pt-br, skill
 
 ## Best fit cue profiles

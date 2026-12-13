@@ -2,7 +2,7 @@
 title: "Claude Code Skills for backend"
 description: "3 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-12
+updated: 2026-12-13
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,28 @@ tags: [claude-code, backend, skills, mcp, ai-agents]
 
 ---
 
-<a id="dishantbhere-github-etl-engine-v2"></a>
-## ✨ [DishantBhere/GitHub-ETL-Engine-V2](https://github.com/DishantBhere/GitHub-ETL-Engine-V2)
+<a id="mksglu-context-mode"></a>
+## 💎 [mksglu/context-mode](https://github.com/mksglu/context-mode)
 
-**★ 1** · strong (score 7.3) · Python · tags: automation, claude, claude-code, claude-code-skill, claude-skills
+**★ 38784** · exceptional (score 19.5) · JavaScript · tags: antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins
 
-Automated Python ETL pipeline that tracks Top-Trending GitHub repositories daily using GitHub REST API. Extracts, cleans, and stores data in SQLite, generates interactive Excel dashboards,& delivers automated email reports using GitHub Actions and cron scheduling.
+Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
 
 ```bash
-cue skills add DishantBhere/GitHub-ETL-Engine-V2 --profile backend
+cue skills add mksglu/context-mode --profile backend
 ```
 
 ---
 
-<a id="adewalegeorge-zero-hero-fde"></a>
-## ✨ [adewalegeorge/zero-hero-fde](https://github.com/adewalegeorge/zero-hero-fde)
+<a id="hyperextendedreality-terser"></a>
+## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
 
-**★ 1** · strong (score 6.3) · Python · tags: ai-agents, ai-engineering, anthropic, claude, claude-api
+**★ 4** · exceptional (score 9.3) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
 
-Self-paced study environment for the Claude forward deployed engineer path: 21 lessons, offline Python labs with tests, mock exams, and a local dashboard. Unofficial; not affiliated with Anthropic.
+Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
 
 ```bash
-cue skills add adewalegeorge/zero-hero-fde --profile backend
+cue skills add HyperExtendedReality/terser --profile backend
 ```
 
 ---

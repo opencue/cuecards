@@ -1,29 +1,42 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-09
+updated: 2026-12-13
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="iart-ai-webgl-animation-skills"></a>
-## 💎 [iart-ai/webgl-animation-skills](https://github.com/iart-ai/webgl-animation-skills)
+<a id="toscalefacts-cartoon-3d-video"></a>
+## 💎 [toscalefacts/cartoon-3d-video](https://github.com/toscalefacts/cartoon-3d-video)
 
-**★ 84** · exceptional (score 16.2) · HTML · tags: 3d-animation, agent-skills, ai-animation, claude-code, claude-skill
+**★ 1** · exceptional (score 8.3) · JavaScript · tags: animation, cartoon, claude-code, claude-skill, shorts
 
-3D motion / WebGL skills for Claude Code — Three.js, GLSL shaders, particle systems, GPU render troubleshooting, and AI video direction, off the core 2D/Lottie path.
+Claude skill: animated cartoon videos (Shorts & YouTube) with original characters in 2.5D/3D worlds, voice, lip-sync, captions, music and SFX
 
 ```bash
-cue skills add iart-ai/webgl-animation-skills --profile threejs
+cue skills add toscalefacts/cartoon-3d-video --profile threejs
+```
+
+---
+
+<a id="nezirer-homeplot"></a>
+## ✨ [nezirer/homeplot](https://github.com/nezirer/homeplot)
+
+**★ 1** · strong (score 7.8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+
+Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
+
+```bash
+cue skills add nezirer/homeplot --profile threejs
 ```
 
 ---
