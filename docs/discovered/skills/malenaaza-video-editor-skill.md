@@ -1,27 +1,27 @@
 ---
 title: "malenaaza/video-editor-skill — Claude Code skill discovered by cue"
-description: "A Claude Code skill that edits talking-head videos on your own computer: cuts retakes, pauses and fillers, adds captions and branding, and adapts to your hardwa"
+description: "Claude Code plugin that edits talking-head Reels, TikToks, Shorts and YouTube videos on your own computer: cuts, captions, graphics, voice cleanup, retouch, rea"
 layout: page
-updated: 2026-11-28
-tags: [claude-code, skill, video, creative-media]
+updated: 2026-12-14
+tags: [claude-code, skill, video]
 ---
 
 # 💎 [malenaaza/video-editor-skill](https://github.com/malenaaza/video-editor-skill)
 
-**★ 2** · exceptional (score 8.5) · Python · captions, claude-code, claude-code-plugin, claude-skill, claude-skills
+**★ 5** · exceptional (score 9.9) · Python · captions, claude-code, claude-code-plugin, claude-skill, claude-skills
 
-> A Claude Code skill that edits talking-head videos on your own computer: cuts retakes, pauses and fillers, adds captions and branding, and adapts to your hardware.
+> Claude Code plugin that edits talking-head Reels, TikToks, Shorts and YouTube videos on your own computer: cuts, captions, graphics, voice cleanup, retouch, ready-to-post pack
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-28
-- 🏷️ Tags: captions, claude-code, claude-code-plugin, claude-skill, claude-skills, content-creator, ffmpeg, reels, tiktok, video-editing, whisper
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.9 based on:
+- ⭐ 5 stars
+- 🗓️ Last pushed: 2026-12-14
+- 🏷️ Tags: captions, claude-code, claude-code-plugin, claude-skill, claude-skills, content-creator, ffmpeg, reels, subtitles, tiktok, video-editing, video-editor, whisper, youtube-shorts
 
 ## Best fit cue profiles
 
-[video](../video.md), [creative-media](../creative-media.md)
+[video](../video.md)
 
 
 

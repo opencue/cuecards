@@ -1,31 +1,31 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="4ballpurple-turbo-computer-use"></a>
-## 💎 [4ballpurple/turbo-computer-use](https://github.com/4ballpurple/turbo-computer-use)
+<a id="jumpsy-slopless"></a>
+## 💎 [Jumpsy/slopless](https://github.com/Jumpsy/slopless)
 
-**★ 0** · exceptional (score 13) · Python · tags: ai-agents, automation, browser-automation, claude, claude-code
+**★ 3** · exceptional (score 13.7) · HTML · tags: accessibility, agent-skills, ai-agents, anti-slop, claude-code
 
-Claude skill for fast computer use on Windows: UI Automation instead of screenshots, batched actions, one-call page readers for Claude in Chrome. 2.3x faster on 10 everyday tasks.
+Slopless: free open-source design skill for Claude Code and Codex. Anti-AI-slop UI rules, accessibility checks, screenshot review loop and a delivery gate.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add 4ballpurple/turbo-computer-use --profile frontend
+cue skills add Jumpsy/slopless --profile frontend
 ```
 
 ---
@@ -43,15 +43,41 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="gamemann-nightly"></a>
-## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
+<a id="b1h3l-ginyu-ui"></a>
+## 💎 [B1H3L/ginyu-ui](https://github.com/B1H3L/ginyu-ui)
 
-**★ 8** · exceptional (score 8.7) · JavaScript · tags: ai-agent, ai-agents, ai-coding, ai-tools, claude
+**★ 1** · exceptional (score 8.3) · JavaScript · tags: claude-code, claude-code-skill, css, design-system, empresa
 
-A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths, project and asset tooling for games, and the measurements that tell you whether a fix worked.
+CSS and JavaScript design system for management applications, with a Claude Code skill
 
 ```bash
-cue skills add gamemann/nightly --profile frontend
+cue skills add B1H3L/ginyu-ui --profile frontend
+```
+
+---
+
+<a id="yousstech-gn-provenia-design"></a>
+## 💎 [YoussTech-Gn/Provenia-Design](https://github.com/YoussTech-Gn/Provenia-Design)
+
+**★ 0** · exceptional (score 8) · JavaScript · tags: agent-design, agent-designer, agent-skills, ai-agents, ai-skills
+
+Agent-independent AI design skill for UI/UX, design systems, and frontend workflows. Study visual references, build original interfaces, and verify results with one portable SKILL.md.
+
+```bash
+cue skills add YoussTech-Gn/Provenia-Design --profile frontend
+```
+
+---
+
+<a id="nahuelmosse-motion-audit"></a>
+## ✨ [NahuelMosse/motion-audit](https://github.com/NahuelMosse/motion-audit)
+
+**★ 1** · strong (score 6.3) · TypeScript · tags: animation, claude-code-skill, cli, jank, microinteractions
+
+Audit how a running web UI moves in a real browser: missing hover/press/focus feedback, snapping transitions, jank, wrong easing and reduced-motion gaps. CLI and Claude Code skill.
+
+```bash
+cue skills add NahuelMosse/motion-audit --profile frontend
 ```
 
 ---

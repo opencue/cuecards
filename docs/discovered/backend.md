@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for backend"
-description: "3 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,7 +18,7 @@ tags: [claude-code, backend, skills, mcp, ai-agents]
 <a id="mksglu-context-mode"></a>
 ## 💎 [mksglu/context-mode](https://github.com/mksglu/context-mode)
 
-**★ 38784** · exceptional (score 19.5) · JavaScript · tags: antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins
+**★ 40203** · exceptional (score 19.5) · JavaScript · tags: antigravity, claude, claude-code, claude-code-hooks, claude-code-plugins
 
 Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.
 
@@ -28,15 +28,56 @@ cue skills add mksglu/context-mode --profile backend
 
 ---
 
-<a id="hyperextendedreality-terser"></a>
-## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
+<a id="granite-so-claude-skill"></a>
+## 💎 [granite-so/claude-skill](https://github.com/granite-so/claude-skill)
 
-**★ 4** · exceptional (score 9.3) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
+**★ 0** · exceptional (score 17) · tags: agent-skills, ai-agent, claude, claude-code, claude-skill
 
-Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
+Claude Code skill for deploying and operating apps on Granite. Say "deploy this to Granite" and the agent inspects the repo, writes the novps.yaml manifest, ships the image and tails the logs.
+
+✅ SKILL.md
 
 ```bash
-cue skills add HyperExtendedReality/terser --profile backend
+cue skills add granite-so/claude-skill --profile backend
+```
+
+---
+
+<a id="kochetkov-ma-brewpage-openapi"></a>
+## 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
+
+**★ 5** · exceptional (score 14.1) · TypeScript · tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting
+
+Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
+
+```bash
+cue skills add kochetkov-ma/brewpage-openapi --profile backend
+```
+
+---
+
+<a id="routinerun-routinerun"></a>
+## 💎 [routinerun/routinerun](https://github.com/routinerun/routinerun)
+
+**★ 2** · exceptional (score 11) · JavaScript · tags: app-intents, apple-watch, checklist, claude, claude-code
+
+The parts of Routine Run others build on: the method, help, the API, MCP, the skill, and catalogues. Issues welcome.
+
+```bash
+cue skills add routinerun/routinerun --profile backend
+```
+
+---
+
+<a id="jrnoorbaloch-devshop"></a>
+## ✨ [jrnoorbaloch/DevShop](https://github.com/jrnoorbaloch/DevShop)
+
+**★ 0** · strong (score 6) · Python · tags: awesome-list, claude-code-plugin, claude-skill, developer-tools, devops
+
+🛒 DevShop — searchable directory of 1,300+ free developer tiers: hosting, databases, CI/CD, auth, email, monitoring & AI APIs. Fast static site, JSON API, PWA, auto-synced weekly.
+
+```bash
+cue skills add jrnoorbaloch/DevShop --profile backend
 ```
 
 ---

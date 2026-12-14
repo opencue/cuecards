@@ -2,7 +2,7 @@
 title: "tomakado/agentura — Claude Code skill discovered by cue"
 description: "Shared skills and plugins for agentic development (Claude Code marketplace)"
 layout: page
-updated: 2026-12-08
+updated: 2026-12-14
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-08
+- 🗓️ Last pushed: 2026-12-14
 - 🏷️ Tags: agent-skills, claude-code-plugin, claude-code-skill, claude-plugin, claude-skills
 
 ## Best fit cue profiles

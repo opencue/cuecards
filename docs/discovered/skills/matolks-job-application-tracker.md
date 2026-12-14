@@ -2,7 +2,7 @@
 title: "matolks/job-application-tracker — Claude Code skill discovered by cue"
 description: "Track your job applications by talking to your AI assistant. An agent skill with an optional Windows/Mac desktop app. Data stays on your computer."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-14
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-11
+- 🗓️ Last pushed: 2026-12-14
 - 🏷️ Tags: agent-skill, claude-code, claude-skill, electron-app, job-application-tracker, job-tracker, local-first, nodejs, reactjs
 
 ## Best fit cue profiles

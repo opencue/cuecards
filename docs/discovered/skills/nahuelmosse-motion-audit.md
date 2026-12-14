@@ -2,7 +2,7 @@
 title: "NahuelMosse/motion-audit — Claude Code skill discovered by cue"
 description: "Audit how a running web UI moves in a real browser: missing hover/press/focus feedback, snapping transitions, jank, wrong easing and reduced-motion gaps. CLI an"
 layout: page
-updated: 2026-11-30
+updated: 2026-12-14
 tags: [claude-code, skill, frontend]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, frontend]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-30
+- 🗓️ Last pushed: 2026-12-14
 - 🏷️ Tags: animation, claude-code-skill, cli, jank, microinteractions, motion, performance, playwright, qa, reduced-motion
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "malkreide/mcp-continuous-auditor — Claude Code skill discovered by cue"
 description: "Continuous AI auditor for MCP servers: OpenClaw agents + promptfoo as deterministic CI ground truth"
 layout: page
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-13
+- 🗓️ Last pushed: 2026-12-14
 - 🏷️ Tags: claude-skill, mcp, mcp-quality-chain, model-context-protocol
 
 ## Best fit cue profiles

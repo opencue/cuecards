@@ -2,22 +2,22 @@
 title: "BryceEWatson/honestweek — Claude Code skill discovered by cue"
 description: "Find, replay and check your Claude Code and Codex sessions on your own machine, and turn a week of them into an honest, git-checked summary."
 layout: page
-updated: 2026-10-11
+updated: 2026-12-14
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [BryceEWatson/honestweek](https://github.com/BryceEWatson/honestweek)
 
-**★ 1** · exceptional (score 14.8) · JavaScript · ai-agents, claude-code, claude-code-plugin, claude-plugin, claude-skill
+**★ 0** · exceptional (score 14.5) · JavaScript · ai-agents, claude-code, claude-code-plugin, claude-plugin, claude-skill
 
 > Find, replay and check your Claude Code and Codex sessions on your own machine, and turn a week of them into an honest, git-checked summary.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.5 based on:
 - ✅ Contains SKILL.md
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-10-11
+- ⭐ 0 stars
+- 🗓️ Last pushed: 2026-12-14
 - 🏷️ Tags: ai-agents, claude-code, claude-code-plugin, claude-plugin, claude-skill, codex, developer-tools, git, local-first, privacy, session-replay, weekly-summary
 
 ## Best fit cue profiles

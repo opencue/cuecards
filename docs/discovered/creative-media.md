@@ -1,83 +1,44 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "7 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 7 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="andyed-muriel"></a>
-## 💎 [andyed/muriel](https://github.com/andyed/muriel)
+<a id="haiderfarooq3-physics-reel"></a>
+## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
 
-**★ 20** · exceptional (score 11.4) · Python · tags: brand-guidelines, claude-code, claude-skill, design-system, design-tokens
+**★ 1** · exceptional (score 13.3) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
 
-Design skill for coding agents. It translates between design languages, expresses them in a multitude of mediums, juries its own work, and keeps every piece on brand and readable.
-
-```bash
-cue skills add andyed/muriel --profile creative-media
-```
-
----
-
-<a id="rossark0-rossark-minimal-visual-explainer"></a>
-## 💎 [rossark0/rossark-minimal-visual-explainer](https://github.com/rossark0/rossark-minimal-visual-explainer)
-
-**★ 1** · exceptional (score 11.3) · HTML · tags: anthropic, claude, claude-skill, design, explainer
-
-A Claude skill for quiet, minimal one-page visual explainers
+Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add rossark0/rossark-minimal-visual-explainer --profile creative-media
+cue skills add haiderfarooq3/physics-reel --profile creative-media
 ```
 
 ---
 
-<a id="dapih-visualkan"></a>
-## 💎 [dapih/visualkan](https://github.com/dapih/visualkan)
+<a id="yousstech-gn-provenia-design"></a>
+## 💎 [YoussTech-Gn/Provenia-Design](https://github.com/YoussTech-Gn/Provenia-Design)
 
-**★ 2** · exceptional (score 8) · Python · tags: ai-agents, ai-skills, antigravity-skills, claude-skill, codex-skills
+**★ 0** · exceptional (score 8) · JavaScript · tags: agent-design, agent-designer, agent-skills, ai-agents, ai-skills
 
-AI agent skills for generating visual explanations through diagrams, infographics, whiteboards, and UI mockups.
-
-```bash
-cue skills add dapih/visualkan --profile creative-media
-```
-
----
-
-<a id="nezirer-homeplot"></a>
-## ✨ [nezirer/homeplot](https://github.com/nezirer/homeplot)
-
-**★ 1** · strong (score 7.8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
-
-Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
+Agent-independent AI design skill for UI/UX, design systems, and frontend workflows. Study visual references, build original interfaces, and verify results with one portable SKILL.md.
 
 ```bash
-cue skills add nezirer/homeplot --profile creative-media
-```
-
----
-
-<a id="thevibegarage-geo-visibility-skill"></a>
-## ✨ [thevibegarage/geo-visibility-skill](https://github.com/thevibegarage/geo-visibility-skill)
-
-**★ 2** · strong (score 7.5) · Python · tags: aeo, ai-search, claude, claude-ai, claude-code
-
-Claude skill for Generative Engine Optimization (GEO): audit and improve how your brand gets found, cited and recommended in ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews. Prompt-set audits, crawler/schema fixes, and measurement scripts. MIT, by Garage Labs Technologies.
-
-```bash
-cue skills add thevibegarage/geo-visibility-skill --profile creative-media
+cue skills add YoussTech-Gn/Provenia-Design --profile creative-media
 ```
 
 ---

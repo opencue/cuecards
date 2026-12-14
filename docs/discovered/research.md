@@ -2,7 +2,7 @@
 title: "Claude Code Skills for research"
 description: "3 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-13
+updated: 2026-12-14
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, research, skills, mcp, ai-agents]
 
 ---
 
-<a id="thestructurejunkie-engineering-study-coach"></a>
-## ✨ [thestructurejunkie/engineering-study-coach](https://github.com/thestructurejunkie/engineering-study-coach)
+<a id="rokokol-scientific-agent-kit"></a>
+## 💎 [rokokol/scientific-agent-kit](https://github.com/rokokol/scientific-agent-kit)
 
-**★ 0** · strong (score 7) · tags: ai-tutor, claude, claude-code, claude-code-plugin, claude-skill
+**★ 3** · exceptional (score 10.2) · Shell · tags: agent-skills, anthropic, arxiv, claude-code, claude-skill
 
-Free Claude plugin: a visual, hands-on study coach for engineering students. Starts with the machine, not the textbook. Prove-it questions, deadline radar, study schedules, past-paper analysis, lab and drawing help. Never does your thinking for you.
+Literature search and paper analysis for an agent. The papers and critical reasoning skills and a packaged paper-search-mcp
 
 ```bash
-cue skills add thestructurejunkie/engineering-study-coach --profile research
+cue skills add rokokol/scientific-agent-kit --profile research
 ```
 
 ---
