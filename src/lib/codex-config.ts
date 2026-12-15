@@ -129,6 +129,17 @@ export function extractRuntimeCodexState(text: string): string {
   return readRuntimeState(text).approvals;
 }
 
+/** Match ASCII preference names written with TOML basic-key escapes.
+ * The original lines, including values and comments, are never rewritten. */
+function preferenceKeys(line: string) {
+  if (!line.includes("\\")) return line;
+  return line.replace(/"(?:[^"\\]|\\.)*"(?=\s*[=.\]])/g, (key) =>
+    key.replace(/\\(?:u([\da-fA-F]{4})|U([\da-fA-F]{8})|.)/g, (escape, short, long) => {
+      const code = Number.parseInt(short ?? long, 16);
+      return code < 128 && /\w/.test(String.fromCharCode(code)) ? String.fromCharCode(code) : escape;
+    }));
+}
+
 function readRuntimeState(text: string) {
   const choices = new Map<string, { line: number; value: string | undefined }>();
   const lines = text.split("\n");
@@ -147,12 +158,19 @@ function readRuntimeState(text: string) {
     if (block.length > 0) blocks.push(block.join("\n"));
     block = [];
   };
-  for (const [index, line] of lines.entries()) {
+  for (const [index, raw] of lines.entries()) {
+    const line = preferenceKeys(raw.replace(/\r$/, ""));
     if (!quote && depth === 0) {
       const header = TABLE_HEADER.exec(line);
       if (header) {
         section = header[1]!;
-        if (/^(["']?)tui\1$/.test(section)) tuiHeader = index;
+        if (/^(["']?)tui\1$/.test(section)) {
+          if (/^\s*\[\[/.test(line)) screenReader = "";
+          else tuiHeader = index;
+        } else if (/^(["']?)tui\1\s*\.\s*(["']?)screen_reader_detection_done\2\s*(?:\.|$)/.test(section)) {
+          // A subtable (including an array of tables) also owns this key.
+          screenReader = "";
+        }
         flush();
         copying = localTable.test(line);
       } else if (!section) {
@@ -182,7 +200,7 @@ function readRuntimeState(text: string) {
         }
       }
     }
-    if (copying) block.push(line);
+    if (copying) block.push(raw);
     // Lexical boundaries only, not a TOML reserializer. In particular a
     // table-looking line inside a multiline string is never an approval.
     for (let i = 0; i < line.length; i++) {

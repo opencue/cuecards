@@ -650,11 +650,20 @@ describe("materializeRuntime", () => {
     };
     const first = await materializeRuntime(input);
     const config = join(first.runtimeDir, "config.toml");
+    const marker = join(first.runtimeDir, ".cue-codex-defaults.json");
+    // Simulate the original marker produced for an unsupported default:
+    // the old format could not distinguish this from a blank profile.
+    await writeFile(marker, "[null,null]");
+    await writeFile(config, 'model = "stale-override"\n');
+    await materializeRuntime({ ...input, userClaudeMd: "upgrade after removing unsupported default" });
+    expect(Bun.TOML.parse(await readFile(config, "utf8")).model).toBeUndefined();
+    expect(JSON.parse(await readFile(marker, "utf8"))).toEqual({ version: 2, values: [null, null] });
     const pair = { model: "chosen", model_reasoning_effort: "persistent" };
     await writeFile(config, 'model = "chosen"\nmodel_reasoning_effort = "persistent"\n');
     for (const userClaudeMd of ["first change", "second change"]) {
       expect((await materializeRuntime({ ...input, userClaudeMd })).rebuilt).toBe(true);
       expect(Bun.TOML.parse(await readFile(config, "utf8"))).toMatchObject(pair);
+      expect(JSON.parse(await readFile(marker, "utf8"))).toEqual({ version: 2, values: [null, null] });
     }
     await writeFile(base, 'model = "configured"\n');
     await materializeRuntime(input);

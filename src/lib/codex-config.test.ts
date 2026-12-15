@@ -97,6 +97,35 @@ test("merges only the screen reader flag into generated TUI options, including o
   ]) expect(reconcileCodexPreferences(explicit, previous).config).toBe(explicit);
 });
 
+test("reconciles CRLF inline, section and dotted TUI keys without conflicting definitions", () => {
+  const previous = "[tui]\r\nscreen_reader_detection_done = true\r\n";
+  for (const generated of [
+    'tui = { notifications = true }\r\n',
+    '"tui" = { notifications = true }\r\n',
+    '"t\\u0075i" = { notifications = true }\r\n',
+    "[tui]\r\nnotifications = true\r\n",
+    "tui.notifications = true\r\n",
+  ]) {
+    const first = reconcileCodexPreferences(generated, previous);
+    expect(Bun.TOML.parse(first.config).tui).toEqual({ notifications: true, screen_reader_detection_done: true });
+    expect(reconcileCodexPreferences(generated, first.config, first.defaults)).toEqual(first);
+  }
+  for (const generated of [
+    'tui = { notifications = true, screen_reader_detection_done = false }\r\n',
+    'tui."screen_reader_detection_done" = false\r\n',
+    '["tui"]\r\nscreen_reader_detection_done = false\r\n',
+    'tui = { "screen_reader_detection_don\\u0065" = false }\r\n',
+    '["tui"."screen_reader_detection_done"]\r\noptions = true\r\n',
+    '[tui.screen_reader_detection_done.nested]\noption = true\n',
+    '[[tui.screen_reader_detection_done]]\nvalue = 1\n',
+  ]) {
+    const first = reconcileCodexPreferences(generated, previous);
+    expect(first.config).toBe(generated);
+    expect(Bun.TOML.parse(first.config)).toEqual(Bun.TOML.parse(generated));
+    expect(reconcileCodexPreferences(generated, first.config, first.defaults)).toEqual(first);
+  }
+});
+
 test("ignores nested, multiline, non-string and unfinished selections", () => {
   const generated = 'model = "base"\nmodel_reasoning_effort = "high"\n';
   for (const old of [
