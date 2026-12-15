@@ -129,11 +129,24 @@ export function extractRuntimeCodexState(text: string): string {
   return readRuntimeState(text).approvals;
 }
 
+/** Match ASCII preference names written with TOML basic-key escapes.
+ * The original lines, including values and comments, are never rewritten. */
+function preferenceKeys(line: string) {
+  if (!line.includes("\\")) return line;
+  return line.replace(/"(?:[^"\\]|\\.)*"(?=\s*[=.\]])/g, (key) =>
+    key.replace(/\\(?:u([\da-fA-F]{4})|U([\da-fA-F]{8})|.)/g, (escape, short, long) => {
+      const code = Number.parseInt(short ?? long, 16);
+      return code < 128 && /\w/.test(String.fromCharCode(code)) ? String.fromCharCode(code) : escape;
+    }));
+}
+
 function readRuntimeState(text: string) {
   const choices = new Map<string, { line: number; value: string | undefined }>();
   const lines = text.split("\n");
   let section = "";
   let screenReader: string | undefined;
+  let tuiHeader: number | undefined;
+  let tuiInline: { index: number; empty: boolean } | undefined;
   const blocks: string[] = [];
   const localTable = /^\s*\[\s*(?:projects\s*(?:\.|\])|hooks\s*\.\s*state\s*(?:\.|\]))/;
   let block: string[] = [];
@@ -145,11 +158,19 @@ function readRuntimeState(text: string) {
     if (block.length > 0) blocks.push(block.join("\n"));
     block = [];
   };
-  for (const [index, line] of lines.entries()) {
+  for (const [index, raw] of lines.entries()) {
+    const line = preferenceKeys(raw.replace(/\r$/, ""));
     if (!quote && depth === 0) {
       const header = TABLE_HEADER.exec(line);
       if (header) {
         section = header[1]!;
+        if (/^(["']?)tui\1$/.test(section)) {
+          if (/^\s*\[\[/.test(line)) screenReader = "";
+          else tuiHeader = index;
+        } else if (/^(["']?)tui\1\s*\.\s*(["']?)screen_reader_detection_done\2\s*(?:\.|$)/.test(section)) {
+          // A subtable (including an array of tables) also owns this key.
+          screenReader = "";
+        }
         flush();
         copying = localTable.test(line);
       } else if (!section) {
@@ -160,12 +181,26 @@ function readRuntimeState(text: string) {
           const value = /^(["'])([\w.:@/+~-]+)\1\s*(?:#.*)?$/.exec(choice[3]!)?.[2];
           choices.set(choice[2]!, { line: index, value });
         }
-      } else if (section === "tui") {
-        const done = /^\s*screen_reader_detection_done\s*=\s*(true|false)\s*(?:#.*)?$/.exec(line);
-        if (done) screenReader = done[1];
+        const tui = /^\s*(["']?)tui\1\s*=\s*(.*)$/.exec(line);
+        if (tui) {
+          const value = readInlineValue(tui[2]!);
+          // Don't splice an inline table we couldn't parse safely.
+          if (value && typeof value === "object" && !Array.isArray(value)) {
+            tuiInline = { index, empty: Object.keys(value).length === 0 };
+            const flag = value.screen_reader_detection_done;
+            screenReader = flag === undefined || typeof flag === "string" ? flag : "";
+          } else screenReader = "";
+        }
+      }
+      if (!section || /^(["']?)tui\1$/.test(section)) {
+        const field = section ? line : line.replace(/^\s*(["']?)tui\1\s*\.\s*/, "");
+        if (section || field !== line) {
+          const done = /^\s*(["']?)screen_reader_detection_done\1\s*([=.].*)$/.exec(field);
+          if (done) screenReader = /^=\s*(true|false)\s*(?:#.*)?$/.exec(done[2]!)?.[1] ?? "";
+        }
       }
     }
-    if (copying) block.push(line);
+    if (copying) block.push(raw);
     // Lexical boundaries only, not a TOML reserializer. In particular a
     // table-looking line inside a multiline string is never an approval.
     for (let i = 0; i < line.length; i++) {
@@ -189,7 +224,7 @@ function readRuntimeState(text: string) {
   if (quote || depth !== 0) throw new TypeError("Unterminated runtime Codex TOML value");
   flush();
   const approvals = blocks.length > 0 ? blocks.join("\n\n") + "\n" : "";
-  return { lines, choices, screenReader, approvals };
+  return { lines, choices, screenReader, tuiHeader, tuiInline, approvals };
 }
 
 /** Rebuild from cue's inputs, retaining a local selection only while the
@@ -197,10 +232,14 @@ function readRuntimeState(text: string) {
  * selected values, so the second rebuild behaves just like the first. */
 export function reconcileCodexPreferences(generated: string, previous: string, baseline?: string) {
   const fresh = readRuntimeState(generated);
-  const defaults = JSON.stringify([
-    fresh.choices.get("model")?.value,
-    fresh.choices.get("model_reasoning_effort")?.value,
-  ]);
+  // Absent (null) and unsupported (false) must never be treated as the same
+  // default. An unrecognised representation leaves the generated pair intact.
+  const pair = (state: typeof fresh) => ["model", "model_reasoning_effort"].map((key) => {
+    const choice = state.choices.get(key);
+    return choice ? choice.value ?? false : null;
+  });
+  const values = pair(fresh);
+  const defaults = JSON.stringify({ version: 2, values });
   let local: ReturnType<typeof readRuntimeState>;
   try {
     local = readRuntimeState(previous);
@@ -211,7 +250,12 @@ export function reconcileCodexPreferences(generated: string, previous: string, b
   // Pre-upgrade runtimes have no baseline. Adopt their selections once;
   // never infer an override from unrelated state in an unconfigured profile.
   const added: string[] = [];
-  if (fresh.choices.size && (baseline === undefined || baseline === defaults)) {
+  // The unversioned pair encoded absent AND unsupported as null. Only
+  // migrate it when both generated IDs were unambiguous.
+  const unchanged = baseline === undefined
+    ? fresh.choices.size > 0
+    : baseline === defaults || (!values.includes(null) && baseline === JSON.stringify(values));
+  if (unchanged && !values.includes(false) && !pair(local).includes(false)) {
     for (const [key, { value }] of local.choices) {
       const entry = fresh.choices.get(key);
       if (!value || (entry && (!entry.value || entry.value === value))) continue;
@@ -220,10 +264,15 @@ export function reconcileCodexPreferences(generated: string, previous: string, b
       else added.push(line);
     }
   }
-  let config = [...added, ...fresh.lines].join("\n");
-  if (local.screenReader && !/^\s*(?:\[\s*tui\b|tui\s*[.=])/m.test(generated)) {
-    config += "\n[tui]\nscreen_reader_detection_done = " + local.screenReader + "\n";
+  if ((local.screenReader === "true" || local.screenReader === "false") && fresh.screenReader === undefined) {
+    const setting = "screen_reader_detection_done = " + local.screenReader;
+    if (fresh.tuiHeader !== undefined) fresh.lines.splice(fresh.tuiHeader + 1, 0, setting);
+    else if (fresh.tuiInline !== undefined) {
+      const { index, empty } = fresh.tuiInline;
+      fresh.lines[index] = fresh.lines[index]!.replace(/\{\s*/, (open) => open + setting + (empty ? "" : ", "));
+    } else added.push("tui." + setting);
   }
+  let config = [...added, ...fresh.lines].join("\n");
   if (local.approvals) config += "\n" + local.approvals;
   return { config, defaults };
 }
@@ -294,7 +343,7 @@ function readInlineValue(text: string): InlineValue | undefined {
     const ch = text[i];
     if (ch === "{") {
       i++;
-      const obj: { [key: string]: InlineValue } = {};
+      const obj: { [key: string]: InlineValue } = Object.create(null);
       ws();
       if (text[i] === "}") { i++; return obj; }
       for (;;) {
@@ -320,7 +369,7 @@ function readInlineValue(text: string): InlineValue | undefined {
         let target = obj;
         for (const part of parts.slice(0, -1)) {
           const next = target[part];
-          if (!next || typeof next !== "object" || Array.isArray(next)) target[part] = {};
+          if (!next || typeof next !== "object" || Array.isArray(next)) target[part] = Object.create(null);
           target = target[part] as { [key: string]: InlineValue };
         }
         target[parts.at(-1)!] = v;

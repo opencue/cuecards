@@ -639,6 +639,39 @@ describe("materializeRuntime", () => {
     expect((await read()).model_reasoning_effort).toBe("low");
   });
 
+  test("a runtime with no model defaults keeps selections until a default is introduced", async () => {
+    const base = join(root, "empty.toml");
+    await writeFile(base, "");
+    const input = {
+      agent: "codex" as const, runtimeRoot: join(root, "runtime"),
+      profile: { ...sampleProfile, agents: ["codex" as const], mcps: [], codex: {} },
+      skillSourceLookup: async (id: string) => `/fake/skills/${id}`,
+      mcpRegistry: {}, userClaudeMd: "", codexBaseConfig: base,
+    };
+    const first = await materializeRuntime(input);
+    const config = join(first.runtimeDir, "config.toml");
+    const marker = join(first.runtimeDir, ".cue-codex-defaults.json");
+    // Simulate the original marker produced for an unsupported default:
+    // the old format could not distinguish this from a blank profile.
+    await writeFile(marker, "[null,null]");
+    await writeFile(config, 'model = "stale-override"\n');
+    await materializeRuntime({ ...input, userClaudeMd: "upgrade after removing unsupported default" });
+    expect(Bun.TOML.parse(await readFile(config, "utf8")).model).toBeUndefined();
+    expect(JSON.parse(await readFile(marker, "utf8"))).toEqual({ version: 2, values: [null, null] });
+    const pair = { model: "chosen", model_reasoning_effort: "persistent" };
+    await writeFile(config, 'model = "chosen"\nmodel_reasoning_effort = "persistent"\n');
+    for (const userClaudeMd of ["first change", "second change"]) {
+      expect((await materializeRuntime({ ...input, userClaudeMd })).rebuilt).toBe(true);
+      expect(Bun.TOML.parse(await readFile(config, "utf8"))).toMatchObject(pair);
+      expect(JSON.parse(await readFile(marker, "utf8"))).toEqual({ version: 2, values: [null, null] });
+    }
+    await writeFile(base, 'model = "configured"\n');
+    await materializeRuntime(input);
+    const parsed = Bun.TOML.parse(await readFile(config, "utf8"));
+    expect(parsed.model).toBe("configured");
+    expect(parsed.model_reasoning_effort).toBeUndefined();
+  });
+
   test("corrupt config.toml does not abort rematerialization", async () => {
     // A Codex crash mid-write can leave config.toml in an unterminated state.
     // extractRuntimeCodexState throws on malformed TOML; previously the call
@@ -865,6 +898,8 @@ describe("materializeRuntime", () => {
       "thread-state",
     );
     const state = '[projects."/runtime-only"]\ntrust_level = "trusted"\n\n[hooks.state."approved-hash"]\nenabled = true\n\n[hooks.state."disabled-hash"]\nenabled = false\n';
+    // Simulate an unconfigured pre-upgrade runtime, without a recorded baseline.
+    await rm(join(first.runtimeDir, ".cue-codex-defaults.json"));
     await writeFile(join(first.runtimeDir, "config.toml"), 'model = "stale-model"\n' + state);
 
     const rebuilt = await materializeRuntime({

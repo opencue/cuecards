@@ -26,6 +26,106 @@ test("adopts an existing Codex selection on upgrade, including a model absent fr
   expect(reconcileCodexPreferences(next, first.config, first.defaults).config).toBe(next);
 });
 
+test("unsupported default values never count as an absent or unchanged model", () => {
+  const effort = 'model_reasoning_effort = "high"\n';
+  const selected = 'model = "local"\nmodel_reasoning_effort = "low"\n';
+  const unsupported = 'model = "model with spaces"\n' + effort;
+  const marker = reconcileCodexPreferences(effort, "").defaults;
+  const result = reconcileCodexPreferences(unsupported, selected, marker);
+  expect(result.config).toBe(unsupported);
+  expect(result.defaults).not.toBe(marker);
+  expect(reconcileCodexPreferences(effort, selected, result.defaults).config).toBe(effort);
+  expect(reconcileCodexPreferences(unsupported, selected, result.defaults).config).toBe(unsupported);
+});
+
+test("migrates only unambiguous old markers and records an empty profile explicitly", () => {
+  const selected = 'model = "local"\nmodel_reasoning_effort = "low"\n';
+  const effort = 'model_reasoning_effort = "high"\n';
+  // An unsupported model and an absent one were both recorded as null.
+  expect(reconcileCodexPreferences(effort, selected, '[null,"high"]').config).toBe(effort);
+  const base = 'model = "default"\n' + effort;
+  expect(reconcileCodexPreferences(base, selected, '["default","high"]').config).toBe(selected);
+  const migrated = reconcileCodexPreferences("", selected, "[null,null]");
+  expect(migrated.config).toBe("");
+  expect(JSON.parse(migrated.defaults).version).toBe(2);
+  const chosen = reconcileCodexPreferences("", selected, migrated.defaults);
+  expect(Bun.TOML.parse(chosen.config)).toEqual(Bun.TOML.parse(selected));
+  expect(reconcileCodexPreferences("", chosen.config, chosen.defaults)).toEqual(chosen);
+});
+
+test("inline dotted keys never change other runtime objects", () => {
+  const previous = "[tui]\nscreen_reader_detection_done = true\n";
+  reconcileCodexPreferences("tui = { __proto__.screen_reader_detection_done = false }\n", previous);
+  expect(Object.hasOwn(Object.prototype, "screen_reader_detection_done")).toBe(false);
+  const other = reconcileCodexPreferences("tui = { notifications = false }\n", previous);
+  expect(Bun.TOML.parse(other.config).tui).toEqual({ notifications: false, screen_reader_detection_done: true });
+});
+
+test("only the outer inline TUI table determines comma placement", () => {
+  const previous = "[tui]\nscreen_reader_detection_done = true\n";
+  for (const generated of [
+    "tui = {}",
+    "'tui' = { options = {} }",
+    'tui = { text = "a = {}" }',
+    "tui = { notifications = true } # a = {}",
+  ]) {
+    const first = reconcileCodexPreferences(generated, previous);
+    const expected = Bun.TOML.parse(generated).tui as Record<string, unknown>;
+    expect(Bun.TOML.parse(first.config).tui).toEqual({ ...expected, screen_reader_detection_done: true });
+    expect(reconcileCodexPreferences(generated, first.config, first.defaults)).toEqual(first);
+  }
+});
+
+test("merges only the screen reader flag into generated TUI options, including on the next rebuild", () => {
+  const previous = "[tui]\nscreen_reader_detection_done = true\nstale = true\n";
+  for (const generated of [
+    "[tui]\nnotifications = true\n[features]\nhooks = true\n",
+    "tui.notifications = true\n",
+    'tui = { "notifications" = true }\n',
+  ]) {
+    const first = reconcileCodexPreferences(generated, previous);
+    expect(Bun.TOML.parse(first.config).tui).toEqual({ notifications: true, screen_reader_detection_done: true });
+    expect(reconcileCodexPreferences(generated, first.config, first.defaults)).toEqual(first);
+  }
+  for (const explicit of [
+    "[tui]\nscreen_reader_detection_done = false\n",
+    'tui."screen_reader_detection_done" = false\n',
+    "tui = { screen_reader_detection_done = false }\n",
+    "[tui]\nscreen_reader_detection_done = 4\n",
+    'tui.screen_reader_detection_done = "not a boolean"\n',
+    "tui.screen_reader_detection_done.options = true\n",
+  ]) expect(reconcileCodexPreferences(explicit, previous).config).toBe(explicit);
+});
+
+test("reconciles CRLF inline, section and dotted TUI keys without conflicting definitions", () => {
+  const previous = "[tui]\r\nscreen_reader_detection_done = true\r\n";
+  for (const generated of [
+    'tui = { notifications = true }\r\n',
+    '"tui" = { notifications = true }\r\n',
+    '"t\\u0075i" = { notifications = true }\r\n',
+    "[tui]\r\nnotifications = true\r\n",
+    "tui.notifications = true\r\n",
+  ]) {
+    const first = reconcileCodexPreferences(generated, previous);
+    expect(Bun.TOML.parse(first.config).tui).toEqual({ notifications: true, screen_reader_detection_done: true });
+    expect(reconcileCodexPreferences(generated, first.config, first.defaults)).toEqual(first);
+  }
+  for (const generated of [
+    'tui = { notifications = true, screen_reader_detection_done = false }\r\n',
+    'tui."screen_reader_detection_done" = false\r\n',
+    '["tui"]\r\nscreen_reader_detection_done = false\r\n',
+    'tui = { "screen_reader_detection_don\\u0065" = false }\r\n',
+    '["tui"."screen_reader_detection_done"]\r\noptions = true\r\n',
+    '[tui.screen_reader_detection_done.nested]\noption = true\n',
+    '[[tui.screen_reader_detection_done]]\nvalue = 1\n',
+  ]) {
+    const first = reconcileCodexPreferences(generated, previous);
+    expect(first.config).toBe(generated);
+    expect(Bun.TOML.parse(first.config)).toEqual(Bun.TOML.parse(generated));
+    expect(reconcileCodexPreferences(generated, first.config, first.defaults)).toEqual(first);
+  }
+});
+
 test("ignores nested, multiline, non-string and unfinished selections", () => {
   const generated = 'model = "base"\nmodel_reasoning_effort = "high"\n';
   for (const old of [
