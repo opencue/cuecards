@@ -140,8 +140,8 @@ export interface MaterializeInput {
    *  config inherits. cue redirects CODEX_HOME at the runtime, so without this
    *  the session loses user configuration. Omit to inherit nothing (what tests do). */
   codexBaseConfig?: string;
-  /** Codex only: user/repo skill files that bypass `$CODEX_HOME/skills` and
-   *  must be disabled so the cue profile remains the source of truth. */
+  /** Codex only: repository skill files to disable unless the profile
+   *  enables them. Personal installs are excluded during discovery. */
   codexExternalSkillPaths?: string[];
   /** Skills from `~/.config/cue/user-skills` (lib/user-skills.ts), linked into every profile after its own skills.
    *  A profile skill with the same slug wins. Omit for none (what tests do). */
@@ -1395,7 +1395,7 @@ async function materializeRuntimeUnlocked(
     // [features]) and its skill overrides or the session silently diverges from
     // the user's canonical Codex setup.
     const overrides = effectiveCodexOverrides(profile) ?? {};
-    // Codex matches [[skills.config]] entries by the real file: disabling `~/.agents/skills/x/SKILL.md` also
+    // Codex matches [[skills.config]] entries by the real file: disabling `repo/.agents/skills/x/SKILL.md` also
     // disables the runtime's `skills/x` link to the same file, even with a later `enabled = true` entry. Keep the
     // disable only for outside skills this runtime does not itself enable.
     const realOf = (path: string) => realpath(path).catch(() => path);

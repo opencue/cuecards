@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -258,13 +258,13 @@ describe("buildCodexConfigToml", () => {
 });
 
 describe("discoverCodexSkillFiles", () => {
-  test("finds user and repository skill files from cwd through the pin directory", () => {
+  test("filters only repository skills from cwd through the pin, never personal installs", () => {
     const root = mkdtempSync(join(tmpdir(), "cue-codex-skills-"));
     const home = join(root, "home");
     const repo = join(root, "repo");
     const cwd = join(repo, "packages", "api");
     const paths = [
-      join(home, ".agents", "skills", "global", "SKILL.md"),
+      join(home, ".agents", "skills", "local", "SKILL.md"),
       join(repo, ".agents", "skills", "root", "SKILL.md"),
       join(repo, ".agents", "skills", "bundle", "skills", "nested", "SKILL.md"),
       join(cwd, ".agents", "skills", "local", "SKILL.md"),
@@ -279,8 +279,34 @@ describe("discoverCodexSkillFiles", () => {
       writeFileSync(outside, "---\nname: outside\ndescription: outside\n---\n");
 
       expect(discoverCodexSkillFiles({ cwd, pinDir: repo, homeDir: home })).toEqual(
-        [...paths].sort(),
+        paths.slice(1).sort(),
       );
+      expect(discoverCodexSkillFiles({ cwd: home, pinDir: home, homeDir: home })).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  test("a repo alias cannot disable a personal skill by real path, even after retargeting", () => {
+    const root = mkdtempSync(join(tmpdir(), "cue-codex-alias-"));
+    const home = join(root, "home");
+    const repo = join(root, "repo");
+    const personal = join(home, ".agents", "skills", "free-swarm");
+    const alias = join(repo, ".agents", "skills", "alias");
+    const discover = () => discoverCodexSkillFiles({ cwd: repo, pinDir: repo, homeDir: home });
+    try {
+      for (const dir of ["installed", "unrelated"]) {
+        mkdirSync(join(root, dir));
+        writeFileSync(join(root, dir, "SKILL.md"), "---\nname: free-swarm\ndescription: test\n---\n");
+      }
+      for (const link of [personal, alias]) {
+        mkdirSync(join(link, ".."), { recursive: true });
+        symlinkSync(join(root, "installed"), link, "junction");
+      }
+      expect(discover()).toEqual([]);
+      unlinkSync(personal);
+      symlinkSync(join(root, "unrelated"), personal, "junction");
+      expect(discover()).toEqual([join(alias, "SKILL.md")]);
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
