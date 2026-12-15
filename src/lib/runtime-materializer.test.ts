@@ -26,6 +26,7 @@ import {
   linkUnlessPresent,
 } from "./runtime-materializer";
 import { MAX_STAGGER_MS } from "./credentials-sync";
+import { discoverCodexSkillFiles } from "./codex-config";
 import type { ResolvedProfile } from "../../profiles/_types";
 
 let root: string;
@@ -208,7 +209,7 @@ describe("materializeRuntime", () => {
     const clone = join(root, "clone", "pricing");
     await mkdir(clone, { recursive: true });
     await writeFile(join(clone, "SKILL.md"), "---\nname: pricing\n---\n");
-    const agents = join(root, "home", ".agents", "skills");
+    const agents = join(root, "repo", ".agents", "skills");
     await mkdir(agents, { recursive: true });
     await symlink(clone, join(agents, "pricing-strategist"));
     const other = join(root, "other");
@@ -447,6 +448,37 @@ describe("materializeRuntime", () => {
     expect(toml).not.toContain("[mcp_servers.from-base]");
     // TOML requires top-level keys before any table header
     expect(toml.indexOf('model = "gpt-5.5"')).toBeLessThan(toml.indexOf("["));
+  });
+
+  test("codex leaves personal skills to native discovery, including explicit opt-outs", async () => {
+    const home = join(root, "home");
+    const repo = join(root, "repo");
+    const personal = join(home, ".agents", "skills", "free-swarm", "SKILL.md");
+    const disabled = join(home, ".agents", "skills", "other", "SKILL.md");
+    const local = join(repo, ".agents", "skills", "free-swarm", "SKILL.md");
+    for (const file of [personal, disabled, local]) {
+      await mkdir(dirname(file), { recursive: true });
+      await writeFile(file, "---\nname: test\ndescription: test\n---\n");
+    }
+    const base = join(root, "base-config.toml");
+    await writeFile(base, `[[skills.config]]\npath = ${JSON.stringify(disabled)}\nenabled = false\n`);
+    const out = await materializeRuntime({
+      profile: { ...sampleProfile, skills: { local: [], npx: [] }, mcps: [], plugins: [] },
+      agent: "codex",
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async () => { throw new Error("unused"); },
+      mcpRegistry: {},
+      userClaudeMd: "",
+      codexBaseConfig: base,
+      codexExternalSkillPaths: discoverCodexSkillFiles({ cwd: repo, pinDir: repo, homeDir: home }),
+    });
+    const config = Bun.TOML.parse(await readFile(join(out.runtimeDir, "config.toml"), "utf8")) as {
+      skills: { config: { path: string; enabled: boolean }[] };
+    };
+    expect(config.skills.config).toEqual([
+      { path: disabled, enabled: false },
+      { path: local, enabled: false },
+    ]);
   });
 
   test("codex runtime disables external skills and re-enables profile skills", async () => {

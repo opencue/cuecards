@@ -445,16 +445,14 @@ function collectSkillFiles(root: string, output: Set<string>): void {
 }
 
 /**
- * Discover skills Codex would auto-load outside `$CODEX_HOME/skills`.
+ * Discover repository skills Codex would load outside the selected profile.
  *
- * Codex scans `$HOME/.agents/skills` plus `.agents/skills` from the current
- * directory up to the repository root. cue owns the active profile, so these
- * paths are disabled in the generated runtime config to prevent unrelated
- * skills from bypassing the profile and exhausting Codex's description budget.
+ * Personal installs in `$HOME/.agents/skills` belong to Codex. Leave them to
+ * native discovery and the user's own enabled/disabled rules. Codex matches
+ * rules by real file, so disabling a repository alias would disable them too.
  */
 export function discoverCodexSkillFiles(input: DiscoverCodexSkillFilesInput): string[] {
   const output = new Set<string>();
-  collectSkillFiles(join(input.homeDir ?? homedir(), ".agents", "skills"), output);
 
   const cwd = resolve(input.cwd);
   const pinDir = resolve(input.pinDir);
@@ -469,7 +467,18 @@ export function discoverCodexSkillFiles(input: DiscoverCodexSkillFilesInput): st
     dir = parent;
   }
 
-  return [...output].sort();
+  if (!output.size) return [];
+  const personal = new Set<string>();
+  collectSkillFiles(join(input.homeDir ?? homedir(), ".agents", "skills"), personal);
+  const realOf = (path: string) => {
+    try {
+      return realpathSync(path);
+    } catch {
+      return path; // disappeared during discovery
+    }
+  };
+  const installed = new Set([...personal].map(realOf));
+  return [...output].filter((path) => !installed.has(realOf(path))).sort();
 }
 
 /** Render a JS value as TOML source. */

@@ -130,10 +130,15 @@ no skill list at all, so the core profile sets it in its `codex:` block.
 In a profile write it as a table (`codex: { skills: { include_instructions: true } }`);
 dotted `skills.*` keys are rejected so inheritance precedence stays unambiguous.
 
-Outside skills Codex would find on its own (`~/.agents/skills`, a repo's
-`.agents/skills`) are disabled unless they resolve to a skill this runtime
-enables. If you retarget a profile skill's own source link without any other
-change, run `cue launch codex --rematerialize` once to refresh that list.
+Codex discovers your personal installs under `~/.agents/skills` automatically
+in every profile, including symlinks. No second install or profile edit is
+needed. Your own `[[skills.config]]` overrides still apply. Only install skills
+you trust there; their descriptions count against Codex's context budget.
+
+Repository `.agents/skills` stay disabled unless they resolve to the **same
+file** as a personal or active profile skill. Sharing a name is not enough.
+If you retarget a profile skill's own source link without any other change,
+run `cue launch codex --rematerialize` once to refresh that list.
 
 ### User skills
 
