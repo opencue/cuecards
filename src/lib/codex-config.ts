@@ -126,6 +126,14 @@ const SKILLS_CONFIG_HEADER = /^\s*\[\[\s*skills\.config\s*\]\]\s*(?:#.*)?$/;
  * Copy table blocks verbatim: do not manufacture approvals or migrate hook hashes.
  */
 export function extractRuntimeCodexState(text: string): string {
+  return readRuntimeState(text).approvals;
+}
+
+function readRuntimeState(text: string) {
+  const choices = new Map<string, { line: number; value: string | undefined }>();
+  const lines = text.split("\n");
+  let section = "";
+  let screenReader: string | undefined;
   const blocks: string[] = [];
   const localTable = /^\s*\[\s*(?:projects\s*(?:\.|\])|hooks\s*\.\s*state\s*(?:\.|\]))/;
   let block: string[] = [];
@@ -137,10 +145,25 @@ export function extractRuntimeCodexState(text: string): string {
     if (block.length > 0) blocks.push(block.join("\n"));
     block = [];
   };
-  for (const line of text.split("\n")) {
-    if (!quote && depth === 0 && TABLE_HEADER.test(line)) {
-      flush();
-      copying = localTable.test(line);
+  for (const [index, line] of lines.entries()) {
+    if (!quote && depth === 0) {
+      const header = TABLE_HEADER.exec(line);
+      if (header) {
+        section = header[1]!;
+        flush();
+        copying = localTable.test(line);
+      } else if (!section) {
+        // Only single-line IDs written by Codex. Never replay arbitrary
+        // runtime TOML (in particular hooks, MCPs or security settings).
+        const choice = /^\s*(["']?)(model|model_reasoning_effort)\1\s*=\s*(.*)$/.exec(line);
+        if (choice) {
+          const value = /^(["'])([\w.:@/+~-]+)\1\s*(?:#.*)?$/.exec(choice[3]!)?.[2];
+          choices.set(choice[2]!, { line: index, value });
+        }
+      } else if (section === "tui") {
+        const done = /^\s*screen_reader_detection_done\s*=\s*(true|false)\s*(?:#.*)?$/.exec(line);
+        if (done) screenReader = done[1];
+      }
     }
     if (copying) block.push(line);
     // Lexical boundaries only, not a TOML reserializer. In particular a
@@ -165,7 +188,44 @@ export function extractRuntimeCodexState(text: string): string {
   }
   if (quote || depth !== 0) throw new TypeError("Unterminated runtime Codex TOML value");
   flush();
-  return blocks.length > 0 ? blocks.join("\n\n") + "\n" : "";
+  const approvals = blocks.length > 0 ? blocks.join("\n\n") + "\n" : "";
+  return { lines, choices, screenReader, approvals };
+}
+
+/** Rebuild from cue's inputs, retaining a local selection only while the
+ * generated model/effort pair is unchanged. Record the defaults, NOT the
+ * selected values, so the second rebuild behaves just like the first. */
+export function reconcileCodexPreferences(generated: string, previous: string, baseline?: string) {
+  const fresh = readRuntimeState(generated);
+  const defaults = JSON.stringify([
+    fresh.choices.get("model")?.value,
+    fresh.choices.get("model_reasoning_effort")?.value,
+  ]);
+  let local: ReturnType<typeof readRuntimeState>;
+  try {
+    local = readRuntimeState(previous);
+  } catch {
+    // A crash mid-write must not prevent the next launch.
+    return { config: generated, defaults };
+  }
+  // Pre-upgrade runtimes have no baseline. Adopt their selections once;
+  // never infer an override from unrelated state in an unconfigured profile.
+  const added: string[] = [];
+  if (fresh.choices.size && (baseline === undefined || baseline === defaults)) {
+    for (const [key, { value }] of local.choices) {
+      const entry = fresh.choices.get(key);
+      if (!value || (entry && (!entry.value || entry.value === value))) continue;
+      const line = key + " = " + tomlValue(value);
+      if (entry) fresh.lines[entry.line] = line;
+      else added.push(line);
+    }
+  }
+  let config = [...added, ...fresh.lines].join("\n");
+  if (local.screenReader && !/^\s*(?:\[\s*tui\b|tui\s*[.=])/m.test(generated)) {
+    config += "\n[tui]\nscreen_reader_detection_done = " + local.screenReader + "\n";
+  }
+  if (local.approvals) config += "\n" + local.approvals;
+  return { config, defaults };
 }
 
 /** Keep user-authored skill enablement blocks without round-tripping TOML. */

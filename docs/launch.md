@@ -130,6 +130,16 @@ no skill list at all, so the core profile sets it in its `codex:` block.
 In a profile write it as a table (`codex: { skills: { include_instructions: true } }`);
 dotted `skills.*` keys are rejected so inheritance precedence stays unambiguous.
 
+Choose a model and reasoning effort in Codex once per profile and account.
+Cue keeps that selection when refreshing skills, instructions or MCPs, even
+on `--rematerialize`. A change to the **effective** model or effort defaults
+in the base config or the profile resets the pair, so an old effort is not
+silently paired with a new model. Cue records the generated defaults in
+`.cue-codex-defaults.json` inside that runtime; it never writes the selection
+back to `~/.codex/config.toml`. Existing configured profiles keep their current
+selection on the first rebuild after upgrading. Edits to `~/.codex/AGENTS.md`
+also refresh the generated instructions at the next launch.
+
 Codex discovers your personal installs under `~/.agents/skills` automatically
 in every profile, including symlinks. No second install or profile edit is
 needed. Your own `[[skills.config]]` overrides still apply. Only install skills

@@ -46,7 +46,7 @@ import type {
   DeferredSkillEntry,
   ResolvedProfile,
 } from "../../profiles/_types";
-import { buildCodexConfigToml, extractRuntimeCodexState } from "./codex-config";
+import { buildCodexConfigToml, reconcileCodexPreferences } from "./codex-config";
 import { reconcileCodexHooks } from "./codex-hooks";
 import { withContextMode } from "./context-mode";
 import { normalizeUvxGitServers } from "./uvx-installer";
@@ -852,23 +852,23 @@ async function atomicSwapRuntime(
   if (agent === "codex") {
     // Read as late as possible, before moving any durable state. An unreadable
     // file must not be mistaken for a first launch.
-    const oldConfig = await readFile(join(runtimeDir, "config.toml"), "utf8").catch(
+    const readPrevious = (name: string) => readFile(join(runtimeDir, name), "utf8").catch(
       (error: NodeJS.ErrnoException) => {
-        if (error.code === "ENOENT") return "";
+        if (error.code === "ENOENT") return undefined;
         throw error;
       },
     );
-    let localState: string | null = null;
-    try {
-      localState = extractRuntimeCodexState(oldConfig);
-    } catch {
-      /* corrupt runtime config.toml — skip state preservation, let fresh config land */
-    }
-    if (localState) {
-      const configPath = join(tmpDir, "config.toml");
-      await writeFile(configPath, (await readFile(configPath, "utf8")) + "\n" + localState, { mode: 0o600 });
-    }
+    const configPath = join(tmpDir, "config.toml");
+    const defaultsFile = ".cue-codex-defaults.json";
+    const { config, defaults } = reconcileCodexPreferences(
+      await readFile(configPath, "utf8"),
+      await readPrevious("config.toml") ?? "",
+      await readPrevious(defaultsFile),
+    );
+    await writeFile(configPath, config, { mode: 0o600 });
+    await writeFile(join(tmpDir, defaultsFile), defaults, { mode: 0o600 });
     const managed = new Set([
+      defaultsFile,
       ".cue-hash",
       ".cue-skills",
       "AGENTS.md",
@@ -1262,7 +1262,8 @@ async function materializeRuntimeUnlocked(
   const hash = computeHash(
     profile,
     agent,
-    `${codexBaseText}\n${codexSkillScopeText}\n${codexMcpText}\n${personaIncludesText}\n${userSkillsText}`,
+    `${codexBaseText}\n${codexSkillScopeText}\n${codexMcpText}\n${personaIncludesText}\n${userSkillsText}` +
+      (agent === "codex" ? `\n${effectiveInput.userClaudeMd}` : ""),
     effectiveInput.skillSourceFingerprint,
     conditionalSkills.length ? conditionalSkills : undefined,
   );
