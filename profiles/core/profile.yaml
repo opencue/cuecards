@@ -247,6 +247,12 @@ skills:
     - repo: langfuse/skills
       pin: git@efefd931f34be4107f69350d258af7f88e9b07cd
       skills: [langfuse]
+    # ── GSAP web animation (greensock/gsap-skills, official, MIT) ──
+    # Added to core so every profile knows current GSAP: tweens, timelines,
+    # ScrollTrigger, plugins (all free since 3.13), useGSAP, cleanup, performance.
+    - repo: greensock/gsap-skills
+      pin: git@aed9cfd3277740755f6bfc1155c7aa645403b760
+      skills: [gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-react, gsap-frameworks, gsap-performance, gsap-utils]
     # github-actions-docs dropped from core 2026-06-01 — CI-docs is not universal
     # baseline. Add it back per-profile (ops, the deploy-touching ones) if needed.
 mcps:
