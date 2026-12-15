@@ -26,6 +26,36 @@ test("adopts an existing Codex selection on upgrade, including a model absent fr
   expect(reconcileCodexPreferences(next, first.config, first.defaults).config).toBe(next);
 });
 
+test("unsupported default values never count as an absent or unchanged model", () => {
+  const effort = 'model_reasoning_effort = "high"\n';
+  const selected = 'model = "local"\nmodel_reasoning_effort = "low"\n';
+  const unsupported = 'model = "model with spaces"\n' + effort;
+  const marker = reconcileCodexPreferences(effort, "").defaults;
+  const result = reconcileCodexPreferences(unsupported, selected, marker);
+  expect(result.config).toBe(unsupported);
+  expect(result.defaults).not.toBe(marker);
+  expect(reconcileCodexPreferences(effort, selected, result.defaults).config).toBe(effort);
+  expect(reconcileCodexPreferences(unsupported, selected, result.defaults).config).toBe(unsupported);
+});
+
+test("merges only the screen reader flag into generated TUI options, including on the next rebuild", () => {
+  const previous = "[tui]\nscreen_reader_detection_done = true\nstale = true\n";
+  for (const generated of [
+    "[tui]\nnotifications = true\n[features]\nhooks = true\n",
+    "tui.notifications = true\n",
+    'tui = { "notifications" = true }\n',
+  ]) {
+    const first = reconcileCodexPreferences(generated, previous);
+    expect(Bun.TOML.parse(first.config).tui).toEqual({ notifications: true, screen_reader_detection_done: true });
+    expect(reconcileCodexPreferences(generated, first.config, first.defaults)).toEqual(first);
+  }
+  for (const explicit of [
+    "[tui]\nscreen_reader_detection_done = false\n",
+    'tui."screen_reader_detection_done" = false\n',
+    "tui = { screen_reader_detection_done = false }\n",
+  ]) expect(reconcileCodexPreferences(explicit, previous).config).toBe(explicit);
+});
+
 test("ignores nested, multiline, non-string and unfinished selections", () => {
   const generated = 'model = "base"\nmodel_reasoning_effort = "high"\n';
   for (const old of [
