@@ -134,6 +134,18 @@ const RULES: { code: string; severity: "critical" | "high" | "medium"; patterns:
   },
 ];
 
+/**
+ * Harmless phrases that trip a rule in a TRUSTED skill. Only the phrase itself is
+ * removed; the rest of the line is still scanned, so a payload beside it is caught.
+ * Never applied to untrusted skills (trustGlobalPack: false).
+ */
+const TRUSTED_BENIGN_PHRASES: RegExp[] = [
+  // `grep -q 'KEY=.' .env` checks that a key is set and prints nothing.
+  /\bgrep\s+-q\s+(['"])[^'"`$]*\1\s+[\w./-]+/g,
+  // Precedence between instruction files, not a safety override.
+  /\bproject rules override skill rules\b/gi,
+];
+
 export function scanSkill(id: string, opts: { trustGlobalPack?: boolean } = {}): SecurityIssue[] {
   // Try both local repo skills and global ~/.claude/skills
   let path = join(SKILLS_ROOT, id, "SKILL.md");
@@ -218,8 +230,11 @@ export function scanSkill(id: string, opts: { trustGlobalPack?: boolean } = {}):
         if (/^```/.test(line.trim())) continue;
       }
 
+      const scanned = trustGlobal
+        ? TRUSTED_BENIGN_PHRASES.reduce((text, phrase) => text.replace(phrase, " "), line)
+        : line;
       for (const pattern of rule.patterns) {
-        if (pattern.test(line)) {
+        if (pattern.test(scanned)) {
           if (!issues.some(iss => iss.code === rule.code && iss.skill === id)) {
             issues.push({
               code: rule.code,
