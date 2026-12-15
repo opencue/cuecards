@@ -596,6 +596,49 @@ describe("materializeRuntime", () => {
     ).toContain('model_reasoning_effort = "xhigh"');
   });
 
+  test("Codex keeps local model choices on rebuild, not across profiles or changed defaults", async () => {
+    const base = join(root, "base.toml");
+    const original = 'model = "base"\nmodel_reasoning_effort = "medium"\n';
+    await writeFile(base, original);
+    const profile: ResolvedProfile = {
+      ...sampleProfile, agents: ["codex"], mcps: [],
+      codex: { model_reasoning_effort: "high" },
+    };
+    const input = {
+      agent: "codex" as const, profile, runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/skills/${id}`,
+      mcpRegistry: {}, userClaudeMd: "original instructions", codexBaseConfig: base,
+    };
+    const first = await materializeRuntime(input);
+    const config = join(first.runtimeDir, "config.toml");
+    const selected = await readFile(config, "utf8");
+    expect(selected).toContain('model_reasoning_effort = "high"');
+    await writeFile(config, selected.replace('"base"', '"chosen"').replace('"high"', '"persistent"') +
+      '\n[tui]\nscreen_reader_detection_done = true\n[mcp_servers.stale]\ncommand = "stale"\n');
+
+    const rebuild = { ...input, userClaudeMd: "new FreeSwarm instructions" };
+    expect((await materializeRuntime(rebuild)).rebuilt).toBe(true);
+    expect(await readFile(join(first.runtimeDir, "AGENTS.md"), "utf8")).toContain(rebuild.userClaudeMd);
+    expect((await materializeRuntime(rebuild)).rebuilt).toBe(false);
+    await materializeRuntime({ ...rebuild, profile: { ...profile, description: "other change" } });
+    const read = async () => Bun.TOML.parse(await readFile(config, "utf8"));
+    expect(await read()).toMatchObject({
+      model: "chosen", model_reasoning_effort: "persistent",
+      tui: { screen_reader_detection_done: true },
+    });
+    expect((await read()).mcp_servers).toBeUndefined();
+    expect(await readFile(base, "utf8")).toBe(original);
+    const other = await materializeRuntime({ ...input, runtimeKey: "another-account" });
+    expect(Bun.TOML.parse(await readFile(join(other.runtimeDir, "config.toml"), "utf8")))
+      .toMatchObject({ model: "base", model_reasoning_effort: "high" });
+
+    await writeFile(base, 'model = "next"\n');
+    await materializeRuntime(input);
+    expect(await read()).toMatchObject({ model: "next", model_reasoning_effort: "high" });
+    await materializeRuntime({ ...input, profile: { ...profile, codex: { model_reasoning_effort: "low" } } });
+    expect((await read()).model_reasoning_effort).toBe("low");
+  });
+
   test("corrupt config.toml does not abort rematerialization", async () => {
     // A Codex crash mid-write can leave config.toml in an unterminated state.
     // extractRuntimeCodexState throws on malformed TOML; previously the call

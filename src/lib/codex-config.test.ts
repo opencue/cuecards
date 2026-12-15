@@ -9,8 +9,34 @@ import {
   canonicalCodexHome,
   discoverCodexSkillFiles,
   parseBaseCodexConfig,
+  reconcileCodexPreferences,
   extractRuntimeCodexState,
 } from "./codex-config";
+
+test("adopts an existing Codex selection on upgrade, including a model absent from the base", () => {
+  const generated = 'model_reasoning_effort = "high"\n[features]\nhooks = true\n';
+  const old = 'model = "local/model:free"\nmodel_reasoning_effort = "persistent" # from UI\n';
+  const first = reconcileCodexPreferences(generated, old);
+  expect(Bun.TOML.parse(first.config)).toEqual({
+    model: "local/model:free", model_reasoning_effort: "persistent", features: { hooks: true },
+  });
+  expect(reconcileCodexPreferences(generated, first.config, first.defaults)).toEqual(first);
+  expect(reconcileCodexPreferences(generated, old, "bad marker").config).toBe(generated);
+  const next = 'model_reasoning_effort = "low"\n';
+  expect(reconcileCodexPreferences(next, first.config, first.defaults).config).toBe(next);
+});
+
+test("ignores nested, multiline, non-string and unfinished selections", () => {
+  const generated = 'model = "base"\nmodel_reasoning_effort = "high"\n';
+  for (const old of [
+    'model = "truncated',
+    'notes = """\nmodel = "fake"\n[tui]\nscreen_reader_detection_done = true\n"""\n',
+    'model = false\nmodel_reasoning_effort = { command = "ignored" }\n',
+    '[profiles.test]\nmodel = "another"\n[tui]\nother = true\n',
+  ]) expect(reconcileCodexPreferences(generated, old).config).toBe(generated);
+  const explicit = generated + "tui = { screen_reader_detection_done = false }\n";
+  expect(reconcileCodexPreferences(explicit, "[tui]\nscreen_reader_detection_done = true").config).toBe(explicit);
+});
 
 test("runtime-local approval tables are retained verbatim without stale generated settings", () => {
   const state = `[projects."/home/u/project.with[brackets]"]\ntrust_level = "trusted"\n\n[hooks.state."exact-hash"]\nenabled = true\n\n[hooks.state."disabled-hash"]\nenabled = false`;
