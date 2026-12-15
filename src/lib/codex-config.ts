@@ -135,7 +135,7 @@ function readRuntimeState(text: string) {
   let section = "";
   let screenReader: string | undefined;
   let tuiHeader: number | undefined;
-  let tuiInline: number | undefined;
+  let tuiInline: { index: number; empty: boolean } | undefined;
   const blocks: string[] = [];
   const localTable = /^\s*\[\s*(?:projects\s*(?:\.|\])|hooks\s*\.\s*state\s*(?:\.|\]))/;
   let block: string[] = [];
@@ -165,19 +165,20 @@ function readRuntimeState(text: string) {
         }
         const tui = /^\s*(["']?)tui\1\s*=\s*(.*)$/.exec(line);
         if (tui) {
-          tuiInline = index;
           const value = readInlineValue(tui[2]!);
           // Don't splice an inline table we couldn't parse safely.
-          const flag = value && typeof value === "object" && !Array.isArray(value)
-            ? value.screen_reader_detection_done : "";
-          screenReader = flag === undefined || typeof flag === "string" ? flag : "";
+          if (value && typeof value === "object" && !Array.isArray(value)) {
+            tuiInline = { index, empty: Object.keys(value).length === 0 };
+            const flag = value.screen_reader_detection_done;
+            screenReader = flag === undefined || typeof flag === "string" ? flag : "";
+          } else screenReader = "";
         }
       }
       if (!section || /^(["']?)tui\1$/.test(section)) {
         const field = section ? line : line.replace(/^\s*(["']?)tui\1\s*\.\s*/, "");
         if (section || field !== line) {
-          const done = /^\s*(["']?)screen_reader_detection_done\1\s*=\s*(true|false)\s*(?:#.*)?$/.exec(field);
-          if (done) screenReader = done[2];
+          const done = /^\s*(["']?)screen_reader_detection_done\1\s*([=.].*)$/.exec(field);
+          if (done) screenReader = /^=\s*(true|false)\s*(?:#.*)?$/.exec(done[2]!)?.[1] ?? "";
         }
       }
     }
@@ -219,7 +220,8 @@ export function reconcileCodexPreferences(generated: string, previous: string, b
     const choice = state.choices.get(key);
     return choice ? choice.value ?? false : null;
   });
-  const defaults = JSON.stringify(pair(fresh));
+  const values = pair(fresh);
+  const defaults = JSON.stringify({ version: 2, values });
   let local: ReturnType<typeof readRuntimeState>;
   try {
     local = readRuntimeState(previous);
@@ -230,8 +232,12 @@ export function reconcileCodexPreferences(generated: string, previous: string, b
   // Pre-upgrade runtimes have no baseline. Adopt their selections once;
   // never infer an override from unrelated state in an unconfigured profile.
   const added: string[] = [];
-  const unchanged = baseline === undefined ? fresh.choices.size > 0 : baseline === defaults;
-  if (unchanged && !pair(fresh).includes(false) && !pair(local).includes(false)) {
+  // The unversioned pair encoded absent AND unsupported as null. Only
+  // migrate it when both generated IDs were unambiguous.
+  const unchanged = baseline === undefined
+    ? fresh.choices.size > 0
+    : baseline === defaults || (!values.includes(null) && baseline === JSON.stringify(values));
+  if (unchanged && !values.includes(false) && !pair(local).includes(false)) {
     for (const [key, { value }] of local.choices) {
       const entry = fresh.choices.get(key);
       if (!value || (entry && (!entry.value || entry.value === value))) continue;
@@ -244,9 +250,8 @@ export function reconcileCodexPreferences(generated: string, previous: string, b
     const setting = "screen_reader_detection_done = " + local.screenReader;
     if (fresh.tuiHeader !== undefined) fresh.lines.splice(fresh.tuiHeader + 1, 0, setting);
     else if (fresh.tuiInline !== undefined) {
-      const line = fresh.lines[fresh.tuiInline]!;
-      const separator = /=\s*\{\s*}/.test(line) ? "" : ", ";
-      fresh.lines[fresh.tuiInline] = line.replace(/\{\s*/, (open) => open + setting + separator);
+      const { index, empty } = fresh.tuiInline;
+      fresh.lines[index] = fresh.lines[index]!.replace(/\{\s*/, (open) => open + setting + (empty ? "" : ", "));
     } else added.push("tui." + setting);
   }
   let config = [...added, ...fresh.lines].join("\n");
