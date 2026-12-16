@@ -16,9 +16,9 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 <a id="nezirer-homeplot"></a>
-## ✨ [nezirer/homeplot](https://github.com/nezirer/homeplot)
+## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
 
-**★ 1** · strong (score 7.8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+**★ 2** · exceptional (score 8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
 
 Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
 

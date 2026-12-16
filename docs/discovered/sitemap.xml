@@ -1,91 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://opencue.github.io/cuecards/discovered/index.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/docs-writer.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/research.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/core.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/backend.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/fleet-control.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/creative-media.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/frontend.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/cybersecurity.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/fleet-control.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/threejs.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/creative-media.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/video.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/python.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/threejs.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/research.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/eugeniughelbur-obsidian-second-brain.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/exmergo-dex.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/deadinternetstudios-100x-engineer-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/bryceewatson-honestweek.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/aisenseapi-aisense-free-public-rest-apis.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/backend.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/nextjs.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/docs-writer.html</loc><lastmod>2026-12-16</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/sliday-genealogy-research.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/juneyaooo-gpt-image2-ppt-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/kubai087-kubai-icons.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/doughoseck-divi5-builder.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/nicolasrosado-team-maturity-self-locator.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/torvaldz-trailhead.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/data-goblin-claude-code-filetree.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/kochetkov-ma-brewpage-openapi.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/trmquang93-master-agent.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/sunjiali-ppt-craft.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/opencue-cuecards.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/therospetit-swarm-log.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/shihaanhussain-odysseus.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/trystan-sa-product-engineer-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/mostafaibrahem847-sudo-professional-github-profile-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/kele-dev-disk-cleanup.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/4ballpurple-turbo-computer-use.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/khanhbq56-chalkboard-slides.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/ezra-y-awesome-claude-ui-armory.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/hivemindoverlord-poe2-mcp.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/perrylink-dsh-permission-rules.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/lufox-digital-typo3-ddev-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/guillaumelessard-qector-claude-plugin.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/0xmassi-webclaw-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/guid-lab-redaktor.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/ua50-humanizer-ua.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/bastiandcr-handwriting-homework-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/liamrjohnston-winners-cut.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/mdrzn-macos-screenshot-uploader.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/mackenziever-ai-collab-coach.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/hoplittlebunny-write-like-me.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/apparelhub-ai-apparelhub-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/saurbhasinghk-paper-ready.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/elementalsouls-claude-osint.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/lufox-digital-german-technical-writing-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/eriknewton-sanctuary-framework.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/itsbysean-pflow.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/angelodotnet-claude-config.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/timoncool-givememod.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/lufox-digital-matrix-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/swih-pob-verdict.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/kulaxyz-self-learning-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/obywans-human-touch.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/bitranox-igittigitt.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/senjuwoo-ultimate-ai-starter-bundle.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/kulaxyz-self-learning-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/vannt-dev-ai-engineering-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/funkadelic-claude-nomad.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/philpaz-recusal.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/leeyudok-agents-scaffold.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/rafaelrabel0-claude-session-init.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/reillywalter-win-dev-doctor.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/grayslawson-exile-mcp.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/reillywalter-win-dev-doctor.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/aadiieee-multi-agent-revenue-orchestrator.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/albert634png-note-taker-for-spotify.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/taoq-ai-wuwei.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/personalautomation-sclaude.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/neoacar-claude-handoff.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/isamu-lab.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/constructelligence-lab-construction-mcp.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/rashedint32-glass.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/ztxtech-layer-guard.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/it-bens-cc-port.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/jaschadub-skill-formal-proofs.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/transcriptfetch-youtube-transcript-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/himynameisdavidkim-humanize-claude-code-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/constructelligence-lab-construction-mcp.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/tolsocooperations-free-claude-code.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/swapnalikanade-trion-protocol.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/lalawgwg99-seo-audit-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/perrylink-dsh-fast.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/narinehzargarian-claude-read-aloud.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/toscalefacts-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/allegedlyskilled-marketplace.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/mzstart-apphone.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/beetlebugorg-hangar-floor.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/terranvigil-deslop.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/nezirer-homeplot.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/mrkhoa99-storage-cleanup-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/annibal48-boardroom-xlsx.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/milokim-humanize-md.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/downlevel-tsconnect.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/dapih-visualkan.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/ampaduchris-pasteproof.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/wan-huiyan-swoosh-that-deck.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/usmanmahfooz-claude-3d-animator.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/pharn-dev-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/bakkarjutt07-max-debloat-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/akyther-orcan.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/nezirer-homeplot.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/roeehrl-hopsesh.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/ges4-bucket.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/sylphai-inc-atskills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/sunglasses-dev-sunglasses.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/mdrzn-windows-screenshot-uploader.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/aungkyawdna-speg-compound-solvency-model.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/iprime2-fde-journey.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/jpoindexter-verified-done.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/beardbourne-voice-companion-for-agents.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/julienmicrofacto-deep-clean-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/yarden-zamir-news.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/a7aadly1987-hub-meta-ads-arabic-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/kichoi37-byte-first-principles-coach.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/a7aadly1987-hub-noon-ads-skill.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/huzhaifaeqbal-heq-werdk-open.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/ancker1-agentcop.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/xzhisan-thepathoftokens.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/xirba13-battle-cats-gacha-explorer.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/juanje-codebase-documenter.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://opencue.github.io/cuecards/discovered/skills/oxstack-ox.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/sh0oya-agent-stack-lint.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/changyangzhang-review-relay.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://opencue.github.io/cuecards/discovered/skills/bartawilly-onbelay.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/hemanthkaruturi-groundwork.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/mbotirjondev-skillset-lint.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://opencue.github.io/cuecards/discovered/skills/basitalisandhu-repo-engineering-skills.html</loc><lastmod>2026-12-16</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>

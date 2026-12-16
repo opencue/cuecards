@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.1 based on:
 - ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-15
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: agent-skills, ai-writing, chatgpt, claude, claude-code, claude-skill, codex, gemini-cli, human-touch, llm, mcp, mcp-server, metadata, multilingual, natural-language, privacy, python, text-rewriting, unicode, watermark-detection
 
 ## Best fit cue profiles

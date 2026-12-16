@@ -1,6 +1,6 @@
 ---
 title: "Claude Code Skills for backend"
-description: "4 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
 updated: 2026-12-16
 tags: [claude-code, backend, skills, mcp, ai-agents]
@@ -8,37 +8,22 @@ tags: [claude-code, backend, skills, mcp, ai-agents]
 
 # Claude Code Skills for `backend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="aisenseapi-aisense-free-public-rest-apis"></a>
-## 💎 [aisenseapi/aisense-free-public-rest-apis](https://github.com/aisenseapi/aisense-free-public-rest-apis)
+<a id="iprime2-fde-journey"></a>
+## ✨ [iprime2/fde-journey](https://github.com/iprime2/fde-journey)
 
-**★ 1** · exceptional (score 14.3) · HTML · tags: ai-agents, claude-skill, claude-skills, free-api, free-apis
+**★ 0** · strong (score 7) · TypeScript · tags: ai-engineering, ai-mentor, claude-code, claude-code-skill, forward-deployed-engineering
 
-Free public REST APIs from AI SENSE AS, with no account or API key: encoding, hashing, time, QR codes and barcodes, images, PDF, audio and music, and agent workflows, plus a free MCP server, skills for Claude and OpenClaw, and clients for Python, JavaScript and OpenAI function calling.
-
-✅ SKILL.md
+An AI mentor and learning tracker for Forward Deployed Engineering (FDE) and AI engineering. Claude Code skills answer doubts, coach assignments without solving them, review projects and run mock interviews. A Next.js app tracks the roadmap, readings, certifications and weekly goals.
 
 ```bash
-cue skills add aisenseapi/aisense-free-public-rest-apis --profile backend
-```
-
----
-
-<a id="kochetkov-ma-brewpage-openapi"></a>
-## 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
-
-**★ 5** · exceptional (score 14.1) · TypeScript · tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting
-
-Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
-
-```bash
-cue skills add kochetkov-ma/brewpage-openapi --profile backend
+cue skills add iprime2/fde-journey --profile backend
 ```
 
 ---

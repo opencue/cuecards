@@ -8,14 +8,14 @@ tags: [claude-code, skill, core]
 
 # 💎 [constructelligence-lab/construction-mcp](https://github.com/constructelligence-lab/construction-mcp)
 
-**★ 7** · exceptional (score 8.2) · Python · aec, ai, ai-agents, calculator, change-orders
+**★ 6** · exceptional (score 9) · Python · aec, ai, ai-agents, calculator, change-orders
 
 > Free construction MCP server for Claude, Cursor and AI assistants: cost codes, CPM critical path, pay applications, change orders, earned value, quantity calculators. Offline, no dependencies.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.2 based on:
-- ⭐ 7 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9 based on:
+- ⭐ 6 stars
 - 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: aec, ai, ai-agents, calculator, change-orders, claude, construction, cost-codes, cpm, critical-path, earned-value, estimating, llm, mcp, mcp-server, model-context-protocol, pay-application, reference-data
 

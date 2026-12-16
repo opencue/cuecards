@@ -1,6 +1,6 @@
 ---
 title: "Claude Code Skills for research"
-description: "2 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
 updated: 2026-12-16
 tags: [claude-code, research, skills, mcp, ai-agents]
@@ -8,10 +8,40 @@ tags: [claude-code, research, skills, mcp, ai-agents]
 
 # Claude Code Skills for `research`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **research** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **research** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="sliday-genealogy-research"></a>
+## 💎 [sliday/genealogy-research](https://github.com/sliday/genealogy-research)
+
+**★ 58** · exceptional (score 20.1) · Python · tags: ancestry, claude-code, claude-code-skill, family-history, genealogy
+
+Claude Code skill for systematic genealogy research using GPS methodology. Obsidian vault management, 80+ databases across 15+ countries, handwritten document analysis.
+
+✅ SKILL.md
+
+```bash
+cue skills add sliday/genealogy-research --profile research
+```
+
+---
+
+<a id="saurbhasinghk-paper-ready"></a>
+## 💎 [saurbhasinghk/paper-ready](https://github.com/saurbhasinghk/paper-ready)
+
+**★ 0** · exceptional (score 11) · Python · tags: agent-skill, claude-skill, data-analysis, matplotlib, reproducible-research
+
+科研数据统计体检 + 投稿级作图：一条命令完成前提检查、检验决策树、效应量/CI、投稿级图表与中英文论文段落，数字 100% 可溯源。
+
+✅ SKILL.md
+
+```bash
+cue skills add saurbhasinghk/paper-ready --profile research
+```
 
 ---
 

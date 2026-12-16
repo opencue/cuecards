@@ -2,7 +2,7 @@
 title: "Claude Code Skills for nextjs"
 description: "1 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-16
 tags: [claude-code, nextjs, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,15 @@ tags: [claude-code, nextjs, skills, mcp, ai-agents]
 
 ---
 
-<a id="adigold-aat-tool"></a>
-## 💎 [adigold/AAT-Tool](https://github.com/adigold/AAT-Tool)
+<a id="iprime2-fde-journey"></a>
+## ✨ [iprime2/fde-journey](https://github.com/iprime2/fde-journey)
 
-**★ 4** · exceptional (score 13.8) · JavaScript · tags: ai-agents, annotation, claude-code, claude-code-skill, developer-tools
+**★ 0** · strong (score 7) · TypeScript · tags: ai-engineering, ai-mentor, claude-code, claude-code-skill, forward-deployed-engineering
 
-Admin Annotation Tool: pin or circle elements on your live Next.js app and get an agent-ready prompt with a marked screenshot. A Claude Code skill.
-
-✅ SKILL.md
+An AI mentor and learning tracker for Forward Deployed Engineering (FDE) and AI engineering. Claude Code skills answer doubts, coach assignments without solving them, review projects and run mock interviews. A Next.js app tracks the roadmap, readings, certifications and weekly goals.
 
 ```bash
-cue skills add adigold/AAT-Tool --profile nextjs
+cue skills add iprime2/fde-journey --profile nextjs
 ```
 
 ---

@@ -2,13 +2,13 @@
 title: "4ballpurple/turbo-computer-use — Claude Code skill discovered by cue"
 description: "Claude skill for fast computer use on Windows: UI Automation instead of screenshots, batched actions, one-call page readers for Claude in Chrome. 2.3x faster on"
 layout: page
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [claude-code, skill, frontend]
 ---
 
 # 💎 [4ballpurple/turbo-computer-use](https://github.com/4ballpurple/turbo-computer-use)
 
-**★ 0** · exceptional (score 13) · Python · ai-agents, automation, browser-automation, claude, claude-code
+**★ 0** · exceptional (score 13) · Python · agent-skills, ai-agents, anthropic, automation, browser-automation
 
 > Claude skill for fast computer use on Windows: UI Automation instead of screenshots, batched actions, one-call page readers for Claude in Chrome. 2.3x faster on 10 everyday tasks.
 
@@ -17,8 +17,8 @@ tags: [claude-code, skill, frontend]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-13
-- 🏷️ Tags: ai-agents, automation, browser-automation, claude, claude-code, claude-skill, computer-use, powershell, ui-automation, windows
+- 🗓️ Last pushed: 2026-12-16
+- 🏷️ Tags: agent-skills, ai-agents, anthropic, automation, browser-automation, claude, claude-code, claude-skill, claude-skills, computer-use, desktop-automation, powershell, ui-automation, windows, windows-automation
 
 ## Best fit cue profiles
 

@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.1 based on:
 - ⭐ 11 stars
-- 🗓️ Last pushed: 2026-12-15
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: agent-security, ai-agent-security, ai-agents, ai-safety, ai-security, anthropic, claude, cybersecurity, llm, llm-security, mcp, mcp-security, model-context-protocol, open-source-ai, prompt-injection, prompt-injection-detection, python, security-scanner, supply-chain-security, tool-poisoning
 
 ## Best fit cue profiles

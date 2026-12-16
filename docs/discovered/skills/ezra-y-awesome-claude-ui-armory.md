@@ -16,7 +16,7 @@ tags: [claude-code, skill, frontend]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.7 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-15
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: agent-skill, awesome-list, claude-code, claude-code-skill, claude-skill, curated, design, design-system, frontend, react, shadcn, swiftui, tailwind, ui, ux
 
 ## Best fit cue profiles

@@ -2,21 +2,21 @@
 title: "philpaz/recusal — Claude Code skill discovered by cue"
 description: "Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph, or any agent loop. Pin approved capabilities, detect drift, and refuse unsafe o"
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, skill, cybersecurity]
 ---
 
 # 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
 
-**★ 7** · exceptional (score 9.8) · Python · agent-governance, agent-security, agentic-ai, ai-agents, ai-governance
+**★ 7** · exceptional (score 9.7) · Python · agent-governance, agent-security, agentic-ai, ai-agents, ai-governance
 
 > Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph, or any agent loop. Pin approved capabilities, detect drift, and refuse unsafe or unapproved actions before execution. No model in the decision path. On PyPI: https://pypi.org/project/recusal/
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.7 based on:
 - ⭐ 7 stars
-- 🗓️ Last pushed: 2026-12-14
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: agent-governance, agent-security, agentic-ai, ai-agents, ai-governance, ai-safety, audit-log, ci, claude, claude-code, devsecops, github-actions, guardrails, hooks, langchain, langgraph, llm, llm-security, mcp, python
 
 ## Best fit cue profiles

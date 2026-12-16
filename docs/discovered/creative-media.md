@@ -15,28 +15,28 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 
 ---
 
-<a id="shihaanhussain-odysseus"></a>
-## 💎 [shihaanhussain/odysseus](https://github.com/shihaanhussain/odysseus)
-
-**★ 99** · exceptional (score 13.3) · Python · tags: ai-art, ai-video, animation, animation-styles, art-styles
-
-5,001 animation, motion and image styles with AI prompts, negative prompts and video plans. Free gallery and Claude skill.
-
-```bash
-cue skills add shihaanhussain/odysseus --profile creative-media
-```
-
----
-
 <a id="nezirer-homeplot"></a>
-## ✨ [nezirer/homeplot](https://github.com/nezirer/homeplot)
+## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
 
-**★ 1** · strong (score 7.8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+**★ 2** · exceptional (score 8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
 
 Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
 
 ```bash
 cue skills add nezirer/homeplot --profile creative-media
+```
+
+---
+
+<a id="dapih-visualkan"></a>
+## 💎 [dapih/visualkan](https://github.com/dapih/visualkan)
+
+**★ 2** · exceptional (score 8) · Python · tags: ai-agents, ai-skills, antigravity-skills, claude-skill, codex-skills
+
+AI agent skills for generating visual explanations through diagrams, infographics, whiteboards, and UI mockups.
+
+```bash
+cue skills add dapih/visualkan --profile creative-media
 ```
 
 ---

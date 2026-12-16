@@ -6,16 +6,16 @@ updated: 2026-12-16
 tags: [claude-code, skill, threejs, creative-media]
 ---
 
-# ✨ [nezirer/homeplot](https://github.com/nezirer/homeplot)
+# 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
 
-**★ 1** · strong (score 7.8) · JavaScript · 3d, ai, ai-agent, ai-interior-design, anthropic
+**★ 2** · exceptional (score 8) · JavaScript · 3d, ai, ai-agent, ai-interior-design, anthropic
 
 > Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.8 based on:
-- ⭐ 1 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
+- ⭐ 2 stars
 - 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: 3d, ai, ai-agent, ai-interior-design, anthropic, architecture, claude, claude-code, codex, dxf, floor-plan, gemini, generative-ai, home-design, interior-design, llm, local-first, openai, path-tracing, threejs
 

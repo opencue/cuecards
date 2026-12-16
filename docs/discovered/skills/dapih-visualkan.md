@@ -2,7 +2,7 @@
 title: "dapih/visualkan — Claude Code skill discovered by cue"
 description: "AI agent skills for generating visual explanations through diagrams, infographics, whiteboards, and UI mockups."
 layout: page
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [claude-code, skill, creative-media]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, creative-media]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-13
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: ai-agents, ai-skills, antigravity-skills, claude-skill, codex-skills, diagram, drawing, gambar, illustration, image-generation, infografis, infographic, mindmap, mockup-generator, openrouter, presentation, visual-explainer, visualisasi, visualization-tool, whiteboard
 
 ## Best fit cue profiles

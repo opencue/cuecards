@@ -1,6 +1,6 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "1 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
 updated: 2026-12-16
 tags: [claude-code, frontend, skills, mcp, ai-agents]
@@ -8,10 +8,40 @@ tags: [claude-code, frontend, skills, mcp, ai-agents]
 
 # Claude Code Skills for `frontend`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="kubai087-kubai-icons"></a>
+## 💎 [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons)
+
+**★ 2105** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
+
+An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
+
+✅ SKILL.md
+
+```bash
+cue skills add kubai087/kubai-icons --profile frontend
+```
+
+---
+
+<a id="4ballpurple-turbo-computer-use"></a>
+## 💎 [4ballpurple/turbo-computer-use](https://github.com/4ballpurple/turbo-computer-use)
+
+**★ 0** · exceptional (score 13) · Python · tags: agent-skills, ai-agents, anthropic, automation, browser-automation
+
+Claude skill for fast computer use on Windows: UI Automation instead of screenshots, batched actions, one-call page readers for Claude in Chrome. 2.3x faster on 10 everyday tasks.
+
+✅ SKILL.md
+
+```bash
+cue skills add 4ballpurple/turbo-computer-use --profile frontend
+```
 
 ---
 

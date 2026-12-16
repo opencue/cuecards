@@ -2,13 +2,13 @@
 title: "HuzhaifaEqbal/HEQ-Werdk-Open — Claude Code skill discovered by cue"
 description: "Islamic Tech Waqf: open Quran, Tajweed, Fiqh, Hadith & Seerah datasets (JSON) + HEQ audio CDN for non-commercial apps — by Hothaifa Eqbal"
 layout: page
-updated: 2026-11-17
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [HuzhaifaEqbal/HEQ-Werdk-Open](https://github.com/HuzhaifaEqbal/HEQ-Werdk-Open)
 
-**★ 0** · strong (score 6) · HTML · cdn, claude-code-skill, dataset, fiqh, flutter
+**★ 0** · strong (score 6) · Python · cdn, claude-code-skill, dataset, fiqh, flutter
 
 > Islamic Tech Waqf: open Quran, Tajweed, Fiqh, Hadith & Seerah datasets (JSON) + HEQ audio CDN for non-commercial apps — by Hothaifa Eqbal
 
@@ -16,8 +16,8 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-17
-- 🏷️ Tags: cdn, claude-code-skill, dataset, fiqh, flutter, hadith, islamic, json, quran, seerah, tajweed
+- 🗓️ Last pushed: 2026-12-16
+- 🏷️ Tags: cdn, claude-code-skill, dataset, fiqh, flutter, hadith, islamic, json, quran, seerah, tajweed, translations
 
 ## Best fit cue profiles
 

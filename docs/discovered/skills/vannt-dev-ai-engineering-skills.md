@@ -2,7 +2,7 @@
 title: "vannt-dev/ai-engineering-skills — Claude Code skill discovered by cue"
 description: "Portable software engineering skills for Claude Code, Codex, OpenCode and other AI coding agents."
 layout: page
-updated: 2026-12-08
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-08
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: ai-agent, ai-engineering, claude-code-plugin, claude-code-skill, claude-code-skills, codex-skill, coding-agent, developer-tools-ai-agent, opencode-skills
 
 ## Best fit cue profiles

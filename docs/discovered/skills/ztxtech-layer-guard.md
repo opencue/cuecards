@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-15
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: agent-skills, ai, ai-agents, claude-code, cli, codex, deepseek, developer-tools, file-placement, guardrails, hooks, macos, magpie, mcp, mcp-server, pi-coding-agent, python
 
 ## Best fit cue profiles

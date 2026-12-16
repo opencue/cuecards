@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.3 based on:
 - ⭐ 4 stars
-- 🗓️ Last pushed: 2026-12-15
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: ai-agent, claude-code, helm, hermes, mcp, openclaw, path-of-exile-2, poe2, typescript
 
 ## Best fit cue profiles

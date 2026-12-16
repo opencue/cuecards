@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.1 based on:
 - ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-15
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: agentic-sdlc, ai-agents, ai-code-review, ai-coding, ai-sdlc, anthropic, claude, claude-code, claude-code-review, code-review, orchestrator, sdlc, spec-driven-development
 
 ## Best fit cue profiles

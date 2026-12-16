@@ -2,21 +2,21 @@
 title: "SwapnaliKanade/trion-protocol — Claude Code skill discovered by cue"
 description: "TRION Protocol: Portable Self-Verifying Behavioral Identity System for Desktop"
 layout: page
-updated: 2026-11-28
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [SwapnaliKanade/trion-protocol](https://github.com/SwapnaliKanade/trion-protocol)
 
-**★ 176** · exceptional (score 8.5) · HTML · atomic-swap, circom, claude-skill, cow-protocol, cross-rollup
+**★ 164** · exceptional (score 8.5) · HTML · atomic-swap, circom, claude-skill, cow-protocol, cross-rollup
 
 > TRION Protocol: Portable Self-Verifying Behavioral Identity System for Desktop
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
-- ⭐ 176 stars
-- 🗓️ Last pushed: 2026-11-28
+- ⭐ 164 stars
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: atomic-swap, circom, claude-skill, cow-protocol, cross-rollup, cryptuon, encrypt-sdk, encrypted-trading, ephemeral-rollups, groth16groth16, ika, infrastructures, institutional-crypto, magicblock, oracle, otc, snarkjs, token-swap, zero-knowledge-proofs, zkp
 
 ## Best fit cue profiles

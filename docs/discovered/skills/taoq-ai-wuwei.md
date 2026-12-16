@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.2 based on:
 - ⭐ 7 stars
-- 🗓️ Last pushed: 2026-12-15
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: agentic-workflow, ai-agents, autonomous-agents, claude-code, claude-code-plugin, cluade-code, cluadecode-source, codex, codex-plugin, developer-workflow, guardrails, harness-engineering, harness-framework, python, sdd, sdlc-automation, sdlc-tools, spec-driven-developement, spec-driven-development, stdlib-only
 
 ## Best fit cue profiles

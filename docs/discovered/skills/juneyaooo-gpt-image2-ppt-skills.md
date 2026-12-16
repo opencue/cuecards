@@ -2,23 +2,23 @@
 title: "JuneYaooo/gpt-image2-ppt-skills — Claude Code skill discovered by cue"
 description: "Clone any .pptx into your own deck — OpenAI gpt-image-2 mimics the layout, you supply the content. 10 bundled styles. | 把任何 .pptx 模板\"抄\"成你的 PPT：gpt-image-2 仿版式、你"
 layout: page
-updated: 2026-07-13
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [JuneYaooo/gpt-image2-ppt-skills](https://github.com/JuneYaooo/gpt-image2-ppt-skills)
 
-**★ 1054** · exceptional (score 18.3) · Python · ai-ppt, ai-ppt-skills, ai-presentation, claude-code-skills, claude-skill
+**★ 1558** · exceptional (score 20) · Python · ai-ppt, ai-ppt-skills, ai-presentation, claude-code-skills, claude-skill
 
 > Clone any .pptx into your own deck — OpenAI gpt-image-2 mimics the layout, you supply the content. 10 bundled styles. | 把任何 .pptx 模板"抄"成你的 PPT：gpt-image-2 仿版式、你换内容，另含 10 套精选风格。Claude Code / OpenClaw skill. 
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 20 based on:
 - ✅ Contains SKILL.md
-- ⭐ 1054 stars
-- 🗓️ Last pushed: 2026-07-13
-- 🏷️ Tags: ai-ppt, ai-ppt-skills, ai-presentation, claude-code-skills, claude-skill, gpt-image-2, openclaw-skills, pptx-templater
+- ⭐ 1558 stars
+- 🗓️ Last pushed: 2026-12-16
+- 🏷️ Tags: ai-ppt, ai-ppt-skills, ai-presentation, claude-code-skills, claude-skill, gpt-image-2, openclaw-skills, ppt-skill, ppt-skills, pptx-templater
 
 ## Best fit cue profiles
 

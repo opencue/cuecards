@@ -2,7 +2,7 @@
 title: "sunjiali/ppt-craft — Claude Code skill discovered by cue"
 description: "End-to-end PPT production skill for AI agents: native editable .pptx via python-pptx, fixed design system, mandatory verify loop"
 layout: page
-updated: 2026-12-08
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-08
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: agent-skill, claude-skill, pptx, presentation, python-pptx
 
 ## Best fit cue profiles

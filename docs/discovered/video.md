@@ -15,15 +15,15 @@ tags: [claude-code, video, skills, mcp, ai-agents]
 
 ---
 
-<a id="transcriptfetch-youtube-transcript-skill"></a>
-## 💎 [TranscriptFetch/youtube-transcript-skill](https://github.com/TranscriptFetch/youtube-transcript-skill)
+<a id="usmanmahfooz-claude-3d-animator"></a>
+## 💎 [usmanmahfooz/claude-3d-animator](https://github.com/usmanmahfooz/claude-3d-animator)
 
-**★ 2** · exceptional (score 8.5) · tags: agent-skills, ai-agents, claude-code, claude-skill, codex
+**★ 0** · exceptional (score 8) · C++ · tags: 3d-animation, 3d-rendering, agent-skills, ai-animation, ai-video
 
-YouTube transcript skill for Claude Code, Codex and AI agents: get YouTube video transcripts with timestamps, search YouTube, and list channels and playlists. Powered by TranscriptFetch.
+Claude skill for AI 3D animation: Claude writes, renders and scores 3D videos in plain C++. No Blender. 30 styles incl. cel shading, claymation, pixel art, low-poly. Shorts, Reels, music in code.
 
 ```bash
-cue skills add TranscriptFetch/youtube-transcript-skill --profile video
+cue skills add usmanmahfooz/claude-3d-animator --profile video
 ```
 
 ---
