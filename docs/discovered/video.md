@@ -1,59 +1,29 @@
 ---
 title: "Claude Code Skills for video"
-description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="haiderfarooq3-physics-reel"></a>
-## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
+<a id="transcriptfetch-youtube-transcript-skill"></a>
+## 💎 [TranscriptFetch/youtube-transcript-skill](https://github.com/TranscriptFetch/youtube-transcript-skill)
 
-**★ 1** · exceptional (score 13.3) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
+**★ 2** · exceptional (score 8.5) · tags: agent-skills, ai-agents, claude-code, claude-skill, codex
 
-Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
-
-✅ SKILL.md
+YouTube transcript skill for Claude Code, Codex and AI agents: get YouTube video transcripts with timestamps, search YouTube, and list channels and playlists. Powered by TranscriptFetch.
 
 ```bash
-cue skills add haiderfarooq3/physics-reel --profile video
-```
-
----
-
-<a id="haiderfarooq3-voxel-roll"></a>
-## 💎 [haiderfarooq3/voxel-roll](https://github.com/haiderfarooq3/voxel-roll)
-
-**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, ai-video, animation, claude-code, claude-code-skill
-
-Free Claude Code skill: 'what will it roll into?' Shorts in code. A voxel clump rolls up blocks, grows, then becomes an animal. three.js, ffmpeg, original synth score. No paid APIs.
-
-✅ SKILL.md
-
-```bash
-cue skills add haiderfarooq3/voxel-roll --profile video
-```
-
----
-
-<a id="malenaaza-video-editor-skill"></a>
-## 💎 [malenaaza/video-editor-skill](https://github.com/malenaaza/video-editor-skill)
-
-**★ 5** · exceptional (score 9.9) · Python · tags: captions, claude-code, claude-code-plugin, claude-skill, claude-skills
-
-Claude Code plugin that edits talking-head Reels, TikToks, Shorts and YouTube videos on your own computer: cuts, captions, graphics, voice cleanup, retouch, ready-to-post pack
-
-```bash
-cue skills add malenaaza/video-editor-skill --profile video
+cue skills add TranscriptFetch/youtube-transcript-skill --profile video
 ```
 
 ---

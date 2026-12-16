@@ -1,22 +1,22 @@
 ---
 title: "mdrzn/windows-screenshot-uploader — Claude Code skill discovered by cue"
-description: "📸 Upload Windows screenshots to your server over SSH and get the remote path on your clipboard — ready to paste into a remote Claude Code session. Windows coun"
+description: "📸 Upload Windows screenshots over SSH and paste remote paths into Claude Code, Codex or any terminal. Search, hover previews, annotations and collections. Wind"
 layout: page
-updated: 2026-12-01
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
-# 💎 [mdrzn/windows-screenshot-uploader](https://github.com/mdrzn/windows-screenshot-uploader)
+# ✨ [mdrzn/windows-screenshot-uploader](https://github.com/mdrzn/windows-screenshot-uploader)
 
-**★ 2** · exceptional (score 8) · C# · claude, claude-code, claudec, developer-tools, remote-developmen
+**★ 2** · strong (score 7) · C# · claude, claude-code, claudec, developer-tools, remote-developmen
 
-> 📸 Upload Windows screenshots to your server over SSH and get the remote path on your clipboard — ready to paste into a remote Claude Code session. Windows counterpart to claude-screenshot-uploader.
+> 📸 Upload Windows screenshots over SSH and paste remote paths into Claude Code, Codex or any terminal. Search, hover previews, annotations and collections. Windows counterpart to macos-screenshot-uploader.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-01
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: claude, claude-code, claudec, developer-tools, remote-developmen, screenshot, ssh, windows
 
 ## Best fit cue profiles

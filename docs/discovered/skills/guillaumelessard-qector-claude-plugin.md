@@ -1,22 +1,22 @@
 ---
 title: "GuillaumeLessard/qector-claude-plugin — Claude Code skill discovered by cue"
-description: "QECTOR Quantum Error Correction: High-performance, mathematically verified local QEC engineering environment for Claude Code and Claude Desktop."
+description: "QECTOR quantum error correction tools for Claude Code and Claude Desktop: an air-gapped MCP server with verified decoding, code-building and threshold tools."
 layout: page
-updated: 2026-08-24
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [GuillaumeLessard/qector-claude-plugin](https://github.com/GuillaumeLessard/qector-claude-plugin)
 
-**★ 1** · exceptional (score 10.8) · Python · ai-agents, anthropic, claude-code, claude-code-plugin, claude-code-skill
+**★ 1** · exceptional (score 12.3) · Python · ai-agents, anthropic, claude-code, claude-code-plugin, claude-code-skill
 
-> QECTOR Quantum Error Correction: High-performance, mathematically verified local QEC engineering environment for Claude Code and Claude Desktop.
+> QECTOR quantum error correction tools for Claude Code and Claude Desktop: an air-gapped MCP server with verified decoding, code-building and threshold tools.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-08-24
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: ai-agents, anthropic, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-desktop, claude-plugin, claude-skills, decoder, error-correction, llm, mcp, mcp-server, python, qec, qector, quantum-computing, quantum-error-correction, skills
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "ztxtech/layer-guard — Claude Code skill discovered by cue"
 description: "Check file paths before AI coding agents write. Local TOML rules, a pre-write hook and MCP receipts for Claude Code, Codex, Pi and DeepSeek Harness. Optional ma"
 layout: page
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-13
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: agent-skills, ai, ai-agents, claude-code, cli, codex, deepseek, developer-tools, file-placement, guardrails, hooks, macos, magpie, mcp, mcp-server, pi-coding-agent, python
 
 ## Best fit cue profiles

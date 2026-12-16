@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "87 community Claude Code skills curated by cue across 10 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "86 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,23 +10,24 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **87 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **10 profiles**.
-> Last updated: 2026-12-14 · refreshed nightly via GitHub Code Search.
+> **86 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
+> Last updated: 2026-12-16 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 64 | `skills`, `honestweek`, `ia-cascate-models` |
-| [**backend**](./backend.md) | 6 | `context-mode`, `claude-skill`, `brewpage-openapi` |
-| [**frontend**](./frontend.md) | 5 | `slopless`, `awesome-claude-ui-armory`, `ginyu-ui` |
-| [**creative-media**](./creative-media.md) | 4 | `physics-reel`, `Provenia-Design`, `cosmosambassador` |
-| [**docs-writer**](./docs-writer.md) | 3 | `brewpage-openapi`, `codebase-documenter`, `repo-engineering-skills` |
-| [**video**](./video.md) | 3 | `physics-reel`, `voxel-roll`, `video-editor-skill` |
-| [**cybersecurity**](./cybersecurity.md) | 3 | `Claude-OSINT`, `sanctuary-framework`, `recusal` |
-| [**research**](./research.md) | 3 | `scientific-agent-kit`, `cosmosambassador`, `skillassay` |
-| [**threejs**](./threejs.md) | 1 | `voxel-roll` |
+| [**core**](./core.md) | 65 | `dex`, `100x-engineer-skill`, `honestweek` |
+| [**docs-writer**](./docs-writer.md) | 6 | `obsidian-second-brain`, `brewpage-openapi`, `german-technical-writing-skill` |
+| [**backend**](./backend.md) | 4 | `aisense-free-public-rest-apis`, `brewpage-openapi`, `oracle-ai-dev` |
+| [**creative-media**](./creative-media.md) | 4 | `odysseus`, `homeplot`, `cosmosambassador` |
+| [**fleet-control**](./fleet-control.md) | 3 | `master-agent`, `swarm-log`, `hangar-floor` |
+| [**cybersecurity**](./cybersecurity.md) | 2 | `Claude-OSINT`, `sanctuary-framework` |
+| [**research**](./research.md) | 2 | `cosmosambassador`, `skillassay` |
+| [**frontend**](./frontend.md) | 1 | `awesome-claude-ui-armory` |
+| [**video**](./video.md) | 1 | `youtube-transcript-skill` |
 | [**python**](./python.md) | 1 | `debloat-skill` |
+| [**threejs**](./threejs.md) | 1 | `homeplot` |
 
 ## How scoring works
 

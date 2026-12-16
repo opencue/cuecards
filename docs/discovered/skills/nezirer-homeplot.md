@@ -2,7 +2,7 @@
 title: "nezirer/homeplot — Claude Code skill discovered by cue"
 description: "Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude C"
 layout: page
-updated: 2026-12-13
+updated: 2026-12-16
 tags: [claude-code, skill, threejs, creative-media]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, threejs, creative-media]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-13
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: 3d, ai, ai-agent, ai-interior-design, anthropic, architecture, claude, claude-code, codex, dxf, floor-plan, gemini, generative-ai, home-design, interior-design, llm, local-first, openai, path-tracing, threejs
 
 ## Best fit cue profiles

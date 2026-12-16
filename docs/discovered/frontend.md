@@ -1,32 +1,17 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "5 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="jumpsy-slopless"></a>
-## 💎 [Jumpsy/slopless](https://github.com/Jumpsy/slopless)
-
-**★ 3** · exceptional (score 13.7) · HTML · tags: accessibility, agent-skills, ai-agents, anti-slop, claude-code
-
-Slopless: free open-source design skill for Claude Code and Codex. Anti-AI-slop UI rules, accessibility checks, screenshot review loop and a delivery gate.
-
-✅ SKILL.md
-
-```bash
-cue skills add Jumpsy/slopless --profile frontend
-```
 
 ---
 
@@ -39,45 +24,6 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
-```
-
----
-
-<a id="b1h3l-ginyu-ui"></a>
-## 💎 [B1H3L/ginyu-ui](https://github.com/B1H3L/ginyu-ui)
-
-**★ 1** · exceptional (score 8.3) · JavaScript · tags: claude-code, claude-code-skill, css, design-system, empresa
-
-CSS and JavaScript design system for management applications, with a Claude Code skill
-
-```bash
-cue skills add B1H3L/ginyu-ui --profile frontend
-```
-
----
-
-<a id="yousstech-gn-provenia-design"></a>
-## 💎 [YoussTech-Gn/Provenia-Design](https://github.com/YoussTech-Gn/Provenia-Design)
-
-**★ 0** · exceptional (score 8) · JavaScript · tags: agent-design, agent-designer, agent-skills, ai-agents, ai-skills
-
-Agent-independent AI design skill for UI/UX, design systems, and frontend workflows. Study visual references, build original interfaces, and verify results with one portable SKILL.md.
-
-```bash
-cue skills add YoussTech-Gn/Provenia-Design --profile frontend
-```
-
----
-
-<a id="nahuelmosse-motion-audit"></a>
-## ✨ [NahuelMosse/motion-audit](https://github.com/NahuelMosse/motion-audit)
-
-**★ 1** · strong (score 6.3) · TypeScript · tags: animation, claude-code-skill, cli, jank, microinteractions
-
-Audit how a running web UI moves in a real browser: missing hover/press/focus feedback, snapping transitions, jank, wrong easing and reduced-motion gaps. CLI and Claude Code skill.
-
-```bash
-cue skills add NahuelMosse/motion-audit --profile frontend
 ```
 
 ---

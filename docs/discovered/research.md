@@ -1,30 +1,17 @@
 ---
 title: "Claude Code Skills for research"
-description: "3 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `research`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **research** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **research** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="rokokol-scientific-agent-kit"></a>
-## 💎 [rokokol/scientific-agent-kit](https://github.com/rokokol/scientific-agent-kit)
-
-**★ 3** · exceptional (score 10.2) · Shell · tags: agent-skills, anthropic, arxiv, claude-code, claude-skill
-
-Literature search and paper analysis for an agent. The papers and critical reasoning skills and a packaged paper-search-mcp
-
-```bash
-cue skills add rokokol/scientific-agent-kit --profile research
-```
 
 ---
 

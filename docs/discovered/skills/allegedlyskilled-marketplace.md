@@ -2,7 +2,7 @@
 title: "allegedlyskilled/marketplace — Claude Code skill discovered by cue"
 description: "Claude Code plugin marketplace for allegedlyskilled: /plugin marketplace add allegedlyskilled/marketplace"
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-14
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: claude-code, claude-code-marketplace, claude-code-plugin, claude-skill
 
 ## Best fit cue profiles

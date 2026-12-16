@@ -2,7 +2,7 @@
 title: "terranvigil/deslop — Claude Code skill discovered by cue"
 description: "Claude Code skill that finds and fixes AI writing tells. This provides a detector as well as an optional fixer. Human prose clean are detected and preserved"
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-14
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: ai-writing, claude-code, claude-skill, linter, llm, prose, python, style-checker, writing
 
 ## Best fit cue profiles

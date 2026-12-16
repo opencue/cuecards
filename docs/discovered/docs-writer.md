@@ -1,17 +1,32 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "3 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="eugeniughelbur-obsidian-second-brain"></a>
+## 💎 [eugeniughelbur/obsidian-second-brain](https://github.com/eugeniughelbur/obsidian-second-brain)
+
+**★ 5701** · exceptional (score 25) · Python · tags: agent-memory, agent-skills, ai-note-taking, ai-second-brain, claude
+
+Persistent memory for Claude Code, Codex and 6 other AI agents, stored as plain markdown in your Obsidian vault. New: Crew, one shared logbook so Claude Code, Codex, Cursor and Grok Bot know what each other did. 48 commands: semantic search, self-rewriting notes, key-less research, scheduled agents.
+
+✅ SKILL.md
+
+```bash
+cue skills add eugeniughelbur/obsidian-second-brain --profile docs-writer
+```
 
 ---
 
@@ -24,6 +39,32 @@ Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifa
 
 ```bash
 cue skills add kochetkov-ma/brewpage-openapi --profile docs-writer
+```
+
+---
+
+<a id="lufox-digital-german-technical-writing-skill"></a>
+## 💎 [lufox-digital/german-technical-writing-skill](https://github.com/lufox-digital/german-technical-writing-skill)
+
+**★ 11** · exceptional (score 10.6) · tags: agent-skills, ai-agent, claude-code-skill, deutsch, german
+
+Agent Skill for natural German technical register in Jira tickets, internal German docs, and team chat to German-speaking colleagues — catches English→German anglicisms, enforces canonical technical lexicon | Claude Code compatible
+
+```bash
+cue skills add lufox-digital/german-technical-writing-skill --profile docs-writer
+```
+
+---
+
+<a id="isamu-lab"></a>
+## 💎 [isamu/lab](https://github.com/isamu/lab)
+
+**★ 2** · exceptional (score 9) · TypeScript · tags: agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill
+
+chaff: a prose linter for English and Japanese that finds what makes writing hard to read and never rewrites it. Runs as a CLI or as a Claude Code skill. Also scoria, a code quality assay for TypeScript.
+
+```bash
+cue skills add isamu/lab --profile docs-writer
 ```
 
 ---
@@ -44,9 +85,9 @@ cue skills add juanje/codebase-documenter --profile docs-writer
 ---
 
 <a id="basitalisandhu-repo-engineering-skills"></a>
-## ✨ [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
+## 🔹 [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
 
-**★ 1** · strong (score 5) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+**★ 1** · potential (score 4.9) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
 
 Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
 

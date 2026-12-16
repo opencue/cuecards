@@ -2,7 +2,7 @@
 title: "beetlebugorg/hangar-floor — Claude Code skill discovered by cue"
 description: "Hangar Floor: a Claude Code skill that runs a small team of AI coding sessions on a project, with a status page"
 layout: page
-updated: 2026-12-06
+updated: 2026-12-16
 tags: [claude-code, skill, fleet-control]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, fleet-control]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-06
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: agent-orchestration, ai-agents, claude-code, claude-skill, dashboard, merge-queue, multi-agent, release-management, status-page, tcl, ztcl
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "Swih/pob-verdict — Claude Code skill discovered by cue"
 description: "Path of Building MCP server for Path of Exile 2 (PoE2, PoB2). Ask Claude, Claude Code or Codex about your build: gear, passive tree, gems, DPS. Every number com"
 layout: page
-updated: 2026-12-14
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.2 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-14
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: ai, ai-agent, build-optimizer, claude, claude-code, claude-desktop, codex, llm, mcp, mcp-server, mcpb, model-context-protocol, path-of-building, path-of-exile, path-of-exile-2, pathofexile2, pob, pob2, poe2, theorycrafting
 
 ## Best fit cue profiles
