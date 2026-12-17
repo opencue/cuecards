@@ -2,7 +2,7 @@
 title: "Claude Code Skills for marketing"
 description: "1 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-17
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, marketing, skills, mcp, ai-agents]
 
 ---
 
-<a id="yawarabbassss-surfaceo-ai-seo-agent"></a>
-## 💎 [yawarabbassss/surfaceo-ai-seo-agent](https://github.com/yawarabbassss/surfaceo-ai-seo-agent)
+<a id="nextcorebdofficial-sitewright"></a>
+## 💎 [nextcorebdofficial/sitewright](https://github.com/nextcorebdofficial/sitewright)
 
-**★ 0** · exceptional (score 8) · Python · tags: aeo, ai, ai-seo, claude-code, claude-code-skill
+**★ 1** · exceptional (score 10.3) · JavaScript · tags: agent-skills, ai-website-builder, anti-slop, claude-code, claude-code-plugin
 
-Open-source AI SEO, GEO & AEO agent for Claude Code, ChatGPT & MCP: audits, fixes, local SEO, schema and AI visibility tracking.
+AI website builder skill for Claude Code, Codex and Cursor. Plans, designs, builds, tests and launches sites in any stack or CMS. By NextCore BD
 
 ```bash
-cue skills add yawarabbassss/surfaceo-ai-seo-agent --profile marketing
+cue skills add nextcorebdofficial/sitewright --profile marketing
 ```
 
 ---

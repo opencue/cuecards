@@ -2,7 +2,7 @@
 title: "ApparelHub-AI/apparelhub-skills — Claude Code skill discovered by cue"
 description: "AI agent skills for apparelhub"
 layout: page
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-16
+- 🗓️ Last pushed: 2026-12-17
 - 🏷️ Tags: agent-skills, agentic-commerce, ai-agent, claude-code, claude-skill, ecommerce, ecommerce-automation, mcp, merchandise, print-on-demand
 
 ## Best fit cue profiles

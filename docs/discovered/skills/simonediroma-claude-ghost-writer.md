@@ -2,22 +2,22 @@
 title: "simonediroma/claude-ghost-writer — Claude Code skill discovered by cue"
 description: "A Claude Code plugin for writing books. Onboarding, structured drafting, hostile critique, and integration — adapted to 6 genres. Based on the quantum_fatalism "
 layout: page
-updated: 2026-12-09
+updated: 2026-12-17
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [simonediroma/claude-ghost-writer](https://github.com/simonediroma/claude-ghost-writer)
 
-**★ 1** · exceptional (score 9.8) · ai-writing, ai-writing-assistant, ai-writing-tool, book-writing, book-writing-software
+**★ 2** · exceptional (score 12.5) · ai-writing, ai-writing-assistant, ai-writing-tool, amazon-kdp, book-writing
 
 > A Claude Code plugin for writing books. Onboarding, structured drafting, hostile critique, and integration — adapted to 6 genres. Based on the quantum_fatalism writing method.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.8 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-09
-- 🏷️ Tags: ai-writing, ai-writing-assistant, ai-writing-tool, book-writing, book-writing-software, claude-code, claude-code-plugin, claude-code-plugins, claude-code-plugins-and-skills, claude-code-skill, claude-code-skills, claude-plugin, claude-plugins, claude-skills, ghostwriting
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.5 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-17
+- 🏷️ Tags: ai-writing, ai-writing-assistant, ai-writing-tool, amazon-kdp, book-writing, book-writing-software, claude-code, claude-code-plugin, claude-code-plugins, claude-code-skill, claude-code-skills, claude-plugin, claude-plugins, claude-skills, ghostwriter, ghostwriting, mcp-server, memoir, novel-writing, self-publishing
 
 ## Best fit cue profiles
 

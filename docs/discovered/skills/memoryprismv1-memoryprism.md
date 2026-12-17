@@ -2,7 +2,7 @@
 title: "memoryprismv1/memoryprism — Claude Code skill discovered by cue"
 description: "A structural thinking framework for any domain. You reason; an AI assistant checks each part against evidence and reports what exists, what doesn't, and what's "
 layout: page
-updated: 2026-12-06
+updated: 2026-12-17
 tags: [claude-code, skill, research]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, research]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-06
+- 🗓️ Last pushed: 2026-12-17
 - 🏷️ Tags: ai-assisted-research, ai-skill, checklist, claude-skill, critical-thinking, first-principles, human-ai-collaboration, interdisciplinary, knowledge-framework, memory-prism, mental-models, plain-language, problem-solving, research-methods, root-cause-analysis, structural-analysis, systems-thinking, thinking-framework, viability-analysis
 
 ## Best fit cue profiles

@@ -2,21 +2,21 @@
 title: "Seven128/project-tiny-context-harness — Claude Code skill discovered by cue"
 description: "Repo-native project memory for coding agents (Claude Code, Codex, Cursor, Antigravity) — ~500-token AGENTS.md & L0-L3 path routing."
 layout: page
-updated: 2026-12-13
+updated: 2026-12-17
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [Seven128/project-tiny-context-harness](https://github.com/Seven128/project-tiny-context-harness)
 
-**★ 8** · strong (score 7.8) · TypeScript · agent-context, agent-memory, agents-md, ai-agents, ai-coding
+**★ 8** · strong (score 7.9) · TypeScript · agent-context, agent-memory, agents-md, ai-agents, ai-coding
 
 > Repo-native project memory for coding agents (Claude Code, Codex, Cursor, Antigravity) — ~500-token AGENTS.md & L0-L3 path routing.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.9 based on:
 - ⭐ 8 stars
-- 🗓️ Last pushed: 2026-12-13
+- 🗓️ Last pushed: 2026-12-17
 - 🏷️ Tags: agent-context, agent-memory, agents-md, ai-agents, ai-coding, antigravity, claude-code, cli, codex, coding-agent, context-engineering, context-management, cursor, developer-productivity, developer-tools, gemini-cli, llm-agents, opencode, project-memory, ty-context
 
 ## Best fit cue profiles

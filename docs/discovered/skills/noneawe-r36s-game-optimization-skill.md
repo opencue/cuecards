@@ -2,7 +2,7 @@
 title: "Noneawe/r36s-game-optimization-skill — Claude Code skill discovered by cue"
 description: "Claude Code skill: porting and optimizing 3D games on the R36S (RK3326, Cortex-A35, Mali-G31, ArkOS). Measured budgets, methods and what did not work."
 layout: page
-updated: 2026-12-08
+updated: 2026-12-17
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-08
+- 🗓️ Last pushed: 2026-12-17
 - 🏷️ Tags: arkos, claude-code, claude-skill, mali, r36s
 
 ## Best fit cue profiles

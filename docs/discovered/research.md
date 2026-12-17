@@ -2,7 +2,7 @@
 title: "Claude Code Skills for research"
 description: "4 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
@@ -12,21 +12,6 @@ tags: [claude-code, research, skills, mcp, ai-agents]
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="sliday-genealogy-research"></a>
-## 💎 [sliday/genealogy-research](https://github.com/sliday/genealogy-research)
-
-**★ 58** · exceptional (score 20.1) · Python · tags: ancestry, claude-code, claude-code-skill, family-history, genealogy
-
-Claude Code skill for systematic genealogy research using GPS methodology. Obsidian vault management, 80+ databases across 15+ countries, handwritten document analysis.
-
-✅ SKILL.md
-
-```bash
-cue skills add sliday/genealogy-research --profile research
-```
 
 ---
 
@@ -41,6 +26,19 @@ cue skills add sliday/genealogy-research --profile research
 
 ```bash
 cue skills add saurbhasinghk/paper-ready --profile research
+```
+
+---
+
+<a id="memoryprismv1-memoryprism"></a>
+## ✨ [memoryprismv1/memoryprism](https://github.com/memoryprismv1/memoryprism)
+
+**★ 0** · strong (score 6.5) · Python · tags: ai-assisted-research, ai-skill, checklist, claude-skill, critical-thinking
+
+A structural thinking framework for any domain. You reason; an AI assistant checks each part against evidence and reports what exists, what doesn't, and what's unknown, in plain language. Strong at deconstruction and design viability. Reads structure, not the future. Framework, starter checklist, AI skill and 80+ test records.
+
+```bash
+cue skills add memoryprismv1/memoryprism --profile research
 ```
 
 ---

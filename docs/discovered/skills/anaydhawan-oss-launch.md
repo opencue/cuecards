@@ -2,22 +2,22 @@
 title: "AnayDhawan/oss-launch — Claude Code skill discovered by cue"
 description: "Skill letting Agents scan a repo, ask what it cannot infer, then generate a complete open source file collection i.e. README, LICENSE, contributing, security, c"
 layout: page
-updated: 2026-08-17
+updated: 2026-12-17
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [AnayDhawan/oss-launch](https://github.com/AnayDhawan/oss-launch)
 
-**★ 11** · exceptional (score 18.7) · Shell · agent-harness, ai-agent, antigravity, automation, claude-code
+**★ 15** · exceptional (score 20.7) · Shell · agent-harness, ai-agent, antigravity, automation, claude-code
 
 > Skill letting Agents scan a repo, ask what it cannot infer, then generate a complete open source file collection i.e. README, LICENSE, contributing, security, changelog, CI, launch playbook, etc.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18.7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 20.7 based on:
 - ✅ Contains SKILL.md
-- ⭐ 11 stars
-- 🗓️ Last pushed: 2026-08-17
+- ⭐ 15 stars
+- 🗓️ Last pushed: 2026-12-17
 - 🏷️ Tags: agent-harness, ai-agent, antigravity, automation, claude-code, claude-skill, codex, developer-tools, launch, license, llm, open-source, oss, readme, skill-md
 
 ## Best fit cue profiles

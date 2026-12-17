@@ -1,42 +1,29 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="nezirer-homeplot"></a>
-## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
+<a id="luckshay4real-carousel-kitchen"></a>
+## 💎 [luckshay4real/carousel-kitchen](https://github.com/luckshay4real/carousel-kitchen)
 
-**★ 2** · exceptional (score 8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+**★ 0** · exceptional (score 10) · Python · tags: ai-automation, claude, claude-code, claude-code-plugin, claude-code-skill
 
-Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
-
-```bash
-cue skills add nezirer/homeplot --profile creative-media
-```
-
----
-
-<a id="dapih-visualkan"></a>
-## 💎 [dapih/visualkan](https://github.com/dapih/visualkan)
-
-**★ 2** · exceptional (score 8) · Python · tags: ai-agents, ai-skills, antigravity-skills, claude-skill, codex-skills
-
-AI agent skills for generating visual explanations through diagrams, infographics, whiteboards, and UI mockups.
+Free Claude skill that plans, designs and checks Instagram carousels for your business. Idea check, swipe map, 5 covers, 1080x1440 PNGs, caption, 21-point final check.
 
 ```bash
-cue skills add dapih/visualkan --profile creative-media
+cue skills add luckshay4real/carousel-kitchen --profile creative-media
 ```
 
 ---

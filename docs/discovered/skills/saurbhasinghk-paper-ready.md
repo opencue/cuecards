@@ -2,7 +2,7 @@
 title: "saurbhasinghk/paper-ready — Claude Code skill discovered by cue"
 description: "科研数据统计体检 + 投稿级作图：一条命令完成前提检查、检验决策树、效应量/CI、投稿级图表与中英文论文段落，数字 100% 可溯源。"
 layout: page
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [claude-code, skill, research]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, research]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-16
+- 🗓️ Last pushed: 2026-12-17
 - 🏷️ Tags: agent-skill, claude-skill, data-analysis, matplotlib, reproducible-research, research, scientific-computing, statistics
 
 ## Best fit cue profiles

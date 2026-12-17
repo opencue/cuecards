@@ -1,42 +1,31 @@
 ---
 title: "Claude Code Skills for backend"
-description: "3 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="iprime2-fde-journey"></a>
-## ✨ [iprime2/fde-journey](https://github.com/iprime2/fde-journey)
+<a id="aisenseapi-aisense-free-public-rest-apis"></a>
+## 💎 [aisenseapi/aisense-free-public-rest-apis](https://github.com/aisenseapi/aisense-free-public-rest-apis)
 
-**★ 0** · strong (score 7) · TypeScript · tags: ai-engineering, ai-mentor, claude-code, claude-code-skill, forward-deployed-engineering
+**★ 1** · exceptional (score 14.3) · HTML · tags: ai-agents, claude-skill, claude-skills, free-api, free-apis
 
-An AI mentor and learning tracker for Forward Deployed Engineering (FDE) and AI engineering. Claude Code skills answer doubts, coach assignments without solving them, review projects and run mock interviews. A Next.js app tracks the roadmap, readings, certifications and weekly goals.
+Free public REST APIs from AI SENSE AS, with no account or API key: encoding, hashing, time, QR codes and barcodes, images, PDF, audio and music, and agent workflows, plus a free MCP server, skills for Claude and OpenClaw, and clients for Python, JavaScript and OpenAI function calling.
 
-```bash
-cue skills add iprime2/fde-journey --profile backend
-```
-
----
-
-<a id="rhoulihan-oracle-ai-dev"></a>
-## 🔹 [rhoulihan/oracle-ai-dev](https://github.com/rhoulihan/oracle-ai-dev)
-
-**★ 1** · potential (score 4.8) · Python
-
-Guided zero-to-app development on Oracle AI Database 26ai Free for Claude Code and Codex: setup, converged data modeling (UMT) with a measured design election, document/vector/RAG paths, and a measure-driven tuning loop — bundling Oracle SQLcl's MCP server.
+✅ SKILL.md
 
 ```bash
-cue skills add rhoulihan/oracle-ai-dev --profile backend
+cue skills add aisenseapi/aisense-free-public-rest-apis --profile backend
 ```
 
 ---

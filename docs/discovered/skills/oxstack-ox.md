@@ -2,7 +2,7 @@
 title: "oxstack/ox — Claude Code skill discovered by cue"
 description: "OX: run stock Codex and Claude Code side by side on your subscriptions or any API provider, with the standard path untouched. A small Rust relay, a native deskt"
 layout: page
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [claude-code, skill, core]
 ---
 

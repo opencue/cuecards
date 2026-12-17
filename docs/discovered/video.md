@@ -2,7 +2,7 @@
 title: "Claude Code Skills for video"
 description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-16
+updated: 2026-12-17
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, video, skills, mcp, ai-agents]
 
 ---
 
-<a id="usmanmahfooz-claude-3d-animator"></a>
-## 💎 [usmanmahfooz/claude-3d-animator](https://github.com/usmanmahfooz/claude-3d-animator)
+<a id="palmerfly-hyperframes-product-demo-video-skill"></a>
+## 💎 [PalmerFly/hyperframes-product-demo-video-skill](https://github.com/PalmerFly/hyperframes-product-demo-video-skill)
 
-**★ 0** · exceptional (score 8) · C++ · tags: 3d-animation, 3d-rendering, agent-skills, ai-animation, ai-video
+**★ 0** · exceptional (score 8) · JavaScript · tags: agent-skills, ai-video, claude-code, claude-code-skill, claude-skills
 
-Claude skill for AI 3D animation: Claude writes, renders and scores 3D videos in plain C++. No Blender. 30 styles incl. cel shading, claymation, pixel art, low-poly. Shorts, Reels, music in code.
+Open-source Claude Code skill to make product demo videos with HyperFrames: records your real web app and adds zooms, cursor and captions. A free alternative to Screen Studio and Supademo. MIT.
 
 ```bash
-cue skills add usmanmahfooz/claude-3d-animator --profile video
+cue skills add PalmerFly/hyperframes-product-demo-video-skill --profile video
 ```
 
 ---
