@@ -58,10 +58,6 @@ export function __testSetProcRoot(newRoot: string): () => void {
   return () => { procRoot = old; };
 }
 
-function procJoin(...parts: string[]): string {
-  return join(procRoot, ...parts);
-}
-
 /**
  * Read PSS and RSS (in bytes) for a single pid from /proc/<pid>/smaps_rollup.
  * Falls back to VmRSS from /proc/<pid>/status if smaps_rollup is unreadable.
