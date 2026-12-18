@@ -1973,6 +1973,17 @@ async function applyMcpPruning(
           })
         ) {
           const { pickMcps } = await import("../lib/mcp-picker");
+          // RAM per MCP, from the last `cue mcps measure` (one small JSON read).
+          const { loadMcpMemory, formatMemory } = await import("../lib/mcp-memory");
+          const memory = new Map(
+            [...loadMcpMemory()].map(([id, entry]) => [
+              id,
+              {
+                label: formatMemory(entry),
+                bytes: entry.status === "up" && entry.kind === "stdio" ? (entry.pssBytes || entry.rssBytes) : undefined,
+              },
+            ]),
+          );
           // Initial checkbox state, best first: the remembered override (this
           // is a re-review), else — when a loadout is active — the project-
           // aware suggestion (unpinned MCPs no full skill needs start
@@ -1982,6 +1993,7 @@ async function applyMcpPruning(
             profileMcpIds: allMcpIds,
             pinned,
             needed,
+            memory,
             initialDisabled: overrideValid
               ? new Set(override!.disabled.map((s) => s.toLowerCase()))
               : loadoutActive

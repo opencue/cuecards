@@ -10,10 +10,15 @@
  * So we do what the client does: spawn the server and speak MCP to it. A server
  * that answers `initialize` is genuinely up; anything else gets a reason string
  * the caller can show.
+ *
+ * Memory measurement (Linux only): after `tools/list` answers, we sample the
+ * child's whole process tree via `/proc` (PSS from `smaps_rollup`, fallback to
+ * RSS from `status`). Non-Linux or unreadable `/proc` → `memory` stays undefined.
  */
 
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 
 export type ProbeStatus = "up" | "down" | "unknown";
 
@@ -26,12 +31,131 @@ export interface ProbeResult {
   tools?: number;
   /** Why it is down/unknown. Absent when up. */
   reason?: string;
+  /** Memory footprint of the server's process tree (Linux only). */
+  memory?: { pssBytes: number; rssBytes: number; processes: number };
 }
 
 export interface McpServerConfig {
   command?: string;
   args?: string[];
   env?: Record<string, string>;
+}
+
+/** Internal: result of a /proc tree walk. Exported for tests. */
+export interface ProcMemSum {
+  pssBytes: number;
+  rssBytes: number;
+  processes: number;
+}
+
+/** Base path for /proc — injectable for tests. */
+let procRoot = "/proc";
+
+/** Set a custom /proc root (for tests). Returns a restore function. */
+export function __testSetProcRoot(newRoot: string): () => void {
+  const old = procRoot;
+  procRoot = newRoot;
+  return () => { procRoot = old; };
+}
+
+function procJoin(...parts: string[]): string {
+  return join(procRoot, ...parts);
+}
+
+/**
+ * Read PSS and RSS (in bytes) for a single pid from /proc/<pid>/smaps_rollup.
+ * Falls back to VmRSS from /proc/<pid>/status if smaps_rollup is unreadable.
+ * Returns null if neither file can be read.
+ * @param procRootOverride Optional override for /proc root (tests).
+ */
+export function readProcMem(pid: number, procRootOverride?: string): { pss: number; rss: number } | null {
+  if (process.platform !== "linux") return null;
+  const root = procRootOverride ?? procRoot;
+  const smapsPath = join(root, String(pid), "smaps_rollup");
+  try {
+    const text = readFileSync(smapsPath, "utf8");
+    let pssKb = 0;
+    let rssKb = 0;
+    for (const line of text.split("\n")) {
+      if (line.startsWith("Pss:")) pssKb = parseInt(line.split(/\s+/)[1] ?? "0", 10);
+      else if (line.startsWith("Rss:")) rssKb = parseInt(line.split(/\s+/)[1] ?? "0", 10);
+    }
+    if (pssKb > 0 || rssKb > 0) return { pss: pssKb * 1024, rss: rssKb * 1024 };
+  } catch {
+    // fall through to status fallback
+  }
+  // Fallback: /proc/<pid>/status → VmRSS (kB)
+  const statusPath = join(root, String(pid), "status");
+  try {
+    const text = readFileSync(statusPath, "utf8");
+    for (const line of text.split("\n")) {
+      if (line.startsWith("VmRSS:")) {
+        const rssKb = parseInt(line.split(/\s+/)[1] ?? "0", 10);
+        if (rssKb > 0) return { pss: 0, rss: rssKb * 1024 };
+      }
+    }
+  } catch {
+    // unreadable
+  }
+  return null;
+}
+
+/**
+ * Walk the process tree rooted at `rootPid` via /proc/<pid>/stat ppid field.
+ * Sums PSS/RSS across all descendants (including root). Linux-only.
+ * Returns null on non-Linux or if /proc cannot be read.
+ * @param procRootOverride Optional override for /proc root (tests).
+ */
+export function sumProcTreeMem(rootPid: number, procRootOverride?: string): ProcMemSum | null {
+  if (process.platform !== "linux") return null;
+  const root = procRootOverride ?? procRoot;
+  const children: number[] = [rootPid];
+  const seen = new Set<number>(children);
+  // Build child map by scanning /proc once
+  const childMap = new Map<number, number[]>();
+  try {
+    for (const entry of readdirSync(root)) {
+      const pid = parseInt(entry, 10);
+      if (!Number.isInteger(pid) || pid <= 0) continue;
+      try {
+        const statText = readFileSync(join(root, String(pid), "stat"), "utf8");
+        // stat format: pid (comm) state ppid ...
+        const parenClose = statText.indexOf(")");
+        if (parenClose === -1) continue;
+        const rest = statText.slice(parenClose + 1).trim().split(/\s+/);
+        const ppid = parseInt(rest[1] ?? "0", 10);
+        if (ppid > 0) {
+          const arr = childMap.get(ppid);
+          if (arr) arr.push(pid);
+          else childMap.set(ppid, [pid]);
+        }
+      } catch {
+        // process vanished or unreadable; ignore
+      }
+    }
+  } catch {
+    return null;
+  }
+  // BFS from root
+  for (let i = 0; i < children.length; i++) {
+    const kids = childMap.get(children[i]);
+    if (kids) for (const k of kids) if (!seen.has(k)) { seen.add(k); children.push(k); }
+  }
+  // Sum memory
+  let pssBytes = 0;
+  let rssBytes = 0;
+  let processes = 0;
+  for (const pid of children) {
+    const mem = readProcMem(pid, root);
+    if (mem) {
+      // No PSS (smaps_rollup unreadable): count its RSS, an upper bound.
+      pssBytes += mem.pss || mem.rss;
+      rssBytes += mem.rss;
+      processes++;
+    }
+  }
+  if (processes === 0) return null;
+  return { pssBytes, rssBytes, processes };
 }
 
 /** Wrappers that hide the real executable somewhere in their arguments. */
@@ -83,6 +207,7 @@ export async function probeServer(
   id: string,
   config: McpServerConfig | null,
   timeoutMs = 8000,
+  options: { sampleMemory?: boolean } = {},
 ): Promise<ProbeResult> {
   if (!config?.command) {
     return { id, status: "unknown", reason: "no command in MCP config" };
@@ -97,8 +222,11 @@ export async function probeServer(
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      child.kill("SIGKILL");
-      resolve({ id, latency_ms: Date.now() - started, ...result });
+      killTree(child);
+      liveProbes.delete(child);
+      // Latency is the time to the tools/list answer, not including the
+      // memory-sample wait that may follow it.
+      resolve({ id, latency_ms: (answeredAt ?? Date.now()) - started, ...result });
     };
 
     let child: ReturnType<typeof spawn>;
@@ -106,7 +234,11 @@ export async function probeServer(
       child = spawn(config.command!, config.args ?? [], {
         stdio: ["pipe", "pipe", "pipe"],
         env: { ...process.env, ...(config.env ?? {}) },
+        // Own process group, so the probe can kill what wrappers (npx, uvx,
+        // bash -lc) started too, not only the wrapper itself.
+        detached: process.platform !== "win32",
       });
+      trackProbe(child);
     } catch (err) {
       return resolve({
         id,
@@ -116,7 +248,16 @@ export async function probeServer(
       });
     }
 
+    // Set once tools/list answered: the server is up even if it then exits
+    // or errors while the memory sample is pending.
+    let toolsAnswered: number | undefined;
+    let answeredAt: number | undefined;
+    // First memory sample, taken the moment tools/list answers: kept if the
+    // server exits or the timeout fires before the later, settled sample.
+    let earlyMemory: ProbeResult["memory"];
+    const upResult = () => ({ status: "up" as const, tools: toolsAnswered, memory: earlyMemory });
     const timer = setTimeout(() => {
+      if (toolsAnswered !== undefined) return finish(upResult());
       finish({
         status: "down",
         reason: missing
@@ -139,6 +280,7 @@ export async function probeServer(
     });
 
     child.on("exit", (code) => {
+      if (toolsAnswered !== undefined) return finish(upResult());
       const detail = stderr.trim().split("\n").pop() ?? "";
       finish({
         status: "down",
@@ -163,7 +305,7 @@ export async function probeServer(
         } catch {
           continue; // banner noise on stdout — not fatal
         }
-        if (msg.error) {
+        if (msg.error && toolsAnswered === undefined) {
           finish({ status: "down", reason: msg.error.message ?? "MCP error" });
           return;
         }
@@ -174,7 +316,19 @@ export async function probeServer(
           continue;
         }
         if (msg.id === 2) {
-          finish({ status: "up", tools: msg.result?.tools?.length ?? 0 });
+          toolsAnswered = msg.result?.tools?.length ?? 0;
+          answeredAt = Date.now();
+          if (!options.sampleMemory || !child.pid) {
+            finish(upResult());
+            return;
+          }
+          earlyMemory = sumProcTreeMem(child.pid) ?? undefined;
+          // Servers allocate lazily: sample again after ~1.5 s, within the timeout.
+          const waitMs = Math.min(1500, Math.max(0, timeoutMs - (answeredAt - started) - 50));
+          setTimeout(() => {
+            const settledMemory = child.pid ? sumProcTreeMem(child.pid) : null;
+            finish({ ...upResult(), memory: settledMemory ?? earlyMemory });
+          }, waitMs);
           return;
         }
       }
@@ -191,6 +345,46 @@ export async function probeServer(
       },
     });
   });
+}
+
+/**
+ * Probed servers run in their own process group, so a Ctrl-C to cue no longer
+ * reaches them. Track the live ones and kill their groups if cue is stopped.
+ */
+const liveProbes = new Set<ReturnType<typeof spawn>>();
+let exitHooksInstalled = false;
+function trackProbe(child: ReturnType<typeof spawn>): void {
+  liveProbes.add(child);
+  if (exitHooksInstalled) return;
+  exitHooksInstalled = true;
+  const killAll = () => {
+    for (const probe of liveProbes) killTree(probe);
+    liveProbes.clear();
+  };
+  process.once("exit", killAll);
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) {
+    process.once(signal, () => {
+      killAll();
+      process.kill(process.pid, signal);
+    });
+  }
+}
+
+/** Kill the server and everything it started (its process group on POSIX). */
+function killTree(child: ReturnType<typeof spawn>): void {
+  if (child.pid && process.platform !== "win32") {
+    try {
+      process.kill(-child.pid, "SIGKILL");
+      return;
+    } catch {
+      // group already gone, or never formed: fall back to the child alone
+    }
+  }
+  try {
+    child.kill("SIGKILL");
+  } catch {
+    // already exited
+  }
 }
 
 function send(child: ReturnType<typeof spawn>, payload: unknown): void {

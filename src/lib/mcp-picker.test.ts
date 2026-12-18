@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { buildMcpRows, renderMcpFrame, type McpRow } from "./mcp-picker";
+import { buildMcpRows, formatMemBytes, renderMcpFrame, type McpRow } from "./mcp-picker";
 
 describe("buildMcpRows", () => {
   const needed = new Map([
@@ -168,5 +168,53 @@ describe("renderMcpFrame", () => {
   test("cursor row carries the › marker", () => {
     const frame = strip(renderMcpFrame({ rows, cursor: 1, selected: new Set() }));
     expect(frame).toContain("› [ ] coolify");
+  });
+
+  describe("memory column", () => {
+    const MB = 1024 * 1024;
+    const mrows: McpRow[] = [
+      { id: "supabase", preselect: true, group: "used", hint: "no active skill references it", memoryLabel: "~140 MB", memoryBytes: 140 * MB },
+      { id: "codegraph2", preselect: true, group: "used", hint: "x", memoryLabel: "~80 MB", memoryBytes: 80 * MB },
+      { id: "remote-one", preselect: true, group: "unused", hint: "y", memoryLabel: "?" },
+    ];
+
+    test("no memory column or hint when no row carries a label", () => {
+      const frame = strip(renderMcpFrame({ rows, cursor: 0, selected: new Set(["lightpanda"]) }));
+      expect(frame).not.toContain("MB");
+      expect(frame).not.toContain("Measure with");
+      expect(frame).toContain("1 of 3 on\n");
+    });
+
+    test("builds '?' for rows missing from a provided map; none without a map", () => {
+      const base = { profileMcpIds: ["a", "B"], pinned: new Set<string>(), needed: new Map() };
+      const withMap = buildMcpRows({ ...base, memory: new Map([["b", { label: "~5 MB", bytes: 5 * MB }]]) });
+      expect(withMap.prunable.map((r) => r.memoryLabel)).toEqual(["?", "~5 MB"]);
+      expect(buildMcpRows(base).prunable.every((r) => r.memoryLabel === undefined)).toBe(true);
+    });
+
+    test("renders right-aligned column before the reason, totals update live", () => {
+      const f1 = strip(renderMcpFrame({ rows: mrows, cursor: 0, selected: new Set(["supabase", "codegraph2"]), columns: 100 }));
+      expect(f1).toMatch(/\[x\] supabase\s+~140 MB  no active skill references it/);
+      expect(f1).toMatch(/\[x\] codegraph2\s+ ~80 MB  x/);
+      expect(f1).toContain("2 of 3 on · ~220 MB");
+      expect(f1).toContain("Measure with: cue mcps measure --all");
+      const f2 = strip(renderMcpFrame({ rows: mrows, cursor: 0, selected: new Set(["supabase"]), columns: 100 }));
+      expect(f2).toContain("1 of 3 on · ~140 MB");
+      const f3 = strip(renderMcpFrame({ rows: mrows, cursor: 0, selected: new Set(["supabase", "remote-one"]), columns: 100 }));
+      expect(f3).toContain("2 of 3 on · ~140 MB + 1 unmeasured");
+    });
+
+    test("narrow terminal drops the reason before the memory column", () => {
+      const lines = strip(renderMcpFrame({ rows: mrows, cursor: 0, selected: new Set(["supabase"]), columns: 34 })).split("\n");
+      const row = lines.find((l) => l.includes("supabase"))!;
+      expect(row).toContain("~140 MB");
+      expect(row).not.toContain("no active");
+      expect(lines.every((l) => l.length <= 34)).toBe(true);
+    });
+
+    test("formatMemBytes", () => {
+      expect(formatMemBytes(420 * MB)).toBe("~420 MB");
+      expect(formatMemBytes(1536 * MB)).toBe("~1.5 GB");
+    });
   });
 });
