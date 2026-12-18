@@ -1,29 +1,42 @@
 ---
 title: "Claude Code Skills for video"
-description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-17
+updated: 2026-12-18
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="palmerfly-hyperframes-product-demo-video-skill"></a>
-## 💎 [PalmerFly/hyperframes-product-demo-video-skill](https://github.com/PalmerFly/hyperframes-product-demo-video-skill)
+<a id="zentesimal-faceless-youtube-video-creator-skill"></a>
+## 💎 [zentesimal/faceless-youtube-video-creator-skill](https://github.com/zentesimal/faceless-youtube-video-creator-skill)
 
-**★ 0** · exceptional (score 8) · JavaScript · tags: agent-skills, ai-video, claude-code, claude-code-skill, claude-skills
+**★ 7** · exceptional (score 10) · JavaScript · tags: ai-voiceover, claude-code, claude-code-plugin, claude-skill, faceless-youtube
 
-Open-source Claude Code skill to make product demo videos with HyperFrames: records your real web app and adds zooms, cursor and captions. A free alternative to Screen Studio and Supademo. MIT.
+Claude Code skill that makes whole faceless YouTube videos locally: topic, script, AI voiceover, animated slides, subtitles, chapters and A/B thumbnails.
 
 ```bash
-cue skills add PalmerFly/hyperframes-product-demo-video-skill --profile video
+cue skills add zentesimal/faceless-youtube-video-creator-skill --profile video
+```
+
+---
+
+<a id="pihu26112005-claude-editing-skills"></a>
+## 💎 [pihu26112005/claude-editing-skills](https://github.com/pihu26112005/claude-editing-skills)
+
+**★ 39** · exceptional (score 9.8) · Python · tags: agent-skills, ai-editing, ai-video-editing, animated-captions, captions
+
+Free, open-source Claude plugin with 170+ motion-graphics skills: animated captions, titles, frames, zooms and explainer animations for Reels, TikTok and Shorts. Your footage stays untouched.
+
+```bash
+cue skills add pihu26112005/claude-editing-skills --profile video
 ```
 
 ---

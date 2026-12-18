@@ -2,7 +2,7 @@
 title: "StaryMu/Seamem-Plugin — Claude Code skill discovered by cue"
 description: "Evidence-first long-term memory for Claude Code, Codex and MCP-capable harnesses. Past sessions are  recalled as original text with provenance; zero model calls"
 layout: page
-updated: 2026-12-17
+updated: 2026-12-18
 tags: [claude-code, skill, core]
 ---
 

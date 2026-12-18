@@ -2,23 +2,22 @@
 title: "TseringYuu/anyviz — Claude Code skill discovered by cue"
 description: "Data visualization for coding agents"
 layout: page
-updated: 2026-12-04
+updated: 2026-12-18
 tags: [claude-code, skill, creative-media]
 ---
 
 # 💎 [TseringYuu/anyviz](https://github.com/TseringYuu/anyviz)
 
-**★ 62** · exceptional (score 19.6) · Python · ai, ai-agent, charts, claude-skill, codex-skill
+**★ 87** · exceptional (score 16.8) · Python · agent-skills, ai, ai-agent, charts, claude-code
 
 > Data visualization for coding agents
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 19.6 based on:
-- ✅ Contains SKILL.md
-- ⭐ 62 stars
-- 🗓️ Last pushed: 2026-12-04
-- 🏷️ Tags: ai, ai-agent, charts, claude-skill, codex-skill, colorblind-friendly, cursor-skill, d3, data-visualization, dataviz, design-system, echarts, llm, observable-plot, plotly, skill, visualization
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.8 based on:
+- ⭐ 87 stars
+- 🗓️ Last pushed: 2026-12-18
+- 🏷️ Tags: agent-skills, ai, ai-agent, charts, claude-code, claude-skill, codex-skill, colorblind-friendly, cursor-skill, d3, data-visualization, dataviz, design-system, echarts, llm, matplotlib, observable-plot, plotly, skill, visualization
 
 ## Best fit cue profiles
 

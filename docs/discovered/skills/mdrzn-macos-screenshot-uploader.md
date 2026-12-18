@@ -2,7 +2,7 @@
 title: "mdrzn/macos-screenshot-uploader — Claude Code skill discovered by cue"
 description: "📸 Upload macOS screenshots over SSH and paste remote paths into Claude Code, Codex or any terminal. Native menu bar app with search, hover previews and drag & "
 layout: page
-updated: 2026-12-16
+updated: 2026-12-18
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.8 based on:
 - ⭐ 34 stars
-- 🗓️ Last pushed: 2026-12-15
+- 🗓️ Last pushed: 2026-12-17
 - 🏷️ Tags: ai-coding, claude-code, codex, developer-tools, macos, menu-bar, menubar, menubar-app, remote-development, screenshot, screenshot-uploader, screenshot-utility, ssh, swift
 
 ## Best fit cue profiles

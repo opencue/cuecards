@@ -2,22 +2,22 @@
 title: "rhino-ty/game-architect — Claude Code skill discovered by cue"
 description: "Game design skill for solo indie teams: scope to ship, exact balancing calculators (TTK, gacha pity, enhancement, retention), dated Steam/engine/legal facts"
 layout: page
-updated: 2026-12-07
+updated: 2026-12-18
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [rhino-ty/game-architect](https://github.com/rhino-ty/game-architect)
 
-**★ 6** · exceptional (score 15.7) · Python · agent-skills, ai-agent-skill, claude-code, claude-code-plugin, claude-skill
+**★ 7** · exceptional (score 15.8) · Python · agent-skills, ai-agent-skill, claude-code, claude-code-plugin, claude-skill
 
 > Game design skill for solo indie teams: scope to ship, exact balancing calculators (TTK, gacha pity, enhancement, retention), dated Steam/engine/legal facts
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.8 based on:
 - ✅ Contains SKILL.md
-- ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-07
+- ⭐ 7 stars
+- 🗓️ Last pushed: 2026-12-18
 - 🏷️ Tags: agent-skills, ai-agent-skill, claude-code, claude-code-plugin, claude-skill, claude-skills, game-balancing, game-design, game-development, gdd, godot, indie-game, narrative-design, procedural-generation, roguelike, steam, unity, unreal-engine
 
 ## Best fit cue profiles
