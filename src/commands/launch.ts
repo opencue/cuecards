@@ -2715,7 +2715,7 @@ export async function run(args: string[]): Promise<number> {
           try {
             return { name, skills: countProfileSkills(await loadProfile(name)) };
           } catch {
-            return { name, skills: 0 };
+            return { name, skills: null };
           }
         }),
       );

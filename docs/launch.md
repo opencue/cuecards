@@ -98,8 +98,8 @@ dozen profiles makes the agent start slowly. Over the limit, `cue launch`
 refuses with exit code 1 and lists the skills per profile, largest first, so
 you can see which profile to drop. A single profile is never limited.
 
-- `CUE_MAX_SKILLS=<n>` sets another limit; `CUE_MAX_SKILLS=off` (or `0`)
-  disables it.
+- `CUE_MAX_SKILLS=<n>` sets another limit; `CUE_MAX_SKILLS=off` (or `0`,
+  `false`, `no`, `none`) disables it; any other value warns and keeps 150.
 - Parts overlap (most inherit `core`), so the per-profile numbers add up to
   more than the total that is checked.
 
