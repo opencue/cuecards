@@ -11,7 +11,7 @@
  *   - an empty `skills.local` list returns `[]`
  *   - traversal escapes (`..`, absolute paths) are rejected
  */
-import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
+import { afterEach, beforeEach, describe, expect, setSystemTime, spyOn, test } from "bun:test";
 import * as fs from "node:fs/promises";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -360,6 +360,24 @@ describe("worktreeAwareSkillsRoot", () => {
     g(join(main, "resources", "skills"), "pull", "-q", "origin", "main");
     expect(worktreeAwareSkillsRoot(wt)).toBe(join(wt, "resources", "skills", "skills"));
     rmSync(base, { recursive: true, force: true });
+  });
+
+  test("a borrowed root is re-checked after its TTL when the main checkout moves", () => {
+    const { base, main, wt, skills, g } = gitFixture();
+    try {
+      expect(worktreeAwareSkillsRoot(wt)).toBe(join(main, "resources", "skills", "skills"));
+      writeFileSync(join(skills, "skills", "README"), "v2\n");
+      g(skills, "add", ".");
+      g(skills, "commit", "-qm", "v2");
+      g(join(main, "resources", "skills"), "pull", "-q", "origin", "main");
+      // Inside the TTL the cached answer stands; after it, the mismatch is seen.
+      expect(worktreeAwareSkillsRoot(wt)).toBe(join(main, "resources", "skills", "skills"));
+      setSystemTime(new Date(Date.now() + 31_000));
+      expect(worktreeAwareSkillsRoot(wt)).toBe(join(wt, "resources", "skills", "skills"));
+    } finally {
+      setSystemTime();
+      rmSync(base, { recursive: true, force: true });
+    }
   });
 
   test("an own skills tree wins, and a plain checkout keeps its own path", () => {

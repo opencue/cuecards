@@ -37,7 +37,7 @@ import {
 import { listProfiles, loadProfile } from "../lib/profile-loader";
 import { parseSkillFromDir } from "../lib/skill-router";
 
-import { worktreeAwareSkillsRoot } from "../lib/repo-root";
+import { localSkillsRoot } from "../lib/repo-root";
 const bold = (s: string) => `\x1b[1m${s}\x1b[0m`;
 const green = (s: string) => `\x1b[32m${s}\x1b[0m`;
 const yellow = (s: string) => `\x1b[33m${s}\x1b[0m`;
@@ -150,7 +150,7 @@ function parseDuration(raw: string | undefined, fallbackDays: number): number {
  */
 async function buildAllProfileTriggers(): Promise<Map<string, string[]>> {
   const triggers = new Map<string, string[]>();
-  const skillsRoot = worktreeAwareSkillsRoot(process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT ?? process.cwd());
+  const skillsRoot = localSkillsRoot();
   let profileNames: string[] = [];
   try { profileNames = await listProfiles(); } catch { return triggers; }
 
@@ -211,7 +211,7 @@ async function ingestCmd(args: string[]): Promise<number> {
 
 async function declaredSkillNamesForProfile(profileName: string | undefined): Promise<Set<string>> {
   const names = new Set<string>();
-  const skillsRoot = worktreeAwareSkillsRoot(process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT ?? process.cwd());
+  const skillsRoot = localSkillsRoot();
   let profileNames: string[];
   if (profileName) {
     profileNames = [profileName];
