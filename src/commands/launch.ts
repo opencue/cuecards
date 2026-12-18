@@ -68,6 +68,7 @@ import type { ComboUsage } from "../lib/combo-history";
 import {
   materializeRuntime,
   runtimePathKey,
+  USER_CLAUDE_MD_IMPORT,
 } from "../lib/runtime-materializer";
 import {
   agentLaunchAccent,
@@ -83,6 +84,7 @@ import {
 } from "../lib/resolver-npx";
 import {
   expandSkillWildcards,
+  forceInlineUserClaudeMd,
   loadMcpRegistry,
   resolveClaudeCredentialsSource as resolveSharedClaudeCredentialsSource,
   runtimeDirFor,
@@ -1483,8 +1485,7 @@ export function shouldAppendUserClaudeMd(opts: {
   home: string;
   env?: Record<string, string | undefined>;
 }): boolean {
-  const force = (opts.env ?? process.env).CUE_APPEND_USER_CLAUDEMD;
-  if (force === "1" || force === "true") return true;
+  if (forceInlineUserClaudeMd(opts.env ?? process.env)) return true;
   if (opts.agent !== "claude-code") return true;
   // claude-code always gets an `@~/.claude/CLAUDE.md` import instead (see
   // userClaudeMdImport): one stable representation per runtime, whatever the cwd.
@@ -1503,7 +1504,7 @@ export function userClaudeMdImport(
 ): string {
   if (agent !== "claude-code") return "";
   if (!exists(join(home, ".claude", "CLAUDE.md"))) return "";
-  return "\n<!-- cue:user-claude-md -->\n@~/.claude/CLAUDE.md\n";
+  return USER_CLAUDE_MD_IMPORT;
 }
 
 async function readUserClaudeMd(

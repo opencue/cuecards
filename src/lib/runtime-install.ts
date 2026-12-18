@@ -24,6 +24,7 @@ import { listAllSkillIds, createLocalSkillResolver } from "./resolver-local";
 import {
   materializeRuntime,
   runtimePathKey,
+  USER_CLAUDE_MD_IMPORT,
   type McpServerConfig,
   type MaterializeOutput,
 } from "./runtime-materializer";
@@ -147,6 +148,12 @@ export async function loadMcpRegistry(
   return available;
 }
 
+/** CUE_APPEND_USER_CLAUDEMD=1 inlines the file instead of importing it. */
+export function forceInlineUserClaudeMd(env: Record<string, string | undefined> = process.env): boolean {
+  const force = env.CUE_APPEND_USER_CLAUDEMD;
+  return force === "1" || force === "true";
+}
+
 export async function readUserAgentMemory(
   agent: RuntimeAgent,
 ): Promise<string> {
@@ -154,6 +161,10 @@ export async function readUserAgentMemory(
     agent === "claude-code"
       ? join(homedir(), ".claude", "CLAUDE.md")
       : join(canonicalCodexHome(), "AGENTS.md");
+  // Same representation as `cue launch`, so an installed runtime stays warm.
+  if (agent === "claude-code" && !forceInlineUserClaudeMd()) {
+    return existsSync(path) ? USER_CLAUDE_MD_IMPORT : "";
+  }
   try {
     return await readFile(path, "utf8");
   } catch {

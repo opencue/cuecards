@@ -280,6 +280,11 @@ function sortedJson(value: unknown): string {
 //   v6: Retain runtime approvals, track hook ownership, deduplicate instructions.
 const MATERIALIZER_VERSION = 6;
 
+/** The line cue writes into a Claude runtime's CLAUDE.md to load the user's
+ *  global ~/.claude/CLAUDE.md, which Claude Code skips once CLAUDE_CONFIG_DIR
+ *  is set. Its presence is part of the runtime hash. */
+export const USER_CLAUDE_MD_IMPORT = "\n<!-- cue:user-claude-md -->\n@~/.claude/CLAUDE.md\n";
+
 function computeHash(
   profile: ResolvedProfile,
   agent: AgentKind,
@@ -1267,7 +1272,7 @@ async function materializeRuntimeUnlocked(
       // The @~/.claude/CLAUDE.md import line is cheap to hash and must
       // invalidate warm runtimes built before (or without) it.
       (agent === "claude-code" &&
-      effectiveInput.userClaudeMd.includes("\n@~/.claude/CLAUDE.md\n")
+      effectiveInput.userClaudeMd.includes(USER_CLAUDE_MD_IMPORT)
         ? "\nuser-claude-md-import"
         : ""),
     effectiveInput.skillSourceFingerprint,
