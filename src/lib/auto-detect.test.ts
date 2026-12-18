@@ -517,4 +517,38 @@ describe("detectProfileV2 — environment key names", () => {
     expect(results.find((result) => result.profile === "stripe")).toBeUndefined();
     expect(results.find((result) => result.profile === "coolify")).toBeUndefined();
   });
+
+  test("a service name inside another key is not evidence", () => {
+    writeFileSync(join(tmp, ".env.example"), "MUNCHI_DIRECTORY_SUPABASE_URL=\n");
+
+    expect(detectProfileV2(tmp).find((result) => result.profile === "supabase")).toBeUndefined();
+  });
+
+  test("public-prefixed canonical keys count, below dependency confidence", () => {
+    writeFileSync(join(tmp, ".env.example"), "NEXT_PUBLIC_SUPABASE_URL=\n");
+
+    const supabase = detectProfileV2(tmp).find((result) => result.profile === "supabase");
+    expect(supabase?.confidence).toBe(0.6);
+    expect(supabase?.reasons).toContain("NEXT_PUBLIC_SUPABASE_URL in .env.example");
+  });
+
+  test("workspace service deps survive alongside frontend, deploy and env signals", () => {
+    writeFileSync(join(tmp, "package.json"), JSON.stringify({ name: "saas", private: true }));
+    writeFileSync(join(tmp, "pnpm-workspace.yaml"), "packages:\n  - api\n  - web\n");
+    writeFileSync(join(tmp, "vercel.json"), "{}");
+    writeFileSync(join(tmp, ".env.example"), "RESEND_API_KEY=\nMUNCHI_DIRECTORY_SUPABASE_URL=\n");
+    mkdirSync(join(tmp, "api"));
+    writeFileSync(
+      join(tmp, "api", "package.json"),
+      JSON.stringify({ dependencies: { stripe: "1", postgres: "1", "@anthropic-ai/sdk": "1" } }),
+    );
+    mkdirSync(join(tmp, "web"));
+    writeFileSync(join(tmp, "web", "package.json"), JSON.stringify({ dependencies: { react: "1", vite: "1" } }));
+
+    const profiles = detectProfileV2(tmp).map((result) => result.profile);
+    expect(profiles).toContain("stripe");
+    expect(profiles).toContain("postgres");
+    expect(profiles).toContain("claude-api");
+    expect(profiles).not.toContain("supabase");
+  });
 });
