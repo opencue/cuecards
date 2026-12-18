@@ -8,7 +8,7 @@
  */
 
 import { mkdirSync, writeFileSync, existsSync, cpSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 
 import { lint } from "../lib/skill-linter";
 import { localSkillsRoot, ownSkillsRoot } from "../lib/repo-root";
@@ -90,14 +90,6 @@ Skill: Run the steps above and produce the named outcome.
 }
 
 export async function run(args: string[]): Promise<number> {
-  if (localSkillsRoot() !== SKILLS_ROOT) {
-    // A worktree that borrows the main checkout's skills: writing a new skill
-    // here would create a one-skill tree that hides all the others.
-    process.stderr.write(
-      `cue skills new: this worktree has no skills submodule — run \`git submodule update --init resources/skills\` first\n`,
-    );
-    return 1;
-  }
   let id = args.find((a) => !a.startsWith("-"));
   const description = getArg(args, "--description") ?? "";
   const categoryIdx = args.indexOf("--category");
@@ -119,6 +111,15 @@ export async function run(args: string[]): Promise<number> {
   }
 
   const [category, name] = id.split("/");
+  if (!dryRun && (localSkillsRoot() !== SKILLS_ROOT ||
+      (existsSync(dirname(SKILLS_ROOT)) && !existsSync(SKILLS_ROOT)))) {
+    // The skills submodule is not initialised (borrowed or empty): writing a
+    // new skill here would create a one-skill tree that hides all the others.
+    process.stderr.write(
+      `cue skills new: this worktree has no skills submodule — run \`git submodule update --init resources/skills\` first\n`,
+    );
+    return 1;
+  }
   const skillDir = join(SKILLS_ROOT, category!, name!);
 
   if (existsSync(skillDir) && !dryRun) {
