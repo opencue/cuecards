@@ -9,15 +9,18 @@
 
 </div>
 
-<img src="https://raw.githubusercontent.com/opencue/cuecards/main/docs/assets/profile-stack.gif" alt="Cue's picker combines backend and frontend, then simulated Codex confirms the resulting runtime" width="760">
+<img src="https://raw.githubusercontent.com/opencue/cuecards/main/docs/assets/profile-suggest.gif" alt="In a Next.js repo, cue launch suggests the nextjs profile from package.json, Tab shows the next suggestion, Enter accepts it, and the agent starts in the nextjs runtime" width="760">
+
+<sub>cue reads the repo, suggests a profile (Tab = next suggestion), Enter accepts and pins it. [Stacking profiles demo](docs/assets/profile-stack.gif)</sub>
 
 ## Cue is a runtime
 
 Your agent CLI reads one global config. Cue gives every profile its **own runtime**:
-a separate config home with only the skills, MCP servers, hooks and instructions that
-profile declares. At launch it points the real `claude` / `codex` at it
-(`CLAUDE_CONFIG_DIR` / `CODEX_HOME`), so each repo gets its own setup and none of
-them leak into each other or into your global config.
+a separate config home built from that profile's skills, MCP servers, hooks and
+instructions, plus your supported user config (user skills, base hooks). At launch it
+points the real `claude` / `codex` at it (`CLAUDE_CONFIG_DIR` / `CODEX_HOME`). Each repo
+picks its profile; repos on the same profile share that runtime, and your global
+config stays untouched.
 
 ```text
 cd my-api && claude
@@ -30,8 +33,8 @@ cd my-api && claude
   └─ exec the real claude with CLAUDE_CONFIG_DIR set
 ```
 
-The runtime is cached and rebuilt only when the profile changes. No daemon, nothing
-installed into your global config. [Launch flow in detail](docs/launch.md)
+The runtime is reused while its inputs stay the same and rebuilt when they change
+(`--rematerialize` forces it). No daemon. [Launch flow in detail](docs/launch.md)
 
 ## Install with an agent
 
