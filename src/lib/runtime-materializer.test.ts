@@ -1685,6 +1685,51 @@ describe("materializeRuntime", () => {
     expect(settings.autoMode).toEqual(localAutoMode);
   });
 
+  test("shared auto-mode.json is merged into every runtime without duplicates", async () => {
+    const credSrc = join(root, "creds");
+    await mkdir(credSrc, { recursive: true });
+    await writeFile(join(credSrc, "settings.json"), "{}");
+    await mkdir(join(root, "cue"), { recursive: true });
+    await writeFile(
+      join(root, "cue", "auto-mode.json"),
+      JSON.stringify({ allow: ["shared rule"], environment: ["shared env"] }),
+    );
+    const args = {
+      profile: sampleProfile,
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+      userClaudeMd: "",
+      credentialsSource: credSrc,
+    };
+
+    const first = await materializeRuntime(args);
+    const settingsPath = join(first.runtimeDir, "settings.json");
+    let settings = JSON.parse(await readFile(settingsPath, "utf8"));
+    // A profile without its own lists keeps Claude's built-in rules.
+    expect(settings.autoMode).toEqual({
+      allow: ["$defaults", "shared rule"],
+      environment: ["$defaults", "shared env"],
+    });
+
+    // Profile-local entries stay, shared ones are appended once.
+    settings.autoMode = { allow: ["$defaults", "local rule"] };
+    await writeFile(settingsPath, JSON.stringify(settings));
+    await materializeRuntime(args);
+    const rebuilt = await materializeRuntime({
+      ...args,
+      profile: { ...sampleProfile, description: "force rebuild" },
+    });
+    settings = JSON.parse(
+      await readFile(join(rebuilt.runtimeDir, "settings.json"), "utf8"),
+    );
+    expect(settings.autoMode).toEqual({
+      allow: ["$defaults", "local rule", "shared rule"],
+      environment: ["$defaults", "shared env"],
+    });
+  });
+
   test("credentialsSource: rebuild keeps the freshest token (no logged-out-after-relaunch)", async () => {
     // Regression: Anthropic rotates the refresh token on every refresh. The old
     // preserve step blindly resurrected the runtime's own .credentials.json on a
