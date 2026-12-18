@@ -54,7 +54,7 @@ skills:
   npx:
     # Top community WordPress skill (5K installs) — pro-tier patterns.
     - repo: jeffallan/claude-skills
-      pin: git@781572d084b03fdd9f048af030d1dd7c841a6e4b
+      pin: git@a18b83dc75227e1900e1cdd450d5834dd6cf7e9f
       skills: [wordpress-pro]
     # mindrally generalist (447 installs) — complements with broader patterns.
     - repo: mindrally/skills

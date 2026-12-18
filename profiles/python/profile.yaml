@@ -30,10 +30,10 @@ skills:
       pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
       skills: [fastapi]                      # 3.1K installs — official FastAPI patterns
     - repo: github/awesome-copilot
-      pin: git@43a11657b19afaa96568f4736a14f80583b8f583
+      pin: git@8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e
       skills: [pytest-coverage]              # 10.6K installs — pytest patterns matching the profile's testing rules
     - repo: jeffallan/claude-skills
-      pin: git@781572d084b03fdd9f048af030d1dd7c841a6e4b
+      pin: git@a18b83dc75227e1900e1cdd450d5834dd6cf7e9f
       skills: [django-expert, django-storages-s3, fastapi-expert, pandas-pro, python-pro]
 mcps: []
 playbooks:

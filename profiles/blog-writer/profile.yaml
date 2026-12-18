@@ -241,7 +241,7 @@ skills:
         - alert-manager
     # Sanity-io best practices reference
     - repo: sanity-io/agent-toolkit
-      pin: git@c4ab758a3aaff34052a8d50efd064127a6c3cc1e
+      pin: git@8894f923327905f01eea9ff4dab0c04dcfc17783
       skills:
         - seo-aeo-best-practices
     # Prompting Company GEO simulation

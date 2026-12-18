@@ -7,7 +7,7 @@ skills:
   npx:
     # Project-management and CRM platform specialists.
     - repo: jeffallan/claude-skills
-      pin: git@781572d084b03fdd9f048af030d1dd7c841a6e4b
+      pin: git@a18b83dc75227e1900e1cdd450d5834dd6cf7e9f
       skills: [atlassian-mcp, salesforce-developer]
 persona: |
   You run an agency floor. Your job is to route work to the right specialist,

@@ -93,7 +93,7 @@ skills:
       pin: git@6364ee41088f127fc88e96b130869d8e0247c659
       skills: [auth]
     - repo: getsentry/sentry-for-ai
-      pin: git@9e5e851780c97bfe188c5b15382cd373c15127fb
+      pin: git@52a2187837309af17ebb029c56012b19b2379654
       skills: [sentry-react-sdk]
     - repo: wshobson/agents
       pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
@@ -102,7 +102,7 @@ skills:
       pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
       skills: [fastapi]
     - repo: github/awesome-copilot
-      pin: git@43a11657b19afaa96568f4736a14f80583b8f583
+      pin: git@8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e
       skills: [pytest-coverage]
     - repo: samber/cc-skills-golang
       pin: git@545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf
@@ -120,7 +120,7 @@ skills:
       pin: git@d774c5108c38ecf33dd9ecef5c55ee699ce268d0
       skills: [nitro-fetch]
     - repo: jeffallan/claude-skills
-      pin: git@781572d084b03fdd9f048af030d1dd7c841a6e4b
+      pin: git@a18b83dc75227e1900e1cdd450d5834dd6cf7e9f
       skills: [cli-developer, feature-forge, fullstack-guardian, wordpress-pro]
     - repo: mindrally/skills
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
