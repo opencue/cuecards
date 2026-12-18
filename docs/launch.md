@@ -89,6 +89,20 @@ On terminals at least 100 columns wide and 22 rows high, a side panel follows
 keyboard focus and previews the profile's description, skills, and tools. It
 shows only new resources when it can compare against the selected stack.
 
+## Skill limit for stacked profiles
+
+A composite selector (`a+b+c`, including a Default built from several parts)
+may load at most **150 skills** in total. Every skill adds its frontmatter to
+the agent's startup context and its files to the runtime dir, so a stack of a
+dozen profiles makes the agent start slowly. Over the limit, `cue launch`
+refuses with exit code 1 and lists the skills per profile, largest first, so
+you can see which profile to drop. A single profile is never limited.
+
+- `CUE_MAX_SKILLS=<n>` sets another limit; `CUE_MAX_SKILLS=off` (or `0`)
+  disables it.
+- Parts overlap (most inherit `core`), so the per-profile numbers add up to
+  more than the total that is checked.
+
 ## Materialize
 
 Given a resolved profile, cue builds (or reuses) a fully isolated config tree:
