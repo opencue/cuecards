@@ -7,7 +7,10 @@ demo's temporary HOME, never the real ~/.claude.
 import glob, json, os, sys
 
 home, project = sys.argv[1], sys.argv[2]
-for path in glob.glob(os.path.join(home, ".config/cue/runtime/*/claude/.claude.json")):
+paths = glob.glob(os.path.join(home, ".config/cue/runtime/*/claude/.claude.json"))
+if not paths:
+    sys.exit("claude-ready: no runtime .claude.json under the demo HOME; did the warm-up launch fail?")
+for path in paths:
     with open(path) as f:
         data = json.load(f)
     data["hasCompletedOnboarding"] = True
