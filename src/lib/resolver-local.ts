@@ -16,6 +16,7 @@
  * raised. Missing slugs trigger `SkillNotFound` with up to three Levenshtein
  * suggestions across the discovered slugs.
  */
+import { existsSync, readFileSync } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -33,7 +34,30 @@ const REPO_ROOT = resolve(
   "..",
 );
 
-const DEFAULT_SKILLS_ROOT = join(REPO_ROOT, "resources", "skills", "skills");
+const DEFAULT_SKILLS_ROOT = worktreeAwareSkillsRoot(REPO_ROOT);
+
+/**
+ * In a linked git worktree the `resources/skills` submodule is usually not
+ * initialized, so every skill fails to resolve. Fall back to the main
+ * checkout's copy, found through the worktree's `.git` file.
+ */
+export function worktreeAwareSkillsRoot(repoRoot: string): string {
+  const own = join(repoRoot, "resources", "skills", "skills");
+  if (existsSync(own)) return own;
+  try {
+    const gitFile = readFileSync(join(repoRoot, ".git"), "utf8");
+    const gitdir = gitFile.match(/^gitdir:\s*(.+)$/m)?.[1]?.trim();
+    const marker = `${sep}.git${sep}worktrees${sep}`;
+    const at = gitdir ? resolve(repoRoot, gitdir).lastIndexOf(marker) : -1;
+    if (gitdir && at > 0) {
+      const main = join(resolve(repoRoot, gitdir).slice(0, at), "resources", "skills", "skills");
+      if (existsSync(main)) return main;
+    }
+  } catch {
+    // Not a linked worktree (.git is a directory or missing).
+  }
+  return own;
+}
 
 // ---------------------------------------------------------------------------
 // Error classes
@@ -379,7 +403,7 @@ export async function resolveLocalSkill(id: string): Promise<string> {
  */
 export function createLocalSkillResolver(options?: ResolveLocalOptions): (id: string) => Promise<string> {
   const skillsRoot = (process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT)
-    ? join((process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT)!, "resources", "skills", "skills")
+    ? worktreeAwareSkillsRoot((process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT)!)
     : DEFAULT_SKILLS_ROOT;
   const root = resolve(options?.skillsRoot ?? skillsRoot);
   let index: Promise<SkillsIndex> | undefined;
@@ -397,7 +421,7 @@ export function createLocalSkillResolver(options?: ResolveLocalOptions): (id: st
  */
 export async function listAllSkillIds(): Promise<string[]> {
   const skillsRoot = (process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT)
-    ? join((process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT)!, "resources", "skills", "skills")
+    ? worktreeAwareSkillsRoot((process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT)!)
     : DEFAULT_SKILLS_ROOT;
   const root = resolve(skillsRoot);
   const { allSlugs } = await walk(root);

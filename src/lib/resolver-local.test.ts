@@ -14,6 +14,7 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import * as fs from "node:fs/promises";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
@@ -22,6 +23,7 @@ import {
   resolveLocal,
   SkillNotFound,
   suggest,
+  worktreeAwareSkillsRoot,
 } from "./resolver-local";
 import type { ResolvedProfile } from "../../profiles/_types";
 
@@ -317,5 +319,29 @@ describe("suggest", () => {
     // Lex order puts `bat` before `cat`.
     const out = suggest("bot", ["cat", "bat", "zebra"], 2);
     expect(out).toEqual(["bat", "cat"]);
+  });
+});
+
+describe("worktreeAwareSkillsRoot", () => {
+  test("a linked worktree without the skills submodule falls back to the main checkout", () => {
+    const base = mkdtempSync(join(tmpdir(), "cue-wt-"));
+    const main = join(base, "main");
+    const wt = join(base, "wt");
+    mkdirSync(join(main, ".git", "worktrees", "wt"), { recursive: true });
+    mkdirSync(join(main, "resources", "skills", "skills"), { recursive: true });
+    mkdirSync(join(wt, "resources", "skills"), { recursive: true });
+    writeFileSync(join(wt, ".git"), `gitdir: ${join(main, ".git", "worktrees", "wt")}\n`);
+    expect(worktreeAwareSkillsRoot(wt)).toBe(join(main, "resources", "skills", "skills"));
+    rmSync(base, { recursive: true, force: true });
+  });
+
+  test("an own skills tree wins, and a plain checkout keeps its own path", () => {
+    const base = mkdtempSync(join(tmpdir(), "cue-wt-"));
+    mkdirSync(join(base, "resources", "skills", "skills"), { recursive: true });
+    expect(worktreeAwareSkillsRoot(base)).toBe(join(base, "resources", "skills", "skills"));
+    const empty = mkdtempSync(join(tmpdir(), "cue-wt-"));
+    expect(worktreeAwareSkillsRoot(empty)).toBe(join(empty, "resources", "skills", "skills"));
+    rmSync(base, { recursive: true, force: true });
+    rmSync(empty, { recursive: true, force: true });
   });
 });
