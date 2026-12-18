@@ -22,7 +22,7 @@ import {
   type ClusterItem,
 } from "../lib/cluster-skills";
 import { loadProfile } from "../lib/profile-loader";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 import {
   computeContextBudget,
   resolveContextWindow,
@@ -30,7 +30,7 @@ import {
 } from "../lib/token-budget";
 
 const PROFILES_DIR = join(repoRoot(), "profiles");
-const SKILLS_DIR = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_DIR = localSkillsRoot();
 const DISCOVER_CACHE = join(
   process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"),
   "cue", "discover", "gems.json",

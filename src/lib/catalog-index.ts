@@ -37,6 +37,7 @@ import { cacheDir } from "./config-paths";
 import { depsFromContent } from "./skill-dependencies";
 import { type ParseQuality, parseSkillFromContent } from "./skill-router";
 
+import { localSkillsRoot } from "./repo-root";
 export const INDEX_SCHEMA_VERSION = "2.2";
 
 /** Field weights. The `.idx` files bake these in; bash never re-derives them. */
@@ -160,7 +161,7 @@ export function indexPath(): string {
 }
 
 export function skillsRoot(): string {
-  return process.env.CUE_SKILLS_ROOT ?? join(repoRoot(), "resources", "skills", "skills");
+  return process.env.CUE_SKILLS_ROOT ?? localSkillsRoot();
 }
 
 /** Derived matcher files for the bash tier. Cache, not repo — cheap to rebuild

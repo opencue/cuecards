@@ -10,9 +10,9 @@
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { repoRoot } from "./repo-root";
+import { repoRoot, localSkillsRoot } from "./repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 const ICONS_DIR = join(repoRoot(), "resources", "icons");
 
 // Known brand → asset file mappings (skill slug or MCP id → relative icon path)

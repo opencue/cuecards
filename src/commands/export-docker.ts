@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { loadProfile } from "../lib/profile-loader";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
 import { homedir } from "node:os";
-import { repoRoot } from "../lib/repo-root";
+import { localSkillsRoot } from "../lib/repo-root";
 
 
 export async function run(args: string[]): Promise<number> {
@@ -66,7 +66,7 @@ Options:
 }
 
 function extractCliDeps(profile: { skills: { local: { id: string }[] } }): string[] {
-  const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+  const SKILLS_ROOT = localSkillsRoot();
   const { readFileSync } = require("node:fs");
   const clis = new Set<string>();
 

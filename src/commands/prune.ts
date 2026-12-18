@@ -21,9 +21,10 @@ import {
 } from "../lib/skill-report";
 import { isEnabled as telemetryEnabled } from "../lib/telemetry-consent";
 
+import { worktreeAwareSkillsRoot } from "../lib/repo-root";
 const REPO_ROOT = resolve(new URL(import.meta.url).pathname, "..", "..", "..");
 const PROFILES_DIR = process.env.CUE_PROFILES_DIR ?? join(REPO_ROOT, "profiles");
-const SKILLS_ROOT = join(REPO_ROOT, "resources", "skills", "skills");
+const SKILLS_ROOT = worktreeAwareSkillsRoot(REPO_ROOT);
 
 interface ParsedArgs {
   dead: boolean;

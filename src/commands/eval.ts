@@ -23,10 +23,10 @@ import { loadProfile, listProfiles } from "../lib/profile-loader";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
 import { computeStats } from "../lib/analytics";
 import type { ResolvedProfile } from "../../profiles/_types";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 import { countProfileSkills } from "../lib/profile-capabilities";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 const RULES_ROOT = join(repoRoot(), "resources", "rules");
 const COMMANDS_ROOT = join(repoRoot(), "resources", "commands");
 const HOOKS_ROOT = join(repoRoot(), "resources", "hooks");

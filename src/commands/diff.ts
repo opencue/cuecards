@@ -8,9 +8,9 @@ import { join } from "node:path";
 
 import { loadProfile } from "../lib/profile-loader";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
-import { repoRoot } from "../lib/repo-root";
+import { localSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 function estimateTokens(text: string): number { return Math.ceil(text.length / 4); }
 function getSkillTokens(id: string): number {

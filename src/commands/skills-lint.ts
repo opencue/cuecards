@@ -16,9 +16,9 @@ import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 
 import { listAllSkillIds } from "../lib/resolver-local";
-import { repoRoot } from "../lib/repo-root";
+import { localSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 interface LintIssue {
   code: string;

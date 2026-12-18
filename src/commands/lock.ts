@@ -5,10 +5,10 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 
 const PROFILES_DIR = process.env.CUE_PROFILES_DIR ?? join(repoRoot(), "profiles");
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 export function isProfileLocked(profileName: string): { locked: boolean; by?: string; reason?: string } {
   const yamlPath = join(PROFILES_DIR, profileName, "profile.yaml");

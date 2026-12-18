@@ -51,7 +51,7 @@ import { reconcileCodexHooks } from "./codex-hooks";
 import { withContextMode } from "./context-mode";
 import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
-import { repoRoot } from "./repo-root";
+import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
 import {
   hasWorkspaces,
@@ -286,6 +286,11 @@ const MATERIALIZER_VERSION = 6;
  *  is set. Its presence is part of the runtime hash. */
 export const USER_CLAUDE_MD_IMPORT = "\n<!-- cue:user-claude-md -->\n@~/.claude/CLAUDE.md\n";
 
+function skillsRootOverride(): string | undefined {
+  const root = localSkillsRoot();
+  return root === join(repoRoot(), "resources", "skills", "skills") ? undefined : root;
+}
+
 function computeHash(
   profile: ResolvedProfile,
   agent: AgentKind,
@@ -300,6 +305,10 @@ function computeHash(
     extra,
     ...(conditionalSkills === undefined ? {} : { conditionalSkills }),
     ...(skillSourceFingerprint === undefined ? {} : { skillSourceFingerprint }),
+    // A linked git worktree may borrow the main checkout's skills tree; flip
+    // between borrowed and own tree must rebuild the runtime. Omitted when
+    // the own tree is used, so existing hashes stay valid.
+    ...(skillsRootOverride() === undefined ? {} : { skillsRoot: skillsRootOverride() }),
   });
   return createHash("sha256").update(canonical).digest("hex");
 }

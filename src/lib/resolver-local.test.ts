@@ -14,6 +14,7 @@
 import { afterEach, beforeEach, describe, expect, spyOn, test } from "bun:test";
 import * as fs from "node:fs/promises";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -323,15 +324,41 @@ describe("suggest", () => {
 });
 
 describe("worktreeAwareSkillsRoot", () => {
-  test("a linked worktree without the skills submodule falls back to the main checkout", () => {
+  // Real git: a superproject with resources/skills as a submodule, and a
+  // linked worktree whose submodule was never initialised.
+  function gitFixture() {
     const base = mkdtempSync(join(tmpdir(), "cue-wt-"));
+    const g = (cwd: string, ...args: string[]) =>
+      execFileSync("git", ["-c", "core.hooksPath=/dev/null", "-c", "protocol.file.allow=always", "-c", "user.email=t@t", "-c", "user.name=t",
+        "-c", "init.defaultBranch=main", "-C", cwd, ...args], { stdio: ["ignore", "ignore", "pipe"] });
+    const skills = join(base, "skills-src");
+    mkdirSync(join(skills, "skills"), { recursive: true });
+    writeFileSync(join(skills, "skills", "README"), "v1\n");
+    g(base, "init", "-q", skills);
+    g(skills, "add", ".");
+    g(skills, "commit", "-qm", "v1");
     const main = join(base, "main");
+    g(base, "init", "-q", main);
+    g(main, "submodule", "add", "-q", skills, "resources/skills");
+    g(main, "commit", "-qm", "add skills");
     const wt = join(base, "wt");
-    mkdirSync(join(main, ".git", "worktrees", "wt"), { recursive: true });
-    mkdirSync(join(main, "resources", "skills", "skills"), { recursive: true });
-    mkdirSync(join(wt, "resources", "skills"), { recursive: true });
-    writeFileSync(join(wt, ".git"), `gitdir: ${join(main, ".git", "worktrees", "wt")}\n`);
+    g(main, "worktree", "add", "-q", wt);
+    return { base, main, wt, skills, g };
+  }
+
+  test("a linked worktree without the skills submodule falls back to the main checkout", () => {
+    const { base, main, wt } = gitFixture();
     expect(worktreeAwareSkillsRoot(wt)).toBe(join(main, "resources", "skills", "skills"));
+    rmSync(base, { recursive: true, force: true });
+  });
+
+  test("a main checkout whose submodule is at another revision is not borrowed", () => {
+    const { base, main, wt, skills, g } = gitFixture();
+    writeFileSync(join(skills, "skills", "README"), "v2\n");
+    g(skills, "add", ".");
+    g(skills, "commit", "-qm", "v2");
+    g(join(main, "resources", "skills"), "pull", "-q", "origin", "main");
+    expect(worktreeAwareSkillsRoot(wt)).toBe(join(wt, "resources", "skills", "skills"));
     rmSync(base, { recursive: true, force: true });
   });
 

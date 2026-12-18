@@ -30,6 +30,7 @@ import type {
   TuiState,
 } from "./types";
 
+import { localSkillsRoot } from "../repo-root";
 function mcpRefId(ref: unknown): string {
   if (typeof ref === "string") return ref;
   if (ref && typeof ref === "object" && "id" in ref) {
@@ -47,7 +48,7 @@ function repoRoot(): string {
 
 
 function skillsRoot(): string {
-  return join(repoRoot(), "resources", "skills", "skills");
+  return localSkillsRoot();
 }
 
 function profilesRoot(): string {

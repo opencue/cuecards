@@ -13,13 +13,14 @@ import { fileURLToPath } from "node:url";
 import { listProfiles, loadProfile } from "../lib/profile-loader";
 import { parseSkillFromPath, type ParsedSkill } from "../lib/skill-router";
 
+import { worktreeAwareSkillsRoot } from "../lib/repo-root";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FALLBACK_REPO_ROOT = resolvePath(HERE, "..", "..");
 
 /** Resolved at call time so tests can override via env without restarting. */
 function skillsRoot(): string {
   const repo = process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT ?? FALLBACK_REPO_ROOT;
-  return join(repo, "resources", "skills", "skills");
+  return worktreeAwareSkillsRoot(repo);
 }
 
 // ---------------------------------------------------------------------------

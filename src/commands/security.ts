@@ -18,7 +18,7 @@ import { spawnSync } from "node:child_process";
 
 import { listAllSkillIds } from "../lib/resolver-local";
 import { loadProfile, } from "../lib/profile-loader";
-import { repoRoot } from "../lib/repo-root";
+import { localSkillsRoot } from "../lib/repo-root";
 import {
   runSkillSpector,
   formatVerdict,
@@ -30,7 +30,7 @@ import {
   type SkillSpectorReport,
 } from "../lib/skillspector";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 const GLOBAL_SKILLS_ROOT = join(homedir(), ".claude", "skills");
 
 export interface SecurityIssue {

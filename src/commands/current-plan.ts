@@ -9,7 +9,7 @@ import { configDir } from "../lib/config-paths";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
 import { loadProfile } from "../lib/profile-loader";
 import { applyProjectLoadout } from "../lib/project-loadout";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 import { createLocalSkillResolver } from "../lib/resolver-local";
 import { expandSkillWildcards, loadMcpRegistry, RUNTIME_AGENTS, type RuntimeAgent } from "../lib/runtime-install";
 import { parseMetadataFromContent } from "../lib/skill-parser";
@@ -122,7 +122,7 @@ export async function runCurrentPlan(args: string[]): Promise<number> {
         pinDir: selected.source === "pin-file" ? dirname(selected.pinPath) : cwd,
         persist: false,
         readSkill: async (id) => {
-          const path = join(repoRoot(), "resources", "skills", "skills", id, "SKILL.md");
+          const path = join(localSkillsRoot(), id, "SKILL.md");
           return { path, description: parseMetadataFromContent(await readFile(path, "utf8")).description };
         },
       });

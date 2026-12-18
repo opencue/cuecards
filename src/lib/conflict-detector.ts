@@ -4,9 +4,9 @@
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { repoRoot } from "./repo-root";
+import { localSkillsRoot } from "./repo-root";
 
-function skillsRoot(): string { return join(repoRoot(), "resources", "skills", "skills"); }
+function skillsRoot(): string { return localSkillsRoot(); }
 
 interface Directive {
   skillId: string;

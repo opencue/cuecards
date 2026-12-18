@@ -19,7 +19,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { parse as parseYaml } from "yaml";
 
 import type { NpxSkillRef, Profile } from "../../profiles/_types";
-import { repoRoot as cueRepoRoot } from "./repo-root";
+import { repoRoot as cueRepoRoot, worktreeAwareSkillsRoot } from "./repo-root";
 import { expandTilde, isDirectory, isFile, pathExists, safeRealpath } from "./fs-utils";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -315,7 +315,7 @@ export function defaultProfilesDir(repoRoot = cueRepoRoot()): string {
 }
 
 export function defaultSkillsRoot(repoRoot = cueRepoRoot()): string {
-  return join(repoRoot, "resources", "skills", "skills");
+  return worktreeAwareSkillsRoot(repoRoot);
 }
 
 export function validateProfileName(name: string): boolean {

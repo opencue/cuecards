@@ -19,9 +19,9 @@ import { join } from "node:path";
 import { loadProfile } from "../lib/profile-loader";
 import { resolveActiveProfile } from "../lib/cwd-resolver";
 import { getAdapter, AGENT_IDS, } from "../lib/agent-adapters";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 const MCP_CONFIGS_DIR = join(repoRoot(), "resources", "mcps", "configs");
 
 function loadSkillContent(id: string): { id: string; content: string } | null {

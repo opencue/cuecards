@@ -14,9 +14,9 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
 
-import { repoRoot } from "./repo-root";
+import { localSkillsRoot } from "./repo-root";
 
-export const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+export const SKILLS_ROOT = localSkillsRoot();
 export const HOME_SKILLS = join(homedir(), ".claude", "skills");
 
 // Known CLI tools that appear in skill tags/names.

@@ -46,10 +46,10 @@ import {
 } from "./resolver-npx";
 import { PluginNotInstalled, resolvePlugins } from "./resolver-plugins";
 import { parseSkillFromPath } from "./skill-router";
-import { repoRoot as cueRepoRoot } from "./repo-root";
+import { repoRoot as cueRepoRoot, localSkillsRoot } from "./repo-root";
 
 const DEFAULT_PROFILES_DIR = join(cueRepoRoot(), "profiles");
-const DEFAULT_SKILLS_ROOT = join(cueRepoRoot(), "resources", "skills", "skills");
+const DEFAULT_SKILLS_ROOT = localSkillsRoot();
 const DEFAULT_CONFIGS_ROOT = join(cueRepoRoot(), "resources", "mcps", "configs");
 const DEFAULT_RULES_ROOT = join(cueRepoRoot(), "resources", "rules");
 const DEFAULT_COMMANDS_ROOT = join(cueRepoRoot(), "resources", "commands");

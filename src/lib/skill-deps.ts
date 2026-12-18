@@ -7,9 +7,9 @@
 
 import { readFileSync, existsSync, } from "node:fs";
 import { join } from "node:path";
-import { repoRoot } from "./repo-root";
+import { localSkillsRoot } from "./repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 function skillsRoot(): string {
   return process.env.CUE_SKILLS_ROOT ?? SKILLS_ROOT;
