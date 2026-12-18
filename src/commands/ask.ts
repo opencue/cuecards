@@ -4,9 +4,9 @@
 
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { repoRoot } from "../lib/repo-root";
+import { localSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 export async function run(args: string[]): Promise<number> {
   const query = args.filter(a => !a.startsWith("-")).join(" ");

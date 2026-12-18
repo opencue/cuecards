@@ -16,13 +16,15 @@
  * raised. Missing slugs trigger `SkillNotFound` with up to three Levenshtein
  * suggestions across the discovered slugs.
  */
-import { existsSync, readFileSync } from "node:fs";
 import { readdir, stat } from "node:fs/promises";
 import { basename, dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ProfileError, type LinkPlan, type ResolvedProfile } from "../../profiles/_types";
 import { createCatalogSkillStore } from "./catalog-skill-updates";
 import { isPortableSkillRef, resolvePortableSkill } from "./portable-skills";
+import { worktreeAwareSkillsRoot } from "./repo-root";
+
+export { worktreeAwareSkillsRoot };
 
 // ---------------------------------------------------------------------------
 // Repo-root helpers (used by resolveLocalSkill)
@@ -36,28 +38,6 @@ const REPO_ROOT = resolve(
 
 const DEFAULT_SKILLS_ROOT = worktreeAwareSkillsRoot(REPO_ROOT);
 
-/**
- * In a linked git worktree the `resources/skills` submodule is usually not
- * initialized, so every skill fails to resolve. Fall back to the main
- * checkout's copy, found through the worktree's `.git` file.
- */
-export function worktreeAwareSkillsRoot(repoRoot: string): string {
-  const own = join(repoRoot, "resources", "skills", "skills");
-  if (existsSync(own)) return own;
-  try {
-    const gitFile = readFileSync(join(repoRoot, ".git"), "utf8");
-    const gitdir = gitFile.match(/^gitdir:\s*(.+)$/m)?.[1]?.trim();
-    const marker = `${sep}.git${sep}worktrees${sep}`;
-    const at = gitdir ? resolve(repoRoot, gitdir).lastIndexOf(marker) : -1;
-    if (gitdir && at > 0) {
-      const main = join(resolve(repoRoot, gitdir).slice(0, at), "resources", "skills", "skills");
-      if (existsSync(main)) return main;
-    }
-  } catch {
-    // Not a linked worktree (.git is a directory or missing).
-  }
-  return own;
-}
 
 // ---------------------------------------------------------------------------
 // Error classes

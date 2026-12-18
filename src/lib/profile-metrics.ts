@@ -23,9 +23,9 @@
 import { readFileSync, existsSync, } from "node:fs";
 import { join } from "node:path";
 import { configDir } from "./config-paths";
-import { repoRoot } from "./repo-root";
+import { localSkillsRoot } from "./repo-root";
 
-export const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+export const SKILLS_ROOT = localSkillsRoot();
 
 export function estimateTokens(text: string): number {
   return Math.ceil(text.length / 4);

@@ -16,8 +16,9 @@ import { fileURLToPath } from "node:url";
 
 import { listAllSkillIds } from "../lib/resolver-local";
 
+import { worktreeAwareSkillsRoot } from "../lib/repo-root";
 const REPO_ROOT = process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const SKILLS_ROOT = join(REPO_ROOT, "resources", "skills", "skills");
+const SKILLS_ROOT = worktreeAwareSkillsRoot(REPO_ROOT);
 
 interface TestCase {
   file: string;

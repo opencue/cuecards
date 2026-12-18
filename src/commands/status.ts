@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { existsSync, readFileSync, readdirSync, } from "node:fs";
 
 import { configDir } from "../lib/config-paths";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
 import { loadProfile, listProfiles } from "../lib/profile-loader";
 import { computeStats } from "../lib/analytics";
@@ -36,7 +36,7 @@ export function quickDiagnose(
   agent?: AgentKind,
 ): Warning[] {
   const warnings: Warning[] = [];
-  const skillsRoot = join(repoRoot(), "resources", "skills", "skills");
+  const skillsRoot = localSkillsRoot();
   const mcpConfigsDir = join(repoRoot(), "resources", "mcps", "configs");
 
   // Check skills exist on disk

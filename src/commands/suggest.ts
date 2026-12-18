@@ -13,9 +13,9 @@ import { homedir } from "node:os";
 import { loadProfile, } from "../lib/profile-loader";
 import { listAllSkillIds } from "../lib/resolver-local";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
-import { repoRoot } from "../lib/repo-root";
+import { localSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 interface Suggestion {
   skillId: string;

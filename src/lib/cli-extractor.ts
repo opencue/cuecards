@@ -15,9 +15,9 @@ import { homedir } from "node:os";
 
 import { loadProfile } from "./profile-loader";
 import { extractCLIsFromSkill } from "./skill-parser";
-import { repoRoot } from "./repo-root";
+import { localSkillsRoot } from "./repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 const HOME_SKILLS = join(homedir(), ".claude", "skills");
 
 export interface CliRequirement {

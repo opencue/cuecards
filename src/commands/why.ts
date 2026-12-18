@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 import { loadProfile, listProfiles } from "../lib/profile-loader";
 import { resolveActiveProfile } from "../lib/cwd-resolver";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 
 const PROFILES_DIR = join(repoRoot(), "profiles");
 
@@ -86,7 +86,7 @@ export async function run(args: string[]): Promise<number> {
 
   // Disk path for skills
   if (skillMatch) {
-    result.diskPath = join(repoRoot(), "resources", "skills", "skills", skillMatch.id);
+    result.diskPath = join(localSkillsRoot(), skillMatch.id);
   }
 
   if (json) {

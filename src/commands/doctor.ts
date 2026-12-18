@@ -27,7 +27,7 @@ import { detectMissingDependencies } from "../lib/skill-dependencies";
 import { shimInstalled, runInstall } from "./shell";
 import { shimDir, shimDirPosition } from "../lib/shim-dir";
 import { findRealClaudeBin } from "../lib/claude-binary";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 import { cacheKey, suppressionRemainingMs } from "../lib/resolver-npx";
 import { clearFetchFailure, readFetchFailure } from "../lib/cache";
 import { reconcileCodexHooks } from "../lib/codex-hooks";
@@ -36,7 +36,7 @@ import { runtimePathKey } from "../lib/runtime-materializer";
 import { configDir } from "../lib/config-paths";
 
 const PROFILES_DIR = process.env.CUE_PROFILES_DIR ?? join(repoRoot(), "profiles");
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 const MCP_CONFIGS_DIR = join(repoRoot(), "resources", "mcps", "configs");
 const MCP_SOURCES_DIR = join(repoRoot(), "resources", "mcps", "mcps");
 const QUALITY_GATES_DIR = join(repoRoot(), "resources", "quality-gates");
@@ -745,7 +745,7 @@ async function runCliDoctor(profileName: string | null, json: boolean): Promise<
   }
 
   // Load the optimizer's CLI extraction logic
-  const SKILLS_ROOT_PATH = join(repoRoot(), "resources", "skills", "skills");
+  const SKILLS_ROOT_PATH = localSkillsRoot();
   const HOME_SKILLS_PATH = join(process.env.HOME ?? "~", ".claude", "skills");
 
   // Load profile to get skills

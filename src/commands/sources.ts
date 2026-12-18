@@ -13,7 +13,7 @@ import { join } from "node:path";
 import { homedir } from "node:os";
 
 import { loadProfile, listProfiles } from "../lib/profile-loader";
-import { repoRoot } from "../lib/repo-root";
+import { localSkillsRoot as resolveLocalSkillsRoot } from "../lib/repo-root";
 
 const SKILLS_LOCK = join(homedir(), "skills-lock.json");
 
@@ -61,7 +61,7 @@ function cmdList(json: boolean): number {
   }
 
   // Local cue skills
-  const localSkillsRoot = join(repoRoot(), "resources", "skills", "skills");
+  const localSkillsRoot = resolveLocalSkillsRoot();
   if (existsSync(localSkillsRoot)) {
     let count = 0;
     try {

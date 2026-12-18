@@ -14,9 +14,9 @@ import { join } from "node:path";
 import { loadProfile } from "../lib/profile-loader";
 import { resolveActiveProfile } from "../lib/cwd-resolver";
 import { parseAllowedTools } from "../lib/skill-sandbox";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 type Severity = "critical" | "high" | "medium" | "low";
 

@@ -15,9 +15,9 @@ import { homedir } from "node:os";
 
 import { loadProfile } from "../lib/profile-loader";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 const MCP_CONFIGS_DIR = join(repoRoot(), "resources", "mcps", "configs");
 const RUNTIME_ROOT = join(homedir(), ".config", "cue", "runtime");
 

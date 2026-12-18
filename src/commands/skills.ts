@@ -30,7 +30,7 @@ import { forkSkillUrl, searchForkSkills } from "../../web/src/skill-catalog";
 import { createCatalogSkillStore } from "../lib/catalog-skill-updates";
 
 const PROFILES_DIR = process.env.CUE_PROFILES_DIR ?? join(repoRoot(), "profiles");
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 // ---------------------------------------------------------------------------
 // Skill metadata parsing
@@ -351,7 +351,7 @@ async function cmdRemoveFromProfile(id: string): Promise<number> {
 import * as p from "@clack/prompts";
 import { copyFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { repoRoot } from "../lib/repo-root";
+import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 
 const INSTALL_DIRS = [
   join(homedir(), ".claude", "skills"),

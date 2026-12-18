@@ -9,8 +9,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { worktreeAwareSkillsRoot } from "./repo-root";
 const REPO_ROOT = process.env.CUE_REPO_ROOT ?? process.env.SOUL_REPO_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const SKILLS_ROOT = join(REPO_ROOT, "resources", "skills", "skills");
+const SKILLS_ROOT = worktreeAwareSkillsRoot(REPO_ROOT);
 
 export interface SkillDependency {
   skillId: string;

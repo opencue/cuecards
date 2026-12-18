@@ -4,13 +4,13 @@
 
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { repoRoot as cueRepoRoot } from "./repo-root";
+import { repoRoot as cueRepoRoot, worktreeAwareSkillsRoot } from "./repo-root";
 
 
 
 function getSkillsRoot(): string {
   const root = process.env.CUE_REPO_ROOT ?? cueRepoRoot();
-  return join(root, "resources", "skills", "skills");
+  return worktreeAwareSkillsRoot(root);
 }
 
 function getRepoRoot(): string {

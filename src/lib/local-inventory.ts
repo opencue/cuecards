@@ -8,7 +8,7 @@ import { cacheDir, configDir } from "./config-paths";
 import { cacheSkillPath } from "./cache";
 import { cacheKey } from "./resolver-npx";
 import { listProfiles, loadProfile, profileYamlPath } from "./profile-loader";
-import { repoRoot } from "./repo-root";
+import { repoRoot, localSkillsRoot } from "./repo-root";
 import { createLocalSkillResolver, listAllSkillIds } from "./resolver-local";
 import { parseSkillFromContent } from "./skill-router";
 
@@ -182,7 +182,7 @@ export async function collectLocalInventory(): Promise<LocalInventoryData> {
       if (entry.isDirectory()) for (const agent of ["codex", "claude"]) agentHomes.push(join(configDir(), "runtime", entry.name, agent));
     }
   } catch { /* runtime may not have been materialized */ }
-  const skillRoots = [join(repoRoot(), "resources/skills/skills"), join(cacheDir(), "npx"), join(home, ".agents/skills"), join(cwd, ".agents/skills"), join(cwd, ".claude/skills"), join(cwd, ".codex/skills")];
+  const skillRoots = [localSkillsRoot(), join(cacheDir(), "npx"), join(home, ".agents/skills"), join(cwd, ".agents/skills"), join(cwd, ".claude/skills"), join(cwd, ".codex/skills")];
   const mcpFiles = [join(home, ".claude.json"), join(cwd, ".mcp.json"), join(home, ".cursor/mcp.json"), join(cwd, ".cursor/mcp.json")];
   for (const dir of new Set(agentHomes)) {
     skillRoots.push(join(dir, "skills"), join(dir, "plugins/cache"));

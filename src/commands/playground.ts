@@ -11,9 +11,9 @@ import { execSync, spawn } from "node:child_process";
 import { tmpdir } from "node:os";
 
 import { loadProfile } from "../lib/profile-loader";
-import { repoRoot } from "../lib/repo-root";
+import { localSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = join(repoRoot(), "resources", "skills", "skills");
+const SKILLS_ROOT = localSkillsRoot();
 
 export async function run(args: string[]): Promise<number> {
   if (args.includes("-h") || args.includes("--help") || !args[0] || args[0].startsWith("-")) {
