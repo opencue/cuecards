@@ -17,11 +17,8 @@ persona: |
     handoff instead of trying to do everything yourself.
 skills:
   local:
-    - colony/colony
-    - colony/colony-prompts
     - orchestration/worker
     - orchestration/pipeline
-    - orchestration/codex-fleet-login
     - orchestration/visual-ralph
     - github/gitguardex
     - github/github
