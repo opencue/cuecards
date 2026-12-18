@@ -9,7 +9,7 @@
 
 </div>
 
-<img src="https://raw.githubusercontent.com/opencue/cuecards/main/docs/assets/profile-suggest.gif" alt="In a Next.js repo, cue launch suggests the nextjs profile from package.json, Tab shows the next suggestion, Enter accepts it, and the agent starts in the nextjs runtime" width="760">
+<img src="https://raw.githubusercontent.com/opencue/cuecards/main/docs/assets/profile-suggest.gif" alt="In a Next.js repo, cue launch suggests the nextjs profile from package.json; Tab shows the next suggestion (core + nextjs), Tab again returns to nextjs, Enter accepts it and a simulated Codex starts in the nextjs runtime" width="760">
 
 <sub>cue reads the repo, suggests a profile (Tab = next suggestion), Enter accepts and pins it. [Stacking profiles demo](docs/assets/profile-stack.gif)</sub>
 
@@ -19,7 +19,7 @@ Your agent CLI reads one global config. Cue gives every profile its **own runtim
 a separate config home built from that profile's skills, MCP servers, hooks and
 instructions, plus your supported user config (user skills, base hooks). At launch it
 points the real `claude` / `codex` at it (`CLAUDE_CONFIG_DIR` / `CODEX_HOME`). Each repo
-picks its profile; repos on the same profile share that runtime, and your global
+picks its profile; repos on the same profile and agent (and account) share that runtime, and your global
 config stays untouched.
 
 ```text

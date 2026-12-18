@@ -5,7 +5,7 @@ Source docs/demos/session.tape
 # the visible run starts from a prepared runtime.
 Hide
 Type `printf '%s\n' '{"name":"shop","dependencies":{"next":"16.0.0","react":"19.0.0","tailwindcss":"4.0.0"}}' > package.json && git init -q` Enter
-Type `mkdir -p "$demo/home/.cache/cue" && cp -r "$HOME/.cache/cue/npx" "$demo/home/.cache/cue/" 2>/dev/null; clear` Enter
+Type `mkdir -p "$demo/home/.cache/cue" && cp -r "${XDG_CACHE_HOME:-$HOME/.cache}/cue/npx" "$demo/home/.cache/cue/" 2>/dev/null; clear` Enter
 Type "cue launch codex" Enter
 Wait+Screen@60s /Press Enter to launch/
 Enter
