@@ -1405,7 +1405,9 @@ async function buildUserClaudeMd(
   });
   let content =
     (await readSharedClaudeMd(profile)) +
-    (appendUser ? await readUserClaudeMd(agent) : "");
+    (appendUser
+      ? await readUserClaudeMd(agent)
+      : userClaudeMdImport(agent, homedir()));
 
   // First-time profile suggestion: if no .cue.profile in cwd, inject marker
   const cueProfilePath = join(process.cwd(), ".cue.profile");
@@ -1485,6 +1487,21 @@ export function shouldAppendUserClaudeMd(opts: {
   if (force === "1" || force === "true") return true;
   if (opts.agent !== "claude-code") return true;
   return !isInsideHome(opts.cwd, opts.home);
+}
+
+/** When the inline append is skipped for claude-code, import the user's
+ *  ~/.claude/CLAUDE.md instead. Claude Code stops loading that file itself once
+ *  CLAUDE_CONFIG_DIR points elsewhere (which every cue runtime does), so without
+ *  this line the user's global instructions silently vanish. An `@` import costs
+ *  one line and always reads the current file. */
+export function userClaudeMdImport(
+  agent: "claude-code" | "codex",
+  home: string,
+  exists: (path: string) => boolean = existsSync,
+): string {
+  if (agent !== "claude-code") return "";
+  if (!exists(join(home, ".claude", "CLAUDE.md"))) return "";
+  return "\n<!-- cue:user-claude-md -->\n@~/.claude/CLAUDE.md\n";
 }
 
 /** True when `cwd` is `home` itself or nested under it (separator-aware so
