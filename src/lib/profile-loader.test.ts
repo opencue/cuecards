@@ -9,7 +9,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { access, mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,15 +36,24 @@ let priorEnv: string | undefined;
 // Capture + restore it too so it never leaks into sibling test files (a dead
 // SOUL_PROFILES_DIR would make their loadProfile() calls fail).
 let priorSoulEnv: string | undefined;
+// XDG_CONFIG_HOME controls importedProfilesDir() and the shared-profiles dir.
+// Override it to a temp dir so listProfiles() never sees the user's real profiles.
+let priorXdgConfigHome: string | undefined;
+let xdgConfigTempRoot: string;
 
 beforeEach(async () => {
   scratchRoot = await mkdtemp(join(tmpdir(), "cue-profile-loader-"));
   priorEnv = process.env.CUE_PROFILES_DIR;
   priorSoulEnv = process.env.SOUL_PROFILES_DIR;
   process.env.CUE_PROFILES_DIR = scratchRoot;
+
+  // Isolate XDG_CONFIG_HOME so imported-profiles and shared profiles are hermetic.
+  xdgConfigTempRoot = await mkdtemp(join(tmpdir(), "cue-xdg-config-"));
+  priorXdgConfigHome = process.env.XDG_CONFIG_HOME;
+  process.env.XDG_CONFIG_HOME = xdgConfigTempRoot;
 });
 
-afterEach(() => {
+afterEach(async () => {
   if (priorEnv === undefined) {
     delete process.env.CUE_PROFILES_DIR;
   } else {
@@ -55,6 +64,13 @@ afterEach(() => {
   } else {
     process.env.SOUL_PROFILES_DIR = priorSoulEnv;
   }
+  if (priorXdgConfigHome === undefined) {
+    delete process.env.XDG_CONFIG_HOME;
+  } else {
+    process.env.XDG_CONFIG_HOME = priorXdgConfigHome;
+  }
+  // Clean up the temp XDG config dir.
+  await rm(xdgConfigTempRoot, { recursive: true, force: true });
 });
 
 /** Write a profile.yaml at `<scratchRoot>/<name>/profile.yaml`. */

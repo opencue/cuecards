@@ -1,11 +1,27 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { withContextMode } from "./context-mode";
 import { materializeRuntime, type MaterializeInput } from "./runtime-materializer";
 
 let root: string;
+// Keep cue's config dir (context-mode.json, auto-mode.json, imported profiles)
+// out of the developer's real ~/.config/cue so the runtime is hermetic.
+let priorXdgConfigHome: string | undefined;
+let xdgConfigRoot: string;
+beforeEach(() => {
+  priorXdgConfigHome = process.env.XDG_CONFIG_HOME;
+  xdgConfigRoot = mkdtempSync(join(tmpdir(), "cue-xdg-config-"));
+  process.env.XDG_CONFIG_HOME = xdgConfigRoot;
+});
+afterEach(() => {
+  if (priorXdgConfigHome === undefined) delete process.env.XDG_CONFIG_HOME;
+  else process.env.XDG_CONFIG_HOME = priorXdgConfigHome;
+  rmSync(xdgConfigRoot, { recursive: true, force: true });
+});
+
 beforeEach(async () => { root = await mkdtemp(join(tmpdir(), "cue-context-mode-")); });
 afterEach(async () => { await rm(root, { recursive: true, force: true }); });
 

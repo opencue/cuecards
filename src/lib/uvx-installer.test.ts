@@ -22,6 +22,7 @@ const stubs = (overrides: {
   install: overrides.install ?? (() => ({ ok: true, stderr: "" })),
   seedAssets: overrides.seedAssets ?? (() => []),
   warn: () => { /* swallow */ },
+  offline: false,
 });
 
 describe("normalizeUvxGitServers", () => {
@@ -106,11 +107,27 @@ describe("normalizeUvxGitServers", () => {
       uvOnPath: () => false,
       install: () => { throw new Error("install should not be called when uv missing"); },
       warn: (m) => warnings.push(m),
+      offline: false,
     });
     expect(normalized.trendradar).toEqual(servers.trendradar);
     expect(report.skipped).toEqual([{ id: "trendradar", reason: "uv-missing" }]);
     expect(warnings.length).toBe(1);
     expect(warnings[0]).toContain("uv");
+  });
+
+  test("offline keeps the raw uvx entry without installing", () => {
+    const servers: Record<string, McpServerConfig> = {
+      trendradar: {
+        command: "uvx",
+        args: ["--from", "git+https://github.com/sansan0/TrendRadar.git", "trendradar-mcp"],
+      },
+    };
+    const { normalized, report } = normalizeUvxGitServers(servers, {
+      ...stubs({ install: () => { throw new Error("install must not run offline"); } }),
+      offline: true,
+    });
+    expect(normalized.trendradar).toEqual(servers.trendradar);
+    expect(report.skipped).toEqual([{ id: "trendradar", reason: "offline" }]);
   });
 
   test("falls back to raw uvx when install fails", () => {

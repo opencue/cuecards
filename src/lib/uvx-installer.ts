@@ -50,7 +50,7 @@ export interface NormalizeReport {
   /** Entries whose binary was already on disk — just rewrote. */
   reused: string[];
   /** Entries we left alone, with why. */
-  skipped: { id: string; reason: "uv-missing" | "install-failed" }[];
+  skipped: { id: string; reason: "uv-missing" | "install-failed" | "offline" }[];
   /** Entries whose repo-root assets we just seeded into site-packages. */
   seeded: { id: string; assets: string[] }[];
 }
@@ -234,6 +234,8 @@ export interface NormalizeOptions {
   warn?: (msg: string) => void;
   /** Seed repo-root assets into the venv's site-packages. Returns names copied. */
   seedAssets?: (gitUrl: string, binary: string, assets: string[]) => string[];
+  /** Skip network installs (defaults to CUE_OFFLINE / SOUL_OFFLINE env). */
+  offline?: boolean;
 }
 
 /**
@@ -251,6 +253,8 @@ export function normalizeUvxGitServers(
   const uvOnPath = opts.uvOnPath ?? uvOnPathDefault;
   const warn = opts.warn ?? ((m) => process.stderr.write(`[cue] ${m}\n`));
   const seedAssets = opts.seedAssets ?? seedRepoRootAssetsDefault;
+  const offline =
+    opts.offline ?? (process.env.CUE_OFFLINE ?? process.env.SOUL_OFFLINE) === "1";
 
   const report: NormalizeReport = { installed: [], reused: [], skipped: [], seeded: [] };
   const normalized: Record<string, McpServerConfig> = {};
@@ -287,6 +291,13 @@ export function normalizeUvxGitServers(
       report.reused.push(id);
       trySeed(id, gitUrl, binary);
       normalized[id] = rewrite();
+      continue;
+    }
+
+    if (offline) {
+      // `uv tool install git+...` fetches from the network; offline keeps the raw entry.
+      report.skipped.push({ id, reason: "offline" });
+      normalized[id] = cfg;
       continue;
     }
 

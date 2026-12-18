@@ -62,6 +62,9 @@ function withCheckout(check: (fixture: {
 printf 'AGENT_CWD=%s\\nAGENT_PROFILE=%s\\nAGENT_ARGS=%s\\n' "$PWD" "$CUE_PROFILE" "$*"
 exit "${"$"}{AGENT_EXIT:-0}"
 `, { mode: 0o755 });
+    // Shadow a real authmux on the developer's PATH: claude launches ask it for
+    // a credentials source and would otherwise build from a real account.
+    writeFileSync(join(bin, "authmux"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
     writeFileSync(join(bin, "gx"), `#!/bin/sh
 set -eu
 printf '%s\\n' "$*" >>"$GX_LOG"

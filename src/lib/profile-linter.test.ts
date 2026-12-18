@@ -24,6 +24,11 @@ let skillsRoot: string;
 let pluginsRoot: string;
 let configsRoot: string;
 let npxRepoRoot: string;
+// XDG_CONFIG_HOME controls importedProfilesDir() and the shared-profiles dir.
+// Override it to a temp dir so listProfiles() (used by lintAllProfiles) never
+// sees the user's real profiles.
+let priorXdgConfigHome: string | undefined;
+let xdgConfigTempRoot: string;
 
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), "cue-profile-linter-"));
@@ -39,10 +44,21 @@ beforeEach(async () => {
   await mkdir(configsRoot, { recursive: true });
   await mkdir(join(npxRepoRoot, "profiles", "_cache", "npx"), { recursive: true });
   await writeMcpConfigs(["drawio"]);
+
+  // Isolate XDG_CONFIG_HOME so imported-profiles and shared profiles are hermetic.
+  xdgConfigTempRoot = await mkdtemp(join(tmpdir(), "cue-xdg-config-"));
+  priorXdgConfigHome = process.env.XDG_CONFIG_HOME;
+  process.env.XDG_CONFIG_HOME = xdgConfigTempRoot;
 });
 
 afterEach(async () => {
   await rm(root, { recursive: true, force: true });
+  if (priorXdgConfigHome === undefined) {
+    delete process.env.XDG_CONFIG_HOME;
+  } else {
+    process.env.XDG_CONFIG_HOME = priorXdgConfigHome;
+  }
+  await rm(xdgConfigTempRoot, { recursive: true, force: true });
 });
 
 function opts(overrides: Partial<ProfileLinterOptions> = {}): ProfileLinterOptions {

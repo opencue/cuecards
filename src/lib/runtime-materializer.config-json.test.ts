@@ -1,5 +1,6 @@
 import { describe, expect, test, beforeEach, afterEach } from "bun:test";
 import { mkdtemp, writeFile, readFile, rm, stat } from "node:fs/promises";
+import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -12,6 +13,21 @@ import type { ResolvedProfile } from "../../profiles/_types";
 // profile MCP (codegraph, context7, ego-browser, …) silently never started.
 
 let root: string;
+// Keep cue's config dir (context-mode.json, auto-mode.json, imported profiles)
+// out of the developer's real ~/.config/cue so the runtime is hermetic.
+let priorXdgConfigHome: string | undefined;
+let xdgConfigRoot: string;
+beforeEach(() => {
+  priorXdgConfigHome = process.env.XDG_CONFIG_HOME;
+  xdgConfigRoot = mkdtempSync(join(tmpdir(), "cue-xdg-config-"));
+  process.env.XDG_CONFIG_HOME = xdgConfigRoot;
+});
+afterEach(() => {
+  if (priorXdgConfigHome === undefined) delete process.env.XDG_CONFIG_HOME;
+  else process.env.XDG_CONFIG_HOME = priorXdgConfigHome;
+  rmSync(xdgConfigRoot, { recursive: true, force: true });
+});
+
 beforeEach(async () => {
   root = await mkdtemp(join(tmpdir(), "cue-configjson-"));
 });
