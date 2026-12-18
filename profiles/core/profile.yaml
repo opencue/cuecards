@@ -245,7 +245,7 @@ skills:
     # and query Langfuse on demand. Skill id = SKILL.md `name:` field (langfuse),
     # per `npx skills add langfuse/skills --skill langfuse`.
     - repo: langfuse/skills
-      pin: git@efefd931f34be4107f69350d258af7f88e9b07cd
+      pin: git@e2b82c9d6b83520c1cba5476c98b3f9973f0d42d
       skills: [langfuse]
     # ── GSAP web animation (greensock/gsap-skills, official, MIT) ──
     # Added to core so every profile knows current GSAP: tweens, timelines,

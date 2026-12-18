@@ -54,7 +54,7 @@ skills:
   npx:
     # Stripe's official AI skills repository.
     - repo: stripe/ai
-      pin: git@6a71a48307fbae89b1b8dc414c2e040a9e633606
+      pin: git@c7a0580169add3913fded64b9aeb6c43e87ca794
       skills: [stripe-projects]
 mcps: []
 env:

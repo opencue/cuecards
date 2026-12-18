@@ -30,7 +30,7 @@ skills:
   npx:
     # ffmpeg postprocessing patterns — pairs with Higgsfield-generated assets for trims, format swaps, captions.
     - repo: digitalsamba/agent-video-toolkit
-      pin: git@8938de198bd1c733e7db840b473dbf1078ff33c2
+      pin: git@5cc364c7a7785b4e583ebfbc6d9689dc562d3855
       skills: [ffmpeg]                       # 3.6K installs — top ffmpeg skill
     - repo: mindmorass/reflex
       pin: git@b87139cce65a122e6bed4f652fa250dcd78419d5

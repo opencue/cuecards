@@ -10,6 +10,6 @@ conflicts:
 skills:
   npx:
     - repo: jeffallan/claude-skills
-      pin: git@a18b83dc75227e1900e1cdd450d5834dd6cf7e9f
+      pin: git@d1851f38b1b85a054bfb9059f222b503b6004f00
       skills: [flutter-expert]
 mcps: []

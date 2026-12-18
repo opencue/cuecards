@@ -26,7 +26,7 @@ skills:
     # folder names. vercel-react-best-practices is omitted — redundant with
     # react-best-practices already provided by the vercel/vercel-plugin block above.
     - repo: vercel-labs/agent-skills
-      pin: git@5a37a6329fbad3666c3207392a6a7c0110e92efb
+      pin: git@18e8440f8e9eebe072fe1617bf19af957e942a97
       skills: [vercel-composition-patterns, deploy-to-vercel, vercel-react-native-skills, vercel-react-view-transitions, vercel-cli-with-tokens, vercel-optimize, web-design-guidelines, writing-guidelines]
 plugins:
   # Official Vercel plugin (github.com/vercel/vercel-plugin). Bundles the hosted

@@ -24,16 +24,16 @@ skills:
   npx:
     # Top community Python skills, sorted by install count (verified via `cue sources search`).
     - repo: wshobson/agents
-      pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
+      pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
       skills: [python-design-patterns]       # 12.4K installs — top Python skill on the registry
     - repo: fastapi/fastapi
-      pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
+      pin: git@be154114d8e42cb8700f6da5e674581ee45acca0
       skills: [fastapi]                      # 3.1K installs — official FastAPI patterns
     - repo: github/awesome-copilot
-      pin: git@8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e
+      pin: git@b90a917abab5938d6769ccc57ac4d4ef5dfc1172
       skills: [pytest-coverage]              # 10.6K installs — pytest patterns matching the profile's testing rules
     - repo: jeffallan/claude-skills
-      pin: git@a18b83dc75227e1900e1cdd450d5834dd6cf7e9f
+      pin: git@d1851f38b1b85a054bfb9059f222b503b6004f00
       skills: [django-expert, django-storages-s3, fastapi-expert, pandas-pro, python-pro]
 mcps: []
 playbooks:

@@ -45,7 +45,7 @@ skills:
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
-      pin: git@47edd621dff44253677d2ed14c223393ca020407
+      pin: git@22dabaa43a70fd6f4e569e6a3be11ad11ba3a8ed
       skills: [crypto-report]
 mcps:
   - postiz

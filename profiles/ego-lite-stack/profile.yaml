@@ -219,16 +219,16 @@ skills:
       pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: langfuse/skills
-      pin: git@efefd931f34be4107f69350d258af7f88e9b07cd
+      pin: git@e2b82c9d6b83520c1cba5476c98b3f9973f0d42d
       skills: [langfuse]
     - repo: mindrally/skills
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [docker]
     - repo: stripe/ai
-      pin: git@6a71a48307fbae89b1b8dc414c2e040a9e633606
+      pin: git@c7a0580169add3913fded64b9aeb6c43e87ca794
       skills: [stripe-projects]
     - repo: resend/resend-skills
-      pin: git@7135798c12daeed1ac05b0f3be6377188b2f24bd
+      pin: git@65076ed4dbfc3c3d1635f0e112538b0e4effabfc
       skills: [resend-cli]
     - repo: ajmcclary/coolify-manager
       pin: git@781a0365c110895ec6ed90691dd3964c492bdec6
@@ -265,7 +265,7 @@ skills:
       pin: git@d841dcff2e4d74a4c31cb3ed2de6c2184de3a970
       skills: [instagram-research]
     - repo: kostja94/marketing-skills
-      pin: git@ac823a127782355339f21aef6c87f1ccff751c84
+      pin: git@1fd979a0d04d8f99c257526f42d4545343c6285f
       skills: [programmatic-seo, parasite-seo, entity-seo]
     - repo: affaan-m/ECC
       skills: [seo]
@@ -276,13 +276,13 @@ skills:
       pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills: [seo-content-writer, geo-content-optimizer, content-refresher]
     - repo: sanity-io/agent-toolkit
-      pin: git@8894f923327905f01eea9ff4dab0c04dcfc17783
+      pin: git@28fe93318e5017f51b8e867afd8236745be93db5
       skills: [seo-aeo-best-practices]
     - repo: promptingcompany/agent-skills
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
-      pin: git@47edd621dff44253677d2ed14c223393ca020407
+      pin: git@22dabaa43a70fd6f4e569e6a3be11ad11ba3a8ed
       skills: [crypto-report]
     - repo: googleads/google-ads-mcp
       skills: [account-performance-diagnostics]
@@ -291,13 +291,13 @@ skills:
     - repo: gitroomhq/postiz-agent
       skills: [postiz-agent]
     - repo: wshobson/agents
-      pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
+      pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
+      pin: git@be154114d8e42cb8700f6da5e674581ee45acca0
       skills: [fastapi]
     - repo: github/awesome-copilot
-      pin: git@8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e
+      pin: git@b90a917abab5938d6769ccc57ac4d4ef5dfc1172
       skills: [pytest-coverage]
     # nextlevelbuilder/ui-ux-pro-max-skill:ui-ux-pro-max removed: design/ui-ux-pro-max (local, line 100) is the authoritative variant; npx duplicate caused W4 collision
     - repo: OSideMedia/higgsfield-ai-prompt-skill
@@ -305,7 +305,7 @@ skills:
     - repo: op7418/Seedance-Product-Video
       skills: [seedance-product-video]
     - repo: digitalsamba/agent-video-toolkit
-      pin: git@8938de198bd1c733e7db840b473dbf1078ff33c2
+      pin: git@5cc364c7a7785b4e583ebfbc6d9689dc562d3855
       skills: [ffmpeg]
     - repo: mindmorass/reflex
       pin: git@b87139cce65a122e6bed4f652fa250dcd78419d5
@@ -323,7 +323,7 @@ skills:
       pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
-      pin: git@bba73a8115d619bf7b48256b1bf81d5351f26463
+      pin: git@f2013f5efdaedc65706aaf4fecedce7687c1223e
       skills: [diagram-design]
 plugins:
   - claude-mem@thedotmack
