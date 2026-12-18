@@ -19,6 +19,7 @@ import {
   resolveNpxSkillSources,
   catalogSkillsForLaunch,
   shouldAppendUserClaudeMd,
+  userClaudeMdImport,
   sortProfileOptions,
   splitSkillBytes,
   tokenLevelEmoji,
@@ -1219,7 +1220,7 @@ describe("formatTmuxTitle", () => {
 describe("shouldAppendUserClaudeMd", () => {
   const home = "/home/u";
 
-  test("claude-code under $HOME → skip (harness already loads ~/.claude/CLAUDE.md)", () => {
+  test("claude-code under $HOME → skip (imported via @~/.claude/CLAUDE.md)", () => {
     expect(shouldAppendUserClaudeMd({ agent: "claude-code", cwd: "/home/u/proj/x", home })).toBe(false);
   });
 
@@ -1329,5 +1330,20 @@ describe("buildSkillsRoot", () => {
       if (saved === undefined) delete process.env.CUE_REPO_ROOT;
       else process.env.CUE_REPO_ROOT = saved;
     }
+  });
+});
+
+describe("userClaudeMdImport", () => {
+  test("claude-code imports ~/.claude/CLAUDE.md when it exists", () => {
+    const line = userClaudeMdImport("claude-code", "/home/u", (p) => p === "/home/u/.claude/CLAUDE.md");
+    expect(line).toContain("@~/.claude/CLAUDE.md");
+  });
+
+  test("no import when the file is missing", () => {
+    expect(userClaudeMdImport("claude-code", "/home/u", () => false)).toBe("");
+  });
+
+  test("codex never gets the claude import", () => {
+    expect(userClaudeMdImport("codex", "/home/u", () => true)).toBe("");
   });
 });
