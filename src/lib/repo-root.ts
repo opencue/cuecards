@@ -51,9 +51,10 @@ const skillsRootCache = new Map<string, string>();
  * Cached per root (it may run git).
  */
 export function worktreeAwareSkillsRoot(root: string): string {
-  const cached = skillsRootCache.get(root);
-  if (cached !== undefined) return cached;
   const own = join(root, "resources", "skills", "skills");
+  const cached = skillsRootCache.get(root);
+  // A borrowed root stops being valid once the own tree appears.
+  if (cached !== undefined && (cached === own || !existsSync(own))) return cached;
   let result = own;
   if (!existsSync(own)) {
     try {
@@ -64,12 +65,18 @@ export function worktreeAwareSkillsRoot(root: string): string {
         const mainSkills = join(abs.slice(0, at), "resources", "skills");
         const git = (cwd: string, ...args: string[]) =>
           execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-        if (existsSync(join(mainSkills, "skills")) &&
-            git(root, "rev-parse", "HEAD:resources/skills") === git(mainSkills, "rev-parse", "HEAD")) {
+        // Throws (→ catch, no hint) when this checkout has no skills
+        // submodule at all, e.g. a worktree of an unrelated repo.
+        const pinned = git(root, "rev-parse", "HEAD:resources/skills");
+        let borrowed = false;
+        try {
+          borrowed = existsSync(join(mainSkills, "skills")) && pinned === git(mainSkills, "rev-parse", "HEAD");
+        } catch {
+          borrowed = false;
+        }
+        if (borrowed) {
           result = join(mainSkills, "skills");
         } else if (!warnedMissingSkills && process.env.NODE_ENV !== "test") {
-          // Only for a linked worktree of a checkout that has a skills
-          // submodule: never for an unrelated cwd.
           warnedMissingSkills = true;
           process.stderr.write(
             `[cue] no skills at ${own} — run \`git -C ${root} submodule update --init resources/skills\`\n`,
