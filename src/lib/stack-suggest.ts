@@ -13,7 +13,7 @@
  * ordinary detections.
  */
 
-import { existsSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, join, sep } from "node:path";
 import { buildConflictMap, resolveConflicts } from "./profile-conflicts";
 
@@ -520,6 +520,7 @@ function growStack(
 export interface PathProbe {
   exists: (p: string) => boolean;
   list: (p: string) => string[];
+  read?: (p: string) => string | null;
 }
 
 const REAL_PROBE: PathProbe = {
@@ -529,6 +530,13 @@ const REAL_PROBE: PathProbe = {
       return readdirSync(p);
     } catch {
       return [];
+    }
+  },
+  read: (p) => {
+    try {
+      return readFileSync(p, "utf8");
+    } catch {
+      return null;
     }
   },
 };
@@ -558,13 +566,84 @@ export function pathSignals(cwd: string, probe: PathProbe = REAL_PROBE): Suggest
   const parent = segments[segments.length - 2] ?? "";
   const self = basename(cwd);
 
+  // Helper to read a file's content via the probe (falls back to null).
+  const readFile = (p: string): string | null => probe.read?.(p) ?? null;
+
+  // Check if a package.json at the given path contains "@medusajs/".
+  const pkgHasMedusa = (pkgPath: string): boolean => {
+    const content = readFile(pkgPath);
+    if (!content) return false;
+    try {
+      const pkg = JSON.parse(content);
+      const deps = { ...pkg.dependencies, ...pkg.devDependencies, ...pkg.peerDependencies };
+      return Object.keys(deps).some((k) => k.startsWith("@medusajs/"));
+    } catch {
+      return false;
+    }
+  };
+
+  // Determine whether this directory is a Medusa project.
+  const isMedusaProject = (): boolean => {
+    // 1. medusa-config.ts/.js at root, backend/, apps/backend/, apps/medusa/
+    const configLocations = [
+      "medusa-config.ts",
+      "medusa-config.js",
+      join("backend", "medusa-config.ts"),
+      join("backend", "medusa-config.js"),
+      join("apps", "backend", "medusa-config.ts"),
+      join("apps", "backend", "medusa-config.js"),
+      join("apps", "medusa", "medusa-config.ts"),
+      join("apps", "medusa", "medusa-config.js"),
+    ];
+    if (configLocations.some((loc) => probe.exists(join(cwd, loc)))) return true;
+
+    // 2. package.json at root, backend/, storefront/, apps/* (one level), packages/* (one level)
+    //    containing "@medusajs/"
+    const pkgLocations: string[] = ["package.json", join("backend", "package.json"), join("storefront", "package.json")];
+
+    // apps/* (one level)
+    try {
+      const appsDir = join(cwd, "apps");
+      if (probe.exists(appsDir)) {
+        for (const entry of probe.list(appsDir)) {
+          if (!entry.startsWith(".")) {
+            pkgLocations.push(join("apps", entry, "package.json"));
+          }
+        }
+      }
+    } catch {
+      // ignore
+    }
+
+    // packages/* (one level)
+    try {
+      const packagesDir = join(cwd, "packages");
+      if (probe.exists(packagesDir)) {
+        for (const entry of probe.list(packagesDir)) {
+          if (!entry.startsWith(".")) {
+            pkgLocations.push(join("packages", entry, "package.json"));
+          }
+        }
+      }
+    } catch {
+      // ignore
+    }
+
+    return pkgLocations.some((loc) => pkgHasMedusa(join(cwd, loc)));
+  };
+
   // A shop under medusa-shops/ — the storefront config decides which sub-profile.
   if (parent === "medusa-shops" && self !== "base-template") {
-    add("medusa-stack", 0.75, `medusa-shops/${self}`);
-    if (has("next.config.js", "next.config.ts", "next.config.mjs", "storefront/next.config.js")) {
-      add("medusa-next", 0.7, "next.js storefront");
-    } else if (has("vite.config.ts", "vite.config.js", "storefront/vite.config.ts")) {
-      add("medusa-vite", 0.7, "vite storefront");
+    const medusa = isMedusaProject();
+    if (medusa) {
+      add("medusa-stack", 0.75, `medusa-shops/${self}`);
+      if (has("next.config.js", "next.config.ts", "next.config.mjs", "storefront/next.config.js")) {
+        add("medusa-next", 0.7, "next.js storefront");
+      } else if (has("vite.config.ts", "vite.config.js", "storefront/vite.config.ts")) {
+        add("medusa-vite", 0.7, "vite storefront");
+      }
+    } else {
+      add("medusa-stack", 0.45, `medusa-shops/${self} (no Medusa backend here)`);
     }
   }
   if (parent === "websites") add("frontend", 0.55, `websites/${self}`);

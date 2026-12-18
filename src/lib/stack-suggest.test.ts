@@ -353,21 +353,37 @@ describe("repositorySupportedProfiles", () => {
   });
 });
 
-/** Probe stub: `files` are the paths that exist, `entries` the cwd listing. */
-function probe(files: string[], entries: string[] = []): PathProbe {
+/** Probe stub: `files` are the paths that exist, `entries` the cwd listing, `contents` maps path suffixes to file content. */
+function probe(
+  files: string[],
+  entries: string[] = [],
+  contents: Record<string, string> = {},
+): PathProbe {
   return {
     exists: (p) => files.some((f) => p.endsWith(f)),
     list: () => entries,
+    read: (p) => {
+      for (const [suffix, content] of Object.entries(contents)) {
+        if (p.endsWith(suffix)) return content;
+      }
+      return null;
+    },
   };
 }
 
 describe("pathSignals", () => {
   test("recognizes a medusa shop and picks the storefront flavor", () => {
-    const next = pathSignals("/home/u/Documents/medusa-shops/acme", probe(["next.config.ts"]));
+    const next = pathSignals(
+      "/home/u/Documents/medusa-shops/acme",
+      probe(["next.config.ts", "backend/package.json"], [], { "backend/package.json": '{"dependencies": {"@medusajs/medusa": "latest"}}' }),
+    );
     expect(next.map((s) => s.name)).toEqual(["medusa-stack", "medusa-next"]);
     expect(next[0]?.reasons[0]).toBe("medusa-shops/acme");
 
-    const vite = pathSignals("/home/u/Documents/medusa-shops/acme", probe(["vite.config.ts"]));
+    const vite = pathSignals(
+      "/home/u/Documents/medusa-shops/acme",
+      probe(["vite.config.ts", "backend/package.json"], [], { "backend/package.json": '{"dependencies": {"@medusajs/medusa": "latest"}}' }),
+    );
     expect(vite.map((s) => s.name)).toEqual(["medusa-stack", "medusa-vite"]);
   });
 
@@ -416,5 +432,113 @@ describe("pathSignals", () => {
 
   test("returns nothing for an ordinary directory", () => {
     expect(pathSignals("/home/u/projects/thing", probe([], ["index.ts"]))).toEqual([]);
+  });
+
+  test("medusa-shops/shop with backend/package.json containing @medusajs/medusa → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      probe(["backend/package.json"], [], { "backend/package.json": '{"dependencies": {"@medusajs/medusa": "^1.0.0"}}' }),
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack).toBeDefined();
+    expect(medusaStack?.confidence).toBe(0.75);
+    expect(medusaStack?.reasons[0]).toBe("medusa-shops/shop");
+    // Should also detect storefront flavor
+    expect(out.map((s) => s.name)).toContain("medusa-stack");
+  });
+
+  test("medusa-shops/saas with only integrations/medusa-plugin/package.json containing @medusajs → 0.45 and no medusa-vite/medusa-next", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/saas",
+      probe(["integrations/medusa-plugin/package.json"], [], { "integrations/medusa-plugin/package.json": '{"dependencies": {"@medusajs/medusa": "^1.0.0"}}' }),
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack).toBeDefined();
+    expect(medusaStack?.confidence).toBe(0.45);
+    expect(medusaStack?.reasons[0]).toBe("medusa-shops/saas (no Medusa backend here)");
+    // Should NOT add medusa-next or medusa-vite
+    expect(out.map((s) => s.name)).not.toContain("medusa-next");
+    expect(out.map((s) => s.name)).not.toContain("medusa-vite");
+  });
+
+  test("medusa-shops with medusa-config.ts at root → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      probe(["medusa-config.ts"], [], { "medusa-config.ts": "export default {}" }),
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack?.confidence).toBe(0.75);
+    expect(medusaStack?.reasons[0]).toBe("medusa-shops/shop");
+  });
+
+  test("medusa-shops with medusa-config.ts in backend/ → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      probe(["backend/medusa-config.ts"], ["backend"], { "backend/medusa-config.ts": "export default {}" }),
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack?.confidence).toBe(0.75);
+  });
+
+  test("medusa-shops with medusa-config.ts in apps/backend/ → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      probe(["apps/backend/medusa-config.ts"], ["apps", "apps/backend"], { "apps/backend/medusa-config.ts": "export default {}" }),
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack?.confidence).toBe(0.75);
+  });
+
+  test("medusa-shops with medusa-config.ts in apps/medusa/ → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      probe(["apps/medusa/medusa-config.ts"], ["apps", "apps/medusa"], { "apps/medusa/medusa-config.ts": "export default {}" }),
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack?.confidence).toBe(0.75);
+  });
+
+  test("medusa-shops with package.json at root containing @medusajs/ → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      probe(["package.json"], [], { "package.json": '{"dependencies": {"@medusajs/medusa": "^1.0.0"}}' }),
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack?.confidence).toBe(0.75);
+  });
+
+  test("medusa-shops with package.json in storefront/ containing @medusajs/ → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      probe(["storefront/package.json"], ["storefront"], { "storefront/package.json": '{"dependencies": {"@medusajs/storefront-sdk": "^1.0.0"}}' }),
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack?.confidence).toBe(0.75);
+  });
+
+  test("medusa-shops with package.json in apps/admin containing @medusajs/ → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      {
+        exists: (p) => p.endsWith("/apps") || p.endsWith("apps/admin/package.json"),
+        list: (p) => (p.endsWith("/apps") ? ["admin"] : ["apps"]),
+        read: (p) => (p.endsWith("apps/admin/package.json") ? '{"dependencies": {"@medusajs/admin": "^1.0.0"}}' : null),
+      },
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack?.confidence).toBe(0.75);
+  });
+
+  test("medusa-shops with package.json in packages/ui containing @medusajs/ → 0.75", () => {
+    const out = pathSignals(
+      "/home/u/medusa-shops/shop",
+      {
+        exists: (p) => p.endsWith("/packages") || p.endsWith("packages/ui/package.json"),
+        list: (p) => (p.endsWith("/packages") ? ["ui"] : ["packages"]),
+        read: (p) => (p.endsWith("packages/ui/package.json") ? '{"dependencies": {"@medusajs/ui": "^1.0.0"}}' : null),
+      },
+    );
+    const medusaStack = out.find((s) => s.name === "medusa-stack");
+    expect(medusaStack?.confidence).toBe(0.75);
   });
 });
