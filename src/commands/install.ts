@@ -30,7 +30,7 @@ import {
 } from "../lib/runtime-install";
 import { resolveLocalSkill } from "../lib/resolver-local";
 import { run as cliRun } from "./cli";
-import { repoRoot, localSkillsRoot } from "../lib/repo-root";
+import { repoRoot, ownSkillsRoot } from "../lib/repo-root";
 
 type AnyAgent = AgentKind;
 
@@ -75,7 +75,7 @@ interface RepoArgs {
 }
 
 const PROFILES_DIR = process.env.CUE_PROFILES_DIR ?? process.env.SOUL_PROFILES_DIR ?? join(repoRoot(), "profiles");
-const SKILLS_ROOT = localSkillsRoot();
+const SKILLS_ROOT = ownSkillsRoot();
 const BYTE_CEILING = 160_000;
 
 function bold(s: string): string { return `\x1b[1m${s}\x1b[0m`; }

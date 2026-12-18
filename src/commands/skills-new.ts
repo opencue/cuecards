@@ -11,9 +11,9 @@ import { mkdirSync, writeFileSync, existsSync, cpSync, readFileSync } from "node
 import { join } from "node:path";
 
 import { lint } from "../lib/skill-linter";
-import { localSkillsRoot } from "../lib/repo-root";
+import { ownSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = localSkillsRoot();
+const SKILLS_ROOT = ownSkillsRoot();
 
 function getArg(args: string[], flag: string): string | undefined {
   const idx = args.indexOf(flag);

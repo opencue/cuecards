@@ -40,38 +40,53 @@ export function profilesDir(): string {
 }
 
 let warnedMissingSkills = false;
+const skillsRootCache = new Map<string, string>();
 
 /**
  * `<root>/resources/skills/skills`, or — in a linked git worktree whose skills
  * submodule is not initialized — the main checkout's copy, but only when that
  * copy is at the exact commit this worktree records for the submodule.
+ * Read-only callers only: anything that writes skills must use
+ * ownSkillsRoot(), so a worktree never edits the main checkout's tree.
+ * Cached per root (it may run git).
  */
 export function worktreeAwareSkillsRoot(root: string): string {
+  const cached = skillsRootCache.get(root);
+  if (cached !== undefined) return cached;
   const own = join(root, "resources", "skills", "skills");
-  if (existsSync(own)) return own;
-  try {
-    const gitdir = readFileSync(join(root, ".git"), "utf8").match(/^gitdir:\s*(.+)$/m)?.[1]?.trim();
-    const abs = gitdir ? resolve(root, gitdir) : "";
-    const at = abs.lastIndexOf(`${sep}.git${sep}worktrees${sep}`);
-    if (at > 0) {
-      const mainSkills = join(abs.slice(0, at), "resources", "skills");
-      const git = (cwd: string, ...args: string[]) =>
-        execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-      if (existsSync(join(mainSkills, "skills")) &&
-          git(root, "rev-parse", "HEAD:resources/skills") === git(mainSkills, "rev-parse", "HEAD")) {
-        return join(mainSkills, "skills");
+  let result = own;
+  if (!existsSync(own)) {
+    try {
+      const gitdir = readFileSync(join(root, ".git"), "utf8").match(/^gitdir:\s*(.+)$/m)?.[1]?.trim();
+      const abs = gitdir ? resolve(root, gitdir) : "";
+      const at = abs.lastIndexOf(`${sep}.git${sep}worktrees${sep}`);
+      if (at > 0) {
+        const mainSkills = join(abs.slice(0, at), "resources", "skills");
+        const git = (cwd: string, ...args: string[]) =>
+          execFileSync("git", ["-C", cwd, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+        if (existsSync(join(mainSkills, "skills")) &&
+            git(root, "rev-parse", "HEAD:resources/skills") === git(mainSkills, "rev-parse", "HEAD")) {
+          result = join(mainSkills, "skills");
+        } else if (!warnedMissingSkills && process.env.NODE_ENV !== "test") {
+          // Only for a linked worktree of a checkout that has a skills
+          // submodule: never for an unrelated cwd.
+          warnedMissingSkills = true;
+          process.stderr.write(
+            `[cue] no skills at ${own} — run \`git -C ${root} submodule update --init resources/skills\`\n`,
+          );
+        }
       }
+    } catch {
+      // Not a linked worktree, or git could not answer: keep the own path.
     }
-  } catch {
-    // Not a linked worktree, or git could not answer: keep the own path.
   }
-  if (!warnedMissingSkills && process.env.NODE_ENV !== "test") {
-    warnedMissingSkills = true;
-    process.stderr.write(
-      `[cue] no skills at ${own} — run \`git -C ${root} submodule update --init resources/skills\`\n`,
-    );
-  }
-  return own;
+  skillsRootCache.set(root, result);
+  return result;
+}
+
+/** This checkout's own skills tree, never borrowed. Use it for writes. */
+export function ownSkillsRoot(): string {
+  return join(repoRoot(), "resources", "skills", "skills");
 }
 
 /** The skills tree for this cue checkout (see worktreeAwareSkillsRoot). */

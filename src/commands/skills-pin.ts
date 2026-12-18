@@ -8,9 +8,9 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { dirname, join } from "node:path";
 import { homedir } from "node:os";
-import { repoRoot, localSkillsRoot } from "../lib/repo-root";
+import { repoRoot, ownSkillsRoot } from "../lib/repo-root";
 
-const SKILLS_ROOT = localSkillsRoot();
+const SKILLS_ROOT = ownSkillsRoot();
 const PIN_HISTORY_PATH = join(
   process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"),
   "cue",
