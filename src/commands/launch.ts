@@ -1486,7 +1486,9 @@ export function shouldAppendUserClaudeMd(opts: {
   const force = (opts.env ?? process.env).CUE_APPEND_USER_CLAUDEMD;
   if (force === "1" || force === "true") return true;
   if (opts.agent !== "claude-code") return true;
-  return !isInsideHome(opts.cwd, opts.home);
+  // claude-code always gets an `@~/.claude/CLAUDE.md` import instead (see
+  // userClaudeMdImport): one stable representation per runtime, whatever the cwd.
+  return false;
 }
 
 /** When the inline append is skipped for claude-code, import the user's
@@ -1502,18 +1504,6 @@ export function userClaudeMdImport(
   if (agent !== "claude-code") return "";
   if (!exists(join(home, ".claude", "CLAUDE.md"))) return "";
   return "\n<!-- cue:user-claude-md -->\n@~/.claude/CLAUDE.md\n";
-}
-
-/** True when `cwd` is `home` itself or nested under it (separator-aware so
- *  `/home/user2` is not treated as inside `/home/user`). */
-function isInsideHome(cwd: string, home: string): boolean {
-  const c = resolve(cwd);
-  const h = resolve(home);
-  // `h + sep` is the safe boundary: for a normal home it matches nested paths;
-  // for the pathological home === "/" it becomes "//" (which a resolved path
-  // never starts with), so we fall back to appending — the safe default when
-  // we can't be sure the harness loads the file itself.
-  return c === h || c.startsWith(h + sep);
 }
 
 async function readUserClaudeMd(
