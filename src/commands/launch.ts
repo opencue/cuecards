@@ -95,7 +95,7 @@ import {
   transmitKittyImage,
 } from "../lib/kitty-image";
 import { computeStats } from "../lib/analytics";
-import { profileSkillIds } from "../lib/profile-capabilities";
+import { countProfileSkills, profileSkillIds } from "../lib/profile-capabilities";
 import { detectProfileV2, type DetectionResultV2 } from "../lib/auto-detect";
 import {
   detectCompanions,
@@ -2698,6 +2698,31 @@ export async function run(args: string[]): Promise<number> {
         putCachedManifest(profile, profilesDirPath);
       } catch {
         /* non-fatal */
+      }
+    }
+  }
+
+  // Refuse a composite that stacks too many skills: every skill lengthens the
+  // agent's startup (frontmatter in context, files in the runtime dir).
+  {
+    const { compositeSkillLimit, compositeSkillLimitMessage } = await import("../lib/skill-limit");
+    const limit = compositeSkillLimit(process.env);
+    const partNames = parseProfileSelector(profileName);
+    const total = countProfileSkills(profile);
+    if (limit !== null && partNames.length > 1 && total > limit) {
+      const parts = await Promise.all(
+        partNames.map(async (name) => {
+          try {
+            return { name, skills: countProfileSkills(await loadProfile(name)) };
+          } catch {
+            return { name, skills: 0 };
+          }
+        }),
+      );
+      const msg = compositeSkillLimitMessage(profileName, total, parts, limit);
+      if (msg) {
+        process.stderr.write(msg);
+        return 1;
       }
     }
   }
