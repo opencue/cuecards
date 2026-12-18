@@ -1263,7 +1263,13 @@ async function materializeRuntimeUnlocked(
     profile,
     agent,
     `${codexBaseText}\n${codexSkillScopeText}\n${codexMcpText}\n${personaIncludesText}\n${userSkillsText}` +
-      (agent === "codex" ? `\n${effectiveInput.userClaudeMd}` : ""),
+      (agent === "codex" ? `\n${effectiveInput.userClaudeMd}` : "") +
+      // The @~/.claude/CLAUDE.md import line is cheap to hash and must
+      // invalidate warm runtimes built before (or without) it.
+      (agent === "claude-code" &&
+      effectiveInput.userClaudeMd.includes("\n@~/.claude/CLAUDE.md\n")
+        ? "\nuser-claude-md-import"
+        : ""),
     effectiveInput.skillSourceFingerprint,
     conditionalSkills.length ? conditionalSkills : undefined,
   );
