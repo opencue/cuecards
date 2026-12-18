@@ -42,6 +42,13 @@ export interface McpPickInput {
    * defaults. Groups/hints are unaffected.
    */
   initialDisabled?: Set<string>;
+  /**
+   * Optional per-MCP memory info, keyed by LOWERCASED mcp id.
+   * - `label`: pre-formatted string (e.g. "~85 MB", "remote", "down", "?")
+   * - `bytes`: PSS in bytes when known (used for running totals)
+   * When absent, no memory column is rendered (back-compat with existing callers).
+   */
+  memory?: Map<string, { label: string; bytes?: number }>;
 }
 
 const MESSAGE = "MCP servers to load";
@@ -87,7 +94,9 @@ export async function pickMcps(input: McpPickInput): Promise<Set<string> | null>
 
   if (pinnedIds.length > 0) {
     p.note(
-      pinnedIds.map((id) => styleText("cyan", id)).join("  "),
+      (input.memory ? pinnedMemoryParts(pinnedIds, input.memory) : pinnedIds)
+        .map((part) => styleText("cyan", part))
+        .join("  "),
       styleText("dim", "Always on · agent core"),
     );
   }
@@ -134,6 +143,10 @@ export interface McpRow {
   hint: string;
   /** Which section the row renders under in the grouped picker. */
   group: "used" | "unused";
+  /** Pre-formatted memory label (e.g. "~85 MB", "remote", "down", "?"). Undefined when no memory map provided. */
+  memoryLabel?: string;
+  /** Memory in bytes when known (for running totals). Undef = unknown/unmeasured. */
+  memoryBytes?: number;
 }
 
 /**
@@ -157,11 +170,13 @@ export function buildMcpRows(input: McpPickInput): { prunable: McpRow[]; pinnedI
     // A remembered disable-list (re-review flow) owns the initial state; the
     // defaults below only apply on a first, un-remembered review.
     const remembered = input.initialDisabled;
+    // Memory info for this MCP (looked up by lowercased key)
+    const mem = input.memory ? (input.memory.get(key) ?? { label: "?" }) : undefined;
     // Curated default-off MCPs start unchecked regardless of group; their reason
     // becomes "off by default" so the empty box reads as intentional, not a bug.
     if (DEFAULT_OFF_MCPS.has(key)) {
       const preselect = remembered !== undefined && !remembered.has(key);
-      prunable.push({ id, preselect, group, hint: "off by default" });
+      prunable.push({ id, preselect, group, hint: "off by default", ...memFields(mem) });
       continue;
     }
     const preselect = remembered === undefined || !remembered.has(key);
@@ -169,13 +184,32 @@ export function buildMcpRows(input: McpPickInput): { prunable: McpRow[]; pinnedI
       // Compact reason: lead skill + "+N" so it never wraps the aligned column.
       const [first, ...rest] = need.skills;
       const hint = rest.length > 0 ? `${first} +${rest.length}` : (first ?? "");
-      prunable.push({ id, preselect, group: "used", hint });
+      prunable.push({ id, preselect, group: "used", hint, ...memFields(mem) });
     } else {
-      prunable.push({ id, preselect, group: "unused", hint: "no active skill references it" });
+      prunable.push({ id, preselect, group: "unused", hint: "no active skill references it", ...memFields(mem) });
     }
   }
 
   return { prunable, pinnedIds };
+}
+
+function memFields(mem: { label: string; bytes?: number } | undefined): Pick<McpRow, "memoryLabel" | "memoryBytes"> {
+  return mem ? { memoryLabel: mem.label, memoryBytes: mem.bytes } : {};
+}
+
+/** Compact byte count for totals: "~420 MB" / "~1.2 GB" (decimal-free below 1 GB). */
+export function formatMemBytes(bytes: number): string {
+  const mb = bytes / (1024 * 1024);
+  if (mb >= 1024) return `~${(mb / 1024).toFixed(1)} GB`;
+  return `~${Math.max(1, Math.round(mb))} MB`;
+}
+
+/** "codegraph ~60 MB  gbrain ?" parts for the Always-on note (plain text ids + labels). */
+export function pinnedMemoryParts(pinnedIds: string[], memory?: McpPickInput["memory"]): string[] {
+  return pinnedIds.map((id) => {
+    const m = memory?.get(id.toLowerCase());
+    return m ? `${id} ${m.label}` : id;
+  });
 }
 
 export interface McpFrameState {
@@ -207,6 +241,9 @@ export function renderMcpFrame(state: McpFrameState): string {
   // table. Capped so one long id can't push the whole column off a narrow term.
   const labelCol = Math.min(24, rows.reduce((m, r) => Math.max(m, displayWidth(r.id)), 0));
 
+  const hasMem = rows.some((r) => r.memoryLabel !== undefined);
+  const memW = hasMem ? rows.reduce((m, r) => Math.max(m, displayWidth(r.memoryLabel ?? "")), 0) : 0;
+
   const lines: string[] = [];
   lines.push(BAR);
   lines.push(`${BAR}  ${MESSAGE}`);
@@ -236,22 +273,42 @@ export function renderMcpFrame(state: McpFrameState): string {
     const idStyled = isSel || isCursor ? r.id : styleText("dim", r.id);
     const pad = " ".repeat(Math.max(2, labelCol + 2 - displayWidth(r.id)));
     const option = `${BAR}  ${arrow} ${box} ${idStyled}`;
+    // Memory column (right-aligned) sits between the id and the reason. It is
+    // never dropped; the reason is what gets clipped/removed on narrow terminals.
+    const memCell = memW > 0
+      ? `${" ".repeat(Math.max(0, memW - displayWidth(r.memoryLabel ?? "")))}${styleText("dim", r.memoryLabel ?? "")}`
+      : "";
+    const fixed = visibleWidth(option) + pad.length + memW + (memW > 0 ? 2 : 0);
     // Only truncate the explanation. The ID must distinguish similar servers.
-    const hintWidth = columns - visibleWidth(option) - pad.length;
+    const hintWidth = columns - fixed;
+    const head = `${option}${pad}${memCell}`;
     lines.push(r.hint && hintWidth > 1
-      ? `${option}${pad}${styleText("dim", clipVisible(r.hint, hintWidth))}`
-      : option);
+      ? `${head}${memW > 0 ? "  " : ""}${styleText("dim", clipVisible(r.hint, hintWidth))}`
+      : head);
   }
   if (win.hiddenBelow > 0) lines.push(`${BAR}  ${styleText("dim", `↓ ${win.hiddenBelow} more`)}`);
 
   // Keep the live count below the options; the action stays at the top.
-  const on = rows.filter((r) => state.selected.has(r.id)).length;
+  const checked = rows.filter((r) => state.selected.has(r.id));
+  const on = checked.length;
+  let total = "";
+  if (hasMem) {
+    const known = checked.filter((r) => r.memoryBytes !== undefined);
+    const sum = known.reduce((a, r) => a + (r.memoryBytes ?? 0), 0);
+    // Only unmeasured rows are unknown: "down" and "remote" use no local RAM.
+    const unknown = checked.filter((r) => r.memoryLabel === "?").length;
+    total = ` · ${known.length > 0 ? formatMemBytes(sum) : "~0 MB"}`;
+    if (unknown > 0) total += ` + ${unknown} unmeasured`;
+  }
   const nav = fitLine(
     Math.max(0, columns - 3),
     "↑↓ move · Space toggle · Esc cancel",
     "↑↓ · Space toggle · Esc",
   );
-  lines.push(`${BAR}  ${styleText("cyan", `${on} of ${rows.length} on`)}`);
+  lines.push(`${BAR}  ${styleText("cyan", `${on} of ${rows.length} on${total}`)}`);
+  if (rows.some((r) => r.memoryLabel === "?")) {
+    lines.push(`${BAR}  ${styleText("dim", clipVisible("Measure with: cue mcps measure --all", Math.max(10, columns - 3)))}`);
+  }
   lines.push(`${BAR}  ${styleText("dim", nav)}`);
   return lines.join("\n");
 }
