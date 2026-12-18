@@ -56,7 +56,7 @@ skills:
       pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: nextlevelbuilder/ui-ux-pro-max-skill
-      pin: git@ad81b313fe9708039bde40a286605540bab736e9
+      pin: git@33026f90ac8b5f9953d8e4c8c33c7c695b072d1e
       skills: [ui-ux-pro-max]
     - repo: sickn33/agentic-awesome-skills
       pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
@@ -66,7 +66,7 @@ skills:
     - repo: op7418/Seedance-Product-Video
       skills: [seedance-product-video]
     - repo: digitalsamba/agent-video-toolkit
-      pin: git@8938de198bd1c733e7db840b473dbf1078ff33c2
+      pin: git@5cc364c7a7785b4e583ebfbc6d9689dc562d3855
       skills: [ffmpeg]
     - repo: mindmorass/reflex
       pin: git@b87139cce65a122e6bed4f652fa250dcd78419d5
@@ -84,7 +84,7 @@ skills:
       pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
-      pin: git@bba73a8115d619bf7b48256b1bf81d5351f26463
+      pin: git@f2013f5efdaedc65706aaf4fecedce7687c1223e
       skills: [diagram-design]
 plugins:
   - claude-mem@thedotmack

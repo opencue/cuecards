@@ -94,7 +94,7 @@ skills:
       pin: git@d841dcff2e4d74a4c31cb3ed2de6c2184de3a970
       skills: [instagram-research]
     - repo: kostja94/marketing-skills
-      pin: git@ac823a127782355339f21aef6c87f1ccff751c84
+      pin: git@1fd979a0d04d8f99c257526f42d4545343c6285f
       skills: [programmatic-seo, parasite-seo, entity-seo]
     - repo: affaan-m/ECC
       skills: [seo]
@@ -105,13 +105,13 @@ skills:
       pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills: [seo-content-writer, geo-content-optimizer, content-refresher]
     - repo: sanity-io/agent-toolkit
-      pin: git@8894f923327905f01eea9ff4dab0c04dcfc17783
+      pin: git@28fe93318e5017f51b8e867afd8236745be93db5
       skills: [seo-aeo-best-practices]
     - repo: promptingcompany/agent-skills
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
-      pin: git@47edd621dff44253677d2ed14c223393ca020407
+      pin: git@22dabaa43a70fd6f4e569e6a3be11ad11ba3a8ed
       skills: [crypto-report]
     - repo: googleads/google-ads-mcp
       skills: [account-performance-diagnostics]
@@ -120,13 +120,13 @@ skills:
     - repo: gitroomhq/postiz-agent
       skills: [postiz-agent]
     - repo: wshobson/agents
-      pin: git@e66c24f24d475dff3d34cc3042038b4003ced44e
+      pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@0124309edd2a59c8413716739e267c4f4e6e2d14
+      pin: git@be154114d8e42cb8700f6da5e674581ee45acca0
       skills: [fastapi]
     - repo: github/awesome-copilot
-      pin: git@8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e
+      pin: git@b90a917abab5938d6769ccc57ac4d4ef5dfc1172
       skills: [pytest-coverage]
 plugins:
   - claude-mem@thedotmack

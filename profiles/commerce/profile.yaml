@@ -84,10 +84,10 @@ skills:
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [docker]
     - repo: stripe/ai
-      pin: git@6a71a48307fbae89b1b8dc414c2e040a9e633606
+      pin: git@c7a0580169add3913fded64b9aeb6c43e87ca794
       skills: [stripe-projects]
     - repo: resend/resend-skills
-      pin: git@7135798c12daeed1ac05b0f3be6377188b2f24bd
+      pin: git@65076ed4dbfc3c3d1635f0e112538b0e4effabfc
       skills: [resend-cli]
     - repo: ajmcclary/coolify-manager
       pin: git@781a0365c110895ec6ed90691dd3964c492bdec6
@@ -107,7 +107,7 @@ skills:
       pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [neon-postgres]
     - repo: jeffallan/claude-skills
-      pin: git@a18b83dc75227e1900e1cdd450d5834dd6cf7e9f
+      pin: git@d1851f38b1b85a054bfb9059f222b503b6004f00
       skills: [shopify-expert]
 plugins:
   - claude-mem@thedotmack
