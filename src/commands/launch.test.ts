@@ -1228,20 +1228,20 @@ describe("shouldAppendUserClaudeMd", () => {
     expect(shouldAppendUserClaudeMd({ agent: "claude-code", cwd: "/home/u", home })).toBe(false);
   });
 
-  test("claude-code outside $HOME → append (cue is the only source)", () => {
-    expect(shouldAppendUserClaudeMd({ agent: "claude-code", cwd: "/tmp/proj", home })).toBe(true);
+  test("claude-code outside $HOME → import too, so the runtime stays stable", () => {
+    expect(shouldAppendUserClaudeMd({ agent: "claude-code", cwd: "/tmp/proj", home })).toBe(false);
   });
 
-  test("sibling dir sharing a name prefix is NOT inside $HOME", () => {
-    expect(shouldAppendUserClaudeMd({ agent: "claude-code", cwd: "/home/u2", home })).toBe(true);
+  test("sibling dir sharing a name prefix → import as well", () => {
+    expect(shouldAppendUserClaudeMd({ agent: "claude-code", cwd: "/home/u2", home })).toBe(false);
   });
 
   test("codex always appends (its memory-load model is unverified here)", () => {
     expect(shouldAppendUserClaudeMd({ agent: "codex", cwd: "/home/u/proj", home })).toBe(true);
   });
 
-  test("pathological home === '/' falls back to append (safe default)", () => {
-    expect(shouldAppendUserClaudeMd({ agent: "claude-code", cwd: "/home/u/proj", home: "/" })).toBe(true);
+  test("pathological home === '/' → import as well", () => {
+    expect(shouldAppendUserClaudeMd({ agent: "claude-code", cwd: "/home/u/proj", home: "/" })).toBe(false);
   });
 
   test("CUE_APPEND_USER_CLAUDEMD=1 forces the legacy always-append behavior", () => {
