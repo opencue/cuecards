@@ -40,7 +40,11 @@ export function profilesDir(): string {
 }
 
 let warnedMissingSkills = false;
-const skillsRootCache = new Map<string, string>();
+// A borrowed root is only trusted for a short while: the main checkout's
+// submodule or this worktree's pinned commit can move under a long-lived
+// process. The own path never needs rechecking.
+const BORROW_TTL_MS = 30_000;
+const skillsRootCache = new Map<string, { root: string; at: number }>();
 
 /**
  * `<root>/resources/skills/skills`, or — in a linked git worktree whose skills
@@ -53,8 +57,12 @@ const skillsRootCache = new Map<string, string>();
 export function worktreeAwareSkillsRoot(root: string): string {
   const own = join(root, "resources", "skills", "skills");
   const cached = skillsRootCache.get(root);
-  // A borrowed root stops being valid once the own tree appears.
-  if (cached !== undefined && (cached === own || !existsSync(own))) return cached;
+  if (cached !== undefined) {
+    if (cached.root === own) return own;
+    // A borrowed root stops being valid once the own tree appears, or after
+    // the TTL (the commits may have moved).
+    if (!existsSync(own) && Date.now() - cached.at < BORROW_TTL_MS) return cached.root;
+  }
   let result = own;
   if (!existsSync(own)) {
     try {
@@ -87,7 +95,7 @@ export function worktreeAwareSkillsRoot(root: string): string {
       // Not a linked worktree, or git could not answer: keep the own path.
     }
   }
-  skillsRootCache.set(root, result);
+  skillsRootCache.set(root, { root: result, at: Date.now() });
   return result;
 }
 
