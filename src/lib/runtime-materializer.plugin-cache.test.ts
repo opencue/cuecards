@@ -478,7 +478,10 @@ describe("linkPluginCache — atomic swap", () => {
     // buildClaudeSettings falls back to $HOME/.claude/settings.json for the
     // statusLine; pin HOME inside a normalised root so the trace is hermetic.
     const originalHome = process.env.HOME;
+    const originalXdg = process.env.XDG_CONFIG_HOME;
     process.env.HOME = src;
+    // The shared auto-mode.json lives under cue's config dir; keep it in the root too.
+    process.env.XDG_CONFIG_HOME = src;
     try {
     const input = runtimeInput(tgt, src);
     const { runtimeDir } = await materializeRuntime(input);
@@ -517,6 +520,7 @@ describe("linkPluginCache — atomic swap", () => {
       "readFile live/.cue-hash",
       "readFile source/settings.json",
       "readFile live/settings.json",
+      "readFile source/cue/auto-mode.json",
       "readFile source/.claude/settings.json",
       "writeFile live/settings.json",
       "readdir source",
@@ -535,6 +539,7 @@ describe("linkPluginCache — atomic swap", () => {
       "writeFile stage/.cue-skills",
       "readFile source/settings.json",
       "readFile live/settings.json",
+      "readFile source/cue/auto-mode.json",
       "readFile source/.claude/settings.json",
       "writeFile stage/settings.json",
       "writeFile stage/CLAUDE.md",
@@ -568,6 +573,8 @@ describe("linkPluginCache — atomic swap", () => {
     } finally {
       if (originalHome === undefined) delete process.env.HOME;
       else process.env.HOME = originalHome;
+      if (originalXdg === undefined) delete process.env.XDG_CONFIG_HOME;
+      else process.env.XDG_CONFIG_HOME = originalXdg;
     }
   });
 

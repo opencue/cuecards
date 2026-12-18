@@ -52,6 +52,7 @@ import { withContextMode } from "./context-mode";
 import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { repoRoot } from "./repo-root";
+import { configDir } from "./config-paths";
 import {
   hasWorkspaces,
   getActiveWorkspace,
@@ -2518,6 +2519,10 @@ async function buildClaudeSettings(
   if (Object.keys(mergedHooks).length > 0) {
     settings.hooks = mergedHooks;
   }
+  const sharedAutoMode = await readSharedAutoMode();
+  if (sharedAutoMode) {
+    settings.autoMode = mergeAutoMode(settings.autoMode, sharedAutoMode);
+  }
 
   // The status line (HUD) is a per-user UI setting, not profile- or
   // account-scoped. Accounts under ~/.claude-accounts/<acct>/ often have no
@@ -2589,6 +2594,51 @@ async function buildClaudeSettings(
   }
 
   return JSON.stringify(settings, null, 2);
+}
+
+const AUTO_MODE_LIST_KEYS = ["allow", "soft_deny", "hard_deny", "environment"] as const;
+type AutoModeLists = Partial<Record<(typeof AUTO_MODE_LIST_KEYS)[number], string[]>>;
+
+/** Auto-mode entries shared by every profile: `configDir()/auto-mode.json`,
+ *  shaped like Claude's `autoMode` (allow / soft_deny / hard_deny / environment).
+ *  A profile runtime's own autoMode replaces the credentials source's, so
+ *  without this a rule had to be copied into each runtime by hand. */
+async function readSharedAutoMode(): Promise<AutoModeLists | null> {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(await readFile(join(configDir(), "auto-mode.json"), "utf8"));
+  } catch {
+    return null;
+  }
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) return null;
+  const shared: AutoModeLists = {};
+  for (const key of AUTO_MODE_LIST_KEYS) {
+    const list = (parsed as Record<string, unknown>)[key];
+    if (Array.isArray(list)) {
+      shared[key] = list.filter((entry): entry is string => typeof entry === "string");
+    }
+  }
+  return shared;
+}
+
+/** Append shared entries the profile's list lacks. A list the profile does not
+ *  have yet starts with "$defaults" so Claude's built-in rules are kept. */
+function mergeAutoMode(current: unknown, shared: AutoModeLists): Record<string, unknown> {
+  const merged: Record<string, unknown> =
+    current !== null && typeof current === "object" && !Array.isArray(current)
+      ? { ...(current as Record<string, unknown>) }
+      : {};
+  for (const key of AUTO_MODE_LIST_KEYS) {
+    const extra = shared[key];
+    if (!extra || extra.length === 0) continue;
+    const existing = merged[key];
+    const list: unknown[] = Array.isArray(existing) ? [...existing] : ["$defaults"];
+    for (const entry of extra) {
+      if (!list.includes(entry)) list.push(entry);
+    }
+    merged[key] = list;
+  }
+  return merged;
 }
 
 async function readClaudeProfileLocalSettings(
