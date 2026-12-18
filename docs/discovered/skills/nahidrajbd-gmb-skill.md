@@ -2,22 +2,22 @@
 title: "nahidrajbd/gmb-skill — Claude Code skill discovered by cue"
 description: "Ai skill for GMB profile optimization"
 layout: page
-updated: 2026-12-18
+updated: 2026-11-30
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [nahidrajbd/gmb-skill](https://github.com/nahidrajbd/gmb-skill)
 
-**★ 7** · exceptional (score 12) · ai-skill, antigravity-skill, claude-skill, gmb, google-business-profile
+**★ 0** · exceptional (score 10) · ai-skill, antigravity-skill, claude-skill, gmb, google-business-profile
 
 > Ai skill for GMB profile optimization
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
 - ✅ Contains SKILL.md
-- ⭐ 7 stars
-- 🗓️ Last pushed: 2026-12-18
+- ⭐ 0 stars
+- 🗓️ Last pushed: 2026-11-30
 - 🏷️ Tags: ai-skill, antigravity-skill, claude-skill, gmb, google-business-profile, google-my-business, local-seo, seo-audit
 
 ## Best fit cue profiles

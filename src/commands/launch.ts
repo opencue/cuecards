@@ -95,7 +95,7 @@ import {
   transmitKittyImage,
 } from "../lib/kitty-image";
 import { computeStats } from "../lib/analytics";
-import { countProfileSkills, profileSkillIds } from "../lib/profile-capabilities";
+import { profileSkillIds } from "../lib/profile-capabilities";
 import { detectProfileV2, type DetectionResultV2 } from "../lib/auto-detect";
 import {
   detectCompanions,
@@ -1973,6 +1973,17 @@ async function applyMcpPruning(
           })
         ) {
           const { pickMcps } = await import("../lib/mcp-picker");
+          // RAM per MCP, from the last `cue mcps measure` (one small JSON read).
+          const { loadMcpMemory, formatMemory } = await import("../lib/mcp-memory");
+          const memory = new Map(
+            [...loadMcpMemory()].map(([id, entry]) => [
+              id,
+              {
+                label: formatMemory(entry),
+                bytes: entry.status === "up" && entry.kind === "stdio" ? (entry.pssBytes || entry.rssBytes) : undefined,
+              },
+            ]),
+          );
           // Initial checkbox state, best first: the remembered override (this
           // is a re-review), else — when a loadout is active — the project-
           // aware suggestion (unpinned MCPs no full skill needs start
@@ -1982,6 +1993,7 @@ async function applyMcpPruning(
             profileMcpIds: allMcpIds,
             pinned,
             needed,
+            memory,
             initialDisabled: overrideValid
               ? new Set(override!.disabled.map((s) => s.toLowerCase()))
               : loadoutActive
@@ -2698,31 +2710,6 @@ export async function run(args: string[]): Promise<number> {
         putCachedManifest(profile, profilesDirPath);
       } catch {
         /* non-fatal */
-      }
-    }
-  }
-
-  // Refuse a composite that stacks too many skills: every skill lengthens the
-  // agent's startup (frontmatter in context, files in the runtime dir).
-  {
-    const { compositeSkillLimit, compositeSkillLimitMessage } = await import("../lib/skill-limit");
-    const limit = compositeSkillLimit(process.env);
-    const partNames = parseProfileSelector(profileName);
-    const total = countProfileSkills(profile);
-    if (limit !== null && partNames.length > 1 && total > limit) {
-      const parts = await Promise.all(
-        partNames.map(async (name) => {
-          try {
-            return { name, skills: countProfileSkills(await loadProfile(name)) };
-          } catch {
-            return { name, skills: null };
-          }
-        }),
-      );
-      const msg = compositeSkillLimitMessage(profileName, total, parts, limit);
-      if (msg) {
-        process.stderr.write(msg);
-        return 1;
       }
     }
   }

@@ -1,22 +1,22 @@
 ---
 title: "nmayp/carpool — Claude Code skill discovered by cue"
-description: "trying to make LLM calls cheaper while preserving quality (especially in Claude Code) :)"
+description: "trying to make LLM calls cheaper while preserving quality :)"
 layout: page
-updated: 2026-12-18
+updated: 2026-12-05
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [nmayp/carpool](https://github.com/nmayp/carpool)
 
-**★ 8** · exceptional (score 12.6) · Python · ai-agents, claude-code, claude-code-plugin, claude-code-skill, llm
+**★ 2** · exceptional (score 11) · Python · ai-agents, claude-code, claude-code-plugin, claude-code-skill, llm
 
-> trying to make LLM calls cheaper while preserving quality (especially in Claude Code) :)
+> trying to make LLM calls cheaper while preserving quality :)
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.6 based on:
-- ⭐ 8 stars
-- 🗓️ Last pushed: 2026-12-18
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-05
 - 🏷️ Tags: ai-agents, claude-code, claude-code-plugin, claude-code-skill, llm, llm-cost, llm-cost-optimization, mcp, mcp-server, ollama, prompt-engineering, token-efficiency, token-optimization, token-usage
 
 ## Best fit cue profiles

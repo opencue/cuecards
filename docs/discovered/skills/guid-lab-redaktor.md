@@ -2,7 +2,7 @@
 title: "Guid-Lab/redaktor — Claude Code skill discovered by cue"
 description: "Skill do korekty i redakcji polszczyzny dla Claude Code i claude.ai: werdykty BŁĄD/WARIANT/STYL, baza PWN/RJP, linter"
 layout: page
-updated: 2026-12-18
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-18
+- 🗓️ Last pushed: 2026-12-16
 - 🏷️ Tags: claude, claude-skill, linter, mcp, polish, proofreading
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-16
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 
 ---
 
-<a id="tourbillonproject-blocktownclaude"></a>
-## 💎 [TourbillonProject/BlockTownClaude](https://github.com/TourbillonProject/BlockTownClaude)
+<a id="nezirer-homeplot"></a>
+## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
 
-**★ 0** · exceptional (score 8) · TypeScript · tags: animation, claude-code, claude-skill, reels, remotion
+**★ 2** · exceptional (score 8) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
 
-Claude Code skill: vertical story reels with 2D round-head characters in a 3D toy-town, rendered in code (Remotion + three.js).
+Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
 
 ```bash
-cue skills add TourbillonProject/BlockTownClaude --profile threejs
+cue skills add nezirer/homeplot --profile threejs
 ```
 
 ---

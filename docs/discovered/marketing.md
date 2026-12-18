@@ -2,7 +2,7 @@
 title: "Claude Code Skills for marketing"
 description: "1 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-17
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, marketing, skills, mcp, ai-agents]
 
 ---
 
-<a id="pepinorancio1-sticky-switcher-funnel-playbook"></a>
-## 💎 [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook)
+<a id="nextcorebdofficial-sitewright"></a>
+## 💎 [nextcorebdofficial/sitewright](https://github.com/nextcorebdofficial/sitewright)
 
-**★ 0** · exceptional (score 9) · HTML · tags: agency-toolkit, ai-coding-agent, claude-code, claude-code-skill, conversion-optimization
+**★ 1** · exceptional (score 10.3) · JavaScript · tags: agent-skills, ai-website-builder, anti-slop, claude-code, claude-code-plugin
 
-Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conversion Funnel
+AI website builder skill for Claude Code, Codex and Cursor. Plans, designs, builds, tests and launches sites in any stack or CMS. By NextCore BD
 
 ```bash
-cue skills add PepinoRancio1/sticky-switcher-funnel-playbook --profile marketing
+cue skills add nextcorebdofficial/sitewright --profile marketing
 ```
 
 ---

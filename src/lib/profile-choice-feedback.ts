@@ -33,7 +33,6 @@ export const PROFILE_CHOICE_RANKER_VERSION = "profile-feedback-v2-decay90";
 export const PROFILE_CHOICE_DECAY_HALF_LIFE_DAYS = 90;
 export const PROFILE_CHOICE_DECAYED_THRESHOLD = 2.5;
 export const PROFILE_CHOICE_REPLAY_MIN_SAMPLE_SIZE = 30;
-export const SELF_REINFORCED_WEIGHT = 0.25;
 
 export interface ProfileChoiceCandidateSnapshot {
   selector: string;
@@ -253,32 +252,7 @@ export function aggregateProfileChoiceFeedback(
     const weight = decay ? profileChoiceDecayWeight(record.ts, options.now) : null;
     const chosen = get(choice);
     chosen.chosen += 1;
-
-    // Detect self-reinforced records: user pressed Enter on rank 1, and that
-    // rank-1 candidate was itself produced by history feedback.
-    const isSelfReinforced =
-      record.chosenRank === 1 &&
-      Array.isArray(record.candidates) &&
-      record.candidates.some(
-        (candidate) =>
-          candidate.rank === 1 &&
-          typeof candidate.selector === "string" &&
-          normalizeSelector(candidate.selector) === choice &&
-          candidate.origin === "feedback",
-      );
-
-    if (weight !== null) {
-      const contribution = isSelfReinforced ? weight * SELF_REINFORCED_WEIGHT : weight;
-      chosen.weightedChosen = (chosen.weightedChosen ?? 0) + contribution;
-    } else {
-      // Decay disabled: still track weightedChosen with reduced weight for self-reinforced rows.
-      // Once any self-reinforced record is seen for a selector, weightedChosen is always tracked.
-      if (isSelfReinforced) {
-        chosen.weightedChosen = (chosen.weightedChosen ?? chosen.chosen - 1) + SELF_REINFORCED_WEIGHT;
-      } else if (chosen.weightedChosen !== undefined) {
-        chosen.weightedChosen += 1;
-      }
-    }
+    if (weight !== null) chosen.weightedChosen = (chosen.weightedChosen ?? 0) + weight;
     if (typeof record.ts === "string" && (chosen.lastChosen ?? "") < record.ts) {
       chosen.lastChosen = record.ts;
     }

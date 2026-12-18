@@ -2,7 +2,7 @@
 title: "Claude Code Skills for docs-writer"
 description: "3 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-17
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,15 @@ tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 
 ---
 
-<a id="aodusk-future-openlog-skill"></a>
-## 💎 [Aodusk-Future/openlog-skill](https://github.com/Aodusk-Future/openlog-skill)
+<a id="agricidaniel-claude-obsidian"></a>
+## 💎 [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian)
 
-**★ 0** · exceptional (score 14.5) · Python · tags: agent-workflow, ai-agents, anthropic-claude, claude-code, claude-skill
+**★ 17188** · exceptional (score 17) · Python · tags: agent-skills, ai-note-taking, ai-second-brain, claude-code, claude-code-skill
 
-A Claude Code skill that gives every module its own dev journal — architecture, log, current breakpoint — so any agent picks up work in <1k tokens.
-
-✅ SKILL.md
+Self-organizing AI second brain for Obsidian + Claude Code. Drop any source and Claude reads, links, and files it into one connected knowledge graph of plain Markdown you own. AI note-taking, personal knowledge management (PKM), and an open-source Notion alternative. Based on Karpathy's LLM Wiki pattern.
 
 ```bash
-cue skills add Aodusk-Future/openlog-skill --profile docs-writer
+cue skills add AgriciDaniel/claude-obsidian --profile docs-writer
 ```
 
 ---
@@ -48,7 +46,7 @@ cue skills add juanje/codebase-documenter --profile docs-writer
 <a id="basitalisandhu-repo-engineering-skills"></a>
 ## 🔹 [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
 
-**★ 1** · potential (score 4.8) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+**★ 1** · potential (score 4.9) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
 
 Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
 

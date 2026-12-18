@@ -3,7 +3,6 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  SELF_REINFORCED_WEIGHT,
   analyzeProfileSuggestionQuality,
   aggregateProfileChoiceFeedback,
   applyProfileChoiceFeedback,
@@ -353,92 +352,5 @@ describe("profile choice feedback", () => {
     } finally {
       rmSync(repo, { recursive: true, force: true });
     }
-  });
-
-  test("self-reinforced rank-1 feedback origin reduces weighted contribution", () => {
-    const now = new Date("2026-08-17T10:00:00Z");
-    const candidates = [
-      { selector: "a+b", rank: 1, score: 100, origin: "feedback" },
-      { selector: "core", rank: 2, score: 10, origin: "default" },
-    ];
-    const lines = Array.from({ length: 10 }, () => JSON.stringify({
-      schemaVersion: PROFILE_CHOICE_RECORD_VERSION,
-      rankerVersion: PROFILE_CHOICE_RANKER_VERSION,
-      ts: "2026-08-17T10:00:00Z",
-      cwd: "/repo",
-      choice: "a+b",
-      suggested: ["a+b", "core"],
-      chosenRank: 1,
-      surface: "picker-v2",
-      candidates,
-    }));
-    // With decay: false, each record contributes 0.25 instead of 1
-    const feedback = aggregateProfileChoiceFeedback(lines, { cwd: "/repo" }, { decay: false });
-    const usage = feedback.get("a+b");
-    expect(usage?.chosen).toBe(10);
-    expect(usage?.weightedChosen).toBeCloseTo(10 * SELF_REINFORCED_WEIGHT, 5);
-  });
-
-  test("self-reinforced check requires origin === 'feedback'; 'detected' gives full weight", () => {
-    const candidates = [
-      { selector: "a+b", rank: 1, score: 100, origin: "detected" },
-      { selector: "core", rank: 2, score: 10, origin: "default" },
-    ];
-    const lines = Array.from({ length: 10 }, () => JSON.stringify({
-      schemaVersion: PROFILE_CHOICE_RECORD_VERSION,
-      rankerVersion: PROFILE_CHOICE_RANKER_VERSION,
-      ts: "2026-08-17T10:00:00Z",
-      cwd: "/repo",
-      choice: "a+b",
-      suggested: ["a+b", "core"],
-      chosenRank: 1,
-      surface: "picker-v2",
-      candidates,
-    }));
-    const feedback = aggregateProfileChoiceFeedback(lines, { cwd: "/repo" }, { decay: false });
-    const usage = feedback.get("a+b");
-    expect(usage?.chosen).toBe(10);
-    // full weight: no reduced tracking without decay
-    expect(usage?.weightedChosen).toBeUndefined();
-  });
-
-  test("old-schema records without candidates array are unaffected", () => {
-    const lines = Array.from({ length: 10 }, () => JSON.stringify({
-      cwd: "/repo",
-      choice: "a+b",
-      suggested: ["a+b", "core"],
-      ts: "2026-08-17T10:00:00Z",
-    }));
-    const feedback = aggregateProfileChoiceFeedback(lines, { cwd: "/repo" }, { decay: false });
-    const usage = feedback.get("a+b");
-    expect(usage?.chosen).toBe(10);
-    // full weight: no reduced tracking without decay
-    expect(usage?.weightedChosen).toBeUndefined();
-  });
-
-  test("self-reinforced with decay applies reduced weight per record", () => {
-    const now = new Date("2026-08-17T10:00:00Z");
-    const old = new Date(now.getTime() - PROFILE_CHOICE_DECAY_HALF_LIFE_DAYS * 86_400_000).toISOString();
-    const candidates = [
-      { selector: "a+b", rank: 1, score: 100, origin: "feedback" },
-      { selector: "core", rank: 2, score: 10, origin: "default" },
-    ];
-    const lines = Array.from({ length: 4 }, () => JSON.stringify({
-      schemaVersion: PROFILE_CHOICE_RECORD_VERSION,
-      rankerVersion: PROFILE_CHOICE_RANKER_VERSION,
-      ts: old,
-      cwd: "/repo",
-      choice: "a+b",
-      suggested: ["a+b", "core"],
-      chosenRank: 1,
-      surface: "picker-v2",
-      candidates,
-    }));
-    // Each record has weight 0.5 (one half-life), self-reinforced reduces to 0.5 * 0.25 = 0.125
-    // 4 records * 0.125 = 0.5
-    const feedback = aggregateProfileChoiceFeedback(lines, { cwd: "/repo" }, { now });
-    const usage = feedback.get("a+b");
-    expect(usage?.chosen).toBe(4);
-    expect(usage?.weightedChosen).toBeCloseTo(4 * 0.5 * SELF_REINFORCED_WEIGHT, 5);
   });
 });

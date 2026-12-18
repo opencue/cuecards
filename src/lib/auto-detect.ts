@@ -101,7 +101,6 @@ export const DEP_PROFILE_RULES: DepProfileRule[] = [
   { profile: "slack", prefixes: ["@slack/"], pyDeps: ["slack-sdk"], confidence: 0.65, reason: "package.json has @slack/*", companion: true },
   { profile: "postgres", deps: ["pg", "postgres", "pg-promise"], pyDeps: ["psycopg", "psycopg2", "psycopg2-binary", "asyncpg"], confidence: 0.65, reason: "package.json has pg/postgres", companion: true },
   { profile: "resend", deps: ["resend"], pyDeps: ["resend"], confidence: 0.65, reason: "package.json has resend", companion: true },
-  { profile: "claude-api", deps: ["@anthropic-ai/sdk"], prefixes: ["@anthropic-ai/"], pyDeps: ["anthropic"], confidence: 0.65, reason: "package.json has @anthropic-ai/*", companion: true },
   { profile: "strapi", prefixes: ["@strapi/"], confidence: 0.65, reason: "package.json has @strapi/*", companion: true },
   { profile: "threejs", deps: ["three"], confidence: 0.65, reason: "package.json has three", companion: true },
   { profile: "browser", deps: ["playwright", "@playwright/test"], prefixes: ["@playwright/"], confidence: 0.65, reason: "package.json has Playwright" },
@@ -113,27 +112,6 @@ export const DEP_PROFILE_RULES: DepProfileRule[] = [
   // this one rule sits above the band to outrank that misread.
   { profile: "react-native", deps: ["react-native", "expo"], prefixes: ["@react-native/"], confidence: 0.85, reason: "package.json has react-native/expo" },
 ];
-
-/** Confidence for a service seen only as a dotenv key name (below dependency rules). */
-export const ENV_ONLY_CONFIDENCE = 0.6;
-
-/** Canonical env key shapes per service profile, matched after stripping a public prefix. */
-export const ENV_PROFILE_KEYS: ReadonlyArray<readonly [profile: string, pattern: RegExp]> = [
-  ["stripe", /^STRIPE_/],
-  ["coolify", /^COOLIFY_/],
-  ["supabase", /^SUPABASE_/],
-  ["resend", /^RESEND_/],
-  ["postgres", /^(POSTGRES_|PG(HOST|USER|PASSWORD|DATABASE|PORT)$)/],
-  ["aws", /^AWS_/],
-  ["vercel", /^VERCEL_/],
-];
-
-const PUBLIC_ENV_PREFIX = /^(NEXT_PUBLIC_|EXPO_PUBLIC_|REACT_APP_|VITE_|PUBLIC_)/;
-
-/** Drop one framework "expose to client" prefix: NEXT_PUBLIC_SUPABASE_URL → SUPABASE_URL. */
-export function stripPublicEnvPrefix(key: string): string {
-  return key.replace(PUBLIC_ENV_PREFIX, "");
-}
 
 const ex = (cwd: string, rel: string): boolean => existsSync(join(cwd, rel));
 const exAny = (cwd: string, rels: string[]): boolean => rels.some((r) => ex(cwd, r));
@@ -366,19 +344,24 @@ export function detectProfileV2(cwd: string): DetectionResultV2[] {
       observed("language", term),
     );
   }
-  // Env-only evidence is weaker than a dependency (0.65): a key name proves a
-  // service is configured, not that this repo is built on it. Only canonical
-  // key names count — `SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_URL` — never a
-  // service name buried inside another key (`MUNCHI_DIRECTORY_SUPABASE_URL`
-  // points at someone else's project).
-  for (const [profile, pattern] of ENV_PROFILE_KEYS) {
-    const hit = evidence.envKeys.find(({ key }) => pattern.test(stripPublicEnvPrefix(key)));
-    if (hit === undefined) continue;
+  const environmentProfiles: ReadonlyArray<
+    readonly [term: string, profile: string, confidence: number]
+  > = [
+    ["stripe", "stripe", 0.75],
+    ["coolify", "coolify", 0.75],
+    ["supabase", "supabase", 0.75],
+    ["resend", "resend", 0.75],
+    ["postgres", "postgres", 0.7],
+    ["aws", "aws", 0.7],
+    ["vercel", "vercel", 0.7],
+  ];
+  for (const [term, profile, confidence] of environmentProfiles) {
+    if (evidence.sources.get(term) !== "environment") continue;
     add(
       profile,
-      ENV_ONLY_CONFIDENCE,
-      `${hit.key} in ${hit.file}`,
-      observed("environment", profile),
+      confidence,
+      evidence.reasons.get(term) ?? `${term} env key`,
+      observed("environment", term),
     );
   }
 
@@ -582,5 +565,5 @@ export function detectProfileV2(cwd: string): DetectionResultV2[] {
       return { profile, confidence: boosted, reasons, evidence };
     })
     .sort((a, b) => b.confidence - a.confidence)
-    .slice(0, 8);
+    .slice(0, 5);
 }

@@ -2,7 +2,7 @@
 title: "imatiqul/agentic-spec-kit — Claude Code skill discovered by cue"
 description: "Spec-driven development with AI agents, on GitHub's Spec Kit. Agents write the spec, the plan, the code and the tests; named people approve every gate in a pull"
 layout: page
-updated: 2026-12-18
+updated: 2026-12-17
 tags: [claude-code, skill, core]
 ---
 

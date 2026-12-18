@@ -2,21 +2,21 @@
 title: "Cloud-Cad-Ai/solidworks-mcp — Claude Code skill discovered by cue"
 description: "Local MCP server that lets Claude, Cursor and Codex build, inspect and automate parts in SolidWorks. Windows x64. Free trial."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-09
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [Cloud-Cad-Ai/solidworks-mcp](https://github.com/Cloud-Cad-Ai/solidworks-mcp)
 
-**★ 10** · exceptional (score 12.7) · Python · ai-agent, cad-automation, claude, claude-desktop, claude-skill
+**★ 9** · exceptional (score 12.7) · Python · ai-agent, cad-automation, claude, claude-desktop, claude-skill
 
 > Local MCP server that lets Claude, Cursor and Codex build, inspect and automate parts in SolidWorks. Windows x64. Free trial.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.7 based on:
-- ⭐ 10 stars
-- 🗓️ Last pushed: 2026-12-18
+- ⭐ 9 stars
+- 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: ai-agent, cad-automation, claude, claude-desktop, claude-skill, codex, cursor, mcp, mcp-server, model-context-protocol, solidworks, windows
 
 ## Best fit cue profiles

@@ -309,8 +309,6 @@ export interface RepoEvidence {
   sources: Map<string, EvidenceSource>;
   /** Language term → repository-relative source count and share. */
   languageStats: Map<string, { files: number; share: number }>;
-  /** Dotenv assignment KEY names (first file each), deduped, max MAX_ENV_KEYS. Never values. */
-  envKeys: Array<{ key: string; file: string }>;
 }
 
 export interface ProfileMatch {
@@ -341,9 +339,6 @@ export interface MatchProbe {
 export const MAX_REPO_LANGUAGE_FILES = 5_000;
 export const MAX_FALLBACK_LANGUAGE_FILES = 2_000;
 export const MAX_FALLBACK_LANGUAGE_DEPTH = 4;
-
-/** Max number of dotenv keys to collect for env-only profile detection. */
-export const MAX_ENV_KEYS = 256;
 
 const SOURCE_TREE_SKIP_SEGMENTS = new Set([
   ".git",
@@ -692,7 +687,6 @@ export function repoEvidence(cwd: string, probe: MatchProbe = REAL_MATCH_PROBE):
   const reasons = new Map<string, string>();
   const sources = new Map<string, EvidenceSource>();
   const languageStats = new Map<string, { files: number; share: number }>();
-  const envKeys = new Map<string, string>();
 
   /**
    * Every evidence term goes through `tokenize` — the SAME normalizer the
@@ -736,7 +730,6 @@ export function repoEvidence(cwd: string, probe: MatchProbe = REAL_MATCH_PROBE):
       );
       if (!match) continue;
       const key = match[1]!;
-      if (!envKeys.has(key) && envKeys.size < MAX_ENV_KEYS) envKeys.set(key, file);
       add([key], EVIDENCE_WEIGHTS.environment, `${key} in ${file}`, "environment");
     }
   }
@@ -800,7 +793,7 @@ export function repoEvidence(cwd: string, probe: MatchProbe = REAL_MATCH_PROBE):
     add(tokenize(stem.replace(/[-_]/g, " ")), EVIDENCE_WEIGHTS.entry, `${e} in this directory`, "entry");
   }
 
-  return { terms, reasons, sources, languageStats, envKeys: [...envKeys].map(([key, file]) => ({ key, file })) };
+  return { terms, reasons, sources, languageStats };
 }
 
 /**

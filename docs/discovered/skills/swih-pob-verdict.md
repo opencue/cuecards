@@ -2,21 +2,21 @@
 title: "Swih/pob-verdict — Claude Code skill discovered by cue"
 description: "Path of Building MCP server for Path of Exile 2 (PoE2, PoB2). Ask Claude, Claude Code or Codex about your build: gear, passive tree, gems, DPS. Every number com"
 layout: page
-updated: 2026-12-18
+updated: 2026-12-16
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [Swih/pob-verdict](https://github.com/Swih/pob-verdict)
 
-**★ 4** · exceptional (score 10.3) · Lua · ai, ai-agent, build-optimizer, claude, claude-code
+**★ 3** · exceptional (score 10.2) · Lua · ai, ai-agent, build-optimizer, claude, claude-code
 
 > Path of Building MCP server for Path of Exile 2 (PoE2, PoB2). Ask Claude, Claude Code or Codex about your build: gear, passive tree, gems, DPS. Every number computed by your own PoB. No account, no cookies, no trade requests.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.3 based on:
-- ⭐ 4 stars
-- 🗓️ Last pushed: 2026-12-18
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.2 based on:
+- ⭐ 3 stars
+- 🗓️ Last pushed: 2026-12-15
 - 🏷️ Tags: ai, ai-agent, build-optimizer, claude, claude-code, claude-desktop, codex, llm, mcp, mcp-server, mcpb, model-context-protocol, path-of-building, path-of-exile, path-of-exile-2, pathofexile2, pob, pob2, poe2, theorycrafting
 
 ## Best fit cue profiles
