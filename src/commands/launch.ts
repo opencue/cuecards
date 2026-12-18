@@ -24,7 +24,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { readUserSkills } from "../lib/user-skills";
 import { readFile } from "node:fs/promises";
 import { copyFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
-import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
 import { profilesDir } from "../lib/repo-root";
