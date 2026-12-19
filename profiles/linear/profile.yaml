@@ -62,7 +62,7 @@ skills:
       skills: [linear]
     # davila7 template (374 installs) — claude-code template wiring.
     - repo: davila7/claude-code-templates
-      pin: git@aa4f43b2fb211ada74327b1e205e56deb3d52c37
+      pin: git@98fdb7011376923435410664bda4f85e8f7c3e6f
       skills: [linear]
     # membranedev application skill (138 installs).
     - repo: membranedev/application-skills

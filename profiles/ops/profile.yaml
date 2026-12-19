@@ -29,7 +29,7 @@ skills:
       pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
       skills: [pdf, docx, pptx]
     - repo: aws/agent-toolkit-for-aws
-      pin: git@b91b802b5eb6d26235e7fce29f8f9d76ee970968
+      pin: git@2811a318fb6df2d47f7c39f0126e1937d3ed64ec
       skills: [aws-iam]
     - repo: aj-geddes/useful-ai-prompts
       pin: git@3f5182cfd739fc113f4af5244a1cf342ad7f7911
@@ -65,10 +65,10 @@ skills:
       pin: git@49f948faa9258a0c61caceaf225e179651397431
       skills: [linear]
     - repo: davila7/claude-code-templates
-      pin: git@aa4f43b2fb211ada74327b1e205e56deb3d52c37
+      pin: git@98fdb7011376923435410664bda4f85e8f7c3e6f
       skills: [linear]
     - repo: jeffallan/claude-skills
-      pin: git@d1851f38b1b85a054bfb9059f222b503b6004f00
+      pin: git@423e1cf8ef44014d91bcb562fa8743d20bcf891a
       skills:
         - chaos-engineer
         - cloud-architect

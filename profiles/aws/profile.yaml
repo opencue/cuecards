@@ -64,7 +64,7 @@ skills:
   npx:
     # Official AWS agent toolkit (1.4K installs) — IAM patterns.
     - repo: aws/agent-toolkit-for-aws
-      pin: git@b91b802b5eb6d26235e7fce29f8f9d76ee970968
+      pin: git@2811a318fb6df2d47f7c39f0126e1937d3ed64ec
       skills: [aws-iam]
     # S3 management (465 installs).
     - repo: aj-geddes/useful-ai-prompts
