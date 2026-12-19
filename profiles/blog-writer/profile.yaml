@@ -251,7 +251,7 @@ skills:
         - generative-engine-optimization
     # Crypto-themed blog/report writer
     - repo: aahl/skills
-      pin: git@22dabaa43a70fd6f4e569e6a3be11ad11ba3a8ed
+      pin: git@d5bd42a7ee7fd37ff9358c705de5534b8de16e41
       skills:
         - crypto-report
     # General SEO playbook — 3.1K installs, top SEO skill on the registry.

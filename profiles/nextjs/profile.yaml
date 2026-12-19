@@ -17,7 +17,7 @@ skills:
       skills: [auth]
     # Sentry React SDK patterns (1.6K installs) — error tracking for App Router with Server Components.
     - repo: getsentry/sentry-for-ai
-      pin: git@34684358d38b68ba8968b084a677429f3ba385a8
+      pin: git@0fb614728124f527c52f9e0e7ecbb93a6c1c6d3b
       skills: [sentry-react-sdk]
 mcps: []   # browser automation via the agent-browser CLI (no MCP needed)
 plugins: []

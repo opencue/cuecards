@@ -225,10 +225,10 @@ skills:
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [docker]
     - repo: stripe/ai
-      pin: git@c7a0580169add3913fded64b9aeb6c43e87ca794
+      pin: git@8d96446740143586ef7f4d88e65873669764ab8b
       skills: [stripe-projects]
     - repo: resend/resend-skills
-      pin: git@65076ed4dbfc3c3d1635f0e112538b0e4effabfc
+      pin: git@e37e4c923229999704626da79891910c1e28a9b8
       skills: [resend-cli]
     - repo: ajmcclary/coolify-manager
       pin: git@781a0365c110895ec6ed90691dd3964c492bdec6
@@ -282,7 +282,7 @@ skills:
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
-      pin: git@22dabaa43a70fd6f4e569e6a3be11ad11ba3a8ed
+      pin: git@d5bd42a7ee7fd37ff9358c705de5534b8de16e41
       skills: [crypto-report]
     - repo: googleads/google-ads-mcp
       skills: [account-performance-diagnostics]
@@ -297,7 +297,7 @@ skills:
       pin: git@be154114d8e42cb8700f6da5e674581ee45acca0
       skills: [fastapi]
     - repo: github/awesome-copilot
-      pin: git@b90a917abab5938d6769ccc57ac4d4ef5dfc1172
+      pin: git@ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
       skills: [pytest-coverage]
     # nextlevelbuilder/ui-ux-pro-max-skill:ui-ux-pro-max removed: design/ui-ux-pro-max (local, line 100) is the authoritative variant; npx duplicate caused W4 collision
     - repo: OSideMedia/higgsfield-ai-prompt-skill
@@ -305,7 +305,7 @@ skills:
     - repo: op7418/Seedance-Product-Video
       skills: [seedance-product-video]
     - repo: digitalsamba/agent-video-toolkit
-      pin: git@5cc364c7a7785b4e583ebfbc6d9689dc562d3855
+      pin: git@1ccebac7b3ba0eac3f5b0c4935bbb9fd2f350396
       skills: [ffmpeg]
     - repo: mindmorass/reflex
       pin: git@b87139cce65a122e6bed4f652fa250dcd78419d5
@@ -323,7 +323,7 @@ skills:
       pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
-      pin: git@f2013f5efdaedc65706aaf4fecedce7687c1223e
+      pin: git@ff5f21a83c6d9376c111024d0fa8f375c01627fd
       skills: [diagram-design]
 plugins:
   - claude-mem@thedotmack

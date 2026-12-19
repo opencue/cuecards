@@ -59,7 +59,7 @@ skills:
   npx:
     # HeroUI Native (5.9K installs) — design-system tokens + components for RN.
     - repo: heroui-inc/heroui
-      pin: git@6c75c9c64d93325548f2c2affa98aa404bceba37
+      pin: git@d2fc26449ee511a2aa83912621902193a0d64e17
       skills: [heroui-native]
     # Official React Native community (639 installs) — upgrade workflow.
     - repo: react-native-community/skills
@@ -74,7 +74,7 @@ skills:
       pin: git@d774c5108c38ecf33dd9ecef5c55ee699ce268d0
       skills: [nitro-fetch]
     - repo: jeffallan/claude-skills
-      pin: git@d1851f38b1b85a054bfb9059f222b503b6004f00
+      pin: git@423e1cf8ef44014d91bcb562fa8743d20bcf891a
       skills: [react-native-expert]
 mcps: []
 env: {}

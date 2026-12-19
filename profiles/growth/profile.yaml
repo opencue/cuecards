@@ -111,7 +111,7 @@ skills:
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
-      pin: git@22dabaa43a70fd6f4e569e6a3be11ad11ba3a8ed
+      pin: git@d5bd42a7ee7fd37ff9358c705de5534b8de16e41
       skills: [crypto-report]
     - repo: googleads/google-ads-mcp
       skills: [account-performance-diagnostics]
@@ -126,7 +126,7 @@ skills:
       pin: git@be154114d8e42cb8700f6da5e674581ee45acca0
       skills: [fastapi]
     - repo: github/awesome-copilot
-      pin: git@b90a917abab5938d6769ccc57ac4d4ef5dfc1172
+      pin: git@ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
       skills: [pytest-coverage]
 plugins:
   - claude-mem@thedotmack

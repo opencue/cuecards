@@ -90,7 +90,7 @@ skills:
   npx:
     # Stripe's official AI skills repository.
     - repo: stripe/ai
-      pin: git@c7a0580169add3913fded64b9aeb6c43e87ca794
+      pin: git@8d96446740143586ef7f4d88e65873669764ab8b
       skills: [stripe-projects]
     # Supabase patterns (532 installs) — pairs with self-hosted Supabase via myvps.
     - repo: mindrally/skills
