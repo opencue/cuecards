@@ -2,7 +2,7 @@
 title: "BeardBourne/voice-companion-for-agents — Claude Code skill discovered by cue"
 description: "Hear your coding agent: replies read aloud on your Mac, with rules that make code, paths and tables worth listening to. A Claude Code plugin."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 

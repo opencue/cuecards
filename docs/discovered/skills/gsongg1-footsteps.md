@@ -2,7 +2,7 @@
 title: "gsongg1/footsteps — Claude Code skill discovered by cue"
 description: "Find people from your school who took a similar path to the job you want. A skill for Codex, Claude Code, Cursor, and more."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-18
+- 🗓️ Last pushed: 2026-12-19
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

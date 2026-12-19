@@ -2,7 +2,7 @@
 title: "Seven128/project-tiny-context-harness — Claude Code skill discovered by cue"
 description: "Repo-native project memory for coding agents (Claude Code, Codex, Cursor, Antigravity) — ~500-token AGENTS.md & L0-L3 path routing."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 

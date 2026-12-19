@@ -2,22 +2,22 @@
 title: "bolitaria/tradeguard-skill — Claude Code skill discovered by cue"
 description: "Deterministic trade and payment risk checks for AI agents, powered by a hosted policy engine: ALLOW/DENY, reason code and audit id. Skill + MCP + SDKs."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [bolitaria/tradeguard-skill](https://github.com/bolitaria/tradeguard-skill)
 
-**★ 0** · exceptional (score 11) · JavaScript · agent-skills, ai-agents, claude-skill, fintech, llm
+**★ 1** · exceptional (score 11.3) · JavaScript · agent-skills, ai-agents, claude-skill, fintech, llm
 
 > Deterministic trade and payment risk checks for AI agents, powered by a hosted policy engine: ALLOW/DENY, reason code and audit id. Skill + MCP + SDKs.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.3 based on:
 - ✅ Contains SKILL.md
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-11
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-19
 - 🏷️ Tags: agent-skills, ai-agents, claude-skill, fintech, llm, mcp, model-context-protocol, risk-management, trading
 
 ## Best fit cue profiles

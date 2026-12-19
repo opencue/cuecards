@@ -2,21 +2,21 @@
 title: "mikaevnikita/golden-harness — Claude Code skill discovered by cue"
 description: "The best practices of AI coding, mixed into one workflow for Claude Code. Karpathy's principles, Matt Pocock's skills, superpowers' discipline, OpenSpec specs a"
 layout: page
-updated: 2026-12-14
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [mikaevnikita/golden-harness](https://github.com/mikaevnikita/golden-harness)
 
-**★ 13** · exceptional (score 8.3) · Python · agent-orchestration, agent-skills, claude-code, claude-code-plugin, claude-code-skill
+**★ 14** · exceptional (score 8.4) · Python · agent-orchestration, agent-skills, claude-code, claude-code-plugin, claude-code-skill
 
 > The best practices of AI coding, mixed into one workflow for Claude Code. Karpathy's principles, Matt Pocock's skills, superpowers' discipline, OpenSpec specs and Trail of Bits security audits, held together by gates the agent cannot skip.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
-- ⭐ 13 stars
-- 🗓️ Last pushed: 2026-12-14
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.4 based on:
+- ⭐ 14 stars
+- 🗓️ Last pushed: 2026-12-19
 - 🏷️ Tags: agent-orchestration, agent-skills, claude-code, claude-code-plugin, claude-code-skill, developer-tools, harness, openspec, tdd
 
 ## Best fit cue profiles

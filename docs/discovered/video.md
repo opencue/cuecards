@@ -2,7 +2,7 @@
 title: "Claude Code Skills for video"
 description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,32 @@ tags: [claude-code, video, skills, mcp, ai-agents]
 
 ---
 
-<a id="zentesimal-faceless-youtube-video-creator-skill"></a>
-## 💎 [zentesimal/faceless-youtube-video-creator-skill](https://github.com/zentesimal/faceless-youtube-video-creator-skill)
+<a id="carnoba-cutflow"></a>
+## 💎 [carnoba/cutflow](https://github.com/carnoba/cutflow)
 
-**★ 7** · exceptional (score 10) · JavaScript · tags: ai-voiceover, claude-code, claude-code-plugin, claude-skill, faceless-youtube
+**★ 1** · exceptional (score 15.8) · Python · tags: ai-agent, amv, claude-code, claude-skill, claude-skills
 
-Claude Code skill that makes whole faceless YouTube videos locally: topic, script, AI voiceover, animated slides, subtitles, chapters and A/B thumbnails.
+Autonomous AI video editing studio & MCP server for YouTube vlogs, explainers, Shorts/Reels, and beat-synced montages.
+
+✅ SKILL.md
 
 ```bash
-cue skills add zentesimal/faceless-youtube-video-creator-skill --profile video
+cue skills add carnoba/cutflow --profile video
 ```
 
 ---
 
-<a id="pihu26112005-claude-editing-skills"></a>
-## 💎 [pihu26112005/claude-editing-skills](https://github.com/pihu26112005/claude-editing-skills)
+<a id="romeoonchain-recut"></a>
+## 💎 [Romeoonchain/recut](https://github.com/Romeoonchain/recut)
 
-**★ 39** · exceptional (score 9.8) · Python · tags: agent-skills, ai-editing, ai-video-editing, animated-captions, captions
+**★ 0** · exceptional (score 11) · Python · tags: captions, claude, claude-skill, ffmpeg, motion-design
 
-Free, open-source Claude plugin with 170+ motion-graphics skills: animated captions, titles, frames, zooms and explainer animations for Reels, TikTok and Shorts. Your footage stays untouched.
+Recut: a video editing skill for Claude. Learn any creator's edit, recut your clips in it.
+
+✅ SKILL.md
 
 ```bash
-cue skills add pihu26112005/claude-editing-skills --profile video
+cue skills add Romeoonchain/recut --profile video
 ```
 
 ---

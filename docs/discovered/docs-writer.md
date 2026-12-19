@@ -1,31 +1,44 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "3 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="aodusk-future-openlog-skill"></a>
-## 💎 [Aodusk-Future/openlog-skill](https://github.com/Aodusk-Future/openlog-skill)
+<a id="yanstd888-humanizer-lint"></a>
+## 💎 [yanstd888/humanizer-lint](https://github.com/yanstd888/humanizer-lint)
 
-**★ 0** · exceptional (score 14.5) · Python · tags: agent-workflow, ai-agents, anthropic-claude, claude-code, claude-skill
+**★ 121** · exceptional (score 15.9) · JavaScript · tags: agent-skill, agent-skills-tools, ai-humanizer-free, claude-code-skill, claude-code-skills
 
-A Claude Code skill that gives every module its own dev journal — architecture, log, current breakpoint — so any agent picks up work in <1k tokens.
+A local, zero-dependency prose, copywriting, UI-text, and code-comment linter that flags stiff, AI-sounding writing (stock phrases, flat sentence rhythm, repeated wording) and tells you what to revise. Includes 8 language packs. A style checker, not an AI detector.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add Aodusk-Future/openlog-skill --profile docs-writer
+cue skills add yanstd888/humanizer-lint --profile docs-writer
+```
+
+---
+
+<a id="drkostas-margin"></a>
+## 💎 [drkostas/margin](https://github.com/drkostas/margin)
+
+**★ 0** · exceptional (score 8) · Python · tags: ai-agents, claude-code, claude-skill, cli, comments
+
+Publish repo markdown to a self-hosted Outline, keep comments anchored, and bring comments back to an AI agent in batches
+
+```bash
+cue skills add drkostas/margin --profile docs-writer
 ```
 
 ---

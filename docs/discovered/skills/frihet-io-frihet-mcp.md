@@ -2,7 +2,7 @@
 title: "Frihet-io/frihet-mcp — Claude Code skill discovered by cue"
 description: "Official MCP server for Frihet ERP — 156 operations for AI-powered invoicing, tax & e-invoicing compliance (VeriFactu, TicketBAI, Facturae), banking, CRM, HR/pa"
 layout: page
-updated: 2026-12-13
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.8 based on:
 - ⭐ 15 stars
-- 🗓️ Last pushed: 2026-12-13
+- 🗓️ Last pushed: 2026-12-19
 - 🏷️ Tags: accounting, ai, ai-agent, ai-native, automation, billing, business-management, claude, claude-code-plugin, claude-code-skill, cloudflare-workers, erp, fintech, gemini-cli-extension, invoicing, mcp, mcp-server, saas, tax-compliance, typescript
 
 ## Best fit cue profiles

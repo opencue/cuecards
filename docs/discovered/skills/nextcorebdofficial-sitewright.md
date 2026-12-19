@@ -2,7 +2,7 @@
 title: "nextcorebdofficial/sitewright — Claude Code skill discovered by cue"
 description: "AI website builder skill for Claude Code, Codex and Cursor. Plans, designs, builds, tests and launches sites in any stack or CMS. By NextCore BD"
 layout: page
-updated: 2026-12-17
+updated: 2026-12-19
 tags: [claude-code, skill, frontend, marketing]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, frontend, marketing]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-17
+- 🗓️ Last pushed: 2026-12-19
 - 🏷️ Tags: agent-skills, ai-website-builder, anti-slop, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-skill, claude-skills, codex-skills, cursor-skills, full-stack, landing-page, nextcorebd, seo, ui-ux, vibe-coding, web-design, web-development, website-builder
 
 ## Best fit cue profiles

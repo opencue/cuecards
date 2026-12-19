@@ -2,7 +2,7 @@
 title: "mdrzn/macos-screenshot-uploader — Claude Code skill discovered by cue"
 description: "📸 Upload macOS screenshots over SSH and paste remote paths into Claude Code, Codex or any terminal. Native menu bar app with search, hover previews and drag & "
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 

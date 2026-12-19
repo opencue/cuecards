@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 
 ---
 
-<a id="tourbillonproject-blocktownclaude"></a>
-## 💎 [TourbillonProject/BlockTownClaude](https://github.com/TourbillonProject/BlockTownClaude)
+<a id="eulercodes-flatee"></a>
+## 💎 [eulercodes/Flatee](https://github.com/eulercodes/Flatee)
 
-**★ 0** · exceptional (score 8) · TypeScript · tags: animation, claude-code, claude-skill, reels, remotion
+**★ 2** · exceptional (score 9) · Python · tags: 3d, ai-agent, claude-skill, fashion-tech, garment
 
-Claude Code skill: vertical story reels with 2D round-head characters in a 3D toy-town, rendered in code (Remotion + three.js).
+Turn 3D surfaces (STL, OBJ, STEP…) into flat 3- and 4-sided garment pattern pieces, with a JSON format, an AI-agent skill and a web viewer that sews them back into 3D.
 
 ```bash
-cue skills add TourbillonProject/BlockTownClaude --profile threejs
+cue skills add eulercodes/Flatee --profile threejs
 ```
 
 ---

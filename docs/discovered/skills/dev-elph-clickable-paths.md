@@ -2,7 +2,7 @@
 title: "dev-elph/clickable-paths — Claude Code skill discovered by cue"
 description: "Claude Code mod: file paths in replies become links. Click the folder part, the file name or the line number to open the folder, the file or your editor at that"
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for creative-media"
 description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,32 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 
 ---
 
-<a id="tseringyuu-anyviz"></a>
-## 💎 [TseringYuu/anyviz](https://github.com/TseringYuu/anyviz)
+<a id="sundosgutty-de-ai"></a>
+## 💎 [SundosGutty/De-AI](https://github.com/SundosGutty/De-AI)
 
-**★ 87** · exceptional (score 16.8) · Python · tags: agent-skills, ai, ai-agent, charts, claude-code
+**★ 0** · exceptional (score 13) · Python · tags: ai, ai-design, branding, claude-code, claude-skill
 
-Data visualization for coding agents
+A Claude Code skill for marketers: one command strips the generic AI look from any website (purple gradients, eyebrow badges, cards, buzzwords) and resets it to your brand.
+
+✅ SKILL.md
 
 ```bash
-cue skills add TseringYuu/anyviz --profile creative-media
+cue skills add SundosGutty/De-AI --profile creative-media
 ```
 
 ---
 
-<a id="adhrit-verma-video-studio"></a>
-## 💎 [Adhrit-Verma/video-studio](https://github.com/Adhrit-Verma/video-studio)
+<a id="romeoonchain-recut"></a>
+## 💎 [Romeoonchain/recut](https://github.com/Romeoonchain/recut)
 
-**★ 0** · exceptional (score 8) · Python · tags: claude-code, claude-skill, launch-video, motion-design, remotion
+**★ 0** · exceptional (score 11) · Python · tags: captions, claude, claude-skill, ffmpeg, motion-design
 
-A Claude Code skill that turns your repo into a launch film: Remotion, beat-synced to your song, verified sync and loudness.
+Recut: a video editing skill for Claude. Learn any creator's edit, recut your clips in it.
+
+✅ SKILL.md
 
 ```bash
-cue skills add Adhrit-Verma/video-studio --profile creative-media
+cue skills add Romeoonchain/recut --profile creative-media
 ```
 
 ---

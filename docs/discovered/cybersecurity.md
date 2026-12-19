@@ -2,7 +2,7 @@
 title: "Claude Code Skills for cybersecurity"
 description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
@@ -15,23 +15,10 @@ tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 
 ---
 
-<a id="khasky-awesome-agent-skills"></a>
-## 💎 [khasky/awesome-agent-skills](https://github.com/khasky/awesome-agent-skills)
-
-**★ 50** · exceptional (score 16) · Python · tags: agent, agent-skills, ai, ai-coding, ai-skill
-
- Skills for AI coding agents: code review, debugging, security audits, refactoring, cleaning up AI-written code and text, and more.
-
-```bash
-cue skills add khasky/awesome-agent-skills --profile cybersecurity
-```
-
----
-
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3307** · exceptional (score 10.6) · Python · tags: agentskills, claude, skills
+**★ 3309** · exceptional (score 10.6) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -54,15 +41,28 @@ cue skills add eriknewton/sanctuary-framework --profile cybersecurity
 
 ---
 
-<a id="khasky-agent-skills"></a>
-## 💎 [khasky/agent-skills](https://github.com/khasky/agent-skills)
+<a id="philpaz-recusal"></a>
+## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
 
-**★ 0** · exceptional (score 8) · Python · tags: agent, agent-skills, ai, ai-coding, ai-skill
+**★ 8** · exceptional (score 9.8) · Python · tags: agent-governance, agent-security, agentic-ai, ai-agents, ai-governance
 
-Skills for AI coding agents: code review, debugging, security audits, refactoring, cleaning up AI-written code and text, and more.
+Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph, or any agent loop. Pin approved capabilities, detect drift, and refuse unsafe or unapproved actions before execution. No model in the decision path. On PyPI: https://pypi.org/project/recusal/
 
 ```bash
-cue skills add khasky/agent-skills --profile cybersecurity
+cue skills add philpaz/recusal --profile cybersecurity
+```
+
+---
+
+<a id="git-jimit-fortisoar-playbook-builder"></a>
+## 💎 [git-Jimit/fortisoar-playbook-builder](https://github.com/git-Jimit/fortisoar-playbook-builder)
+
+**★ 2** · exceptional (score 8.5) · tags: ai, anthropic, claude, claude-code, claude-plugin
+
+FortiSOAR Playbook Builder: Claude AI skill that generates importable FortiSOAR playbook JSON for SOC automation, incident response, phishing triage, IOC enrichment and FortiSIEM queries.
+
+```bash
+cue skills add git-Jimit/fortisoar-playbook-builder --profile cybersecurity
 ```
 
 ---

@@ -1,29 +1,44 @@
 ---
 title: "Claude Code Skills for marketing"
-description: "1 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `marketing`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="pepinorancio1-sticky-switcher-funnel-playbook"></a>
-## 💎 [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook)
+<a id="sundosgutty-de-ai"></a>
+## 💎 [SundosGutty/De-AI](https://github.com/SundosGutty/De-AI)
 
-**★ 0** · exceptional (score 9) · HTML · tags: agency-toolkit, ai-coding-agent, claude-code, claude-code-skill, conversion-optimization
+**★ 0** · exceptional (score 13) · Python · tags: ai, ai-design, branding, claude-code, claude-skill
 
-Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conversion Funnel
+A Claude Code skill for marketers: one command strips the generic AI look from any website (purple gradients, eyebrow badges, cards, buzzwords) and resets it to your brand.
+
+✅ SKILL.md
 
 ```bash
-cue skills add PepinoRancio1/sticky-switcher-funnel-playbook --profile marketing
+cue skills add SundosGutty/De-AI --profile marketing
+```
+
+---
+
+<a id="nextcorebdofficial-sitewright"></a>
+## 💎 [nextcorebdofficial/sitewright](https://github.com/nextcorebdofficial/sitewright)
+
+**★ 1** · exceptional (score 10.3) · JavaScript · tags: agent-skills, ai-website-builder, anti-slop, claude-code, claude-code-plugin
+
+AI website builder skill for Claude Code, Codex and Cursor. Plans, designs, builds, tests and launches sites in any stack or CMS. By NextCore BD
+
+```bash
+cue skills add nextcorebdofficial/sitewright --profile marketing
 ```
 
 ---

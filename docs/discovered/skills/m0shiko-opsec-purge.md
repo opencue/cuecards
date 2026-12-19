@@ -2,7 +2,7 @@
 title: "M0shiko/opsec-purge — Claude Code skill discovered by cue"
 description: "🧹 Share files without the hidden trail that leads back to you. Strips EXIF/GPS, timezones, author names, home paths, hostnames, IPs, secrets and git history, t"
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 

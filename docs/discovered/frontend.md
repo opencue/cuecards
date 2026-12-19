@@ -2,7 +2,7 @@
 title: "Claude Code Skills for frontend"
 description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-19
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
@@ -12,21 +12,6 @@ tags: [claude-code, frontend, skills, mcp, ai-agents]
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="kubai087-kubai-icons"></a>
-## 💎 [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons)
-
-**★ 2181** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
-
-An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
-
-✅ SKILL.md
-
-```bash
-cue skills add kubai087/kubai-icons --profile frontend
-```
 
 ---
 
@@ -43,28 +28,41 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="pepinorancio1-sticky-switcher-funnel-playbook"></a>
-## 💎 [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook)
+<a id="ferhadsultan98-sultan-ai-skills"></a>
+## 💎 [ferhadsultan98/sultan-ai-skills](https://github.com/ferhadsultan98/sultan-ai-skills)
 
-**★ 0** · exceptional (score 9) · HTML · tags: agency-toolkit, ai-coding-agent, claude-code, claude-code-skill, conversion-optimization
+**★ 1** · exceptional (score 12.3) · JavaScript · tags: agent-skill, agent-skills, ai-agents, ai-coding, anthropic-claude
 
-Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conversion Funnel
+22 evidence-based Claude Code skills: file:line findings instead of 'you may want to consider'. Code review, security, frontend design, UI/UX, debugging, migrations. Plugin + npx skills install.
 
 ```bash
-cue skills add PepinoRancio1/sticky-switcher-funnel-playbook --profile frontend
+cue skills add ferhadsultan98/sultan-ai-skills --profile frontend
 ```
 
 ---
 
-<a id="teamdev-ip-dotnetbrowser-skill"></a>
-## ✨ [TeamDev-IP/DotNetBrowser-Skill](https://github.com/TeamDev-IP/DotNetBrowser-Skill)
+<a id="nextcorebdofficial-sitewright"></a>
+## 💎 [nextcorebdofficial/sitewright](https://github.com/nextcorebdofficial/sitewright)
 
-**★ 0** · strong (score 6) · tags: agent-skills, avalonia, claude-code-skill, dotnet, webview
+**★ 1** · exceptional (score 10.3) · JavaScript · tags: agent-skills, ai-website-builder, anti-slop, claude-code, claude-code-plugin
 
-The official Agent Skill for DotNetBrowser, TeamDev's Chromium-based browser component for .NET applications built with WPF, Windows Forms, WinUI 3, Avalonia UI, or as console apps.
+AI website builder skill for Claude Code, Codex and Cursor. Plans, designs, builds, tests and launches sites in any stack or CMS. By NextCore BD
 
 ```bash
-cue skills add TeamDev-IP/DotNetBrowser-Skill --profile frontend
+cue skills add nextcorebdofficial/sitewright --profile frontend
+```
+
+---
+
+<a id="cs32dasdasd-ionik-capacitor-flux-patterns"></a>
+## 💎 [cs32dasdasd/ionik-capacitor-flux-patterns](https://github.com/cs32dasdasd/ionik-capacitor-flux-patterns)
+
+**★ 0** · exceptional (score 9) · HTML · tags: agent, agents, ai, ai-coding, android
+
+Ionic Capacitor Pro 2026: AI-Powered Hybrid App Builder for React, Angular & Vue
+
+```bash
+cue skills add cs32dasdasd/ionik-capacitor-flux-patterns --profile frontend
 ```
 
 ---

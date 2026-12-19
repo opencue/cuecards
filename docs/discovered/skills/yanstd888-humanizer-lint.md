@@ -2,22 +2,22 @@
 title: "yanstd888/humanizer-lint — Claude Code skill discovered by cue"
 description: "A local, zero-dependency prose, copywriting, UI-text, and code-comment linter that flags stiff, AI-sounding writing (stock phrases, flat sentence rhythm, repeat"
 layout: page
-updated: 2026-11-07
+updated: 2026-12-19
 tags: [claude-code, skill, docs-writer]
 ---
 
 # 💎 [yanstd888/humanizer-lint](https://github.com/yanstd888/humanizer-lint)
 
-**★ 98** · exceptional (score 15.8) · JavaScript · agent-skill, agent-skills-tools, ai-humanizer-free, claude-code-skill, claude-code-skills
+**★ 121** · exceptional (score 15.9) · JavaScript · agent-skill, agent-skills-tools, ai-humanizer-free, claude-code-skill, claude-code-skills
 
 > A local, zero-dependency prose, copywriting, UI-text, and code-comment linter that flags stiff, AI-sounding writing (stock phrases, flat sentence rhythm, repeated wording) and tells you what to revise. Includes 8 language packs. A style checker, not an AI detector.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.9 based on:
 - ✅ Contains SKILL.md
-- ⭐ 98 stars
-- 🗓️ Last pushed: 2026-11-07
+- ⭐ 121 stars
+- 🗓️ Last pushed: 2026-12-19
 - 🏷️ Tags: agent-skill, agent-skills-tools, ai-humanizer-free, claude-code-skill, claude-code-skills, codex, codex-skill, copywriting-ai, cursor, gemini-cli, hermes-skill, markdown-linter, multilingual, prose-linter, skills-sh, stylometry, text-analysis, windsurf, writing-assistant, zero-dependency
 
 ## Best fit cue profiles

@@ -1,27 +1,27 @@
 ---
 title: "git-Jimit/fortisoar-playbook-builder — Claude Code skill discovered by cue"
-description: "Claude skill/plugin that builds, validates and reviews FortiSOAR playbooks as importable JSON exports"
+description: "FortiSOAR Playbook Builder: Claude AI skill that generates importable FortiSOAR playbook JSON for SOC automation, incident response, phishing triage, IOC enrich"
 layout: page
-updated: 2026-10-29
-tags: [claude-code, skill, core]
+updated: 2026-12-19
+tags: [claude-code, skill, cybersecurity]
 ---
 
 # 💎 [git-Jimit/fortisoar-playbook-builder](https://github.com/git-Jimit/fortisoar-playbook-builder)
 
-**★ 1** · exceptional (score 8.3) · Python · claude-code, claude-skill, fortinet, fortisoar, playbook
+**★ 2** · exceptional (score 8.5) · ai, anthropic, claude, claude-code, claude-plugin
 
-> Claude skill/plugin that builds, validates and reviews FortiSOAR playbooks as importable JSON exports
+> FortiSOAR Playbook Builder: Claude AI skill that generates importable FortiSOAR playbook JSON for SOC automation, incident response, phishing triage, IOC enrichment and FortiSIEM queries.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-10-29
-- 🏷️ Tags: claude-code, claude-skill, fortinet, fortisoar, playbook, soar
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-19
+- 🏷️ Tags: ai, anthropic, claude, claude-code, claude-plugin, claude-skill, fortinet, fortisiem, fortisoar, incident-response, playbook, security-automation, soar, soc-automation
 
 ## Best fit cue profiles
 
-[core](../core.md)
+[cybersecurity](../cybersecurity.md)
 
 
 
@@ -29,7 +29,7 @@ cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-
 
 ```bash
 npm install -g cue-ai
-cue skills add git-Jimit/fortisoar-playbook-builder --profile core
+cue skills add git-Jimit/fortisoar-playbook-builder --profile cybersecurity
 ```
 
 ## About

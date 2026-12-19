@@ -2,21 +2,21 @@
 title: "nishkarsh-shah/prompt-master — Claude Code skill discovered by cue"
 description: "Rough prompt in, clear prompt out, plus a suggested model and effort level to run it"
 layout: page
-updated: 2026-11-22
+updated: 2026-12-19
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [nishkarsh-shah/prompt-master](https://github.com/nishkarsh-shah/prompt-master)
 
-**★ 18** · exceptional (score 10.5) · chatgpt, claude, claude-code, claude-plugin, claude-skill
+**★ 30** · exceptional (score 10.7) · chatgpt, claude, claude-code, claude-plugin, claude-skill
 
 > Rough prompt in, clear prompt out, plus a suggested model and effort level to run it
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
-- ⭐ 18 stars
-- 🗓️ Last pushed: 2026-11-22
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.7 based on:
+- ⭐ 30 stars
+- 🗓️ Last pushed: 2026-12-19
 - 🏷️ Tags: chatgpt, claude, claude-code, claude-plugin, claude-skill, codex, openai, prompt-engineering
 
 ## Best fit cue profiles
