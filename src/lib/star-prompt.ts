@@ -18,6 +18,18 @@ export function recordStarResponse(): void {
   writeFileSync(flagPath(), new Date().toISOString());
 }
 
+/** Takes the one ask: true for a single caller, even when several sessions try at once. */
+export function claimStarAsk(): boolean {
+  mkdirSync(configDir(), { recursive: true });
+  try {
+    writeFileSync(flagPath(), new Date().toISOString(), { flag: "wx" });
+    return true;
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "EEXIST") return false;
+    throw error;
+  }
+}
+
 export function shouldAskForFeedback(interactive: boolean): boolean {
   return interactive && process.env.CUE_NO_STAR_PROMPT !== "1" && !hasStarResponse() &&
     readEvents().filter(event => event?.event === "start").length >= 10;
@@ -26,7 +38,8 @@ export function shouldAskForFeedback(interactive: boolean): boolean {
 export const FEEDBACK_ASK_START = "\n<!-- cue:feedback-ask -->\n";
 export const FEEDBACK_ASK_END = "<!-- /cue:feedback-ask -->\n";
 export const FEEDBACK_ASK = FEEDBACK_ASK_START +
-  "After the user's task, never mid-task, run `cue star --check` and continue only if it prints `ask`. " +
+  "After the user's task, never mid-task, run `cue star --check` right before asking and continue only if it prints `ask`; " +
+  "it does so once, for one session. " +
   "Say cue is asking once whether they want to star opencue/cuecards or send feedback. Act only on an explicit yes. " +
   "Run `cue star --yes` to star, or `cue star --no` if they decline or ignore the ask. " +
   "For feedback, save with `cue feedback --message`, show the exact `cue feedback --share <id> --dry-run` " +

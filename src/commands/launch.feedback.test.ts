@@ -52,7 +52,7 @@ function runLaunch(agent: string, opts: { tty?: boolean; optOut?: boolean; args?
   ].join("\n");
   rmSync(join(home, "ask.log"), { force: true });
   const result = spawnSync(process.execPath, ["-e", script], {
-    encoding: "utf8", timeout: 5000, cwd: home,
+    encoding: "utf8", timeout: 20_000, cwd: home,
     env: {
       PATH: bin, HOME: home, XDG_CONFIG_HOME: home, XDG_CACHE_HOME: join(home, "cache"),
       CUE_REPO_ROOT: root, CUE_PROFILES_DIR: join(home, "profiles"), CUE_BRIEF: "0", CUE_OFFLINE: "1",
@@ -96,4 +96,4 @@ test.each(["claude", "codex"])("%s updates guidance on warm launches without spa
 
   writeFileSync(join(configs, ".star-prompted"), "");
   expect(runLaunch(agent)).toEqual(initial);
-});
+}, 60_000); // a dozen real launches in one test

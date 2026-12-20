@@ -93,10 +93,10 @@ async function viewCmd(): Promise<number> {
   process.stdout.write(`\n  ${bold(`${entries.length} feedback entries`)} ${dim("(local — never sent unless you explicitly share)")}\n\n`);
   for (const e of entries) {
     process.stdout.write(`  ${cyan(e.id)}  ${dim(e.ts)}  ${dim("cue " + e.cue_version)}\n`);
-    if (e.message) process.stdout.write(`     ${dim(e.kind ?? "other")} ${e.message}\n`);
-    if (e.how_found) process.stdout.write(`     ${dim("how found:")} ${e.how_found}\n`);
-    if (e.using_for) process.stdout.write(`     ${dim("using for:")} ${e.using_for}\n`);
-    if (e.what_blocked) process.stdout.write(`     ${dim("blocked:")} ${e.what_blocked}\n`);
+    if (e.message) process.stdout.write(`     ${dim(e.kind ?? "other")} ${printable(e.message)}\n`);
+    if (e.how_found) process.stdout.write(`     ${dim("how found:")} ${printable(e.how_found)}\n`);
+    if (e.using_for) process.stdout.write(`     ${dim("using for:")} ${printable(e.using_for)}\n`);
+    if (e.what_blocked) process.stdout.write(`     ${dim("blocked:")} ${printable(e.what_blocked)}\n`);
     if (e.shared_issue_url) process.stdout.write(`     ${green("shared:")} ${e.shared_issue_url}\n`);
     process.stdout.write("\n");
   }
@@ -104,15 +104,22 @@ async function viewCmd(): Promise<number> {
   return 0;
 }
 
+/** Drops terminal control characters, which pasted logs can carry; the saved entry keeps them. */
+function printable(text: string): string {
+  return text.replace(/\r\n?/g, "\n").replace(/\p{Cc}/gu, ch => ch === "\n" || ch === "\t" ? ch : "");
+}
+
+// `password=…`, `AWS_SECRET_ACCESS_KEY: "…"`: the name gives the value away even when its format does not.
+const NAMED_SECRET = /([\w-]*(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|credential)[\w-]*["']?\s*[=:]\s*)("[^"\n]*"|'[^'\n]*'|[^\s,;]+)/gi;
+
 function redact(text: string): string {
   const home = homedir();
-  const masked = text.replace(/\bBearer\s+[A-Za-z0-9._~+\/=-]+/gi, "Bearer [redacted]")
-    .replace(/\b(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]+/gi, "[redacted]");
+  const masked = printable(text).replace(/\bBearer\s+[A-Za-z0-9._~+\/=-]+/gi, "Bearer [redacted]")
+    .replace(/\b(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]+/gi, "[redacted]")
+    .replace(NAMED_SECRET, "$1[redacted]");
   return redactSensitiveText(masked)
     .replaceAll(home, "~")
-    .replaceAll(home.replaceAll("\\", "/"), "~")
-    .replace(/\r\n?/g, "\n")
-    .replace(/\p{Cc}/gu, ch => ch === "\n" || ch === "\t" ? ch : "");
+    .replaceAll(home.replaceAll("\\", "/"), "~");
 }
 
 function buildIssue(e: FeedbackEntry): { title: string; body: string } {
@@ -141,7 +148,7 @@ function printPreview({ title, body }: ReturnType<typeof buildIssue>): void {
   process.stdout.write(`Would post to ${STAR_REPO}\n\nTitle: ${title}\n\nBody:\n${body}\n`);
 }
 
-function shareCmd(id: string | undefined, opts: { dryRun: boolean; approved: boolean }): number {
+async function shareCmd(id: string | undefined, opts: { dryRun: boolean; approved: boolean; interactive: boolean }): Promise<number> {
   const entries = loadEntries();
   const entry = id
     ? entries.find(e => e.id === id)
@@ -158,6 +165,18 @@ function shareCmd(id: string | undefined, opts: { dryRun: boolean; approved: boo
   if (opts.dryRun || !opts.approved) {
     printPreview(issue);
     if (opts.dryRun) return 0;
+    if (opts.interactive) {
+      // A terminal alone is no approval: a script started from one inherits it.
+      const rl = createInterface({ input: process.stdin, output: process.stdout });
+      try {
+        const answer = await rl.question("\nPost this text under your gh identity? y/N > ");
+        if (/^y(es)?$/i.test(answer.trim())) return postIssue(entry, issue);
+      } finally {
+        rl.close();
+      }
+      process.stdout.write("Not shared.\n");
+      return 0;
+    }
     process.stderr.write("Pass --yes only after approval. --yes means the user approved this exact text.\n");
     return 1;
   }
@@ -226,7 +245,7 @@ Usage:
   cue feedback                     Submit a new feedback entry (local only)
   cue feedback --message <text> [--kind bug|idea|praise|other] [--json]
   cue feedback --view              Show all local entries
-  cue feedback --share [id]        Share a past entry as a GitHub issue from a TTY
+  cue feedback --share [id]        Preview a past entry, then ask before posting it as a GitHub issue
   cue feedback --share <id> --dry-run    Preview the exact issue title and body
   cue feedback --share <id> --yes        Share text the user approved from a script
 
@@ -250,7 +269,7 @@ Examples:
         positionals.length > 1 || positionals.some(id => !id.trim()) ||
         // --yes approves one exact text, so it must never fall back to the latest entry.
         ((!interactive || values.yes) && positionals.length === 0)) return invalidUsage();
-    return shareCmd(positionals[0], { dryRun: !!values["dry-run"], approved: interactive || !!values.yes });
+    return shareCmd(positionals[0], { dryRun: !!values["dry-run"], approved: !!values.yes, interactive });
   }
   if (positionals.length || values.yes || values["dry-run"]) return invalidUsage();
   if (values.message !== undefined) {

@@ -41,7 +41,8 @@ After ten recorded session starts, eligible interactive launches add a
 one-time request to the agent's guidance. The agent asks after the user's
 task ends. Set `CUE_NO_STAR_PROMPT=1` to opt out. `cue star --yes` stars
 `opencue/cuecards` through `gh`, and `cue star --no` records a decline.
-`cue star --check` says whether this session may ask. Launch checks
+`cue star --check` says whether this session may ask, and hands out that one
+ask only once. Launch checks
 eligibility locally and refreshes the guidance without rebuilding the runtime.
 
 Use `cue feedback --message "<text>" [--kind bug|idea|praise|other] [--json]`

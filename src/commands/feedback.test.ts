@@ -114,6 +114,30 @@ test("masks the token formats cue already knows", () => {
   expect(preview).not.toContain(token);
 });
 
+test("masks named secrets and drops terminal controls", () => {
+  const { id } = JSON.parse(feedback("--message", 'password=hunter2 AWS_SECRET_ACCESS_KEY: "ab cd"\u001b[2J end', "--json").stdout);
+  const preview = feedback("--share", id).stdout;
+  expect(preview).toContain("password=[redacted] AWS_SECRET_ACCESS_KEY: [redacted]");
+  expect(preview).not.toContain("hunter2");
+  expect(feedback("--view").stdout).not.toContain("\u001b[2J");
+});
+
+test.each([["\n", 0], ["y\n", 1]] as const)("a terminal shows the text and posts only after a yes (%j)", (answer, posts) => {
+  expect(feedback("--message", "hello there").status).toBe(0);
+  const result = spawnSync(process.execPath, ["-e", [
+    'Object.defineProperty(process.stdin, "isTTY", { value: true });',
+    'Object.defineProperty(process.stdout, "isTTY", { value: true });',
+    "process.argv.splice(1, 0, " + JSON.stringify(cli) + ");",
+    "await import(" + JSON.stringify(cli) + ");",
+  ].join("\n"), "--", "feedback", "--share"], {
+    encoding: "utf8", timeout: 5000, input: answer,
+    env: { ...process.env, HOME: home, XDG_CONFIG_HOME: home, PATH: home, GH_LOG: ghLog },
+  });
+  expect(result.status).toBe(0);
+  expect(result.stdout).toContain("hello there");
+  expect(existsSync(ghLog)).toBe(posts === 1);
+});
+
 test("tightens permissions on a log an older version created", () => {
   writeFileSync(log, "");
   chmodSync(log, 0o644);

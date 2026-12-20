@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { createInterface } from "node:readline/promises";
-import { hasStarResponse, recordStarResponse, STAR_REPO } from "../lib/star-prompt";
+import { claimStarAsk, hasStarResponse, recordStarResponse, STAR_REPO } from "../lib/star-prompt";
 
 const REPO_URL = `https://github.com/${STAR_REPO}`;
 const USAGE = `Usage: cue star [--yes | --no | --check]\n${REPO_URL}\n`;
@@ -17,10 +17,10 @@ export async function run(args: string[]): Promise<number> {
   }
   if (choice === "--check") {
     // Sessions of one profile share a guidance file, so each launch also marks
-    // its own child env. Only a marked session may ask.
+    // its own child env. Only a marked session may ask, and only the first one.
     process.stdout.write(
-      hasStarResponse() ? "skip: a response is already recorded\n"
-        : process.env.CUE_FEEDBACK_ASK === "1" ? "ask: no response recorded yet\n"
+      hasStarResponse() ? "skip: already asked\n"
+        : process.env.CUE_FEEDBACK_ASK === "1" ? (claimStarAsk() ? "ask: this is the one ask\n" : "skip: already asked\n")
           : "skip: no response recorded, but this session was not asked to prompt\n",
     );
     return 0;

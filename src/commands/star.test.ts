@@ -35,11 +35,17 @@ test("--check reads only the local flag, and --no records it without gh", () => 
   const before = cue(["star", "--check"]);
   expect(before.status).toBe(0);
   expect(before.stdout).toStartWith("skip: no response recorded");
-  expect(cue(["star", "--check"], "0", undefined, "1").stdout).toStartWith("ask:");
   expect(existsSync(flag)).toBe(false);
   expect(cue(["star", "--no"]).status).toBe(0);
   expect(existsSync(flag)).toBe(true);
-  expect(cue(["star", "--check"], "0", undefined, "1").stdout).toStartWith("skip: a response is already recorded");
+  expect(cue(["star", "--check"], "0", undefined, "1").stdout).toStartWith("skip: already asked");
+  expect(existsSync(ghLog)).toBe(false);
+});
+
+test("only one marked session gets to ask", () => {
+  const check = () => cue(["star", "--check"], "0", undefined, "1").stdout;
+  expect(check()).toStartWith("ask:");
+  expect(check()).toStartWith("skip: already asked");
   expect(existsSync(ghLog)).toBe(false);
 });
 
