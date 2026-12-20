@@ -1024,9 +1024,6 @@ async function atomicSwapRuntime(
   // root that runtime-gc scans — it is never mistaken for a runtime entry.
   const trashDir = `${runtimeDir}.old-${process.pid}-${Date.now().toString(36)}`;
   let trashed = false;
-  // Before the swap, so running sessions never see their versions as unused;
-  // again after it, for sessions that started in between.
-  if (hasPluginCache) await carryPluginUsageMarkers(runtimeDir, tmpDir);
   try {
     await rename(runtimeDir, trashDir);
     trashed = true;
@@ -1035,6 +1032,7 @@ async function atomicSwapRuntime(
   }
   await rename(tmpDir, runtimeDir);
   if (trashed) {
+    // Staging carried the markers it saw; add those of sessions started since.
     if (hasPluginCache) await carryPluginUsageMarkers(trashDir, runtimeDir);
     await rm(trashDir, { recursive: true, force: true }).catch(() => {
       /* the new runtime is already live; a stale .old-* is swept below */
@@ -2371,12 +2369,11 @@ function isPluginUsageMarker(kind: string, path: string) {
 }
 
 /** Every path under `tree` that a verbatim copy owns: links are leaves, not followed. */
-async function pluginTreeEntries(tree: string, parent = ""): Promise<string[]> {
-  const paths: string[] = [];
+async function pluginTreeEntries(tree: string, parent = "", paths: string[] = []): Promise<string[]> {
   for (const entry of await readdir(join(tree, parent), { withFileTypes: true })) {
     const path = join(parent, entry.name);
     paths.push(path);
-    if (entry.isDirectory()) paths.push(...await pluginTreeEntries(tree, path));
+    if (entry.isDirectory()) await pluginTreeEntries(tree, path, paths);
   }
   return paths;
 }
@@ -2498,6 +2495,8 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
     throw new PluginStagingConflict("[cue] Plugin source changed while staging. Retry the rebuild.");
   }
   await mergeMarketplaceRegistry(state, dest);
+  if (state.trees.has("cache")) await carryPluginUsageMarkers(dirname(state.live), stage);
+  // Keep this check last: a plugin write during any step above must restage.
   if (original !== undefined) {
     const current = await inspectRuntimePlugins(dirname(state.live), state.sourceDir);
     const changed = changedPluginEntry(original, await pluginStateFingerprint(current));

@@ -738,6 +738,26 @@ describe("linkPluginCache — atomic swap", () => {
     }
   });
 
+  test("restages when a plugin changes while usage markers are copied", async () => {
+    const clone = join(tgt, "plugin-cache", "claude", "plugins", "marketplaces", "local", "marketplace.json");
+    const copy = fs.copyFile;
+    let changed = false;
+    const markerCopy = spyOn(fs, "copyFile").mockImplementation(async (from, to, mode) => {
+      await copy(from, to, mode);
+      if (!changed && String(from).includes(".in_use")) {
+        changed = true;
+        await fs.writeFile(clone, "updated during markers");
+      }
+    });
+    try {
+      const { cloneFile } = await rebuildWhile(async () => {});
+      expect(changed).toBe(true);
+      expect(await readFile(cloneFile, "utf8")).toBe("updated during markers");
+    } finally {
+      markerCopy.mockRestore();
+    }
+  });
+
   test("publishes the new runtime with its usage markers already in place", async () => {
     const runtimeDir = join(tgt, "plugin-cache", "claude");
     const move = fs.rename;
