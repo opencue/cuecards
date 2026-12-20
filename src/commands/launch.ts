@@ -2786,6 +2786,19 @@ export async function run(args: string[]): Promise<number> {
   if (accountTag)
     debug("launch:account-runtime", { profileName, accountTag, runtimeKey });
 
+  // One animated line per slow step; each is gone again before anything prints.
+  const startLaunchLoader = () =>
+    parsed.dryRun || parsed.rematerialize
+      ? null
+      : startLoader({
+          logoPath:
+            agentKind === "claude-code"
+              ? (ensureClaudeLogoPath() ?? undefined)
+              : undefined,
+          message: agentLaunchMessage(agentKind),
+          accentColor: agentLaunchAccent(agentKind),
+        });
+
   // Credentials source resolution (Claude only):
   //   1. Honor explicit CLAUDE_CONFIG_DIR (set by claude-account2 alias, etc.)
   //      — except when it names the runtime dir this launch is about to
@@ -2798,12 +2811,18 @@ export async function run(args: string[]): Promise<number> {
   //      cue profile. authmux's `parallel --list --json` returns each profile's
   //      configDir; we pick the one whose .credentials.json was touched most
   //      recently as a proxy for "the one you actually use."
-  const credentialsSource =
-    agentKind === "claude-code"
-      ? await resolveClaudeCredentialsSource({
-          runtimeDir: runtimeDirFor(runtimeKey, "claude-code"),
-        })
-      : undefined;
+  // Asking authmux for its profiles can take most of a second.
+  const credentialsLoader = agentKind === "claude-code" ? startLaunchLoader() : null;
+  let credentialsSource: string | undefined;
+  try {
+    if (agentKind === "claude-code") {
+      credentialsSource = await resolveClaudeCredentialsSource({
+        runtimeDir: runtimeDirFor(runtimeKey, "claude-code"),
+      });
+    }
+  } finally {
+    credentialsLoader?.stop();
+  }
 
   // Pin dir: the directory holding the resolving `.cue.profile`, else cwd
   // (a freshly-picked profile was just pinned to cwd). Keys both the project
@@ -2917,17 +2936,7 @@ export async function run(args: string[]): Promise<number> {
   // progress message inside the bracket routes through `progress()`: the
   // loader's setMessage when animating, plain stderr.write otherwise (CI logs,
   // dry-run). This is what keeps the spinner from interleaving with output.
-  const loader =
-    parsed.dryRun || parsed.rematerialize
-      ? null
-      : startLoader({
-          logoPath:
-            agentKind === "claude-code"
-              ? (ensureClaudeLogoPath() ?? undefined)
-              : undefined,
-          message: agentLaunchMessage(agentKind),
-          accentColor: agentLaunchAccent(agentKind),
-        });
+  const loader = startLaunchLoader();
   const progress = (active: string, fallback: string): void => {
     if (loader) loader.setMessage(active);
     else if (fallback) process.stderr.write(fallback);
@@ -3156,7 +3165,9 @@ export async function run(args: string[]): Promise<number> {
   if (runtime.rebuilt) {
     try {
       const { lintProfile } = await import("../lib/profile-linter");
-      const lint = await lintProfile(profileName, { npxOffline: true });
+      const lintLoader = startLaunchLoader();
+      const lint = await lintProfile(profileName, { npxOffline: true })
+        .finally(() => lintLoader?.stop());
       const descIssues = lint.issues.filter(
         (i) => i.rule === "W6" || i.rule === "W7",
       );

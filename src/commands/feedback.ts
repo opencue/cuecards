@@ -110,7 +110,8 @@ function printable(text: string): string {
 }
 
 // `password=…`, `AWS_SECRET_ACCESS_KEY: "…"`: the name gives the value away even when its format does not.
-const NAMED_SECRET = /([\w-]*(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|credential)[\w-]*["']?\s*[=:]\s*)("[^"\n]*"|'[^'\n]*'|[^\s,;]+)/gi;
+// Starts only where a name starts, so a long unbroken string is scanned once.
+const NAMED_SECRET = /(?<![\w-])((?=[\w-]*(?:password|passwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key|credential))[\w-]+(?:\\?["'])?\s*[=:]\s*)(\\"(?:(?!\\")[^\n])*(?:\\")?|"(?:\\.|[^"\\\n])*"?|'(?:\\.|[^'\\\n])*'?|[^\s,;]+)/gi;
 
 function redact(text: string): string {
   const home = homedir();

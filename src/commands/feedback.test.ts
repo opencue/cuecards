@@ -138,6 +138,15 @@ test.each([["\n", 0], ["y\n", 1]] as const)("a terminal shows the text and posts
   expect(existsSync(ghLog)).toBe(posts === 1);
 });
 
+test("masks a quoted secret to its real end, and long input stays quick", () => {
+  const message = String.raw`{"password": "ab\"cd ef", "note": "kept"} {\"api_key\": \"gh ij\"} token='kl mn` + "\n" + "a".repeat(200_000);
+  const { id } = JSON.parse(feedback("--message", message.slice(0, 120_000), "--json").stdout);
+  // feedback() itself stops after 5 seconds.
+  const preview = feedback("--share", id).stdout;
+  for (const part of ["ab\\", "cd ef", "gh ij", "kl mn"]) expect(preview).not.toContain(part);
+  expect(preview).toContain('"note": "kept"');
+});
+
 test("tightens permissions on a log an older version created", () => {
   writeFileSync(log, "");
   chmodSync(log, 0o644);
