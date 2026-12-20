@@ -2370,9 +2370,9 @@ async function pluginStateFingerprint(state: RuntimePlugins) {
     for (const path of ["", ...await readdir(tree, { recursive: true })]) {
       if (isPluginUsageMarker(kind, path)) continue;
       const info = await lstat(join(tree, path));
-      // A directory's size and times also move when a usage marker does. Its
-      // children are fingerprinted themselves, so identity and mode suffice.
-      entries.set(join(kind, path), JSON.stringify(info.isDirectory()
+      // Creating .in_use moves the times of the version directory holding it.
+      const holdsMarkers = kind === "cache" && info.isDirectory() && path.split(sep).length === 3;
+      entries.set(join(kind, path), JSON.stringify(holdsMarkers
         ? [info.dev, info.ino, info.mode]
         : [info.dev, info.ino, info.mode, info.size, info.mtimeMs, info.ctimeMs]));
     }
@@ -2412,18 +2412,23 @@ async function stageRuntimePlugins(initial: RuntimePlugins, stage: string) {
   }
 }
 
-async function copyPluginTree(kind: string, tree: string, dest: string) {
-  await cp(tree, dest, {
-    recursive: true,
-    verbatimSymlinks: true,
-    filter: (path) => !isPluginUsageMarker(kind, path.slice(tree.length + 1)),
-  });
-  // Carry the markers over so Claude Code still sees those versions as in use,
-  // but let one disappear: its session has simply exited.
+/**
+ * Carry the live sessions' usage markers into the stage, so Claude Code still
+ * sees those versions as in use. Runs last to pick up sessions that started
+ * during the copy and leave out those that exited.
+ */
+async function copyPluginUsageMarkers(state: RuntimePlugins, dest: string) {
+  const tree = state.trees.get("cache");
+  if (!tree) return;
+  const stagedCache = join(await realpath(dest), "cache");
   for (const path of await readdir(tree, { recursive: true })) {
-    if (!isPluginUsageMarker(kind, path) || path.split(sep).length !== 5) continue;
-    await mkdir(dirname(join(dest, path)), { recursive: true });
-    await copyFile(join(tree, path), join(dest, path)).catch(missingPluginPath);
+    const parts = path.split(sep);
+    if (!isPluginUsageMarker("cache", path) || parts.length !== 5) continue;
+    // A version that is now a link into the source belongs to the source.
+    const version = join(stagedCache, ...parts.slice(0, 3));
+    if (await pluginRealpath(version) !== version) continue;
+    await mkdir(join(version, ".in_use"), { recursive: true });
+    await copyFile(join(tree, path), join(stagedCache, path)).catch(missingPluginPath);
   }
 }
 
@@ -2437,7 +2442,11 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
   const dest = join(stage, "plugins");
   await mkdir(dest, { recursive: true });
   for (const [kind, tree] of state.trees) {
-    await copyPluginTree(kind, tree, join(dest, kind));
+    await cp(tree, join(dest, kind), {
+      recursive: true,
+      verbatimSymlinks: true,
+      filter: (path) => !isPluginUsageMarker(kind, path.slice(tree.length + 1)),
+    });
   }
   if (state.installed && !state.installed.linked) {
     await copyFile(join(state.live, INSTALLED_PLUGINS), join(dest, INSTALLED_PLUGINS));
@@ -2457,6 +2466,7 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
         `[cue] Plugin state changed while staging (${changed}). Retry the rebuild.`,
       );
     }
+    await copyPluginUsageMarkers(current, dest);
   }
 }
 

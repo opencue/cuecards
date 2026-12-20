@@ -676,7 +676,17 @@ describe("linkPluginCache — atomic swap", () => {
     });
     expect(attempts).toBe(1);
     expect(await readFile(join(installPath, "hooks.json"), "utf8")).toBe("{}");
-    expect(await readFile(join(installPath, ".in_use", "100"), "utf8")).toBe("live");
+    expect((await readdir(join(installPath, ".in_use"))).sort()).toEqual(["100", "300"]);
+  });
+
+  test("restages when a file exists only while a clone is being copied", async () => {
+    const clone = join(tgt, "plugin-cache", "claude", "plugins", "marketplaces", "local");
+    const { attempts } = await rebuildWhile(async (attempt, write) => {
+      if (attempt > 1) return;
+      await write(join(clone, "index.lock"), "");
+      await rm(join(clone, "index.lock"));
+    });
+    expect(attempts).toBe(2);
   });
 
   test("restages when a plugin file changes once during staging", async () => {
