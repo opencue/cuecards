@@ -829,6 +829,29 @@ describe("linkPluginCache — atomic swap", () => {
     expect((await readdir(dirname(installPath))).sort()).toEqual(["0.3.0", "0.4.0", "0.5.0", "1.0.6"]);
   });
 
+  test("a left-behind version that a session starts using just before the swap is restored", async () => {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir } = await materializeRuntime(input);
+    await rm(join(runtimeDir, "plugins"), { recursive: true });
+    const { installPath } = await installPlugin(runtimeDir, "local");
+    const old = join(dirname(installPath), "0.1.0");
+    await mkdir(join(old, ".in_use"), { recursive: true });
+    await writeFile(join(old, "hooks.json"), "old");
+    await writeFile(join(old, ".orphaned_at"), String(Date.now() - 2 * 86_400_000));
+    const move = fs.rename;
+    const swap = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+      if (from === runtimeDir) await writeFile(join(old, ".in_use", String(process.pid)), "{}");
+      await move(from, to);
+    });
+    try {
+      await materializeRuntime({ ...input, profile: { ...input.profile, description: "Changed profile" } });
+    } finally {
+      swap.mockRestore();
+    }
+    expect(await readFile(join(old, "hooks.json"), "utf8")).toBe("old");
+    expect(await readdir(join(old, ".in_use"))).toEqual([String(process.pid)]);
+  });
+
   test("a build that fails before the swap removes its directory", async () => {
     const input = runtimeInput(tgt, src);
     const { runtimeDir } = await materializeRuntime(input);

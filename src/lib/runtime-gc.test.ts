@@ -145,6 +145,8 @@ describe("unfinished builds", () => {
       leftover("core", "claude.tmp.Fresh1", [], 0),
       leftover("core", "claude.tmp.State1", [".claude.json"], 2),
       leftover("core", "codex.tmp.State2", ["history.jsonl"], 2),
+      leftover("core", "codex.tmp.State3", ["hooks.json"], 2),
+      leftover("core", "claude.tmp.Login1", [".credentials.json"], 2),
       leftover("core", "notes.tmp.AbC123", [], 2),
       leftover("busy", "claude.tmp.AbC123", [], 2),
     ];
@@ -153,14 +155,30 @@ describe("unfinished builds", () => {
     mkdirSync(join(transcripts, "projects"));
     const at = (Date.now() - 2 * DAY) / 1000;
     utimesSync(transcripts, at, at);
-    mkdirSync(join(root, "busy", "claude.lock"));
+    const lock = (key: string, pid: number) => {
+      mkdirSync(join(root, key, "claude.lock"));
+      writeFileSync(join(root, key, "claude.lock", "owner.json"), JSON.stringify({ pid }));
+    };
+    lock("busy", process.pid);
+    const exited = Bun.spawn(["true"]);
+    await exited.exited;
+    const killed = leftover("killed", "claude.tmp.AbC123", [], 2);
+    lock("killed", exited.pid);
+    const outside = mkdtempSync(join(tmpdir(), "cue-gc-outside-"));
+    const linked = join(outside, "claude.tmp.AbC123");
+    mkdirSync(linked);
+    utimesSync(linked, at, at);
+    symlinkSync(outside, join(root, "linked"));
 
     const preview = await runGc({ maxAgeDays: 30, dryRun: true, runtimeRoot: root });
-    expect(preview.leftovers).toEqual([old]);
+    expect(preview.leftovers).toContain(old);
     expect(existsSync(old)).toBe(true);
 
-    await runGc({ maxAgeDays: 30, runtimeRoot: root });
+    const { leftovers } = await runGc({ maxAgeDays: 30, runtimeRoot: root });
+    expect(leftovers.sort()).toEqual([old, killed].sort());
     expect(existsSync(old)).toBe(false);
+    expect(existsSync(linked)).toBe(true);
+    rmSync(outside, { recursive: true, force: true });
     for (const path of [...kept, transcripts]) expect(existsSync(path)).toBe(true);
   });
 

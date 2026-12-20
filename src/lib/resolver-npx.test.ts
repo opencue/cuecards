@@ -1195,4 +1195,25 @@ describe("a name the repo does not have", () => {
     await launch(["real", "gone-1"], true);
     expect(fetched).toEqual([["real", "gone-1", "gone-2"], ["renamed"], ["gone-1"]]);
   });
+
+  it("ends an earlier network cooldown for names that do exist", async () => {
+    let online = false;
+    const fetched: string[][] = [];
+    const fetchMany: NpxBatchFetchFn = async (_repo, _pin, skills, destDir) => {
+      fetched.push(skills);
+      if (!online) throw new Error("ETIMEDOUT");
+      for (const skill of skills.filter((name) => name !== "gone")) {
+        mkdirSync(join(destDir, skill), { recursive: true });
+        writeFileSync(join(destDir, skill, "SKILL.md"), "# x\n");
+      }
+    };
+    const launch = (skills: string[]) => resolveNpxDetailed(
+      profile([{ repo: "a/b", skills }]), { repoRoot, fetchMany, tolerateFetchFailure: true },
+    );
+    await launch(["valid"]);
+    online = true;
+    await launch(["other", "gone"]);
+    expect((await launch(["valid"])).failures).toEqual([]);
+    expect(fetched).toEqual([["valid"], ["other", "gone"], ["valid"]]);
+  });
 });

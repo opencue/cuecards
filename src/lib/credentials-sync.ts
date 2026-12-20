@@ -542,6 +542,17 @@ export function nextReconcileDelayMs(expiresAt: number, now: number): number {
   return inWindow ? RECONCILE_ROTATION_MS : RECONCILE_IDLE_MS;
 }
 
+/** Whether an account directory holds this login, or a newer one of the same account. */
+export async function accountHasLogin(dir: string, accountDirs: string[]): Promise<boolean> {
+  const login = await readCredentials(dir);
+  if (!login?.accountUuid) return false;
+  for (const account of accountDirs) {
+    const owned = await readCredentials(account);
+    if (owned?.accountUuid === login.accountUuid && owned.expiresAt >= login.expiresAt) return true;
+  }
+  return false;
+}
+
 /**
  * `claudeAiOauth.expiresAt` for the credentials in `dir`, or 0 when absent or
  * unreadable. Feeds `nextReconcileDelayMs`.

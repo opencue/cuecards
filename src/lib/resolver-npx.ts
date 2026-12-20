@@ -526,8 +526,8 @@ export async function resolveNpxDetailed(
       // Only those are blamed: the rest are cached, and a corrected name is not
       // covered by the marker, so it is fetched on the next launch.
       if (!offline && !(err instanceof NpxFetchSkipped)) {
-        const blamed = err instanceof PinNotFound ? err.missing : entry.skills;
-        recordFetchFailure(layout, key, failureReason(err), blamed);
+        const missing = err instanceof PinNotFound;
+        recordFetchFailure(layout, key, failureReason(err), missing ? err.missing : entry.skills, missing);
       }
       if (!opts.tolerateFetchFailure) throw err;
       // Degraded path: serve whatever this cache slot already holds. A warm

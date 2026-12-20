@@ -1035,7 +1035,7 @@ async function atomicSwapRuntime(
   await rename(tmpDir, runtimeDir);
   if (trashed) {
     // Staging carried the markers it saw; add those of sessions started since.
-    if (hasPluginCache) await carryPluginUsageMarkers(trashDir, runtimeDir);
+    if (hasPluginCache) await carryPluginUsageMarkers(trashDir, runtimeDir, true);
     await rm(trashDir, { recursive: true, force: true }).catch(() => {
       /* the new runtime is already live; a stale .old-* is swept below */
     });
@@ -2507,10 +2507,11 @@ async function stageRuntimePlugins(initial: RuntimePlugins, stage: string) {
 
 /**
  * Carry live sessions' usage markers into the new runtime, so Claude Code still
- * sees those plugin versions as in use. Best-effort: a lost marker must not
- * fail a rebuild.
+ * sees those plugin versions as in use. `restoreVersions` also moves over a
+ * version staging left behind that a session began using since. Best-effort: a
+ * lost marker must not fail a rebuild.
  */
-async function carryPluginUsageMarkers(oldRuntime: string, newRuntime: string) {
+async function carryPluginUsageMarkers(oldRuntime: string, newRuntime: string, restoreVersions = false) {
   const children = (path: string) => readdir(path).catch((): string[] => []);
   const from = join(oldRuntime, "plugins", "cache");
   const to = join(newRuntime, "plugins", "cache");
@@ -2520,6 +2521,12 @@ async function carryPluginUsageMarkers(oldRuntime: string, newRuntime: string) {
       for (const version of await children(join(from, marketplace, plugin))) {
         const path = join(marketplace, plugin, version);
         const markers = await children(join(from, path, ".in_use"));
+        if (restoreVersions && markers.length && !(await lstat(join(to, path)).catch(() => undefined)) &&
+          await realpath(dirname(join(to, path))).catch(() => "") === dirname(join(physicalTo, path)) &&
+          await pluginVersionInUse(join(from, path))) {
+          await rename(join(from, path), join(to, path)).catch(() => undefined);
+          continue;
+        }
         // A version linked from elsewhere keeps its markers there.
         if (!markers.length || await realpath(join(to, path)).catch(() => "") !== join(physicalTo, path)) continue;
         await mkdir(join(to, path, ".in_use"), { recursive: true }).catch(() => undefined);

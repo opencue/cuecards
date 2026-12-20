@@ -2879,7 +2879,7 @@ export async function run(args: string[]): Promise<number> {
   const { profile: mcpPrunedProfile, mcpDisabledIds } = await applyMcpPruning(profile, {
     agentKind,
     parsed,
-    pickMcpsRequested: args.includes("--cue-pick-mcps"),
+    pickMcpsRequested: (args.includes("--") ? args.slice(0, args.indexOf("--")) : args).includes("--cue-pick-mcps"),
     pinDir,
     loadoutActive: loadout !== undefined,
     runtimeKey,

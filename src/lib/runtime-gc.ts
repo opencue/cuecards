@@ -142,29 +142,49 @@ async function deleteRuntime(entry: RuntimeEntry): Promise<void> {
 const LEFTOVER_BUILD = /^(claude|codex)\.tmp\.[A-Za-z0-9]{6}$/;
 const LEFTOVER_MIN_AGE_MS = DAY_MS;
 /**
- * Everything cue generates in a build. A build that died mid-swap can also hold
- * logins, transcripts or thread state moved out of the old runtime, so a
- * leftover with any other real file or directory is kept.
+ * What cue itself generates in a build. A build that died mid-swap can also hold
+ * state moved out of the old runtime, so a leftover with any other real file or
+ * directory is kept. The swap moves more for Codex: there even hooks.json and
+ * plugins can be the user's own.
  */
-const GENERATED_ENTRIES = new Set([
-  ".credentials.json", ".cue-codex-defaults.json", ".cue-hash", ".cue-hooks.json", ".cue-skills",
-  "AGENTS.md", "CLAUDE.md", "agents", "commands", "config.toml", "hooks", "hooks.json", "playbooks",
-  "plugins", "quality-gates", "rules", "settings.json", "skills",
-]);
+const GENERATED_ENTRIES: Record<string, ReadonlySet<string>> = {
+  claude: new Set([
+    ".credentials.json", ".cue-hash", ".cue-skills", "CLAUDE.md", "agents", "commands", "hooks",
+    "playbooks", "plugins", "quality-gates", "rules", "settings.json", "skills",
+  ]),
+  codex: new Set([
+    ".cue-codex-defaults.json", ".cue-hash", ".cue-hooks.json", ".cue-skills",
+    "AGENTS.md", "config.toml", "playbooks", "rules", "skills",
+  ]),
+};
+
+/** Whether a live launch holds this build lock. A lock without a readable owner counts as held. */
+function buildLockHeld(lock: string): boolean {
+  if (!existsSync(lock)) return false;
+  try {
+    const { pid } = JSON.parse(readFileSync(join(lock, "owner.json"), "utf8")) as { pid?: number };
+    if (typeof pid !== "number") return true;
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code !== "ESRCH";
+  }
+}
 
 /** Leftover builds that hold nothing but generated files, as absolute paths. */
 export function findLeftoverBuilds(entries: RuntimeEntry[], nowMs: number): string[] {
   const found: string[] = [];
   for (const { path: runtime } of entries) {
     try {
+      if (lstatSync(runtime).isSymbolicLink()) continue;
       for (const name of readdirSync(runtime)) {
         const agent = LEFTOVER_BUILD.exec(name)?.[1];
-        if (!agent || existsSync(join(runtime, `${agent}.lock`))) continue;
+        if (!agent || buildLockHeld(join(runtime, `${agent}.lock`))) continue;
         const path = join(runtime, name);
         const info = lstatSync(path);
         if (!info.isDirectory() || nowMs - info.mtimeMs < LEFTOVER_MIN_AGE_MS) continue;
         const onlyGenerated = readdirSync(path, { withFileTypes: true })
-          .every((entry) => entry.isSymbolicLink() || GENERATED_ENTRIES.has(entry.name));
+          .every((entry) => entry.isSymbolicLink() || GENERATED_ENTRIES[agent]!.has(entry.name));
         if (onlyGenerated) found.push(path);
       }
     } catch {
@@ -174,13 +194,16 @@ export function findLeftoverBuilds(entries: RuntimeEntry[], nowMs: number): stri
   return found;
 }
 
-/** Return a newer login to its account, then delete the leftover build. */
-async function deleteLeftoverBuild(path: string): Promise<void> {
+/** Delete a leftover build, unless its login is not safely back in its account. */
+async function deleteLeftoverBuild(path: string): Promise<boolean> {
   if (existsSync(join(path, ".credentials.json"))) {
-    const { listKnownAccountDirs, rescueRuntimeCredentials } = await import("./credentials-sync");
-    await rescueRuntimeCredentials(path, await listKnownAccountDirs(homedir()));
+    const { accountHasLogin, listKnownAccountDirs, rescueRuntimeCredentials } = await import("./credentials-sync");
+    const accounts = await listKnownAccountDirs(homedir());
+    await rescueRuntimeCredentials(path, accounts);
+    if (!(await accountHasLogin(path, accounts))) return false;
   }
   rmSync(path, { recursive: true, force: true });
+  return true;
 }
 
 export interface GcOptions {
@@ -195,7 +218,7 @@ export interface GcResult {
   scanned: number;
   victims: RuntimeEntry[];
   deleted: string[];
-  /** Leftovers of builds that never finished; deleted too unless dryRun. */
+  /** Leftovers of builds that never finished: the deleted ones, or the candidates on a dryRun. */
   leftovers: string[];
 }
 
@@ -208,7 +231,7 @@ export async function runGc(opts: GcOptions): Promise<GcResult> {
     maxAgeDays: opts.maxAgeDays,
     keepKey: opts.keepKey,
   });
-  const leftovers = opts.maxAgeDays <= 0
+  let leftovers = opts.maxAgeDays <= 0
     ? []
     : findLeftoverBuilds(entries.filter((entry) => !victims.includes(entry)), nowMs);
   const deleted: string[] = [];
@@ -221,11 +244,13 @@ export async function runGc(opts: GcOptions): Promise<GcResult> {
         /* skip a runtime that won't delete; report the rest */
       }
     }
-    for (const path of leftovers) {
+    const candidates = leftovers;
+    leftovers = [];
+    for (const path of candidates) {
       try {
-        await deleteLeftoverBuild(path);
+        if (await deleteLeftoverBuild(path)) leftovers.push(path);
       } catch {
-        /* keep it when its login could not be returned; the next sweep retries */
+        /* the next sweep retries */
       }
     }
   }
