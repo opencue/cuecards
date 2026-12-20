@@ -28,7 +28,7 @@ import { shimInstalled, runInstall } from "./shell";
 import { shimDir, shimDirPosition } from "../lib/shim-dir";
 import { findRealClaudeBin } from "../lib/claude-binary";
 import { repoRoot, localSkillsRoot } from "../lib/repo-root";
-import { cacheKey, suppressionRemainingMs } from "../lib/resolver-npx";
+import { cacheKey, suppressionRemainingMs, uncachedSkills } from "../lib/resolver-npx";
 import { clearFetchFailure, readFetchFailure } from "../lib/cache";
 import { reconcileCodexHooks } from "../lib/codex-hooks";
 import { parseBaseCodexConfig } from "../lib/codex-config";
@@ -202,7 +202,9 @@ async function checkProfile(
     // entirely — so its existence alone would report a repo as suppressed when
     // the very next launch is going to retry it. Ask the resolver's own
     // predicate rather than re-deriving the rule here.
-    const remaining = suppressionRemainingMs(mark, entry.skills);
+    const missing = uncachedSkills({}, key, entry.skills);
+    if (missing.length === 0) continue;
+    const remaining = suppressionRemainingMs(mark, missing);
     if (remaining <= 0) continue;
     const ago = Math.max(0, Date.now() - mark.at);
     issues.push({

@@ -4,7 +4,8 @@
  * Runtimes under `~/.config/cue/runtime/<key>/` are disposable: a launch
  * re-materializes any that's missing. Old ones (a profile you tried once, an
  * account you rotated out) are pure disk cost. This deletes the stale ones,
- * rescuing any login-fresh credentials back to their account first.
+ * rescuing any login-fresh credentials back to their account first. It also
+ * deletes builds over a day old that never finished.
  *
  * Flags:
  *   --dry-run        show what would be deleted, delete nothing
@@ -39,6 +40,7 @@ export async function run(args: string[]): Promise<number> {
         scanned: result.scanned,
         victims: result.victims.map((v) => v.key),
         deleted: result.deleted,
+        leftovers: result.leftovers,
       })}\n`,
     );
     return 0;
@@ -49,12 +51,19 @@ export async function run(args: string[]): Promise<number> {
     return 0;
   }
 
+  const verb = dryRun ? "would remove" : "removed";
+  if (result.leftovers.length > 0) {
+    process.stdout.write(`cue gc: ${verb} ${result.leftovers.length} unfinished builds:\n`);
+    for (const path of result.leftovers) process.stdout.write(`  ${dryRun ? "·" : "✓"} ${path}\n`);
+  }
+
   if (result.victims.length === 0) {
-    process.stdout.write(`cue gc: ${result.scanned} runtimes, none older than ${maxAgeDays}d — nothing to remove\n`);
+    const rest = result.leftovers.length > 0 ? "" : " — nothing to remove";
+    process.stdout.write(`cue gc: ${result.scanned} runtimes, none older than ${maxAgeDays}d${rest}\n`);
+    if (dryRun && result.leftovers.length > 0) process.stdout.write("run without --dry-run to delete\n");
     return 0;
   }
 
-  const verb = dryRun ? "would remove" : "removed";
   process.stdout.write(`cue gc: ${verb} ${result.victims.length} of ${result.scanned} runtimes (> ${maxAgeDays}d idle):\n`);
   for (const v of result.victims) {
     const ageDays = Math.floor((Date.now() - v.lastUsedMs) / 86_400_000);

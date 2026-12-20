@@ -804,6 +804,51 @@ describe("linkPluginCache — atomic swap", () => {
     expect(await readFile(join(link, "tool", "2.0.0", ".in_use", "500"), "utf8")).toBe("elsewhere");
   });
 
+  test("a rebuild leaves behind only replaced versions nothing uses", async () => {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir } = await materializeRuntime(input);
+    await rm(join(runtimeDir, "plugins"), { recursive: true });
+    const { installPath } = await installPlugin(runtimeDir, "local");
+    const day = 86_400_000;
+    const version = async (name: string, orphanedAt?: number, pid?: number) => {
+      const path = join(dirname(installPath), name);
+      await mkdir(join(path, ".in_use"), { recursive: true });
+      await writeFile(join(path, "hooks.json"), "{}");
+      if (orphanedAt) await writeFile(join(path, ".orphaned_at"), String(orphanedAt));
+      if (pid) await writeFile(join(path, ".in_use", String(pid)), "{}");
+    };
+    const exited = Bun.spawn(["true"]);
+    await exited.exited;
+    await version("1.0.6", Date.now() - 9 * day);
+    await version("0.1.0", Date.now() - 2 * day);
+    await version("0.2.0", Date.now() - 2 * day, exited.pid);
+    await version("0.3.0", Date.now() - 2 * day, process.pid);
+    await version("0.4.0", Date.now() - 1_000);
+    await version("0.5.0");
+    await materializeRuntime({ ...input, profile: { ...input.profile, description: "Changed profile" } });
+    expect((await readdir(dirname(installPath))).sort()).toEqual(["0.3.0", "0.4.0", "0.5.0", "1.0.6"]);
+  });
+
+  test("a build that fails before the swap removes its directory", async () => {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir } = await materializeRuntime(input);
+    const write = fs.writeFile;
+    const failing = spyOn(fs, "writeFile").mockImplementation(async (path, ...args) => {
+      if (String(path).startsWith(`${runtimeDir}.tmp.`) && String(path).endsWith("settings.json")) {
+        throw new Error("disk full");
+      }
+      await write(path, ...args);
+    });
+    try {
+      await expect(materializeRuntime({
+        ...input, profile: { ...input.profile, description: "Changed profile" },
+      })).rejects.toThrow("disk full");
+    } finally {
+      failing.mockRestore();
+    }
+    expect(await readdir(dirname(runtimeDir))).toEqual(["claude"]);
+  });
+
   test("an account switch carries plugins with the new account identity", async () => {
     const previous = join(src, "previous");
     await mkdir(previous);

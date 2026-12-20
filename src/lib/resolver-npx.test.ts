@@ -1164,50 +1164,35 @@ describe("suppressionRemainingMs", () => {
   });
 });
 
-describe("a missing skill name is never remembered", () => {
-  /**
-   * A PinNotFound is the opposite of the stall the marker exists to avoid: the
-   * fetch completed and one requested name simply is not in that repo. Blaming
-   * the whole batch suppressed the good names once the bad one was removed;
-   * blaming only the bad name meant an unchanged profile was never suppressed
-   * and refetched forever. Remembering nothing is right for both, and keeps a
-   * broken profile entry visible instead of silent for six hours.
-   */
-  it("neither the corrected nor the unchanged request is suppressed", async () => {
-    let attempts = 0;
-    // Produces "real" but never "typo", which is what PinNotFound reports.
-    const fetch: NpxFetchFn = async (repo, pin, skill, destDir) => {
-      attempts++;
-      if (skill === "typo") return;
-      mkdirSync(join(destDir, skill), { recursive: true });
-      writeFileSync(join(destDir, skill, "SKILL.md"), "# x\n");
+describe("a name the repo does not have", () => {
+  it("keeps the other skills and is not fetched again on every launch", async () => {
+    const fetched: string[][] = [];
+    const fetchMany: NpxBatchFetchFn = async (_repo, _pin, skills, destDir) => {
+      fetched.push(skills);
+      for (const skill of skills.filter((name) => !name.startsWith("gone"))) {
+        mkdirSync(join(destDir, skill), { recursive: true });
+        writeFileSync(join(destDir, skill, "SKILL.md"), "# x\n");
+      }
     };
-    const opts = { repoRoot, fetch, tolerateFetchFailure: true };
-
-    const bad = await resolveNpxDetailed(
-      profile([{ repo: "a/b", skills: ["real", "typo"] }]),
-      opts,
+    const launch = (skills: string[], force = false) => resolveNpxDetailed(
+      profile([{ repo: "a/b", skills }]), { repoRoot, fetchMany, tolerateFetchFailure: true, force },
     );
-    expect(bad.failures).toHaveLength(1);
-    let seen = attempts;
 
-    // Relaunching the UNCHANGED profile must still attempt, not sit in a
-    // cooldown — the user has to keep seeing that the entry is broken.
-    const again = await resolveNpxDetailed(
-      profile([{ repo: "a/b", skills: ["real", "typo"] }]),
-      opts,
-    );
-    expect(attempts).toBeGreaterThan(seen);
-    expect(again.failures[0]?.skipped).toBeUndefined();
-    seen = attempts;
+    const first = await launch(["real", "gone-1", "gone-2"]);
+    expect(first.plans.map((plan) => plan.target)).toEqual([".claude/skills/real"]);
+    expect(first.failures[0]?.skills).toEqual(["gone-1", "gone-2"]);
+    expect(first.failures[0]?.error.message).toContain('"gone-1", "gone-2"');
 
-    // And once corrected, "real" alone is fetched rather than skipped.
-    const good = await resolveNpxDetailed(
-      profile([{ repo: "a/b", skills: ["real"] }]),
-      opts,
-    );
-    expect(attempts).toBeGreaterThan(seen);
-    expect(good.failures).toEqual([]);
-    expect(good.plans).toHaveLength(1);
+    const second = await launch(["real", "gone-1", "gone-2"]);
+    expect(fetched).toHaveLength(1);
+    expect(second.plans).toHaveLength(1);
+    expect(second.failures[0]).toMatchObject({ skills: ["gone-1", "gone-2"], skipped: true });
+
+    // A corrected name is fetched at once, and an explicit retry always runs.
+    const corrected = await launch(["real", "renamed"]);
+    expect(corrected.failures).toEqual([]);
+    expect(corrected.plans).toHaveLength(2);
+    await launch(["real", "gone-1"], true);
+    expect(fetched).toEqual([["real", "gone-1", "gone-2"], ["renamed"], ["gone-1"]]);
   });
 });

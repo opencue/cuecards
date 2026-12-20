@@ -15,12 +15,12 @@ skills:
     # Vercel deploys: open the preview URL, snapshot, click/fill, screenshot. Pairs
     # with the preview-first deploy default below.
     - browser/agent-browser
-  # The official Vercel plugin (below) bundles these 26 skills; wiring them via
+  # The official Vercel plugin (below) bundles these skills; wiring them via
   # npx from the same repo (vercel/vercel-plugin) makes them explicit and
   # visible in the profile, not only loaded through the plugin.
   npx:
     - repo: vercel/vercel-plugin
-      skills: [vercel-cli, deployments-cicd, env-vars, vercel-functions, vercel-storage, vercel-firewall, vercel-sandbox, vercel-agent, ai-sdk, ai-gateway, chat-sdk, nextjs, next-upgrade, next-forge, next-cache-components, turbopack, routing-middleware, runtime-cache, react-best-practices, shadcn, auth, bootstrap, marketplace, workflow, verification, knowledge-update]
+      skills: [vercel-cli, deployments-cicd, env-vars, vercel-functions, vercel-storage, vercel-firewall, vercel-sandbox, vercel-agent, ai-sdk, ai-gateway, chat-sdk, routing-middleware, runtime-cache, react-best-practices, auth, bootstrap, marketplace, workflow, verification, knowledge-update]
     # Vercel's open-source skills collection (github.com/vercel-labs/agent-skills).
     # IDs are the SKILL.md `name:` values (several carry a vercel- prefix), NOT the
     # folder names. vercel-react-best-practices is omitted — redundant with

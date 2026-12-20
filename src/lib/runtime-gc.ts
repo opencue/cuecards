@@ -15,7 +15,7 @@
  *     reusing the same helper the launch-exit path uses.
  */
 
-import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -138,6 +138,51 @@ async function deleteRuntime(entry: RuntimeEntry): Promise<void> {
   rmSync(entry.path, { recursive: true, force: true });
 }
 
+/** A build that died leaves `<runtime>/<agent>.tmp.XXXXXX`; a live one is never this old. */
+const LEFTOVER_BUILD = /^(claude|codex)\.tmp\.[A-Za-z0-9]{6}$/;
+const LEFTOVER_MIN_AGE_MS = DAY_MS;
+/**
+ * Everything cue generates in a build. A build that died mid-swap can also hold
+ * logins, transcripts or thread state moved out of the old runtime, so a
+ * leftover with any other real file or directory is kept.
+ */
+const GENERATED_ENTRIES = new Set([
+  ".credentials.json", ".cue-codex-defaults.json", ".cue-hash", ".cue-hooks.json", ".cue-skills",
+  "AGENTS.md", "CLAUDE.md", "agents", "commands", "config.toml", "hooks", "hooks.json", "playbooks",
+  "plugins", "quality-gates", "rules", "settings.json", "skills",
+]);
+
+/** Leftover builds that hold nothing but generated files, as absolute paths. */
+export function findLeftoverBuilds(entries: RuntimeEntry[], nowMs: number): string[] {
+  const found: string[] = [];
+  for (const { path: runtime } of entries) {
+    try {
+      for (const name of readdirSync(runtime)) {
+        const agent = LEFTOVER_BUILD.exec(name)?.[1];
+        if (!agent || existsSync(join(runtime, `${agent}.lock`))) continue;
+        const path = join(runtime, name);
+        const info = lstatSync(path);
+        if (!info.isDirectory() || nowMs - info.mtimeMs < LEFTOVER_MIN_AGE_MS) continue;
+        const onlyGenerated = readdirSync(path, { withFileTypes: true })
+          .every((entry) => entry.isSymbolicLink() || GENERATED_ENTRIES.has(entry.name));
+        if (onlyGenerated) found.push(path);
+      }
+    } catch {
+      /* unreadable or changing under us — leave it for the next sweep */
+    }
+  }
+  return found;
+}
+
+/** Return a newer login to its account, then delete the leftover build. */
+async function deleteLeftoverBuild(path: string): Promise<void> {
+  if (existsSync(join(path, ".credentials.json"))) {
+    const { listKnownAccountDirs, rescueRuntimeCredentials } = await import("./credentials-sync");
+    await rescueRuntimeCredentials(path, await listKnownAccountDirs(homedir()));
+  }
+  rmSync(path, { recursive: true, force: true });
+}
+
 export interface GcOptions {
   maxAgeDays: number;
   keepKey?: string;
@@ -150,9 +195,11 @@ export interface GcResult {
   scanned: number;
   victims: RuntimeEntry[];
   deleted: string[];
+  /** Leftovers of builds that never finished; deleted too unless dryRun. */
+  leftovers: string[];
 }
 
-/** Scan, select, and (unless dryRun) delete stale runtimes. */
+/** Scan, select, and (unless dryRun) delete stale runtimes and leftover builds. */
 export async function runGc(opts: GcOptions): Promise<GcResult> {
   const nowMs = opts.nowMs ?? Date.now();
   const entries = scanRuntimes(opts.runtimeRoot);
@@ -161,6 +208,9 @@ export async function runGc(opts: GcOptions): Promise<GcResult> {
     maxAgeDays: opts.maxAgeDays,
     keepKey: opts.keepKey,
   });
+  const leftovers = opts.maxAgeDays <= 0
+    ? []
+    : findLeftoverBuilds(entries.filter((entry) => !victims.includes(entry)), nowMs);
   const deleted: string[] = [];
   if (!opts.dryRun) {
     for (const v of victims) {
@@ -171,8 +221,15 @@ export async function runGc(opts: GcOptions): Promise<GcResult> {
         /* skip a runtime that won't delete; report the rest */
       }
     }
+    for (const path of leftovers) {
+      try {
+        await deleteLeftoverBuild(path);
+      } catch {
+        /* keep it when its login could not be returned; the next sweep retries */
+      }
+    }
   }
-  return { scanned: entries.length, victims, deleted };
+  return { scanned: entries.length, victims, deleted, leftovers };
 }
 
 const GC_STAMP = ".gc-stamp";

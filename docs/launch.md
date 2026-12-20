@@ -164,6 +164,30 @@ file** as a personal or active profile skill. Sharing a name is not enough.
 If you retarget a profile skill's own source link without any other change,
 run `cue launch codex --rematerialize` once to refresh that list.
 
+### Plugin versions, leftovers and timing
+
+A rebuild does not copy a cached plugin version that Claude Code replaced over a day ago,
+that no install refers to and that no running session uses.
+
+`cue gc`, and the daily cleanup after a session, also delete unfinished builds
+(`<agent>.tmp.*`) older than a day. A leftover with anything cue did not generate, such as
+transcripts or session state, is kept. `cue gc --dry-run` lists what would go.
+
+After a rebuild, cue prints where the time went. `CUE_TIMING=1` prints it on every launch:
+
+```
+[cue] ready in 8.1s · menus 4.2s · plugin copy 2.1s · plugin checks 0.4s · other 1.4s
+```
+
+### Remote skills and the MCP menu
+
+When a repository in `skills.npx` no longer has one of the requested skills, the others are
+still loaded. cue does not fetch the missing names again until a cooldown ends (6 hours at
+first). A corrected name is fetched on the next launch, and `CUE_NPX_FORCE=1` retries at once.
+
+The MCP menu does not open when every server it would list was down at the last
+`cue mcps measure` and no active skill uses it. `--cue-pick-mcps` always opens it.
+
 ### User skills
 
 Skills you keep outside cue's library (for example cloned from GitHub) can join

@@ -76,10 +76,12 @@ export class PinNotFound extends ProfileError {
     public repo: string,
     public pin: string,
     public skill: string,
+    /** Every requested skill the repo does not have; `skill` is the first. */
+    public missing: string[] = [skill],
   ) {
     super(
       "PIN_NOT_FOUND",
-      `skill "${skill}" missing in ${repo}@${pin} after fetch`,
+      `skill ${missing.map((name) => `"${name}"`).join(", ")} missing in ${repo}@${pin} after fetch`,
     );
   }
 }
@@ -515,24 +517,17 @@ export async function resolveNpxDetailed(
       // a slot could take turns paying the full failed-fetch delay.
       if (fetched) clearFetchFailure(layout, key);
     } catch (err) {
-      // Two failures are deliberately NOT remembered.
-      //
-      // Offline mode throws without attempting anything, so the marker would
+      // Offline mode throws without attempting anything, so a marker would
       // outlive the offline session and suppress real fetches for a whole
-      // cooldown after the network came back.
+      // cooldown after the network came back. A skipped fetch is already
+      // remembered; re-recording would slide the cooldown forward forever.
       //
-      // PinNotFound is the opposite of a stall: the fetch COMPLETED, and one
-      // requested name simply is not in that repo. It is deterministic, fast,
-      // and the user's to fix, so suppressing it would only hide a broken
-      // profile entry behind six hours of silence — and since the marker is
-      // keyed by repo+pin, blaming either the whole batch or just the bad name
-      // gets one of the two realistic edits (correcting the name, or
-      // relaunching unchanged) wrong.
-      if (err instanceof NpxFetchSkipped) {
-        // Already remembered; re-recording would slide the cooldown forward
-        // forever and the repo would never be retried.
-      } else if (!offline && !(err instanceof PinNotFound)) {
-        recordFetchFailure(layout, key, failureReason(err), entry.skills);
+      // PinNotFound means the fetch completed but the repo lacks some names.
+      // Only those are blamed: the rest are cached, and a corrected name is not
+      // covered by the marker, so it is fetched on the next launch.
+      if (!offline && !(err instanceof NpxFetchSkipped)) {
+        const blamed = err instanceof PinNotFound ? err.missing : entry.skills;
+        recordFetchFailure(layout, key, failureReason(err), blamed);
       }
       if (!opts.tolerateFetchFailure) throw err;
       // Degraded path: serve whatever this cache slot already holds. A warm
@@ -623,6 +618,12 @@ function cachedSkills(
   );
 }
 
+/** Skills of `skills` that a launch would have to fetch into slot `key`. */
+export function uncachedSkills(layout: CacheLayout, key: string, skills: string[]): string[] {
+  const cached = new Set(cachedSkills(layout, key, skills));
+  return skills.filter((skill) => !cached.has(skill));
+}
+
 // ---------------------------------------------------------------------------
 // Internals
 // ---------------------------------------------------------------------------
@@ -638,8 +639,7 @@ async function ensureCacheForEntry(
   const suppress = opts.suppress ?? { enabled: false, cooldownMs: 0 };
   const protect = opts.protect ?? new Set<string>();
   if (cacheHit(layout, key)) {
-    const present = new Set(cacheChildren(layout, key));
-    const missing = entry.skills.filter((s) => !present.has(s) || !isNonEmptyDir(cacheSkillPath(layout, key, s)));
+    const missing = uncachedSkills(layout, key, entry.skills);
     if (missing.length === 0) {
       return false; // full hit, nothing fetched
     }
@@ -648,7 +648,7 @@ async function ensureCacheForEntry(
       throw new CacheCorrupt(key, missing);
     }
     // Otherwise, fall through to re-populate the missing skills.
-    assertNotCoolingDown(layout, key, entry, suppress);
+    assertNotCoolingDown(layout, key, entry.repo, missing, suppress);
     await fetchInto(layout, key, entry, missing, fetcher, batchFetcher, protect);
     return true;
   }
@@ -660,7 +660,7 @@ async function ensureCacheForEntry(
       `cache miss for key ${key} and SOUL_OFFLINE=1`,
     );
   }
-  assertNotCoolingDown(layout, key, entry, suppress);
+  assertNotCoolingDown(layout, key, entry.repo, entry.skills, suppress);
   await fetchInto(layout, key, entry, entry.skills, fetcher, batchFetcher, protect);
   return true;
 }
@@ -768,15 +768,16 @@ export function suppressionRemainingMs(
 function assertNotCoolingDown(
   layout: CacheLayout,
   key: string,
-  entry: NpxSkillRef,
+  repo: string,
+  skills: readonly string[],
   suppress: SuppressOptions,
 ): void {
   if (!suppress.enabled) return;
   const mark = readFetchFailure(layout, key);
   if (!mark) return;
-  const remaining = suppressionRemainingMs(mark, entry.skills, suppress.cooldownMs);
+  const remaining = suppressionRemainingMs(mark, skills, suppress.cooldownMs);
   if (remaining <= 0) return;
-  throw new NpxFetchSkipped(entry.repo, mark, remaining);
+  throw new NpxFetchSkipped(repo, mark, remaining);
 }
 
 /** Compact reason string for a marker — the raw message minus our own prefix. */
@@ -807,16 +808,12 @@ async function fetchInto(
         await fetcher(entry.repo, entry.pin, skill, staging);
       }
     }
-    for (const skill of skills) {
-      const produced = join(staging, skill);
-      if (!isNonEmptyDir(produced)) {
-        throw new PinNotFound(entry.repo, entry.pin ?? "HEAD", skill);
-      }
-    }
+    const produced = skills.filter((skill) => isNonEmptyDir(join(staging, skill)));
+    const missing = skills.filter((skill) => !produced.includes(skill));
 
     if (cacheHit(layout, key)) {
       // Partial-repair path: move skills one at a time into existing slot.
-      for (const skill of skills) {
+      for (const skill of produced) {
         const src = join(staging, skill);
         const dest = cacheSkillPath(layout, key, skill);
         if (existsSync(dest)) rmSync(dest, { recursive: true, force: true });
@@ -828,9 +825,12 @@ async function fetchInto(
           rmSync(src, { recursive: true, force: true });
         }
       }
-    } else {
+    } else if (produced.length > 0) {
       cachePut(layout, key, staging, protect);
-      return; // staging was consumed by rename inside cachePut
+    }
+    // Thrown last: one name the repo lacks must not cost the others.
+    if (missing[0] !== undefined) {
+      throw new PinNotFound(entry.repo, entry.pin ?? "HEAD", missing[0], missing);
     }
   } finally {
     // Best-effort cleanup; cachePut may have already renamed `staging` away.

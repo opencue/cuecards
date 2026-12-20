@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -119,5 +119,53 @@ describe("runGc end-to-end (temp root)", () => {
     expect(existsSync(join(root, "stale@acct"))).toBe(false);
     expect(existsSync(join(root, "fresh@acct"))).toBe(true);
     expect(existsSync(join(root, "current@acct"))).toBe(true); // keepKey survived despite 99d idle
+  });
+});
+
+describe("unfinished builds", () => {
+  let root: string;
+  beforeEach(() => {
+    root = mkdtempSync(join(tmpdir(), "cue-gc-"));
+  });
+  afterEach(() => rmSync(root, { recursive: true, force: true }));
+
+  function leftover(key: string, name: string, files: string[], ageDays: number) {
+    const path = join(root, key, name);
+    mkdirSync(join(path, "skills"), { recursive: true });
+    for (const file of files) writeFileSync(join(path, file), "{}");
+    symlinkSync(root, join(path, "projects"));
+    const at = (Date.now() - ageDays * DAY) / 1000;
+    utimesSync(path, at, at);
+    return path;
+  }
+
+  test("removes old ones that hold only generated files", async () => {
+    const old = leftover("core", "claude.tmp.AbC123", ["settings.json", ".cue-hash"], 2);
+    const kept = [
+      leftover("core", "claude.tmp.Fresh1", [], 0),
+      leftover("core", "claude.tmp.State1", [".claude.json"], 2),
+      leftover("core", "codex.tmp.State2", ["history.jsonl"], 2),
+      leftover("core", "notes.tmp.AbC123", [], 2),
+      leftover("busy", "claude.tmp.AbC123", [], 2),
+    ];
+    const transcripts = leftover("moved", "claude.tmp.AbC123", [], 2);
+    rmSync(join(transcripts, "projects"));
+    mkdirSync(join(transcripts, "projects"));
+    const at = (Date.now() - 2 * DAY) / 1000;
+    utimesSync(transcripts, at, at);
+    mkdirSync(join(root, "busy", "claude.lock"));
+
+    const preview = await runGc({ maxAgeDays: 30, dryRun: true, runtimeRoot: root });
+    expect(preview.leftovers).toEqual([old]);
+    expect(existsSync(old)).toBe(true);
+
+    await runGc({ maxAgeDays: 30, runtimeRoot: root });
+    expect(existsSync(old)).toBe(false);
+    for (const path of [...kept, transcripts]) expect(existsSync(path)).toBe(true);
+  });
+
+  test("leaves them alone when cleanup is disabled", async () => {
+    leftover("core", "claude.tmp.AbC123", [], 2);
+    expect((await runGc({ maxAgeDays: 0, runtimeRoot: root })).leftovers).toEqual([]);
   });
 });
