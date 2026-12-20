@@ -382,6 +382,9 @@ export function shouldIncludeSessionTelemetry(
 
 const MATERIALIZE_LOCK_STALE_MS = 600_000;
 const MATERIALIZE_LOCK_WAIT_MS = 30_000;
+// A live owner is still copying: hundreds of MB of plugins take minutes on a loaded machine.
+const MATERIALIZE_LOCK_LIVE_WAIT_MS = 600_000;
+const MATERIALIZE_LOCK_NOTICE_MS = 2_000;
 
 async function withMaterializeLock<T>(
   runtimeDir: string,
@@ -390,11 +393,15 @@ async function withMaterializeLock<T>(
   const lockDir = `${runtimeDir}.lock`;
   const ownerFile = join(lockDir, "owner.json");
   const token = `${process.pid}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-  const deadline = Date.now() + MATERIALIZE_LOCK_WAIT_MS;
+  const waitingSince = Date.now();
+  // While the lock changes hands its owner is briefly unknown; count that from the last live one.
+  let unknownSince = waitingSince;
+  let noticed = false;
   await mkdir(dirname(runtimeDir), { recursive: true });
 
   while (true) {
     let created = false;
+    let liveOwner: number | undefined;
     try {
       await mkdir(lockDir);
       created = true;
@@ -419,6 +426,7 @@ async function withMaterializeLock<T>(
             ownerAlive = (probeError as NodeJS.ErrnoException).code === "EPERM";
           }
         }
+        if (ownerAlive) liveOwner = owner.pid;
         if (!ownerAlive && age > 1_000) {
           await rm(lockDir, { recursive: true, force: true });
           continue;
@@ -434,9 +442,19 @@ async function withMaterializeLock<T>(
           /* lock disappeared between checks */
         }
       }
-      if (Date.now() >= deadline) {
+      const now = Date.now();
+      const waited = now - waitingSince;
+      if (liveOwner !== undefined) unknownSince = now;
+      if (waited >= MATERIALIZE_LOCK_LIVE_WAIT_MS || now - unknownSince >= MATERIALIZE_LOCK_WAIT_MS) {
         throw new Error(
-          `Timed out waiting for runtime materialization lock: ${lockDir}`,
+          `Timed out waiting for runtime materialization lock: ${lockDir}` +
+            (liveOwner === undefined ? "" : ` (held by running process ${liveOwner}; if that is not cue, delete this directory)`),
+        );
+      }
+      if (!noticed && liveOwner !== undefined && waited >= MATERIALIZE_LOCK_NOTICE_MS) {
+        noticed = true;
+        process.stderr.write(
+          `[cue] another launch (pid ${liveOwner}) is rebuilding this runtime; waiting for it to finish…\n`,
         );
       }
       await new Promise((resolve) => setTimeout(resolve, 25));
