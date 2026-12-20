@@ -626,7 +626,9 @@ describe("linkPluginCache — atomic swap", () => {
     try {
       await expect(materializeRuntime({
         ...input, profile: { ...input.profile, description: "Changed profile" },
-      })).rejects.toThrow("Plugin state changed");
+      })).rejects.toThrow(
+        `Plugin state changed while staging (${join("marketplaces", "local", "marketplace.json")})`,
+      );
     } finally {
       stageWrite.mockRestore();
     }
@@ -634,6 +636,57 @@ describe("linkPluginCache — atomic swap", () => {
     expect(await readFile(cloneFile, "utf8")).toBe("updated while staging");
     expect(await readFile(join(runtimeDir, ".cue-hash"), "utf8")).toBe(hash);
     expect(await readdir(dirname(runtimeDir))).toEqual(["claude"]);
+  });
+
+  // Runs `change` as each staging attempt writes its registry, i.e. mid-copy.
+  async function rebuildWhile(change: (attempt: number, write: typeof fs.writeFile) => Promise<void>) {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir, hash } = await materializeRuntime(input);
+    await rm(join(runtimeDir, "plugins"), { recursive: true });
+    const local = await registerMarketplace(runtimeDir, "local");
+    const { installPath } = await installPlugin(runtimeDir, "local");
+    await mkdir(join(installPath, ".in_use"));
+    await writeFile(join(installPath, ".in_use", "100"), "live");
+    await writeFile(join(installPath, ".in_use", "200"), "exiting");
+    const write = fs.writeFile;
+    let attempts = 0;
+    const stageWrite = spyOn(fs, "writeFile").mockImplementation(async (path, ...args) => {
+      await write(path, ...args);
+      if (String(path).startsWith(`${runtimeDir}.tmp.`) && String(path).includes("known_marketplaces.json")) {
+        await change(++attempts, write);
+      }
+    });
+    try {
+      const rebuilt = await materializeRuntime({
+        ...input, profile: { ...input.profile, description: "Changed profile" },
+      });
+      expect(rebuilt.hash).not.toBe(hash);
+    } finally {
+      stageWrite.mockRestore();
+    }
+    expect(await readdir(dirname(runtimeDir))).toEqual(["claude"]);
+    return { attempts, installPath, cloneFile: join(local.installLocation, "marketplace.json") };
+  }
+
+  test("sessions starting and exiting during staging do not disturb a rebuild", async () => {
+    const markers = join(tgt, "plugin-cache", "claude", "plugins", "cache", "local", "codex", "1.0.6", ".in_use");
+    const { attempts, installPath } = await rebuildWhile(async (_attempt, write) => {
+      await write(join(markers, "300"), "starting");
+      await rm(join(markers, "200"));
+    });
+    expect(attempts).toBe(1);
+    expect(await readFile(join(installPath, "hooks.json"), "utf8")).toBe("{}");
+    expect(await readFile(join(installPath, ".in_use", "100"), "utf8")).toBe("live");
+  });
+
+  test("restages when a plugin file changes once during staging", async () => {
+    const clone = join(tgt, "plugin-cache", "claude", "plugins", "marketplaces", "local", "marketplace.json");
+    const { attempts, cloneFile } = await rebuildWhile(async (attempt, write) => {
+      if (attempt === 1) await write(clone, "updated while staging");
+    });
+    expect(attempts).toBe(2);
+    expect(cloneFile).toBe(clone);
+    expect(await readFile(cloneFile, "utf8")).toBe("updated while staging");
   });
 
   test("an account switch carries plugins with the new account identity", async () => {

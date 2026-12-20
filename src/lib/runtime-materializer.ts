@@ -2356,21 +2356,78 @@ async function refreshPlugins(state: RuntimePlugins) {
 }
 
 
+// Claude Code records each live session as cache/<marketplace>/<plugin>/<version>/.in_use/<pid>,
+// so these come and go whenever any session on this runtime starts or exits.
+function isPluginUsageMarker(kind: string, path: string) {
+  return kind === "cache" && path.split(sep)[3] === ".in_use";
+}
+
 async function pluginStateFingerprint(state: RuntimePlugins) {
   // Only rebuilds with local state walk the payload. Metadata catches
   // in-place writes and replacements without reading every file's contents.
-  const metadata = [];
+  const entries = new Map<string, string>();
   for (const [kind, tree] of state.trees) {
-    for (const path of ["", ...(await readdir(tree, { recursive: true })).sort()]) {
+    for (const path of ["", ...await readdir(tree, { recursive: true })]) {
+      if (isPluginUsageMarker(kind, path)) continue;
       const info = await lstat(join(tree, path));
-      metadata.push([kind, path, info.dev, info.ino, info.size, info.mtimeMs, info.ctimeMs]);
+      // A directory's size and times also move when a usage marker does. Its
+      // children are fingerprinted themselves, so identity and mode suffice.
+      entries.set(join(kind, path), JSON.stringify(info.isDirectory()
+        ? [info.dev, info.ino, info.mode]
+        : [info.dev, info.ino, info.mode, info.size, info.mtimeMs, info.ctimeMs]));
     }
   }
-  return JSON.stringify([state.physicalRoot, state.registry, state.installed, metadata,
-    [...await referencedCacheVersions(state)]]);
+  entries.set("plugins directory", JSON.stringify(state.physicalRoot ?? null));
+  entries.set(MARKETPLACE_REGISTRY, JSON.stringify(state.registry ?? null));
+  entries.set(INSTALLED_PLUGINS, JSON.stringify(state.installed ?? null));
+  entries.set("installed plugin versions", JSON.stringify([...await referencedCacheVersions(state)]));
+  return entries;
 }
 
-async function stageRuntimePlugins(state: RuntimePlugins, stage: string) {
+function changedPluginEntry(before: Map<string, string>, after: Map<string, string>) {
+  for (const key of new Set([...before.keys(), ...after.keys()])) {
+    if (before.get(key) !== after.get(key)) return key;
+  }
+  return undefined;
+}
+
+class PluginStagingConflict extends Error {}
+
+const PLUGIN_STAGING_ATTEMPTS = 3;
+
+/** Stage plugin state, starting over when a live session changes it mid-copy. */
+async function stageRuntimePlugins(initial: RuntimePlugins, stage: string) {
+  let state = initial;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await stageRuntimePluginsOnce(state, stage);
+    } catch (error) {
+      // A path that vanishes between listing and copying is the same race.
+      const raced = error instanceof PluginStagingConflict ||
+        (error as NodeJS.ErrnoException).code === "ENOENT";
+      if (!raced || attempt === PLUGIN_STAGING_ATTEMPTS) throw error;
+      await rm(join(stage, "plugins"), { recursive: true, force: true });
+      state = await inspectRuntimePlugins(dirname(state.live), state.sourceDir);
+    }
+  }
+}
+
+async function copyPluginTree(kind: string, tree: string, dest: string) {
+  await cp(tree, dest, {
+    recursive: true,
+    verbatimSymlinks: true,
+    filter: (path) => !isPluginUsageMarker(kind, path.slice(tree.length + 1)),
+  });
+  // Carry the markers over so Claude Code still sees those versions as in use,
+  // but let one disappear: its session has simply exited.
+  for (const path of await readdir(tree, { recursive: true })) {
+    if (!isPluginUsageMarker(kind, path) || path.split(sep).length !== 5) continue;
+    await mkdir(dirname(join(dest, path)), { recursive: true });
+    await copyFile(join(tree, path), join(dest, path)).catch(missingPluginPath);
+  }
+}
+
+async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
   if (!state.preserve && (!state.sourceDir || state.sameSource)) return;
   if (!state.reconcile) {
     if (state.sourceDir) await seedPluginLinks(stage, state.sourceDir, state.seeds);
@@ -2380,7 +2437,7 @@ async function stageRuntimePlugins(state: RuntimePlugins, stage: string) {
   const dest = join(stage, "plugins");
   await mkdir(dest, { recursive: true });
   for (const [kind, tree] of state.trees) {
-    await cp(tree, join(dest, kind), { recursive: true, verbatimSymlinks: true });
+    await copyPluginTree(kind, tree, join(dest, kind));
   }
   if (state.installed && !state.installed.linked) {
     await copyFile(join(state.live, INSTALLED_PLUGINS), join(dest, INSTALLED_PLUGINS));
@@ -2388,12 +2445,17 @@ async function stageRuntimePlugins(state: RuntimePlugins, stage: string) {
   if (state.registry && !state.registry.linked && !pluginRecord(state.registry.text)) {
     await copyFile(join(state.live, MARKETPLACE_REGISTRY), join(dest, MARKETPLACE_REGISTRY));
   }
-  if (!(await mergePluginTrees(state, dest, true))) throw new Error("[cue] Plugin source changed while staging");
+  if (!(await mergePluginTrees(state, dest, true))) {
+    throw new PluginStagingConflict("[cue] Plugin source changed while staging. Retry the rebuild.");
+  }
   await mergeMarketplaceRegistry(state, dest);
   if (original !== undefined) {
     const current = await inspectRuntimePlugins(dirname(state.live), state.sourceDir);
-    if (original !== await pluginStateFingerprint(current)) {
-      throw new Error("[cue] Plugin state changed while staging. Retry the rebuild.");
+    const changed = changedPluginEntry(original, await pluginStateFingerprint(current));
+    if (changed !== undefined) {
+      throw new PluginStagingConflict(
+        `[cue] Plugin state changed while staging (${changed}). Retry the rebuild.`,
+      );
     }
   }
 }
