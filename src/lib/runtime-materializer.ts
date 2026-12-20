@@ -2393,6 +2393,12 @@ function changedPluginEntry(before: Map<string, string>, after: Map<string, stri
 
 class PluginStagingConflict extends Error {}
 
+function pluginStateConflict(entry: string) {
+  return new PluginStagingConflict(
+    `[cue] Plugin state changed while staging (${entry}). Retry the rebuild.`,
+  );
+}
+
 const PLUGIN_STAGING_ATTEMPTS = 3;
 
 /** Stage plugin state, starting over when a live session changes it mid-copy. */
@@ -2414,8 +2420,8 @@ async function stageRuntimePlugins(initial: RuntimePlugins, stage: string) {
 
 /**
  * Carry the live sessions' usage markers into the stage, so Claude Code still
- * sees those versions as in use. Runs last to pick up sessions that started
- * during the copy and leave out those that exited.
+ * sees those versions as in use. Runs after the long copy to pick up sessions
+ * that started meanwhile and leave out those that exited.
  */
 async function copyPluginUsageMarkers(state: RuntimePlugins, dest: string) {
   const tree = state.trees.get("cache");
@@ -2447,6 +2453,11 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
       verbatimSymlinks: true,
       filter: (path) => !isPluginUsageMarker(kind, path.slice(tree.length + 1)),
     });
+    // Both fingerprints miss a file that existed only during the copy.
+    for (const path of await readdir(join(dest, kind), { recursive: true })) {
+      const entry = join(kind, path);
+      if (original && !original.has(entry)) throw pluginStateConflict(entry);
+    }
   }
   if (state.installed && !state.installed.linked) {
     await copyFile(join(state.live, INSTALLED_PLUGINS), join(dest, INSTALLED_PLUGINS));
@@ -2458,15 +2469,12 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
     throw new PluginStagingConflict("[cue] Plugin source changed while staging. Retry the rebuild.");
   }
   await mergeMarketplaceRegistry(state, dest);
+  await copyPluginUsageMarkers(state, dest);
+  // Keep this check last: anything written before it must trigger a restage.
   if (original !== undefined) {
     const current = await inspectRuntimePlugins(dirname(state.live), state.sourceDir);
     const changed = changedPluginEntry(original, await pluginStateFingerprint(current));
-    if (changed !== undefined) {
-      throw new PluginStagingConflict(
-        `[cue] Plugin state changed while staging (${changed}). Retry the rebuild.`,
-      );
-    }
-    await copyPluginUsageMarkers(current, dest);
+    if (changed !== undefined) throw pluginStateConflict(changed);
   }
 }
 
