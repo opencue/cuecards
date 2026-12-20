@@ -4,7 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { isAbsolute, join, relative, resolve } from "node:path";
 import { homedir } from "node:os";
-import Ajv from "ajv";
+import { lazyValidator } from "./lazy-validator";
 import { redactSensitiveText } from "./telemetry-redact";
 import { captureGuardexScope, checkGuardexOwnership, type GuardexHandoffScope, type HandoffFileOwnership } from "./handoff-guardex";
 
@@ -45,9 +45,8 @@ const detailsProperties = {
       result: { enum: ["passed", "failed", "unknown"] }, evidence_path: text(4096, 1) },
   } },
 };
-const ajv = new Ajv();
-const validateDetails = ajv.compile<HandoffDetails>({ type: "object", additionalProperties: false, properties: detailsProperties });
-const validateRecord = ajv.compile<HandoffContext>({
+const validateDetails = lazyValidator<HandoffDetails>({ type: "object", additionalProperties: false, properties: detailsProperties });
+const recordSchema = {
   type: "object", additionalProperties: false,
   required: ["id", "ts", "from_profile", "from_agent", "task_summary", "skills_used", "mcps_used", "notes"],
   properties: {
@@ -63,11 +62,12 @@ const validateRecord = ajv.compile<HandoffContext>({
       properties: { claimed_paths: refs, dirty_paths: refs, truncated: { type: "boolean" } } },
   },
   if: { required: ["version"] }, then: { required: ["repository"] },
-});
-const validateInput = ajv.compile({
+};
+const validateRecord = lazyValidator<HandoffContext>(recordSchema);
+const validateInput = lazyValidator({
   type: "object", additionalProperties: false,
   required: ["from_profile", "from_agent", "task_summary", "skills_used", "mcps_used", "notes"],
-  properties: Object.fromEntries(Object.entries((validateRecord.schema as { properties: Record<string, unknown> }).properties)
+  properties: Object.fromEntries(Object.entries(recordSchema.properties)
     .filter(([key]) => !["id", "ts", "version", "repository", "guardex"].includes(key))),
 });
 function directory(options: HandoffOptions): string {

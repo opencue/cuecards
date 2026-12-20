@@ -22,11 +22,17 @@
 
 import { spawn, spawnSync } from "node:child_process";
 import { readUserSkills } from "../lib/user-skills";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { copyFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
+import {
+  FEEDBACK_ASK,
+  FEEDBACK_ASK_END,
+  FEEDBACK_ASK_START,
+  shouldAskForFeedback,
+} from "../lib/star-prompt";
 import { profilesDir } from "../lib/repo-root";
 import { touchRuntime, maybeAutoGc } from "../lib/runtime-gc";
 import { formatLaunchTiming, timePhase } from "../lib/launch-timing";
@@ -1432,6 +1438,31 @@ async function buildUserClaudeMd(
   return content;
 }
 
+async function updateFeedbackGuidance(
+  runtimeDir: string,
+  agent: AgentKind,
+  ask: boolean,
+): Promise<void> {
+  const file = join(runtimeDir, agent === "claude-code" ? "CLAUDE.md" : "AGENTS.md");
+  const content = await readFile(file, "utf8");
+  const start = content.lastIndexOf(FEEDBACK_ASK_START);
+  const end = start < 0 ? -1 : content.indexOf(FEEDBACK_ASK_END, start);
+  const base = end < 0 ? content : content.slice(0, start) + content.slice(end + FEEDBACK_ASK_END.length);
+  const next = ask ? base + FEEDBACK_ASK : base;
+  if (next === content) return;
+
+  // Keep the session-dependent block out of the materializer's hash. Stage
+  // inside the runtime so a concurrent directory swap cannot publish stale text.
+  const tempDir = await mkdtemp(join(runtimeDir, ".cue-feedback-"));
+  try {
+    const staged = join(tempDir, basename(file));
+    await writeFile(staged, next);
+    if (await readFile(file, "utf8") === content) await rename(staged, file);
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
+  }
+}
+
 async function getProfileListForStamp(): Promise<string> {
   try {
     const names = await listProfiles();
@@ -2765,6 +2796,19 @@ export async function run(args: string[]): Promise<number> {
   if (accountTag)
     debug("launch:account-runtime", { profileName, accountTag, runtimeKey });
 
+  // One animated line per slow step; each is gone again before anything prints.
+  const startLaunchLoader = () =>
+    parsed.dryRun || parsed.rematerialize
+      ? null
+      : startLoader({
+          logoPath:
+            agentKind === "claude-code"
+              ? (ensureClaudeLogoPath() ?? undefined)
+              : undefined,
+          message: agentLaunchMessage(agentKind),
+          accentColor: agentLaunchAccent(agentKind),
+        });
+
   // Credentials source resolution (Claude only):
   //   1. Honor explicit CLAUDE_CONFIG_DIR (set by claude-account2 alias, etc.)
   //      — except when it names the runtime dir this launch is about to
@@ -2777,12 +2821,18 @@ export async function run(args: string[]): Promise<number> {
   //      cue profile. authmux's `parallel --list --json` returns each profile's
   //      configDir; we pick the one whose .credentials.json was touched most
   //      recently as a proxy for "the one you actually use."
-  const credentialsSource =
-    agentKind === "claude-code"
-      ? await resolveClaudeCredentialsSource({
-          runtimeDir: runtimeDirFor(runtimeKey, "claude-code"),
-        })
-      : undefined;
+  // Asking authmux for its profiles can take most of a second.
+  const credentialsLoader = agentKind === "claude-code" ? startLaunchLoader() : null;
+  let credentialsSource: string | undefined;
+  try {
+    if (agentKind === "claude-code") {
+      credentialsSource = await resolveClaudeCredentialsSource({
+        runtimeDir: runtimeDirFor(runtimeKey, "claude-code"),
+      });
+    }
+  } finally {
+    credentialsLoader?.stop();
+  }
 
   // Pin dir: the directory holding the resolving `.cue.profile`, else cwd
   // (a freshly-picked profile was just pinned to cwd). Keys both the project
@@ -2897,23 +2947,14 @@ export async function run(args: string[]): Promise<number> {
   // progress message inside the bracket routes through `progress()`: the
   // loader's setMessage when animating, plain stderr.write otherwise (CI logs,
   // dry-run). This is what keeps the spinner from interleaving with output.
-  const loader =
-    parsed.dryRun || parsed.rematerialize
-      ? null
-      : startLoader({
-          logoPath:
-            agentKind === "claude-code"
-              ? (ensureClaudeLogoPath() ?? undefined)
-              : undefined,
-          message: agentLaunchMessage(agentKind),
-          accentColor: agentLaunchAccent(agentKind),
-        });
+  const loader = startLaunchLoader();
   const progress = (active: string, fallback: string): void => {
     if (loader) loader.setMessage(active);
     else if (fallback) process.stderr.write(fallback);
   };
 
   let runtime!: Awaited<ReturnType<typeof materializeRuntime>>;
+  let askForFeedback = false;
   const npxDegraded: NpxEntryFailure[] = [];
   try {
     // Skill subsetting runs ONLY when this launch carries a real prompt:
@@ -3034,6 +3075,16 @@ export async function run(args: string[]): Promise<number> {
       userSkills: readUserSkills(),
       disabledMcpIds: mcpDisabledIds,
     });
+    const nonInteractiveAgent = agentKind === "claude-code"
+      ? parsed.passthrough.some(arg => arg === "--print" || /^-[a-z]*p/i.test(arg))
+      : parsed.passthrough.some(arg => arg === "exec" || arg === "e" || arg === "review");
+    try {
+      askForFeedback = shouldAskForFeedback(
+        isTTY && process.stdout.isTTY === true && !parsed.dryRun && !parsed.rematerialize && !nonInteractiveAgent);
+      await updateFeedbackGuidance(runtime.runtimeDir, agentKind, askForFeedback);
+    } catch (err) {
+      debug("launch:feedback-guidance", err);
+    }
   } finally {
     // Always restore the terminal before the warning block / exec, even if
     // materialize threw. stop() is idempotent and a no-op when loader is null.
@@ -3129,7 +3180,9 @@ export async function run(args: string[]): Promise<number> {
   if (runtime.rebuilt) {
     try {
       const { lintProfile } = await import("../lib/profile-linter");
-      const lint = await lintProfile(profileName, { npxOffline: true });
+      const lintLoader = startLaunchLoader();
+      const lint = await lintProfile(profileName, { npxOffline: true })
+        .finally(() => lintLoader?.stop());
       const descIssues = lint.issues.filter(
         (i) => i.rule === "W6" || i.rule === "W7",
       );
@@ -3203,6 +3256,8 @@ export async function run(args: string[]): Promise<number> {
   }
 
   const { childEnv, envKey } = await buildLaunchEnv(agentKind, runtime, depth, profileName);
+  if (askForFeedback) childEnv.CUE_FEEDBACK_ASK = "1";
+  else delete childEnv.CUE_FEEDBACK_ASK;
 
   if (parsed.dryRun) {
     process.stdout.write(
@@ -3243,14 +3298,6 @@ export async function run(args: string[]): Promise<number> {
   }
 
   const alwaysOnForBadge = await emitTokenBudgetWarning(profile, profileName, !terminal || debugEnabled());
-
-  // First-run: prompt to star the repo (once ever, non-blocking)
-  try {
-    const { maybePromptStar } = await import("../lib/star-prompt");
-    await maybePromptStar();
-  } catch {
-    /* non-fatal */
-  }
 
   // Analytics: record session start
   try {

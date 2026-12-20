@@ -1,5 +1,5 @@
 /** Explicit per-user context-mode installation; never changes portable profile defaults. */
-import Ajv from "ajv";
+import { lazyValidator } from "./lazy-validator";
 import { readFile } from "node:fs/promises";
 import { isAbsolute, join } from "node:path";
 import { configDir } from "./config-paths";
@@ -13,7 +13,7 @@ interface Installation {
   codexHooks: string;
   claudeHooks: string;
 }
-const validate = new Ajv().compile<Installation>({
+const validate = lazyValidator<Installation>({
   type: "object", additionalProperties: false,
   required: ["enabled", "command", "args", "codexHooks", "claudeHooks"],
   properties: {

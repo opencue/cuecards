@@ -13,7 +13,7 @@
  */
 
 import { spawn } from "node:child_process";
-import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
+import type { IncomingMessage, ServerResponse } from "node:http";
 
 import { createHandler, webDistExists } from "../lib/dashboard-server";
 
@@ -197,6 +197,7 @@ export async function run(argv: string[]): Promise<number> {
   const url = `http://${args.host}:${args.port}`;
   const origin = `http://${args.host}:${args.port}`;
 
+  const { createServer } = await import("node:http");
   const server = createServer((req, res) => {
     void (async () => {
       try {
