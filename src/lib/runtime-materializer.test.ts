@@ -3147,6 +3147,43 @@ describe("materializeRuntime — rebuild swap leftovers", () => {
     await expect(lstat(lockDir)).rejects.toThrow();
   });
 
+  /** Hold the lock, then move the clock on by `ms` once the launch has begun waiting. */
+  async function launchAgainstHeldLock(name: string, ms: number, owner?: number) {
+    const runtimeRoot = join(root, name);
+    const lockDir = `${join(runtimeRoot, sampleProfile.name, "claude")}.lock`;
+    await mkdir(lockDir, { recursive: true });
+    if (owner) {
+      await writeFile(join(lockDir, "owner.json"), JSON.stringify({ pid: owner, token: "other" }));
+    }
+    const realNow = Date.now;
+    let skipped = 0;
+    Date.now = () => realNow() + skipped;
+    try {
+      const launch = materializeRuntime(swapArgs(runtimeRoot)).then(
+        (out) => out.rebuilt,
+        (error: Error) => error.message,
+      );
+      await Bun.sleep(100);
+      skipped = ms;
+      await Bun.sleep(150);
+      await rm(lockDir, { recursive: true, force: true });
+      return await launch;
+    } finally {
+      Date.now = realNow;
+    }
+  }
+
+  test("keeps waiting for a live lock owner past the ordinary limit", async () => {
+    expect(await launchAgainstHeldLock("runtime-live-owner", 120_000, process.pid)).toBe(true);
+  });
+
+  test("stops waiting for a live owner eventually, and for an unknown one soon", async () => {
+    expect(await launchAgainstHeldLock("runtime-stuck-owner", 601_000, process.pid))
+      .toContain(`held by running process ${process.pid}`);
+    expect(await launchAgainstHeldLock("runtime-unknown-owner", 120_000))
+      .toContain("Timed out waiting");
+  });
+
   test("releases the lock after a failed build so a retry can succeed", async () => {
     const runtimeRoot = join(root, "runtime-failed-build");
     const args = swapArgs(runtimeRoot);
