@@ -639,7 +639,10 @@ describe("linkPluginCache — atomic swap", () => {
   });
 
   // Runs `change` as each staging attempt writes its registry, i.e. mid-copy.
-  async function rebuildWhile(change: (attempt: number, write: typeof fs.writeFile) => Promise<void>) {
+  async function rebuildWhile(
+    change: (attempt: number, write: typeof fs.writeFile) => Promise<void>,
+    prepare = async () => {},
+  ) {
     const input = runtimeInput(tgt, src);
     const { runtimeDir, hash } = await materializeRuntime(input);
     await rm(join(runtimeDir, "plugins"), { recursive: true });
@@ -648,6 +651,7 @@ describe("linkPluginCache — atomic swap", () => {
     await mkdir(join(installPath, ".in_use"));
     await writeFile(join(installPath, ".in_use", "100"), "live");
     await writeFile(join(installPath, ".in_use", "200"), "exiting");
+    await prepare();
     const write = fs.writeFile;
     let attempts = 0;
     const stageWrite = spyOn(fs, "writeFile").mockImplementation(async (path, ...args) => {
@@ -718,24 +722,31 @@ describe("linkPluginCache — atomic swap", () => {
     }
   });
 
-  test("restages when a plugin changes while usage markers are copied", async () => {
-    const clone = join(tgt, "plugin-cache", "claude", "plugins", "marketplaces", "local", "marketplace.json");
-    const copy = fs.copyFile;
-    let changed = false;
-    const markerCopy = spyOn(fs, "copyFile").mockImplementation(async (from, to, mode) => {
-      await copy(from, to, mode);
-      if (!changed && String(from).includes(".in_use")) {
-        changed = true;
-        await fs.writeFile(clone, "updated during markers");
-      }
+  test("a session starting just before the swap keeps its usage marker", async () => {
+    const runtimeDir = join(tgt, "plugin-cache", "claude");
+    const marker = join(runtimeDir, "plugins", "cache", "local", "codex", "1.0.6", ".in_use", "400");
+    const move = fs.rename;
+    const swap = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+      if (from === runtimeDir) await fs.writeFile(marker, "starting");
+      await move(from, to);
     });
     try {
-      const { cloneFile } = await rebuildWhile(async () => {});
-      expect(changed).toBe(true);
-      expect(await readFile(cloneFile, "utf8")).toBe("updated during markers");
+      await rebuildWhile(async () => {});
+      expect(await readFile(marker, "utf8")).toBe("starting");
     } finally {
-      markerCopy.mockRestore();
+      swap.mockRestore();
     }
+  });
+
+  test("rebuilds a cache that mixes local plugins with links to shared ones in use", async () => {
+    const shared = join(src, "plugins", "cache", "shared");
+    const version = join(shared, "tool", "2.0.0");
+    const link = join(tgt, "plugin-cache", "claude", "plugins", "cache", "shared");
+    await mkdir(join(version, ".in_use"), { recursive: true });
+    await writeFile(join(version, ".in_use", "500"), "elsewhere");
+    const { attempts } = await rebuildWhile(async () => {}, () => fs.symlink(shared, link));
+    expect(attempts).toBe(1);
+    expect(await readFile(join(link, "tool", "2.0.0", ".in_use", "500"), "utf8")).toBe("elsewhere");
   });
 
   test("an account switch carries plugins with the new account identity", async () => {
