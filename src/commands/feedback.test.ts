@@ -1,63 +1,110 @@
-/**
- * Tests for src/commands/feedback.ts
- *
- * The hermetically-testable surface is very small:
- *   - run(["--help"]) writes help text and returns 0 (no filesystem, no network)
- *
- * Not tested here (and why):
- *   - run([]) (interactive): spawns readline on stdin — not scriptable without
- *     a pseudo-TTY harness.
- *   - run(["--view"]): reads from LOG_PATH which is a module-level constant
- *     computed from XDG_CONFIG_HOME at import time; cannot be redirected
- *     without a dynamic-import setup or preload change.
- *   - run(["--share", ...]): same LOG_PATH issue plus makes a gh CLI call.
- *   - buildIssueBody: pure formatter, not exported — a one-line `export` on that
- *     function would unlock valuable unit tests for its Markdown structure.
- */
+import { afterEach, beforeEach, expect, test } from "bun:test";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
-import { afterEach, beforeEach, describe, expect, test } from "bun:test";
-import { run } from "./feedback";
-
-let stdoutLines: string[];
-let origStdoutWrite: typeof process.stdout.write;
+const cli = join(import.meta.dir, "../index.ts");
+let home: string;
+let log: string;
+let ghLog: string;
 
 beforeEach(() => {
-  stdoutLines = [];
-  origStdoutWrite = process.stdout.write.bind(process.stdout);
-  (process.stdout as any).write = (chunk: string | Uint8Array) => {
-    stdoutLines.push(typeof chunk === "string" ? chunk : Buffer.from(chunk).toString());
-    return true;
-  };
+  home = mkdtempSync(join(tmpdir(), "cue-feedback-"));
+  log = join(home, "cue", "feedback.log");
+  ghLog = join(home, "gh.log");
+  mkdirSync(join(home, "cue"));
+  writeFileSync(join(home, "gh"), `#!/bin/sh
+printf '%s\\0' "$@" >> "$GH_LOG"
+if [ "$1" = issue ]; then echo https://example.test/issues/1; fi
+`, { mode: 0o755 });
 });
 
-afterEach(() => {
-  process.stdout.write = origStdoutWrite;
+afterEach(() => rmSync(home, { recursive: true, force: true }));
+
+function feedback(...args: string[]) {
+  return spawnSync(process.execPath, [cli, "feedback", ...args], {
+    encoding: "utf8",
+    timeout: 5000,
+    env: { ...process.env, HOME: home, XDG_CONFIG_HOME: home, PATH: home, GH_LOG: ghLog },
+  });
+}
+
+test.each(["--help", "-h"])("%s describes local storage and sharing", (flag) => {
+  const result = feedback(flag);
+  expect(result.status).toBe(0);
+  expect(result.stdout).toContain("Usage");
+  expect(result.stdout).toContain("--view");
+  expect(result.stdout).toContain("--share");
+  expect(result.stdout.toLowerCase()).toContain("never sent");
 });
 
-describe("cue feedback — help text", () => {
-  test("--help returns 0 and prints usage block", async () => {
-    const code = await run(["--help"]);
-    expect(code).toBe(0);
-    const out = stdoutLines.join("");
-    expect(out).toContain("cue feedback");
-    expect(out).toContain("Usage");
-    expect(out).toContain("--view");
-    expect(out).toContain("--share");
-  });
+test("saves a message and kind locally and prints its id in either format", () => {
+  const first = feedback("--message", "The loader works", "--kind", "praise", "--json");
+  const second = feedback("--message", "Another note");
+  expect(first.status).toBe(0);
+  expect(second.status).toBe(0);
+  const entries = readFileSync(log, "utf8").trim().split("\n").map(line => JSON.parse(line));
+  expect(entries[0]).toMatchObject({ message: "The loader works", kind: "praise" });
+  expect(entries[1]).toMatchObject({ message: "Another note", kind: "other" });
+  expect(JSON.parse(first.stdout)).toEqual({ id: entries[0].id });
+  expect(second.stdout.trim()).toBe(entries[1].id);
+  expect(feedback("--view").stdout).toContain("The loader works");
+  expect(existsSync(ghLog)).toBe(false);
+});
 
-  test("-h returns 0 and prints usage block", async () => {
-    const code = await run(["-h"]);
-    expect(code).toBe(0);
-    const out = stdoutLines.join("");
-    expect(out).toContain("cue feedback");
-    expect(out).toContain("--view");
-  });
+test("option-shaped feedback text is stored as data", () => {
+  expect(feedback("--message", "--share").status).toBe(0);
+  expect(JSON.parse(readFileSync(log, "utf8")).message).toBe("--share");
+  expect(existsSync(ghLog)).toBe(false);
+});
 
-  test("help mentions local-only privacy guarantee", async () => {
-    const code = await run(["--help"]);
-    expect(code).toBe(0);
-    // The privacy promise is material: test it's present in the help text
-    const out = stdoutLines.join("");
-    expect(out.toLowerCase()).toContain("never sent");
-  });
+test.each([
+  [],
+  ["--message"],
+  ["--message", "  "],
+  ["--message", "hello", "--kind", "invalid"],
+  ["--message", "hello", "--share", "old", "--yes"],
+].map(args => [args] as const))("rejects invalid non-interactive arguments %j without saving or calling gh", (args) => {
+  expect(feedback(...args).status).toBe(1);
+  expect(existsSync(log)).toBe(false);
+  expect(existsSync(ghLog)).toBe(false);
+});
+
+test("previews the exact redacted payload and only posts after explicit approval", () => {
+  const message = `See ${home}/project\nghp_example github_pat_example sk-proj-example Bearer abc.def-123`;
+  const saved = feedback("--message", message, "--kind", "bug", "--json");
+  expect(saved.status).toBe(0);
+  const { id } = JSON.parse(saved.stdout);
+  const preview = feedback("--share", id);
+  expect(preview.status).toBe(1);
+  expect(preview.stderr).toContain("--yes means the user approved this exact text");
+  expect(preview.stdout).toContain("~/project\n[redacted] [redacted] [redacted] Bearer [redacted]");
+  for (const secret of [home, "ghp_example", "github_pat_example", "sk-proj-example", "abc.def-123"]) {
+    expect(preview.stdout).not.toContain(secret);
+  }
+  const dryRun = feedback("--yes", "--share", id, "--dry-run");
+  expect(dryRun.status).toBe(0);
+  expect(dryRun.stdout).toBe(preview.stdout);
+  expect(existsSync(ghLog)).toBe(false);
+  expect(JSON.parse(readFileSync(log, "utf8"))).toMatchObject({ message });
+
+  const shared = feedback("--share", id, "--yes");
+  expect(shared.status).toBe(0);
+  const ghArgs = readFileSync(ghLog, "utf8").split("\0");
+  expect(ghArgs.slice(0, -1)).toContain("opencue/cuecards");
+  expect(preview.stdout).toContain(`Title: ${ghArgs[ghArgs.indexOf("--title") + 1]}\n`);
+  expect(preview.stdout).toEndWith(`Body:\n${ghArgs[ghArgs.indexOf("--body") + 1]}\n`);
+  expect(JSON.parse(readFileSync(log, "utf8")).shared_issue_url).toBe("https://example.test/issues/1");
+});
+
+test("reads and previews older questionnaire entries", () => {
+  writeFileSync(log, JSON.stringify({
+    id: "old", ts: "2026-01-01", cue_version: "0.1.0", using_for: "Legacy entry",
+  }) + "\n");
+  expect(feedback("--view").stdout).toContain("Legacy entry");
+  const result = feedback("--share", "old");
+  expect(result.status).toBe(1);
+  expect(result.stdout).toContain("Legacy entry");
+  expect(existsSync(ghLog)).toBe(false);
 });

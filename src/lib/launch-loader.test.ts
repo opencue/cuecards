@@ -142,6 +142,72 @@ describe("launch-loader core — Kitty path (logo present)", () => {
   });
 });
 
+describe("launch loader motion and elapsed time", () => {
+  const lastFrame = (out: string) => out.split("\x1b[1G\x1b[K").at(-1)!;
+  const visible = (out: string) => out.replace(/\x1b\[[0-9;]*m/g, "");
+
+  test("moves a highlight across the label and keeps spinner phase across stage changes", () => {
+    const r = makeRecorder();
+    const core = createLoaderCore(r.deps, "Preparing runtime…");
+    core.start();
+    const frames: string[] = [];
+    for (let i = 0; i < 10; i++) {
+      core.tick();
+      frames.push(lastFrame(r.get()).slice(lastFrame(r.get()).indexOf(" ") + 1));
+    }
+    expect(new Set(frames).size).toBeGreaterThan(2);
+    expect(frames.map(visible)).toEqual(Array(10).fill("Preparing runtime…"));
+
+    core.tick();
+    core.setMessage("Loading skills…");
+    expect(visible(lastFrame(r.get()))).toBe(`${FRAMES[1]} Loading skills…`);
+  });
+
+  test("reserves cells for elapsed time before clipping a wide label", () => {
+    let now = 0;
+    const r = makeRecorder({ columns: () => 13 });
+    const core = createLoaderCore(r.deps, "漢字とランタイム", undefined, { now: () => now });
+    core.start();
+    now = 3000;
+    core.tick();
+    expect(lastFrame(r.get())).not.toContain("·");
+    now = 4300;
+    core.tick();
+    const frame = visible(lastFrame(r.get()));
+    expect(frame).toEndWith("… · 4s");
+    expect(displayWidth(frame)).toBeLessThanOrEqual(13);
+  });
+
+  test.each([true, false])("honors NO_COLOR with reduced motion set to %p", async (reducedMotion) => {
+    const previousColor = process.env.NO_COLOR;
+    const previousMotion = process.env.CUE_REDUCED_MOTION;
+    process.env.NO_COLOR = "1";
+    process.env.CUE_REDUCED_MOTION = reducedMotion ? "1" : "0";
+    let out = "";
+    const stream = { isTTY: true, columns: 30, write: (s: string) => { out += s; return true; } } as unknown as NodeJS.WriteStream;
+    const handle = startLoader({ stream, startDelayMs: 0 });
+    try {
+      await Bun.sleep(200);
+      expect(lastFrame(out)).toEndWith("Launching Claude…");
+      if (reducedMotion) {
+        expect(lastFrame(out)).toBe("Launching Claude…");
+        expect(out.split("\x1b[1G\x1b[K")).toHaveLength(2);
+      } else {
+        expect(out).toContain(FRAMES[0]!);
+      }
+      handle?.setMessage("Preparing…");
+      expect(lastFrame(out)).toEndWith("Preparing…");
+      expect(out).not.toMatch(/\x1b\[[0-9;]*m/);
+    } finally {
+      handle?.stop();
+      if (previousColor === undefined) delete process.env.NO_COLOR;
+      else process.env.NO_COLOR = previousColor;
+      if (previousMotion === undefined) delete process.env.CUE_REDUCED_MOTION;
+      else process.env.CUE_REDUCED_MOTION = previousMotion;
+    }
+  });
+});
+
 test("a quick real loader finishes without writing to its TTY", async () => {
   let output = "";
   const stream = {

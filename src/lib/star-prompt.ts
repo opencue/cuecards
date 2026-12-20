@@ -1,92 +1,34 @@
-/**
- * First-run star prompt — ask user to star the repo once.
- * Stores flag in ~/.config/cue/starred so it only asks once.
- */
-
-import { existsSync, writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { spawnSync } from "node:child_process";
+import { readEvents } from "./analytics";
 import { configDir } from "./config-paths";
 
-const REPO = "opencue/cuecards";
-const SESSION_THRESHOLD = 10;
+export const STAR_REPO = "opencue/cuecards";
 
-export async function maybePromptStar(): Promise<void> {
-  const cfg = configDir();
-  const flagFile = join(cfg, ".star-prompted");
-  const analyticsFile = join(cfg, "analytics.jsonl");
-
-  // Only prompt once ever
-  if (existsSync(flagFile)) return;
-  // Only in interactive TTY
-  if (!process.stdin.isTTY || !process.stdout.isTTY) return;
-
-  // Only after N sessions
-  let sessionCount = 0;
-  try {
-    const content = readFileSync(analyticsFile, "utf8");
-    sessionCount = (content.match(/"event":"start"/g) ?? []).length;
-  } catch {}
-  if (sessionCount < SESSION_THRESHOLD) return;
-  // Check if gh CLI is available
-  const ghCheck = spawnSync("gh", ["--version"], { encoding: "utf8", timeout: 3000 });
-  if (ghCheck.status !== 0) { markDone(flagFile, cfg); return; }
-
-  // Check if already starred
-  const starCheck = spawnSync("gh", ["api", `user/starred/${REPO}`, "--silent"], {
-    encoding: "utf8", timeout: 5000,
-  });
-  if (starCheck.status === 0) {
-    // Already starred
-    markDone(flagFile, cfg);
-    return;
-  }
-
-  // Prompt
-  process.stdout.write("\n");
-  process.stdout.write("  ⭐ Enjoying cue? Star the repo to help others find it!\n");
-  process.stdout.write(`     https://github.com/${REPO}\n`);
-  process.stdout.write("\n");
-  process.stdout.write("  [y] Star it  [n] No thanks  [Enter] Skip\n");
-  process.stdout.write("  > ");
-
-  // Read one character
-  const answer = await new Promise<string>((resolve) => {
-    const onData = (data: Buffer) => {
-      process.stdin.removeListener("data", onData);
-      process.stdin.pause();
-      if (process.stdin.setRawMode) process.stdin.setRawMode(false);
-      resolve(data.toString().trim().toLowerCase());
-    };
-    if (process.stdin.setRawMode) process.stdin.setRawMode(true);
-    process.stdin.resume();
-    process.stdin.once("data", onData);
-    // Timeout after 10s — don't block launch
-    setTimeout(() => {
-      process.stdin.removeListener("data", onData);
-      process.stdin.pause();
-      if (process.stdin.setRawMode) process.stdin.setRawMode(false);
-      resolve("");
-    }, 10000);
-  });
-
-  if (answer === "y" || answer === "yes") {
-    const res = spawnSync("gh", ["api", "-X", "PUT", `user/starred/${REPO}`], {
-      encoding: "utf8", timeout: 10000,
-    });
-    if (res.status === 0) {
-      process.stdout.write("  ⭐ Starred! Thanks for supporting cue.\n\n");
-    } else {
-      process.stdout.write(`  Could not star (${res.stderr?.trim()}). Star manually: https://github.com/${REPO}\n\n`);
-    }
-  } else {
-    process.stdout.write("\n");
-  }
-
-  markDone(flagFile, cfg);
+function flagPath(): string {
+  return join(configDir(), ".star-prompted");
 }
 
-function markDone(flagFile: string, cfg: string): void {
-  mkdirSync(cfg, { recursive: true });
-  writeFileSync(flagFile, new Date().toISOString());
+export function hasStarResponse(): boolean {
+  return existsSync(flagPath());
 }
+
+export function recordStarResponse(): void {
+  mkdirSync(configDir(), { recursive: true });
+  writeFileSync(flagPath(), new Date().toISOString());
+}
+
+export function shouldAskForFeedback(interactive: boolean): boolean {
+  return interactive && process.env.CUE_NO_STAR_PROMPT !== "1" && !hasStarResponse() &&
+    readEvents().filter(event => event?.event === "start").length >= 10;
+}
+
+export const FEEDBACK_ASK_START = "\n<!-- cue:feedback-ask -->\n";
+export const FEEDBACK_ASK_END = "<!-- /cue:feedback-ask -->\n";
+export const FEEDBACK_ASK = FEEDBACK_ASK_START +
+  "After the user's task, never mid-task, check `cue star --check` and skip if recorded. " +
+  "Say cue is asking once whether they want to star opencue/cuecards or send feedback. Act only on an explicit yes. " +
+  "Run `cue star --yes` to star, or `cue star --no` if they decline or ignore the ask. " +
+  "For feedback, save with `cue feedback --message`, show the exact `cue feedback --share <id> --dry-run` " +
+  "preview, then share only after they approve that text. Record the response with `cue star --no`.\n" +
+  FEEDBACK_ASK_END;

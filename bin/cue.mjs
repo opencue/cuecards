@@ -10,6 +10,7 @@
  * The repo's own dev/shim path uses bin/cue (bash → bun src), not this file.
  */
 import { existsSync, mkdirSync, readFileSync, realpathSync, rmdirSync, writeFileSync } from "node:fs";
+import * as nodeModule from "node:module";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -195,5 +196,12 @@ if (args[0] === "update" && !hasCustomRoot && isNpmPackage() &&
     process.exit(2);
   }
   if (!process.env.CUE_REPO_ROOT) process.env.CUE_REPO_ROOT = pkgRoot;
+  // Reuse V8's compiled bundle between runs (Node 22.1+). Keep it in the user's
+  // own cache dir: cached code in a shared /tmp could be planted by someone else.
+  try {
+    nodeModule.enableCompileCache?.(
+      join(process.env.XDG_CACHE_HOME || join(homedir(), ".cache"), "cue", "compile-cache"),
+    );
+  } catch {}
   await import(pathToFileURL(bundle).href);
 }

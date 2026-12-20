@@ -22,11 +22,17 @@
 
 import { spawn, spawnSync } from "node:child_process";
 import { readUserSkills } from "../lib/user-skills";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { copyFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
+import {
+  FEEDBACK_ASK,
+  FEEDBACK_ASK_END,
+  FEEDBACK_ASK_START,
+  shouldAskForFeedback,
+} from "../lib/star-prompt";
 import { profilesDir } from "../lib/repo-root";
 import { touchRuntime, maybeAutoGc } from "../lib/runtime-gc";
 import { debug, debugEnabled } from "../lib/debug-log";
@@ -1429,6 +1435,31 @@ async function buildUserClaudeMd(
   }
 
   return content;
+}
+
+async function updateFeedbackGuidance(
+  runtimeDir: string,
+  agent: AgentKind,
+  interactive: boolean,
+): Promise<void> {
+  const file = join(runtimeDir, agent === "claude-code" ? "CLAUDE.md" : "AGENTS.md");
+  const content = await readFile(file, "utf8");
+  const start = content.lastIndexOf(FEEDBACK_ASK_START);
+  const end = start < 0 ? -1 : content.indexOf(FEEDBACK_ASK_END, start);
+  const base = end < 0 ? content : content.slice(0, start) + content.slice(end + FEEDBACK_ASK_END.length);
+  const next = shouldAskForFeedback(interactive) ? base + FEEDBACK_ASK : base;
+  if (next === content) return;
+
+  // Keep the session-dependent block out of the materializer's hash. Stage
+  // inside the runtime so a concurrent directory swap cannot publish stale text.
+  const tempDir = await mkdtemp(join(runtimeDir, ".cue-feedback-"));
+  try {
+    const staged = join(tempDir, basename(file));
+    await writeFile(staged, next);
+    if (await readFile(file, "utf8") === content) await rename(staged, file);
+  } finally {
+    await rm(tempDir, { recursive: true, force: true });
+  }
 }
 
 async function getProfileListForStamp(): Promise<string> {
@@ -3023,6 +3054,15 @@ export async function run(args: string[]): Promise<number> {
       userSkills: readUserSkills(),
       disabledMcpIds: mcpDisabledIds,
     });
+    const nonInteractiveAgent = agentKind === "claude-code"
+      ? parsed.passthrough.some(arg => arg === "--print" || arg === "-p")
+      : parsed.passthrough.some(arg => arg === "exec" || arg === "e" || arg === "review");
+    try {
+      await updateFeedbackGuidance(runtime.runtimeDir, agentKind,
+        isTTY && process.stdout.isTTY === true && !parsed.dryRun && !parsed.rematerialize && !nonInteractiveAgent);
+    } catch (err) {
+      debug("launch:feedback-guidance", err);
+    }
   } finally {
     // Always restore the terminal before the warning block / exec, even if
     // materialize threw. stop() is idempotent and a no-op when loader is null.
@@ -3228,14 +3268,6 @@ export async function run(args: string[]): Promise<number> {
   }
 
   const alwaysOnForBadge = await emitTokenBudgetWarning(profile, profileName, !terminal || debugEnabled());
-
-  // First-run: prompt to star the repo (once ever, non-blocking)
-  try {
-    const { maybePromptStar } = await import("../lib/star-prompt");
-    await maybePromptStar();
-  } catch {
-    /* non-fatal */
-  }
 
   // Analytics: record session start
   try {

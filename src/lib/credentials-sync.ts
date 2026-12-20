@@ -53,6 +53,12 @@ export interface FreshestCandidate {
 }
 
 /**
+ * `.claude.json` runs to hundreds of KB and one launch asks for the same dirs
+ * several times, so keep the parsed uuid until the file itself changes.
+ */
+const accountUuidCache = new Map<string, { version: string; uuid: string | undefined }>();
+
+/**
  * Read the `accountUuid` recorded in `<dir>/.claude.json`, falling back to the
  * home-root `.claude.json` one level up when `dir` is a `.claude` config dir
  * whose own file carries no identity.
@@ -77,9 +83,14 @@ export interface FreshestCandidate {
 async function readAccountUuid(dir: string): Promise<string | undefined> {
   const uuidAt = async (path: string): Promise<string | undefined> => {
     try {
+      const { ino, size, mtimeMs, ctimeMs } = await stat(path);
+      const version = `${ino}:${size}:${mtimeMs}:${ctimeMs}`;
+      const cached = accountUuidCache.get(path);
+      if (cached?.version === version) return cached.uuid;
       const raw = await readFile(path, "utf8");
-      const parsed = JSON.parse(raw) as ClaudeJsonBlob;
-      return parsed?.oauthAccount?.accountUuid;
+      const uuid = (JSON.parse(raw) as ClaudeJsonBlob)?.oauthAccount?.accountUuid;
+      accountUuidCache.set(path, { version, uuid });
+      return uuid;
     } catch {
       return undefined;
     }

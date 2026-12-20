@@ -1,0 +1,48 @@
+import { spawnSync } from "node:child_process";
+import { createInterface } from "node:readline/promises";
+import { hasStarResponse, recordStarResponse, STAR_REPO } from "../lib/star-prompt";
+
+const REPO_URL = `https://github.com/${STAR_REPO}`;
+const USAGE = `Usage: cue star [--yes | --no | --check]\n${REPO_URL}\n`;
+
+export async function run(args: string[]): Promise<number> {
+  let choice = args[0];
+  if (args.length === 1 && (choice === "--help" || choice === "-h")) {
+    process.stdout.write(USAGE);
+    return 0;
+  }
+  if (args.length > 1 || (choice && !["--yes", "--no", "--check"].includes(choice))) {
+    process.stderr.write(USAGE);
+    return 1;
+  }
+  if (choice === "--check") {
+    process.stdout.write(hasStarResponse() ? "Star prompt recorded.\n" : "Star prompt not recorded.\n");
+    return 0;
+  }
+  if (!choice) {
+    if (!process.stdin.isTTY || !process.stdout.isTTY) {
+      process.stderr.write(USAGE);
+      return 1;
+    }
+    const rl = createInterface({ input: process.stdin, output: process.stdout });
+    try {
+      const answer = await rl.question(`Star ${REPO_URL}? y/N > `);
+      choice = /^y(es)?$/i.test(answer.trim()) ? "--yes" : "--no";
+    } finally {
+      rl.close();
+    }
+  }
+
+  if (choice === "--yes") {
+    const result = spawnSync("gh", ["api", "-X", "PUT", `user/starred/${STAR_REPO}`], {
+      stdio: "ignore", timeout: 10000,
+    });
+    if (result.status !== 0) {
+      process.stderr.write(`Could not star the repo. Star manually at ${REPO_URL}\n`);
+      return 1;
+    }
+  }
+  recordStarResponse();
+  if (choice === "--yes") process.stdout.write("Starred! Thanks for supporting cue.\n");
+  return 0;
+}

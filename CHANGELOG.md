@@ -4,6 +4,12 @@ All notable changes to cue (`cue-ai`) are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- The launch loader highlights the active stage and shows elapsed seconds on slower launches. It honors `NO_COLOR` and `CUE_REDUCED_MOTION=1`.
+- Eligible interactive sessions get a one-time star or feedback request in agent guidance after the task. `cue star` and `cue sponsor` use the same command.
+- `cue feedback --message` saves feedback locally without a TTY. Sharing from a script requires `--yes` after the user has approved the redacted preview.
+
 ## [0.10.0] — 2026-07-26
 
 ### Changed
