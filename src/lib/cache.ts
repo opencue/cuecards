@@ -343,9 +343,15 @@ export function recordFetchFailure(
   }
 }
 
-/** Forget any remembered failure for `key` (the fetch succeeded). */
-export function clearFetchFailure(layout: CacheLayout, key: string): void {
+/**
+ * Forget the remembered failure for `key`. A fetch that succeeded passes what it
+ * `fetched`: names the repo lacks stay remembered unless they were among them.
+ */
+export function clearFetchFailure(layout: CacheLayout, key: string, fetched?: readonly string[]): void {
   try {
-    rmSync(failurePath(layout, key), { force: true });
+    const mark = fetched && readFetchFailure(layout, key);
+    const skills = mark?.missing ? mark.skills.filter((skill) => !fetched?.includes(skill)) : [];
+    if (skills.length) writeFileSync(failurePath(layout, key), JSON.stringify({ ...mark, skills }), "utf8");
+    else rmSync(failurePath(layout, key), { force: true });
   } catch {}
 }

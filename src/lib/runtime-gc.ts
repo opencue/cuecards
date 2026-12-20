@@ -144,8 +144,8 @@ const LEFTOVER_MIN_AGE_MS = DAY_MS;
 /**
  * What cue itself generates in a build. A build that died mid-swap can also hold
  * state moved out of the old runtime, so a leftover with any other real file or
- * directory is kept. The swap moves more for Codex: there even hooks.json and
- * plugins can be the user's own.
+ * directory is kept. The swap moves more for Codex: there hooks.json, plugins
+ * and any link can be the user's own.
  */
 const GENERATED_ENTRIES: Record<string, ReadonlySet<string>> = {
   claude: new Set([
@@ -184,7 +184,7 @@ export function findLeftoverBuilds(entries: RuntimeEntry[], nowMs: number): stri
         const info = lstatSync(path);
         if (!info.isDirectory() || nowMs - info.mtimeMs < LEFTOVER_MIN_AGE_MS) continue;
         const onlyGenerated = readdirSync(path, { withFileTypes: true })
-          .every((entry) => entry.isSymbolicLink() || GENERATED_ENTRIES[agent]!.has(entry.name));
+          .every((entry) => GENERATED_ENTRIES[agent]!.has(entry.name) || (agent === "claude" && entry.isSymbolicLink()));
         if (onlyGenerated) found.push(path);
       }
     } catch {

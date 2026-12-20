@@ -150,10 +150,13 @@ describe("unfinished builds", () => {
       leftover("core", "notes.tmp.AbC123", [], 2),
       leftover("busy", "claude.tmp.AbC123", [], 2),
     ];
+    const at = (Date.now() - 2 * DAY) / 1000;
+    const linkedState = leftover("linked-state", "codex.tmp.State4", [], 2);
+    symlinkSync(root, join(linkedState, "sessions"));
+    utimesSync(linkedState, at, at);
     const transcripts = leftover("moved", "claude.tmp.AbC123", [], 2);
     rmSync(join(transcripts, "projects"));
     mkdirSync(join(transcripts, "projects"));
-    const at = (Date.now() - 2 * DAY) / 1000;
     utimesSync(transcripts, at, at);
     const lock = (key: string, pid: number) => {
       mkdirSync(join(root, key, "claude.lock"));
@@ -172,12 +175,14 @@ describe("unfinished builds", () => {
 
     const preview = await runGc({ maxAgeDays: 30, dryRun: true, runtimeRoot: root });
     expect(preview.leftovers).toContain(old);
+    expect(preview.leftovers).not.toContain(linkedState);
     expect(existsSync(old)).toBe(true);
 
     const { leftovers } = await runGc({ maxAgeDays: 30, runtimeRoot: root });
     expect(leftovers.sort()).toEqual([old, killed].sort());
     expect(existsSync(old)).toBe(false);
     expect(existsSync(linked)).toBe(true);
+    expect(existsSync(linkedState)).toBe(true);
     rmSync(outside, { recursive: true, force: true });
     for (const path of [...kept, transcripts]) expect(existsSync(path)).toBe(true);
   });

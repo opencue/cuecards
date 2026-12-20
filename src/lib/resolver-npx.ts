@@ -515,7 +515,7 @@ export async function resolveNpxDetailed(
       // proves nothing — and clearing on it would drop a marker that is still
       // protecting a DIFFERENT request from the stall, so two profiles sharing
       // a slot could take turns paying the full failed-fetch delay.
-      if (fetched) clearFetchFailure(layout, key);
+      if (fetched) clearFetchFailure(layout, key, entry.skills);
     } catch (err) {
       // Offline mode throws without attempting anything, so a marker would
       // outlive the offline session and suppress real fetches for a whole

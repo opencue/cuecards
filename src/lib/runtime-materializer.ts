@@ -2505,6 +2505,17 @@ async function stageRuntimePlugins(initial: RuntimePlugins, stage: string) {
   }
 }
 
+/** Replace a link to a directory with a real directory that links to its entries. */
+async function expandDirectoryLink(path: string) {
+  if (!(await lstat(path)).isSymbolicLink()) return;
+  const target = await realpath(path);
+  const expanded = `${path}.cue-${process.pid}`;
+  await mkdir(expanded);
+  for (const entry of await readdir(target)) await symlink(join(target, entry), join(expanded, entry));
+  await rm(path);
+  await rename(expanded, path);
+}
+
 /**
  * Carry live sessions' usage markers into the new runtime, so Claude Code still
  * sees those plugin versions as in use. `restoreVersions` also moves over a
@@ -2522,9 +2533,15 @@ async function carryPluginUsageMarkers(oldRuntime: string, newRuntime: string, r
         const path = join(marketplace, plugin, version);
         const markers = await children(join(from, path, ".in_use"));
         if (restoreVersions && markers.length && !(await lstat(join(to, path)).catch(() => undefined)) &&
-          await realpath(dirname(join(to, path))).catch(() => "") === dirname(join(physicalTo, path)) &&
           await pluginVersionInUse(join(from, path))) {
-          await rename(join(from, path), join(to, path)).catch(() => undefined);
+          try {
+            // Without this version, staging may have linked its parents to the source cache.
+            for (const parent of [to, join(to, marketplace), join(to, marketplace, plugin)]) {
+              await mkdir(parent, { recursive: true });
+              await expandDirectoryLink(parent);
+            }
+            await rename(join(from, path), join(to, path));
+          } catch { /* best-effort, see above */ }
           continue;
         }
         // A version linked from elsewhere keeps its markers there.

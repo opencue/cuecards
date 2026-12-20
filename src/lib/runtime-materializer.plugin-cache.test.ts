@@ -829,12 +829,14 @@ describe("linkPluginCache — atomic swap", () => {
     expect((await readdir(dirname(installPath))).sort()).toEqual(["0.3.0", "0.4.0", "0.5.0", "1.0.6"]);
   });
 
-  test("a left-behind version that a session starts using just before the swap is restored", async () => {
+  test.each([false, true])("a left-behind version used just before the swap is restored (source cache: %p)", async (fromSource) => {
     const input = runtimeInput(tgt, src);
+    if (fromSource) await installPlugin(src, "local");
     const { runtimeDir } = await materializeRuntime(input);
     await rm(join(runtimeDir, "plugins"), { recursive: true });
-    const { installPath } = await installPlugin(runtimeDir, "local");
-    const old = join(dirname(installPath), "0.1.0");
+    if (!fromSource) await installPlugin(runtimeDir, "local");
+    const codex = join(runtimeDir, "plugins", "cache", "local", "codex");
+    const old = join(codex, "0.1.0");
     await mkdir(join(old, ".in_use"), { recursive: true });
     await writeFile(join(old, "hooks.json"), "old");
     await writeFile(join(old, ".orphaned_at"), String(Date.now() - 2 * 86_400_000));
@@ -850,6 +852,8 @@ describe("linkPluginCache — atomic swap", () => {
     }
     expect(await readFile(join(old, "hooks.json"), "utf8")).toBe("old");
     expect(await readdir(join(old, ".in_use"))).toEqual([String(process.pid)]);
+    expect(await readFile(join(codex, "1.0.6", "hooks.json"), "utf8")).toBe("{}");
+    if (fromSource) expect(await readdir(join(src, "plugins", "cache", "local", "codex"))).toEqual(["1.0.6"]);
   });
 
   test("a build that fails before the swap removes its directory", async () => {

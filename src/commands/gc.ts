@@ -53,7 +53,7 @@ export async function run(args: string[]): Promise<number> {
 
   const verb = dryRun ? "would remove" : "removed";
   if (result.leftovers.length > 0) {
-    process.stdout.write(`cue gc: ${verb} ${result.leftovers.length} unfinished builds:\n`);
+    process.stdout.write(`cue gc: ${verb} ${result.leftovers.length} unfinished builds${dryRun ? " (one with a login stays until its account has that login)" : ""}:\n`);
     for (const path of result.leftovers) process.stdout.write(`  ${dryRun ? "·" : "✓"} ${path}\n`);
   }
 

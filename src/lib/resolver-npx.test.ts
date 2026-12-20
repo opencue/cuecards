@@ -1214,6 +1214,7 @@ describe("a name the repo does not have", () => {
     online = true;
     await launch(["other", "gone"]);
     expect((await launch(["valid"])).failures).toEqual([]);
+    expect((await launch(["gone"])).failures[0]?.skipped).toBe(true);
     expect(fetched).toEqual([["valid"], ["other", "gone"], ["valid"]]);
   });
 });
