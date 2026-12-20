@@ -1,6 +1,6 @@
 import { describe, expect, test, beforeEach, afterEach, spyOn } from "bun:test";
 import * as fs from "node:fs/promises";
-import { mkdtemp, mkdir, writeFile, readFile, rm, lstat, readlink, readdir, stat } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, rm, lstat, readlink, readdir, stat, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -854,6 +854,31 @@ describe("linkPluginCache — atomic swap", () => {
     expect(await readdir(join(old, ".in_use"))).toEqual([String(process.pid)]);
     expect(await readFile(join(codex, "1.0.6", "hooks.json"), "utf8")).toBe("{}");
     if (fromSource) expect(await readdir(join(src, "plugins", "cache", "local", "codex"))).toEqual(["1.0.6"]);
+  });
+
+  test("a version in use in another account's linked cache is never moved out of it", async () => {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir } = await materializeRuntime(input);
+    await rm(join(runtimeDir, "plugins"), { recursive: true });
+    await installPlugin(runtimeDir, "local");
+    const other = await mkdtemp(join(tmpdir(), "cue-other-account-"));
+    const version = join(other, "codex", "2.0.0");
+    await mkdir(join(version, ".in_use"), { recursive: true });
+    await writeFile(join(version, "hooks.json"), "other");
+    await writeFile(join(version, ".in_use", String(process.pid)), "{}");
+    const move = fs.rename;
+    const swap = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+      // Linked after staging, so the new runtime lacks it.
+      if (from === runtimeDir) await symlink(other, join(runtimeDir, "plugins", "cache", "shared"));
+      await move(from, to);
+    });
+    try {
+      await materializeRuntime({ ...input, profile: { ...input.profile, description: "Changed profile" } });
+    } finally {
+      swap.mockRestore();
+    }
+    expect(await readFile(join(version, "hooks.json"), "utf8")).toBe("other");
+    await rm(other, { recursive: true, force: true });
   });
 
   test("a build that fails before the swap removes its directory", async () => {

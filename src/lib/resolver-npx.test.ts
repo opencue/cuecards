@@ -23,7 +23,9 @@ import {
   type NpxBatchFetchFn,
   type NpxFetchFn,
 } from "./resolver-npx";
-import { cachePath, cacheSkillPath, type FetchFailureMark } from "./cache";
+import {
+  cachePath, cacheSkillPath, clearFetchFailure, readFetchFailure, recordFetchFailure, type FetchFailureMark,
+} from "./cache";
 
 // --- helpers ---------------------------------------------------------------
 
@@ -1216,5 +1218,14 @@ describe("a name the repo does not have", () => {
     expect((await launch(["valid"])).failures).toEqual([]);
     expect((await launch(["gone"])).failures[0]?.skipped).toBe(true);
     expect(fetched).toEqual([["valid"], ["other", "gone"], ["valid"]]);
+  });
+
+  it("forgets a name that a retry found, even when another is still missing", () => {
+    const layout = { repoRoot };
+    const key = cacheKey("a/b", "main");
+    recordFetchFailure(layout, key, "missing", ["back", "gone"], true);
+    clearFetchFailure(layout, key, ["back"]);
+    recordFetchFailure(layout, key, "missing", ["gone"], true);
+    expect(readFetchFailure(layout, key)?.skills).toEqual(["gone"]);
   });
 });

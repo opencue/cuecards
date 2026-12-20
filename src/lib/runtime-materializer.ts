@@ -2527,25 +2527,30 @@ async function carryPluginUsageMarkers(oldRuntime: string, newRuntime: string, r
   const from = join(oldRuntime, "plugins", "cache");
   const to = join(newRuntime, "plugins", "cache");
   const physicalTo = join(await realpath(newRuntime), "plugins", "cache");
+  const physicalFrom = join(await realpath(oldRuntime), "plugins", "cache");
   for (const marketplace of await children(from)) {
     for (const plugin of await children(join(from, marketplace))) {
       for (const version of await children(join(from, marketplace, plugin))) {
         const path = join(marketplace, plugin, version);
         const markers = await children(join(from, path, ".in_use"));
-        if (restoreVersions && markers.length && !(await lstat(join(to, path)).catch(() => undefined)) &&
+        if (!markers.length) continue;
+        const staged = await realpath(join(to, path)).catch(() => "") === join(physicalTo, path);
+        // Only the runtime's own copy may move: a linked one belongs to another account's cache.
+        if (restoreVersions && !staged && await realpath(join(from, path)).catch(() => "") === join(physicalFrom, path) &&
           await pluginVersionInUse(join(from, path))) {
           try {
-            // Without this version, staging may have linked its parents to the source cache.
+            // Without this version, staging may have linked it or its parents to the source cache.
             for (const parent of [to, join(to, marketplace), join(to, marketplace, plugin)]) {
               await mkdir(parent, { recursive: true });
               await expandDirectoryLink(parent);
             }
+            if ((await lstat(join(to, path)).catch(() => undefined))?.isSymbolicLink()) await rm(join(to, path));
             await rename(join(from, path), join(to, path));
           } catch { /* best-effort, see above */ }
           continue;
         }
         // A version linked from elsewhere keeps its markers there.
-        if (!markers.length || await realpath(join(to, path)).catch(() => "") !== join(physicalTo, path)) continue;
+        if (!staged) continue;
         await mkdir(join(to, path, ".in_use"), { recursive: true }).catch(() => undefined);
         for (const marker of markers) {
           await copyFile(join(from, path, ".in_use", marker), join(to, path, ".in_use", marker)).catch(() => {});

@@ -527,6 +527,7 @@ export async function resolveNpxDetailed(
       // covered by the marker, so it is fetched on the next launch.
       if (!offline && !(err instanceof NpxFetchSkipped)) {
         const missing = err instanceof PinNotFound;
+        if (missing) clearFetchFailure(layout, key, entry.skills.filter((skill) => !err.missing.includes(skill)));
         recordFetchFailure(layout, key, failureReason(err), missing ? err.missing : entry.skills, missing);
       }
       if (!opts.tolerateFetchFailure) throw err;
