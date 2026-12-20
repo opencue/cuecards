@@ -738,6 +738,41 @@ describe("linkPluginCache — atomic swap", () => {
     }
   });
 
+  test("publishes the new runtime with its usage markers already in place", async () => {
+    const runtimeDir = join(tgt, "plugin-cache", "claude");
+    const move = fs.rename;
+    let published: string[] = [];
+    const swap = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+      if (to === runtimeDir) {
+        published = await readdir(join(String(from), "plugins", "cache", "local", "codex", "1.0.6", ".in_use"))
+          .catch(() => []); // the first build has no plugins yet
+      }
+      await move(from, to);
+    });
+    try {
+      await rebuildWhile(async () => {});
+      expect(published.sort()).toEqual(["100", "200"]);
+    } finally {
+      swap.mockRestore();
+    }
+  });
+
+  test("keeps the usage marker of a first plugin installed during staging", async () => {
+    const runtimeDir = join(tgt, "plugin-cache", "claude");
+    const plugins = join(runtimeDir, "plugins");
+    const { attempts, installPath } = await rebuildWhile(async (attempt) => {
+      if (attempt > 1) return;
+      const installed = await installPlugin(runtimeDir, "local");
+      await mkdir(join(installed.installPath, ".in_use"));
+      await writeFile(join(installed.installPath, ".in_use", "600"), "live");
+    }, async () => {
+      await rm(join(plugins, "cache"), { recursive: true });
+      await rm(join(plugins, "installed_plugins.json"));
+    });
+    expect(attempts).toBe(2);
+    expect(await readdir(join(installPath, ".in_use"))).toEqual(["600"]);
+  });
+
   test("rebuilds a cache that mixes local plugins with links to shared ones in use", async () => {
     const shared = join(src, "plugins", "cache", "shared");
     const version = join(shared, "tool", "2.0.0");

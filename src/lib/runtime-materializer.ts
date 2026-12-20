@@ -1024,6 +1024,9 @@ async function atomicSwapRuntime(
   // root that runtime-gc scans — it is never mistaken for a runtime entry.
   const trashDir = `${runtimeDir}.old-${process.pid}-${Date.now().toString(36)}`;
   let trashed = false;
+  // Before the swap, so running sessions never see their versions as unused;
+  // again after it, for sessions that started in between.
+  if (hasPluginCache) await carryPluginUsageMarkers(runtimeDir, tmpDir);
   try {
     await rename(runtimeDir, trashDir);
     trashed = true;
@@ -1480,9 +1483,10 @@ async function materializeRuntimeUnlocked(
       await seedPluginLinks(tmpDir, input.credentialsSource);
     }
   }
+  let hasPluginCache = false;
   if (plugins) {
     try {
-      await stageRuntimePlugins(plugins, tmpDir);
+      hasPluginCache = (await stageRuntimePlugins(plugins, tmpDir)).trees.has("cache");
     } catch (error) {
       await rm(tmpDir, { recursive: true, force: true }).catch(() => {});
       throw error;
@@ -1491,7 +1495,7 @@ async function materializeRuntimeUnlocked(
 
   // Codex durable state preservation + 6. Atomic swap + post-swap MCP sync
   await atomicSwapRuntime(
-    runtimeDir, tmpDir, agent, mcpServers, effectiveInput, plugins?.trees.has("cache") ?? false,
+    runtimeDir, tmpDir, agent, mcpServers, effectiveInput, hasPluginCache,
   );
 
   return { runtimeDir, rebuilt: true, hash };
@@ -2416,12 +2420,16 @@ function pluginStateConflict(entry: string) {
 
 const PLUGIN_STAGING_ATTEMPTS = 3;
 
-/** Stage plugin state, starting over when a live session changes it mid-copy. */
+/**
+ * Stage plugin state, starting over when a live session changes it mid-copy.
+ * Returns the state that was staged, which a retry may have found changed.
+ */
 async function stageRuntimePlugins(initial: RuntimePlugins, stage: string) {
   let state = initial;
   for (let attempt = 1; ; attempt++) {
     try {
-      return await stageRuntimePluginsOnce(state, stage);
+      await stageRuntimePluginsOnce(state, stage);
+      return state;
     } catch (error) {
       // A path that vanishes between listing and copying is the same race.
       const raced = error instanceof PluginStagingConflict ||
@@ -2434,10 +2442,9 @@ async function stageRuntimePlugins(initial: RuntimePlugins, stage: string) {
 }
 
 /**
- * Carry live sessions' usage markers from the runtime just swapped out, so
- * Claude Code still sees those plugin versions as in use. Done after the swap,
- * when no session can add another marker to the old tree. Best-effort: the new
- * runtime is already live.
+ * Carry live sessions' usage markers into the new runtime, so Claude Code still
+ * sees those plugin versions as in use. Best-effort: a lost marker must not
+ * fail a rebuild.
  */
 async function carryPluginUsageMarkers(oldRuntime: string, newRuntime: string) {
   const children = (path: string) => readdir(path).catch((): string[] => []);
