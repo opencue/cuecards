@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+"""Stand in for a stdio MCP server until a session really uses it.
+
+    cue-mcp-lazy [--scope NAME] [--key TEXT] -- COMMAND [ARG...]
+
+Most sessions never call most of their MCP servers, yet each one keeps a Node or Bun process alive. This proxy answers
+the start-up questions (initialize, tools/list, ...) from what the server said last time, starts the server on the first
+request that needs it, and stops it again when it has been idle. With nothing remembered yet, the server starts at once
+and its answers are kept.
+
+--scope NAME: the answers depend on the project. They are kept per nearest parent directory that contains NAME.
+--key TEXT: keep the answers apart from those of the same command with another key (other settings).
+"""
+import hashlib
+import json
+import os
+import queue
+import select
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import threading
+import time
+
+LISTS = ("tools/list", "prompts/list", "resources/list", "resources/templates/list")
+HELLO, TOOLS = "cue-lazy-hello", "cue-lazy-tools"  # ids of the requests we send ourselves
+IDLE_SECONDS = float(os.environ.get("CUE_LAZY_MCP_IDLE_SECONDS", "600"))
+START_SECONDS = float(os.environ.get("CUE_LAZY_MCP_START_SECONDS", "30"))  # then a silent server counts as failed
+MAX_AGE = 7 * 86400  # the server is asked again at least this often
+
+
+def cache_path(command, scope, setting):
+    """One file per command, program version and project."""
+    key = [command, setting]
+    for part in [shutil.which(command[0]) or command[0], *command[1:]]:
+        try:
+            info = os.stat(part)
+            if stat.S_ISREG(info.st_mode):  # a folder changes with every file in it
+                key.append([os.path.realpath(part), info.st_mtime_ns, info.st_size])
+        except OSError:
+            pass
+    if scope:
+        here = os.getcwd()
+        while not os.path.exists(os.path.join(here, scope)) and here != os.path.dirname(here):
+            here = os.path.dirname(here)
+        key.append(here if os.path.exists(os.path.join(here, scope)) else None)
+    base = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
+    return os.path.join(base, "cue", "mcp-lazy", hashlib.sha256(json.dumps(key).encode()).hexdigest()[:32] + ".json")
+
+
+class Server:
+    """A running server. One thread writes to it and one reads, so a busy server never blocks the client's side."""
+
+    def __init__(self, proxy, introduce):
+        self.process = subprocess.Popen(proxy.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        self.introduced = introduce  # the client was greeted from memory, so we greet the server on its behalf
+        self.greeted = threading.Event()
+        self.outbox = queue.SimpleQueue()
+        threading.Thread(target=self.write, args=(proxy.hello,), daemon=True).start()
+        threading.Thread(target=proxy.read_server, args=(self,), daemon=True).start()
+        threading.Thread(target=proxy.watch, args=(self,), daemon=True).start()
+
+    def write(self, hello):
+        def send(message):
+            self.process.stdin.write(message if isinstance(message, bytes) else json.dumps(message).encode() + b"\n")
+            self.process.stdin.flush()
+        try:
+            if self.introduced:
+                send({"jsonrpc": "2.0", "id": HELLO, "method": "initialize", "params": hello})
+                if not self.greeted.wait(START_SECONDS):
+                    self.process.kill()  # the reader then answers every open request with an error
+                    return
+                send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+                # What we told the client may be out of date: compare, and correct it for this and later sessions.
+                send({"jsonrpc": "2.0", "id": TOOLS, "method": "tools/list"})
+            while (line := self.outbox.get()) is not None:
+                send(line)
+            self.process.stdin.close()
+        except OSError:
+            pass  # it died; the reader answers what is open
+
+    def end(self):
+        """Close its input, as a client does, and insist only if that does not help. Only the server itself is stopped:
+        what it left running on purpose, such as a shared daemon or browser, is not ours."""
+        self.outbox.put(None)
+        self.greeted.set()
+        for stop in (lambda: None, self.process.terminate, self.process.kill):
+            stop()
+            try:
+                self.process.wait(3)
+                return
+            except subprocess.TimeoutExpired:
+                pass
+
+
+class Proxy:
+    def __init__(self, command, scope, setting):
+        self.command = command
+        self.path = cache_path(command, scope, setting)
+        self.lock = threading.RLock()  # everything below, and writes to the client
+        self.cache = self.load()
+        self.hello = None  # the client's initialize params, repeated to every server we start
+        self.server = None
+        self.waiting = {}  # client request id -> method to remember the answer for (or None), not answered yet
+        self.asked = set()  # ids of server requests the client has not answered yet
+        self.last_use = time.monotonic()
+
+    def load(self):
+        try:
+            if time.time() - os.stat(self.path).st_mtime > MAX_AGE:
+                return {}
+            with open(self.path) as file:
+                data = json.load(file)
+            return data if isinstance(data, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def remember(self, method, result):
+        # A list in several pages is not kept: the next page belongs to one running server.
+        if not isinstance(result, dict) or result.get("nextCursor"):
+            return
+        if method == "initialize":
+            method += ":" + str(self.hello.get("protocolVersion"))
+        self.cache[method] = result
+        try:
+            os.makedirs(os.path.dirname(self.path), mode=0o700, exist_ok=True)
+            temporary = f"{self.path}.{os.getpid()}"
+            with open(os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as file:
+                json.dump(self.cache, file)
+            os.replace(temporary, self.path)
+        except OSError:
+            pass  # without a cache the server simply starts at once
+
+    def to_client(self, message):
+        line = message if isinstance(message, bytes) else json.dumps(message).encode()
+        with self.lock:
+            try:
+                sys.stdout.buffer.write(line.rstrip(b"\n") + b"\n")
+                sys.stdout.buffer.flush()
+            except OSError:  # the client is gone
+                if self.server:
+                    self.server.process.terminate()
+                os._exit(0)
+
+    def read_server(self, server):
+        for line in server.process.stdout:
+            message = parse(line)
+            with self.lock:
+                if self.server is not server and self.server is not None:
+                    continue  # last words of a server that was replaced
+                identity = message.get("id")
+                if "method" in message:
+                    if isinstance(identity, (str, int)):
+                        self.asked.add(identity)
+                elif identity == HELLO:
+                    if isinstance(message.get("result"), dict):
+                        self.remember("initialize", message["result"])
+                        server.greeted.set()
+                    else:
+                        server.process.kill()
+                    continue
+                elif identity == TOOLS:
+                    result = message.get("result")
+                    if isinstance(result, dict) and not result.get("nextCursor") and result != self.cache.get("tools/list"):
+                        self.remember("tools/list", result)
+                        self.to_client({"jsonrpc": "2.0", "method": "notifications/tools/list_changed"})
+                    continue
+                elif isinstance(identity, (str, int)):
+                    method = self.waiting.pop(identity, None)
+                    if method and "result" in message:
+                        self.remember(method, message["result"])
+                self.last_use = time.monotonic()
+                self.to_client(line)
+        self.ended(server)
+
+    def ended(self, server):
+        server.process.wait()
+        with self.lock:
+            if self.server is server:  # it ended by itself
+                self.server = None
+                self.fail_open()
+
+    def watch(self, server):
+        """A program the server started may hold its output open after it died, so the reader alone would wait forever."""
+        server.process.wait()
+        time.sleep(1)  # let the reader finish first
+        self.ended(server)
+
+    def fail_open(self):
+        for identity in self.waiting:
+            self.to_client(failure(identity, f"{os.path.basename(self.command[0])} stopped before it answered"))
+        self.waiting.clear()
+        self.asked.clear()
+
+    def from_client(self, line):
+        message = parse(line)
+        method, identity = message.get("method"), message.get("id")
+        with self.lock:
+            self.last_use = time.monotonic()
+            if method == "initialize":
+                self.hello = message.get("params") or {}
+            if self.server is None:
+                if identity is None or method is None:
+                    return  # a notification, or an answer to a server that is gone
+                known = self.cache.get(f"initialize:{self.hello.get('protocolVersion')}" if method == "initialize" else method) \
+                    if self.hello is not None and not (message.get("params") or {}).get("cursor") else None
+                if method == "ping":
+                    known = {}
+                if known is not None:
+                    self.to_client({"jsonrpc": "2.0", "id": identity, "result": known})
+                    return
+                try:
+                    self.server = Server(self, introduce=method != "initialize" and self.hello is not None)
+                except OSError as error:
+                    self.to_client(failure(identity, f"{os.path.basename(self.command[0])} could not be started: {error.strerror}"))
+                    return
+            if method is None:
+                if isinstance(identity, (str, int)):
+                    self.asked.discard(identity)
+            elif isinstance(identity, (str, int)):
+                whole = not (message.get("params") or {}).get("cursor")
+                self.waiting[identity] = method if whole and (method == "initialize" or method in LISTS) else None
+            elif method == "notifications/cancelled":
+                cancelled = (message.get("params") or {}).get("requestId")
+                if isinstance(cancelled, (str, int)):
+                    self.waiting.pop(cancelled, None)
+            elif method == "notifications/initialized" and self.server.introduced:
+                return  # we already said so
+            self.server.outbox.put(line)
+
+    def stop_if_idle(self):
+        with self.lock:
+            if self.server is None or self.waiting or self.asked or time.monotonic() - self.last_use < IDLE_SECONDS:
+                return
+            if not any(key.startswith("initialize:") for key in self.cache):
+                return
+            server, self.server = self.server, None
+        server.end()
+
+    def run(self):
+        buffer = b""
+        while True:
+            ready, _, _ = select.select([0], [], [], min(30, IDLE_SECONDS) if self.server else None)
+            if not ready:
+                self.stop_if_idle()
+                continue
+            chunk = os.read(0, 1 << 16)
+            if not chunk:
+                break
+            buffer += chunk
+            *lines, buffer = buffer.split(b"\n")
+            for line in lines:
+                if line.strip():
+                    self.from_client(line + b"\n")
+        with self.lock:
+            server, self.server = self.server, None
+        if server:
+            server.end()
+
+
+def parse(line):
+    try:
+        message = json.loads(line)
+    except ValueError:
+        return {}
+    if not isinstance(message, dict):
+        return {}
+    if not isinstance(message.get("params", {}), dict):
+        del message["params"]
+    return message
+
+
+def failure(identity, text):
+    return {"jsonrpc": "2.0", "id": identity, "error": {"code": -32000, "message": text}}
+
+
+def main(argv):
+    options = {"--scope": None, "--key": None}
+    while len(argv) > 1 and argv[0] in options:
+        options[argv[0]], argv = argv[1], argv[2:]
+    if argv[:1] != ["--"] or len(argv) < 2:
+        sys.exit(__doc__)
+    proxy = Proxy(argv[1:], options["--scope"], options["--key"])
+
+    def leave(*_):
+        if proxy.server:
+            proxy.server.process.terminate()
+        os._exit(0)
+    signal.signal(signal.SIGTERM, leave)
+    signal.signal(signal.SIGINT, leave)
+    proxy.run()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

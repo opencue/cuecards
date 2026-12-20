@@ -7,6 +7,7 @@
  * module can be tested without touching ~/.claude or ~/.codex.
  */
 
+import { lazyMcpServers } from "./lazy-mcp.ts";
 import { createHash, randomUUID } from "node:crypto";
 import type { UserSkill } from "./user-skills";
 import {
@@ -1602,7 +1603,7 @@ function collectProfileMcps(
     const reg = registry[m.id];
     if (reg !== undefined) out[m.id] = reg;
   }
-  return out;
+  return agent === "claude-code" ? lazyMcpServers(out, REPO_ROOT) : out;
 }
 
 // Merge the profile's MCPs over whatever a Claude user-config file already
