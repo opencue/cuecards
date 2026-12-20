@@ -2,7 +2,7 @@
 title: "ges4/bucket — Claude Code skill discovered by cue"
 description: "Personal Scoop bucket by Gesugao-san."
 layout: page
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-19
+- 🗓️ Last pushed: 2026-12-20
 - 🏷️ Tags: apps, claude, claude-ai, claude-code, claude-skill, scoop, scoop-apps, scoop-bucket, scoop-buckets, scoop-libs, scoop-tools
 
 ## Best fit cue profiles

@@ -2,19 +2,19 @@
 title: "ancker1/agentcop — Claude Code skill discovered by cue"
 description: "Lint your AI agent instructions. Finds broken skills, frontmatter typos, stale paths and scripts, contradictions and context bloat in CLAUDE.md, AGENTS.md, skil"
 layout: page
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [ancker1/agentcop](https://github.com/ancker1/agentcop)
 
-**★ 8** · strong (score 5.7) · TypeScript · agent-skills, agents-md, ai-agents, claude-code, claude-md
+**★ 8** · strong (score 5.6) · TypeScript · agent-skills, agents-md, ai-agents, claude-code, claude-md
 
 > Lint your AI agent instructions. Finds broken skills, frontmatter typos, stale paths and scripts, contradictions and context bloat in CLAUDE.md, AGENTS.md, skills, subagents and Cursor rules. Offline, zero config, with --fix.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.6 based on:
 - ⭐ 8 stars
 - 🗓️ Last pushed: 2026-12-09
 - 🏷️ Tags: agent-skills, agents-md, ai-agents, claude-code, claude-md, context-engineering, cursor, github-action, linter, mcp, pre-commit, vscode-extension

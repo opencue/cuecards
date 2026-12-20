@@ -1,59 +1,102 @@
 ---
 title: "Claude Code Skills for core"
-description: "65 community Claude Code skills curated by cue for the core profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "63 community Claude Code skills curated by cue for the core profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [claude-code, core, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `core`
 
-> 65 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **core** profile.
+> 63 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **core** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="deadinternetstudios-100x-engineer-skill"></a>
-## 💎 [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)
+<a id="galleonlabs-hypergrok-trading-desk"></a>
+## 💎 [galleonlabs/hypergrok-trading-desk](https://github.com/galleonlabs/hypergrok-trading-desk)
 
-**★ 7944** · exceptional (score 16) · JavaScript · tags: agent-skill, agent-tools, agentic-engineering, ai-agent-skills, ai-code-review
+**★ 761** · exceptional (score 18.8) · Python · tags: agent-plugins, agent-skills, ai-agents, ai-trading, claude-code
 
-100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code
+HyperGrok gives an AI agent seven desk roles and 17 skills for Hyperliquid. Research needs no key. Execution requires a wallet and approval by default.
 
 ```bash
-cue skills add DeadInternetStudios/100x-engineer-skill --profile core
+cue skills add galleonlabs/hypergrok-trading-desk --profile core
 ```
 
 ---
 
-<a id="jorgut-skill-atlas"></a>
-## 💎 [Jorgut/skill-atlas](https://github.com/Jorgut/skill-atlas)
+<a id="zouchenzhen-thesis-defense-pptx-skill"></a>
+## 💎 [zouchenzhen/thesis-defense-pptx-skill](https://github.com/zouchenzhen/thesis-defense-pptx-skill)
 
-**★ 4** · exceptional (score 15.3) · Python · tags: agent-skills, claude-code, claude-code-skill, disk-usage, git-sync
+**★ 293** · exceptional (score 16.3) · Python · tags: agent-skill, chinese, claude-skill, codex-skill, latex
 
-Local-first agent environment atlas: scan agent tools and copies, audit project roots, measure disk usage, and install optional push reminders — with a guided first-run tour.
-
-✅ SKILL.md
+Codex / Claude Skill for editable thesis-defense PPTX from PDF or LaTeX while preserving a PowerPoint template. 从论文 PDF / LaTeX 生成可编辑答辩 PPTX，并保留指定 PPT 模板风格。
 
 ```bash
-cue skills add Jorgut/skill-atlas --profile core
+cue skills add zouchenzhen/thesis-defense-pptx-skill --profile core
 ```
 
 ---
 
-<a id="dutifyai-dutify-cloud-ai-skill"></a>
-## 💎 [dutifyai/dutify-cloud-ai-skill](https://github.com/dutifyai/dutify-cloud-ai-skill)
+<a id="hertn-mp3-librarian"></a>
+## 💎 [hertn/mp3-librarian](https://github.com/hertn/mp3-librarian)
 
-**★ 0** · exceptional (score 14.5) · Python · tags: ai-agents, claude-code, claude-skill, dutify, feature-requests
+**★ 0** · exceptional (score 15.5) · Python · tags: agent-skill, agent-skills, album-art, apple-music, applescript
 
-Claude Code skill for the Dutify HTTP API — project management, wiki (Codexum) and feature requests (Roadmarq)
+Tidy your entire MP3 library: correct metadata, real album art, organized folders. Also organizes your Apple Music playlists, including subscription songs.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add dutifyai/dutify-cloud-ai-skill --profile core
+cue skills add hertn/mp3-librarian --profile core
+```
+
+---
+
+<a id="open-data-benchmarks-ai-visibility-geo-audit"></a>
+## 💎 [open-data-benchmarks/ai-visibility-geo-audit](https://github.com/open-data-benchmarks/ai-visibility-geo-audit)
+
+**★ 0** · exceptional (score 15.5) · JavaScript · tags: ai-seo, ai-visibility, brand-visibility, chatgpt-citations, citation-tracker
+
+Open-source 6-engine GEO / AI Visibility audit MCP server, CLI & Agent Skill ($0.05 vs $0.195 per 40-row audit, Named vs Named First score & citation URL leaderboard).
+
+✅ SKILL.md
+
+```bash
+cue skills add open-data-benchmarks/ai-visibility-geo-audit --profile core
+```
+
+---
+
+<a id="intiquesoftware-vet-this"></a>
+## 💎 [intiquesoftware/vet-this](https://github.com/intiquesoftware/vet-this)
+
+**★ 8** · exceptional (score 15.1) · Python · tags: claude-code, claude-skill, code-review, security, supply-chain-security
+
+A Claude Code skill that reviews a hyped repo, video or reel for hype, safety and fit, without installing or running it.
+
+✅ SKILL.md
+
+```bash
+cue skills add intiquesoftware/vet-this --profile core
+```
+
+---
+
+<a id="sehunyang-classforge"></a>
+## 💎 [sehunYang/classforge](https://github.com/sehunYang/classforge)
+
+**★ 0** · exceptional (score 15) · JavaScript · tags: claude-code, claude-code-skill, claude-skill, codex, education
+
+수업 설계서 한 장으로 슬라이드·활동지·정답지·교수학습 과정안을 만드는 Claude Code 스킬 (20개 품질 게이트 + 도메인 검토, 계산해서 그린 삽화)
+
+✅ SKILL.md
+
+```bash
+cue skills add sehunYang/classforge --profile core
 ```
 
 ---
@@ -61,7 +104,7 @@ cue skills add dutifyai/dutify-cloud-ai-skill --profile core
 <a id="data-goblin-claude-code-filetree"></a>
 ## 💎 [data-goblin/claude-code-filetree](https://github.com/data-goblin/claude-code-filetree)
 
-**★ 567** · exceptional (score 14.2) · TypeScript · tags: agentic-coding, ai-agents, ai-coding, anthropic, claude
+**★ 569** · exceptional (score 14.2) · TypeScript · tags: agentic-coding, ai-agents, ai-coding, anthropic, claude
 
 IDE-style file tree for Claude Code: a live pane that shows which files Claude reads and edits, with git status, diffs, content search, file previews and guarded paths, in the terminal and the Claude Desktop app.
 
@@ -71,58 +114,15 @@ cue skills add data-goblin/claude-code-filetree --profile core
 
 ---
 
-<a id="frihet-io-frihet-mcp"></a>
-## 💎 [Frihet-io/frihet-mcp](https://github.com/Frihet-io/frihet-mcp)
+<a id="hidorakai002-ai-workspace-archive"></a>
+## 💎 [HIDORAKAI002/ai-workspace-archive](https://github.com/HIDORAKAI002/ai-workspace-archive)
 
-**★ 15** · exceptional (score 13.8) · TypeScript · tags: accounting, ai, ai-agent, ai-native, automation
+**★ 42** · exceptional (score 13.9) · tags: agents, ai, antigravity, automation, claude
 
-Official MCP server for Frihet ERP — 156 operations for AI-powered invoicing, tax & e-invoicing compliance (VeriFactu, TicketBAI, Facturae), banking, CRM, HR/payroll & POS. Works with Claude, ChatGPT, Cursor, Windsurf, Cline, Antigravity, Codex, Copilot, Gemini CLI — and any MCP-compatible client.
-
-```bash
-cue skills add Frihet-io/frihet-mcp --profile core
-```
-
----
-
-<a id="opencue-cuecards"></a>
-## 💎 [opencue/cuecards](https://github.com/opencue/cuecards)
-
-**★ 15** · exceptional (score 13.7) · TypeScript · tags: agent-framework, agent-skill, ai-agents, ai-coding, anthropic
-
-Agent profile manager for Claude Code & Codex. Per-directory profiles select which skills, MCP servers, and plugins load — automatically, before launch. Install: npm install -g cue-ai
+A massive, self-updating local archive of AI tools — 11,000+ agent skills, 240+ MCP servers, 2,200+ IDE rules (Cursor/Cline), and 30+ system prompt collections. One repo to rule them all.
 
 ```bash
-cue skills add opencue/cuecards --profile core
-```
-
----
-
-<a id="rahimira2-security-shadow"></a>
-## 💎 [rahimira2/security-shadow](https://github.com/rahimira2/security-shadow)
-
-**★ 1** · exceptional (score 13.3) · Python · tags: ai-agents, claude-code, claude-skill, code-review, devsecops
-
-Security Shadow - find security risks introduced by new changes before release. A change-scoped security review skill for Claude Code and AI coding agents.
-
-✅ SKILL.md
-
-```bash
-cue skills add rahimira2/security-shadow --profile core
-```
-
----
-
-<a id="roshanjm-apple-hig-skill"></a>
-## 💎 [roshanjm/apple-hig-skill](https://github.com/roshanjm/apple-hig-skill)
-
-**★ 1** · exceptional (score 13.3) · Python · tags: agent-skills, apple, claude, claude-code, claude-skill
-
-Apple's complete Human Interface Guidelines (Liquid Glass era, 173 pages) as a Claude skill and Claude Code plugin
-
-✅ SKILL.md
-
-```bash
-cue skills add roshanjm/apple-hig-skill --profile core
+cue skills add HIDORAKAI002/ai-workspace-archive --profile core
 ```
 
 ---
@@ -130,7 +130,7 @@ cue skills add roshanjm/apple-hig-skill --profile core
 <a id="trystan-sa-product-engineer-skills"></a>
 ## 💎 [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills)
 
-**★ 2084** · exceptional (score 13) · Python
+**★ 2084** · exceptional (score 12.9) · Python
 
 Agent skills for product engineers: count the clicks on your happy path, test flows against a UX budget, plan adoption, instrument analytics, and design and read A/B tests. For Claude Code, Codex and any SKILL.md agent.
 
@@ -143,7 +143,7 @@ cue skills add Trystan-SA/product-engineer-skills --profile core
 <a id="perrylink-dsh-permission-rules"></a>
 ## 💎 [PerryLink/dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules)
 
-**★ 139** · exceptional (score 12.5) · TypeScript · tags: ai-agent, ai-agents, ai-safety, allow-deny-ask, approval
+**★ 139** · exceptional (score 12.6) · TypeScript · tags: ai-agent, ai-agents, ai-safety, allow-deny-ask, approval
 
 Claude Code-style declarative permission rules for DeepSeek Harness: ordered allow/deny/ask rules with tool-name, argument (glob/regex), and workspace-path matching on the tools/pre-execute waterfall, session-log audit, and HMR reload.
 
@@ -153,82 +153,127 @@ cue skills add PerryLink/dsh-permission-rules --profile core
 
 ---
 
-<a id="hivemindoverlord-poe2-mcp"></a>
-## 💎 [HivemindOverlord/poe2-mcp](https://github.com/HivemindOverlord/poe2-mcp)
+<a id="daniellambo-fintech-doctor-skill"></a>
+## 💎 [DanielLambo/fintech-doctor-skill](https://github.com/DanielLambo/fintech-doctor-skill)
 
-**★ 108** · exceptional (score 12.5) · Python
+**★ 1** · exceptional (score 12.3) · Python · tags: aml, claude-code, claude-skill, compliance, fintech
 
-This is a locally-run MCP attempt to make AI like Claude for Desktop or others better understand questions about Path of Exile 2. Good luck to me I guess? -- If you like what you see and would like to see continuing development, please support me with your donations here: https://buymeacoffee.com/tomawar40 -- I will never go paid, and never charge.
-
-```bash
-cue skills add HivemindOverlord/poe2-mcp --profile core
-```
-
----
-
-<a id="bolitaria-tradeguard-skill"></a>
-## 💎 [bolitaria/tradeguard-skill](https://github.com/bolitaria/tradeguard-skill)
-
-**★ 1** · exceptional (score 11.3) · JavaScript · tags: agent-skills, ai-agents, claude-skill, fintech, llm
-
-Deterministic trade and payment risk checks for AI agents, powered by a hosted policy engine: ALLOW/DENY, reason code and audit id. Skill + MCP + SDKs.
+Read-only compliance doctor for fintech codebases, built as a Claude Code skill. Flags money-transmission, Reg E/Z, OFAC, BSA/AML, UDAAP, PCI and GDPR risk with file:line evidence, the governing law and a fix plan. Clone into ~/.claude/skills/, then ask Claude to "run the doctor". Ships an HTML dashboard and a sponsor-bank evidence pack.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add bolitaria/tradeguard-skill --profile core
+cue skills add DanielLambo/fintech-doctor-skill --profile core
 ```
 
 ---
 
-<a id="ronnikc-agent-os-protocol"></a>
-## 💎 [ronnikc/agent-os-protocol](https://github.com/ronnikc/agent-os-protocol)
+<a id="allyjuma1-easel-js-cpu-render-kit"></a>
+## 💎 [AllyJuma1/easel-js-cpu-render-kit](https://github.com/AllyJuma1/easel-js-cpu-render-kit)
 
-**★ 9** · exceptional (score 10.9) · TypeScript · tags: agentic, agentic-ai, agentic-coding, agentic-commerce, agentic-engineering
+**★ 1** · exceptional (score 11.8) · HTML · tags: agent-skill, agent-skills, claude, claude-plugin, claude-skill
 
-Agent OS Protocol
+🚀 WebGPU Agent Skill 2026: Build GPU Apps with Easel.js & AI Coding Agents
 
 ```bash
-cue skills add ronnikc/agent-os-protocol --profile core
+cue skills add AllyJuma1/easel-js-cpu-render-kit --profile core
 ```
 
 ---
 
-<a id="mdrzn-macos-screenshot-uploader"></a>
-## 💎 [mdrzn/macos-screenshot-uploader](https://github.com/mdrzn/macos-screenshot-uploader)
+<a id="brunoalfabl07-dot-skill-publisher-metaforge"></a>
+## 💎 [brunoalfabl07-dot/skill-publisher-metaforge](https://github.com/brunoalfabl07-dot/skill-publisher-metaforge)
 
-**★ 34** · exceptional (score 10.8) · Swift · tags: ai-coding, claude-code, codex, developer-tools, macos
+**★ 0** · exceptional (score 11.5) · HTML · tags: ai-agent, claude-code, claude-plugin, claude-skill, clawhub
 
-📸 Upload macOS screenshots over SSH and paste remote paths into Claude Code, Codex or any terminal. Native menu bar app with search, hover previews and drag & drop.
+Best Free GitHub Skill Publisher Tool 2026 - Auto Deploy Local Skills to ClawHub
 
 ```bash
-cue skills add mdrzn/macos-screenshot-uploader --profile core
+cue skills add brunoalfabl07-dot/skill-publisher-metaforge --profile core
 ```
 
 ---
 
-<a id="nishkarsh-shah-prompt-master"></a>
-## 💎 [nishkarsh-shah/prompt-master](https://github.com/nishkarsh-shah/prompt-master)
+<a id="adidacta-pmf-detective"></a>
+## 💎 [adidacta/pmf-detective](https://github.com/adidacta/pmf-detective)
 
-**★ 30** · exceptional (score 10.7) · tags: chatgpt, claude, claude-code, claude-plugin, claude-skill
+**★ 18** · exceptional (score 11.4) · HTML · tags: claude-code, claude-code-marketplace, claude-code-plugin, claude-code-plugins, claude-code-skill
 
-Rough prompt in, clear prompt out, plus a suggested model and effort level to run it
+Map your market assumptions and test the riskiest first: who it is for, why they would care, the offer, and the experiment. A Claude Code plugin with a visual playground.
 
 ```bash
-cue skills add nishkarsh-shah/prompt-master --profile core
+cue skills add adidacta/pmf-detective --profile core
 ```
 
 ---
 
-<a id="priteshm13-odoo-sync-patterns-skill"></a>
-## 💎 [priteshM13/Odoo_Sync_Patterns_Skill](https://github.com/priteshM13/Odoo_Sync_Patterns_Skill)
+<a id="guid-lab-redaktor"></a>
+## 💎 [Guid-Lab/redaktor](https://github.com/Guid-Lab/redaktor)
 
-**★ 0** · exceptional (score 10.5) · tags: agent-skill, agent-skills, claude, claude-code, claude-code-skill
+**★ 0** · exceptional (score 11) · JavaScript · tags: claude, claude-skill, linter, mcp, polish
 
-Agent skill: patterns for apps that copy data from Odoo through its external API without data loss.
+Skill do korekty i redakcji polszczyzny dla Claude Code i claude.ai: werdykty BŁĄD/WARIANT/STYL, baza PWN/RJP, linter
+
+✅ SKILL.md
 
 ```bash
-cue skills add priteshM13/Odoo_Sync_Patterns_Skill --profile core
+cue skills add Guid-Lab/redaktor --profile core
+```
+
+---
+
+<a id="codebyjj-kavel-music-video-mcp-sdk"></a>
+## 💎 [CodeByJJ/kavel-music-video-mcp-sdk](https://github.com/CodeByJJ/kavel-music-video-mcp-sdk)
+
+**★ 0** · exceptional (score 11) · JavaScript · tags: ai-music-video, claude-skill, mcp, sdk, storyboard
+
+Beat-synced LRC/SRT storyboard cue toolkit, Agent Skill, and TypeScript/Python MCP SDK for Kavel AI music video generator.
+
+✅ SKILL.md
+
+```bash
+cue skills add CodeByJJ/kavel-music-video-mcp-sdk --profile core
+```
+
+---
+
+<a id="codebyjj-kavel-image-mcp-skill"></a>
+## 💎 [CodeByJJ/kavel-image-mcp-skill](https://github.com/CodeByJJ/kavel-image-mcp-skill)
+
+**★ 0** · exceptional (score 11) · JavaScript · tags: ai-image-generator, claude-skill, gemini-cli-extension, mcp, model-context-protocol
+
+Zero-dependency Streamable HTTP MCP client, Claude/Gemini Agent Skill, and aspect-ratio prompt studio for Kavel AI image generator.
+
+✅ SKILL.md
+
+```bash
+cue skills add CodeByJJ/kavel-image-mcp-skill --profile core
+```
+
+---
+
+<a id="sipi-bot-sipi-agent-skills"></a>
+## 💎 [Sipi-bot/sipi-agent-skills](https://github.com/Sipi-bot/sipi-agent-skills)
+
+**★ 1** · exceptional (score 10.8) · tags: agent-skill, agent-skills, claude-code, claude-skill, skill
+
+Free SKILL.md agent skills: prechecks, gas oracle, dependency trust, job audit (x402/USDC on Base)
+
+```bash
+cue skills add Sipi-bot/sipi-agent-skills --profile core
+```
+
+---
+
+<a id="aalhadc-seo-aeo-geo-mcp"></a>
+## 💎 [aalhadc/seo-aeo-geo-mcp](https://github.com/aalhadc/seo-aeo-geo-mcp)
+
+**★ 0** · exceptional (score 10.5) · tags: aeo, ai-search, answer-engine-optimization, claude-code, claude-code-plugins
+
+Remote MCP server: audit any page for Google + AI search (ChatGPT, Claude, Perplexity) and get a fix pack your coding agent applies.
+
+```bash
+cue skills add aalhadc/seo-aeo-geo-mcp --profile core
 ```
 
 ---
@@ -236,7 +281,7 @@ cue skills add priteshM13/Odoo_Sync_Patterns_Skill --profile core
 <a id="swih-pob-verdict"></a>
 ## 💎 [Swih/pob-verdict](https://github.com/Swih/pob-verdict)
 
-**★ 4** · exceptional (score 10.2) · Lua · tags: ai, ai-agent, build-optimizer, claude, claude-code
+**★ 5** · exceptional (score 10.3) · Lua · tags: ai, ai-agent, build-optimizer, claude, claude-code
 
 Path of Building MCP server for Path of Exile 2 (PoE2, PoB2). Ask Claude, Claude Code or Codex about your build: gear, passive tree, gems, DPS. Every number computed by your own PoB. No account, no cookies, no trade requests.
 
@@ -246,15 +291,15 @@ cue skills add Swih/pob-verdict --profile core
 
 ---
 
-<a id="ncaq-konoka"></a>
-## 💎 [ncaq/konoka](https://github.com/ncaq/konoka)
+<a id="azharshkh-customus-credit-api"></a>
+## 💎 [azharshkh/customus-credit-api](https://github.com/azharshkh/customus-credit-api)
 
-**★ 3** · exceptional (score 10.2) · TypeScript · tags: claude-code, claude-code-plugin, claude-code-skill, prompt
+**★ 70** · exceptional (score 10.1) · HTML · tags: 3d-generation, ai-agents, claude-code, claude-skill, customuse
 
-AI prompts, agents, and skills as loadable plugins.
+AI Image to 3D Mesh Rigging and Roblox Asset API Cost Tracker 2026
 
 ```bash
-cue skills add ncaq/konoka --profile core
+cue skills add azharshkh/customus-credit-api --profile core
 ```
 
 ---
@@ -262,7 +307,7 @@ cue skills add ncaq/konoka --profile core
 <a id="kulaxyz-self-learning-skills"></a>
 ## 💎 [Kulaxyz/self-learning-skills](https://github.com/Kulaxyz/self-learning-skills)
 
-**★ 924** · exceptional (score 10)
+**★ 926** · exceptional (score 10)
 
 A self-improving skill for AI coding agents (Claude Code, Cursor, AGENTS.md): recognize a hard-won golden path in a session and harvest it into a reusable skill/rule for next time.
 
@@ -272,28 +317,15 @@ cue skills add Kulaxyz/self-learning-skills --profile core
 
 ---
 
-<a id="bitranox-igittigitt"></a>
-## 💎 [bitranox/igittigitt](https://github.com/bitranox/igittigitt)
+<a id="ronnikc-agent-os-protocol"></a>
+## 💎 [ronnikc/agent-os-protocol](https://github.com/ronnikc/agent-os-protocol)
 
-**★ 32** · exceptional (score 10) · Python · tags: claude-code, claude-code-plugin, cli, copytree, cross-platform
+**★ 11** · exceptional (score 10) · TypeScript · tags: agentic, agentic-ai, agentic-coding, agentic-commerce, agentic-engineering
 
-Git-compatible .gitignore parser and path filter for Python: library and streaming CLI, include/whitelist mode, shutil.copytree filter, memory-bounded for millions of paths. Ships as a Claude Code plugin too.
-
-```bash
-cue skills add bitranox/igittigitt --profile core
-```
-
----
-
-<a id="senjuwoo-ultimate-ai-starter-bundle"></a>
-## 💎 [SenjuWoo/Ultimate-AI-Starter-Bundle](https://github.com/SenjuWoo/Ultimate-AI-Starter-Bundle)
-
-**★ 11** · exceptional (score 10) · JavaScript · tags: ai-agents, ai-automation, ai-autonomy, antigravity, automation
-
-One Windows installer that gives Claude Code, Codex, Grok, Kimi, Hermes and Google Antigravity the same skills, MCPs and project knowledge. Skills load on demand, optional MCPs stay parked, and game-modding forges are discovered as independent add-ons.
+Agent OS Protocol
 
 ```bash
-cue skills add SenjuWoo/Ultimate-AI-Starter-Bundle --profile core
+cue skills add ronnikc/agent-os-protocol --profile core
 ```
 
 ---
@@ -314,25 +346,12 @@ cue skills add funkadelic/claude-nomad --profile core
 <a id="leeyudok-agents-scaffold"></a>
 ## 💎 [LeeYudok/agents-scaffold](https://github.com/LeeYudok/agents-scaffold)
 
-**★ 42** · exceptional (score 9.7) · Python · tags: agent-skills, agentic-coding, agents-md, ai-agents, ai-coding
+**★ 42** · exceptional (score 9.6) · Python · tags: agent-skills, agentic-coding, agents-md, ai-agents, ai-coding
 
 Guardrails for AI coding agents — Claude Code, Codex and Antigravity — enforced by a real git pre-commit gate. One command installs AGENTS.md, path-scoped rules, skills, subagents, hooks and 13 stack presets. Plain files, offline-ready. English / 한국어
 
 ```bash
 cue skills add LeeYudok/agents-scaffold --profile core
-```
-
----
-
-<a id="priteshm13-plain-language-skill-iso-24495-1"></a>
-## 💎 [priteshM13/Plain_Language_Skill_ISO_24495-1](https://github.com/priteshM13/Plain_Language_Skill_ISO_24495-1)
-
-**★ 0** · exceptional (score 9.5) · Python · tags: agent-skill, agent-skills, claude-code, claude-code-skill, claude-skill
-
-Agent skill: write and review plain language with the 4 principles of ISO 24495-1 (relevant, findable, understandable, usable). Includes a checklist, examples and a small linter. Not affiliated with ISO.
-
-```bash
-cue skills add priteshM13/Plain_Language_Skill_ISO_24495-1 --profile core
 ```
 
 ---
@@ -363,28 +382,28 @@ cue skills add personalautomation/SClaude --profile core
 
 ---
 
-<a id="constructelligence-lab-construction-mcp"></a>
-## 💎 [constructelligence-lab/construction-mcp](https://github.com/constructelligence-lab/construction-mcp)
+<a id="drkostas-claude-ops"></a>
+## 💎 [drkostas/claude-ops](https://github.com/drkostas/claude-ops)
 
-**★ 6** · exceptional (score 9.1) · Python · tags: aec, ai, ai-agents, calculator, change-orders
+**★ 5** · exceptional (score 9) · Python · tags: ai-agents, anthropic, automation, claude, claude-code
 
-Free construction MCP server for Claude, Cursor and AI assistants: cost codes, CPM critical path, pay applications, change orders, earned value, quantity calculators. Offline, no dependencies.
+Tools for running many Claude Code chats on one machine
 
 ```bash
-cue skills add constructelligence-lab/construction-mcp --profile core
+cue skills add drkostas/claude-ops --profile core
 ```
 
 ---
 
-<a id="taoq-ai-wuwei"></a>
-## 💎 [taoq-ai/wuwei](https://github.com/taoq-ai/wuwei)
+<a id="rashedint32-glass"></a>
+## 💎 [rashedInt32/glass](https://github.com/rashedInt32/glass)
 
-**★ 7** · exceptional (score 9.1) · Python · tags: agentic-workflow, ai-agents, autonomous-agents, claude-code, claude-code-plugin
+**★ 20** · exceptional (score 8.8) · TypeScript · tags: claude-code, claude-code-mod, claude-code-plugin, developer-tools, markdown
 
-无为 WUWEI: software development framework for agents. Run a chartered agent team through your day, with guards that make the safe path the default one. Claude Code and Codex Plugin.
+A Claude Code mod that redraws the terminal transcript: turn headers with a dot per tool call, a tool tree with timings, code and diff cards, colored commands and paths, 13 palettes.
 
 ```bash
-cue skills add taoq-ai/wuwei --profile core
+cue skills add rashedInt32/glass --profile core
 ```
 
 ---
@@ -402,54 +421,28 @@ cue skills add ztxtech/layer-guard --profile core
 
 ---
 
-<a id="paraproservices-geo-seo-kit"></a>
-## 💎 [ParaProServices/geo-seo-kit](https://github.com/ParaProServices/geo-seo-kit)
+<a id="zph-xx-yinyibox-skill"></a>
+## 💎 [ZPH-xx/yinyibox-skill](https://github.com/ZPH-xx/yinyibox-skill)
 
-**★ 1** · exceptional (score 8.8) · Python · tags: aeo, agent-skills, agent-tool, claude-skill, codex-skill
+**★ 0** · exceptional (score 8.5) · JavaScript · tags: agent-skill, box-template, claude-skill, codex, die-cut
 
-Open-source SEO, AEO, GEO & LLM Visibility CLI, read-only SSRF-hardened MCP server, site setup verifier, 11 Agent Skills, and multi-client installer (Python stdlib)
+印懿刀模 Agent Skill —— 273 款纸盒盒型的刀模生成：查目录与参数、免费预览刀线、导出 dxf/pdf/svg/json。给 Codex / Claude / Cursor / 豆包用：npx skills add ZPH-xx/yinyibox-skill
 
 ```bash
-cue skills add ParaProServices/geo-seo-kit --profile core
+cue skills add ZPH-xx/yinyibox-skill --profile core
 ```
 
 ---
 
-<a id="rashedint32-glass"></a>
-## 💎 [rashedInt32/glass](https://github.com/rashedInt32/glass)
+<a id="instabox-lviv-photobooth"></a>
+## 💎 [instabox-lviv/photobooth](https://github.com/instabox-lviv/photobooth)
 
-**★ 20** · exceptional (score 8.7) · TypeScript · tags: claude-code, claude-code-mod, claude-code-plugin, developer-tools, markdown
+**★ 0** · exceptional (score 8.5) · tags: agent-skill, claude-skill, lviv, photo-booth, photobooth
 
-A Claude Code mod that redraws the terminal transcript: turn headers with a dot per tool call, a tool tree with timings, code and diff cards, colored commands and paths, 13 palettes.
-
-```bash
-cue skills add rashedInt32/glass --profile core
-```
-
----
-
-<a id="tolsocooperations-free-claude-code"></a>
-## 💎 [tolsocooperations/free-claude-code](https://github.com/tolsocooperations/free-claude-code)
-
-**★ 3** · exceptional (score 8.7) · tags: claude-code, claude-code-cli, claude-code-hooks, claude-code-marketplace, claude-code-mod
-
-Free Claude Code Fable 5.1, an AI coding tool resource for developers interested in AI-assisted programming and modern software development.
+Як працює фотобудка з миттєвим друком: знання і скіл для ШІ-агентів від Instabox Lviv. Photo booth knowledge and an AI agent skill.
 
 ```bash
-cue skills add tolsocooperations/free-claude-code --profile core
-```
-
----
-
-<a id="mikaevnikita-golden-harness"></a>
-## 💎 [mikaevnikita/golden-harness](https://github.com/mikaevnikita/golden-harness)
-
-**★ 14** · exceptional (score 8.4) · Python · tags: agent-orchestration, agent-skills, claude-code, claude-code-plugin, claude-code-skill
-
-The best practices of AI coding, mixed into one workflow for Claude Code. Karpathy's principles, Matt Pocock's skills, superpowers' discipline, OpenSpec specs and Trail of Bits security audits, held together by gates the agent cannot skip.
-
-```bash
-cue skills add mikaevnikita/golden-harness --profile core
+cue skills add instabox-lviv/photobooth --profile core
 ```
 
 ---
@@ -467,6 +460,19 @@ cue skills add AlexisBalayre/claude-code-config --profile core
 
 ---
 
+<a id="constructelligence-lab-construction-mcp"></a>
+## 💎 [constructelligence-lab/construction-mcp](https://github.com/constructelligence-lab/construction-mcp)
+
+**★ 8** · exceptional (score 8.2) · Python · tags: aec, ai, ai-agents, calculator, change-orders
+
+Free construction MCP server for Claude, Cursor and AI assistants: cost codes, CPM critical path, pay applications, change orders, earned value, quantity calculators. Offline, no dependencies.
+
+```bash
+cue skills add constructelligence-lab/construction-mcp --profile core
+```
+
+---
+
 <a id="perrylink-dsh-fast"></a>
 ## 💎 [PerryLink/dsh-fast](https://github.com/PerryLink/dsh-fast)
 
@@ -480,54 +486,15 @@ cue skills add PerryLink/dsh-fast --profile core
 
 ---
 
-<a id="dev-elph-clickable-paths"></a>
-## 💎 [dev-elph/clickable-paths](https://github.com/dev-elph/clickable-paths)
+<a id="pharn-dev-skills"></a>
+## 💎 [pharn-dev/skills](https://github.com/pharn-dev/skills)
 
-**★ 7** · exceptional (score 8) · TypeScript · tags: claude-code, claude-code-mod, claude-code-plugin, file-paths, hyperlinks
+**★ 0** · exceptional (score 8) · JavaScript · tags: claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-skills
 
-Claude Code mod: file paths in replies become links. Click the folder part, the file name or the line number to open the folder, the file or your editor at that line. Windows, macOS, Linux.
-
-```bash
-cue skills add dev-elph/clickable-paths --profile core
-```
-
----
-
-<a id="ahuiyuchuan-agent-tips"></a>
-## 💎 [ahuiyuchuan/agent-tips](https://github.com/ahuiyuchuan/agent-tips)
-
-**★ 0** · exceptional (score 8) · TypeScript · tags: agent-prompt, agent-prompts, agent-skills, agent-tips, agenttips
-
-agent-tips是本地提示词管理与组合工作台，支持模板变量、上下文预览和一键复制，适用于 Codex 及其他 AI Agent。
+Claude Code skills for pharn-ci and Phargus. Phargus skills also run in Codex.
 
 ```bash
-cue skills add ahuiyuchuan/agent-tips --profile core
-```
-
----
-
-<a id="priteshm13-windows-git-worktree-skill"></a>
-## 💎 [priteshM13/Windows_Git_Worktree_Skill](https://github.com/priteshM13/Windows_Git_Worktree_Skill)
-
-**★ 0** · exceptional (score 8) · PowerShell · tags: agent-skills, claude-code, claude-code-skill, git-worktree, junction
-
-Agent skill: run parallel git worktrees on Windows and remove them safely, with node_modules shared through junctions.
-
-```bash
-cue skills add priteshM13/Windows_Git_Worktree_Skill --profile core
-```
-
----
-
-<a id="seven128-project-tiny-context-harness"></a>
-## ✨ [Seven128/project-tiny-context-harness](https://github.com/Seven128/project-tiny-context-harness)
-
-**★ 8** · strong (score 7.8) · TypeScript · tags: agent-context, agent-memory, agents-md, ai-agents, ai-coding
-
-Repo-native project memory for coding agents (Claude Code, Codex, Cursor, Antigravity) — ~500-token AGENTS.md & L0-L3 path routing.
-
-```bash
-cue skills add Seven128/project-tiny-context-harness --profile core
+cue skills add pharn-dev/skills --profile core
 ```
 
 ---
@@ -571,23 +538,10 @@ cue skills add SylphAI-Inc/atskills --profile core
 
 ---
 
-<a id="thecolliery-coalhearth"></a>
-## ✨ [TheColliery/CoalHearth](https://github.com/TheColliery/CoalHearth)
-
-**★ 4** · strong (score 7.2) · JavaScript · tags: ai-agents, ai-coding, antigravity, claude, claude-code
-
-Session warm-resume + handoff journal for AI coding agents - journals every step so an interrupted session resumes instead of rebuilding. Validated on Claude Code and Antigravity (plugin path, headless); works with Gemini CLI, Copilot CLI, Devin CLI, Kiro and Augment. Reduces limit-hit damage; does not prevent it.
-
-```bash
-cue skills add TheColliery/CoalHearth --profile core
-```
-
----
-
 <a id="sunglasses-dev-sunglasses"></a>
 ## ✨ [sunglasses-dev/sunglasses](https://github.com/sunglasses-dev/sunglasses)
 
-**★ 11** · strong (score 7.1) · Python · tags: agent-security, ai-agent-security, ai-agents, ai-safety, ai-security
+**★ 11** · strong (score 7) · Python · tags: agent-security, ai-agent-security, ai-agents, ai-safety, ai-security
 
 Open source input firewall for AI agents, beta. A local scanner checks text, code, PDFs, images, QR codes, audio and video with 1,570 patterns across 117 categories and reports findings and incomplete scans. A Claude Code hook blocks secret material in tool calls and the paths and hosts your policy lists before tools run.
 
@@ -597,10 +551,23 @@ cue skills add sunglasses-dev/sunglasses --profile core
 
 ---
 
+<a id="853948826-bit-poe2-skills"></a>
+## ✨ [853948826-bit/poe2-skills](https://github.com/853948826-bit/poe2-skills)
+
+**★ 4** · strong (score 6.8) · Python · tags: agent-skills, claude-code, path-of-building, path-of-exile-2, poe2
+
+流放之路2（PoE2）AI 助手技能包（精简版）：基于 Path of Building 引擎的天赋、宝石、装备、地图词缀、过滤器等 11 个 skill，支持 Claude Code / WorkBuddy / DeepSeek Harness
+
+```bash
+cue skills add 853948826-bit/poe2-skills --profile core
+```
+
+---
+
 <a id="pcdamasceno-cisco-sdwan-mcp"></a>
 ## ✨ [pcDamasceno/cisco-sdwan-mcp](https://github.com/pcDamasceno/cisco-sdwan-mcp)
 
-**★ 1** · strong (score 6.8) · Python · tags: ai-agents, catalyst-sdwan, cisco, claude, fastmcp
+**★ 1** · strong (score 6.7) · Python · tags: ai-agents, catalyst-sdwan, cisco, claude, fastmcp
 
 MCP server for Cisco Catalyst SD-WAN Manager (vManage). Read-only by default: fabric inventory, device health, control connections, BFD/OMP state, alarms, tunnel path quality, templates and policies as MCP tools for Claude and other AI assistants.
 
@@ -610,15 +577,15 @@ cue skills add pcDamasceno/cisco-sdwan-mcp --profile core
 
 ---
 
-<a id="853948826-bit-poe2-skills"></a>
-## ✨ [853948826-bit/poe2-skills](https://github.com/853948826-bit/poe2-skills)
+<a id="warrendeanlangeveldt-code-kit"></a>
+## ✨ [warrendeanlangeveldt/code-kit](https://github.com/warrendeanlangeveldt/code-kit)
 
-**★ 2** · strong (score 6.5) · Python · tags: agent-skills, claude-code, path-of-building, path-of-exile-2, poe2
+**★ 2** · strong (score 6.5) · JavaScript · tags: agentic-coding, ai-agents, claude-code, claude-code-hooks, claude-code-plugin
 
-流放之路2（PoE2）AI 助手技能包（精简版）：基于 Path of Building 引擎的天赋、宝石、装备、地图词缀、过滤器等 11 个 skill，支持 Claude Code / WorkBuddy / DeepSeek Harness
+Keeps AI coding agents inside your project's rules: lanes, layer rules, protected paths and proof before finish, enforced by Claude Code hooks and in CI
 
 ```bash
-cue skills add 853948826-bit/poe2-skills --profile core
+cue skills add warrendeanlangeveldt/code-kit --profile core
 ```
 
 ---
@@ -677,41 +644,41 @@ cue skills add ExtantApe/theseus --profile core
 
 ---
 
-<a id="bamchoh-tsukuraku"></a>
-## ✨ [bamchoh/tsukuraku](https://github.com/bamchoh/tsukuraku)
+<a id="sel894081-prog-shelldrift"></a>
+## ✨ [sel894081-prog/ShellDrift](https://github.com/sel894081-prog/ShellDrift)
 
-**★ 1** · strong (score 6.3) · C++ · tags: ai, claude-skill, hmi, industrial-automation, lvgl
+**★ 1** · strong (score 6.3) · Go · tags: ai-agents, claude-code, cli, codex-cli, debugging
 
-Tsukuraku (ツクラク): an HMI designer and runtime whose screens an AI can draw. Runs on a PC and on Raspberry Pi touch panels (LVGL); Modbus, SLMP, FINS, OPC UA, MQTT.
+Tests pass in your terminal but fail in Claude Code or Codex? Compare PATH, Node.js, Python and Git versions locally, then verify the fix.
 
 ```bash
-cue skills add bamchoh/tsukuraku --profile core
+cue skills add sel894081-prog/ShellDrift --profile core
 ```
 
 ---
 
-<a id="printyourvehicle-mesh2cad"></a>
-## ✨ [PrintYourVehicle/mesh2cad](https://github.com/PrintYourVehicle/mesh2cad)
+<a id="fadymohyeldeen-cv-tailor"></a>
+## ✨ [fadymohyeldeen/cv-tailor](https://github.com/fadymohyeldeen/cv-tailor)
 
-**★ 1** · strong (score 6.3) · Python · tags: 3d-printing, automotive, b-spline, cad, claude-skill
+**★ 0** · strong (score 6) · Python · tags: ats, ats-checker, ats-optimization, ats-resume, ats-score
 
-Reverse-engineer vehicle game meshes into editable NURBS CAD (STEP/IGES) and 3D-printable solids. Includes experiments and a AI agent skill.
+A free Claude skill that fits your CV to a job description. It rewords in the job's words and adds only what you confirm. No made-up skills or numbers.
 
 ```bash
-cue skills add PrintYourVehicle/mesh2cad --profile core
+cue skills add fadymohyeldeen/cv-tailor --profile core
 ```
 
 ---
 
-<a id="shahedtech-iwant-mcp"></a>
-## ✨ [shahedtech/iwant-mcp](https://github.com/shahedtech/iwant-mcp)
+<a id="yarden-zamir-news"></a>
+## ✨ [Yarden-zamir/news](https://github.com/Yarden-zamir/news)
 
-**★ 1** · strong (score 6.3) · Python · tags: ai-agents, ai-agents-and-tools, ai-agents-automation, ai-agents-mcp, claude-code-plugins
+**★ 0** · strong (score 6) · HTML · tags: changelorg, claude-code-skill, cloudflare-workers, newspaper, static-site
 
-Screenshot any tool, repo, MCP, or skill -> Click "Setup Now" -> Your AI agent installs it autonomously (Antigravity, Codex, Claude Code). Includes Multi-Snap, Duplicate Check & 1-Click Undo.
+The changelorg Gazette: a weekly newspaper built by an agent from changelorg feeds. Renderer, agent skill and site for news.yarden-zamir.com.
 
 ```bash
-cue skills add shahedtech/iwant-mcp --profile core
+cue skills add Yarden-zamir/news --profile core
 ```
 
 ---
@@ -732,7 +699,7 @@ cue skills add xirba13/battle-cats-gacha-explorer --profile core
 <a id="ancker1-agentcop"></a>
 ## ✨ [ancker1/agentcop](https://github.com/ancker1/agentcop)
 
-**★ 8** · strong (score 5.7) · TypeScript · tags: agent-skills, agents-md, ai-agents, claude-code, claude-md
+**★ 8** · strong (score 5.6) · TypeScript · tags: agent-skills, agents-md, ai-agents, claude-code, claude-md
 
 Lint your AI agent instructions. Finds broken skills, frontmatter typos, stale paths and scripts, contradictions and context bloat in CLAUDE.md, AGENTS.md, skills, subagents and Cursor rules. Offline, zero config, with --fix.
 
@@ -745,7 +712,7 @@ cue skills add ancker1/agentcop --profile core
 <a id="molirforge-universal-quant-tournament-mcp"></a>
 ## ✨ [MolirForge/universal-quant-tournament-mcp](https://github.com/MolirForge/universal-quant-tournament-mcp)
 
-**★ 3** · strong (score 5.7) · JavaScript · tags: agent-skills, ai-trading-bot-execution, algorithmic-trading-quantitative, alpaca, backtesting
+**★ 3** · strong (score 5.6) · JavaScript · tags: agent-skills, ai-trading-bot-execution, algorithmic-trading-quantitative, alpaca, backtesting
 
 Institutional quantitative trading MCP server for Claude Desktop & AI agents. Features an 8-strategy out-of-sample walk-forward tournament, Higher-Timeframe regime & ForexFactory macro calendar filters, a 1,000-path Bayesian Monte Carlo risk gate, and automated multi-broker bracket order execution for MetaTrader 5, Alpaca, and Tradovate.
 
@@ -755,15 +722,15 @@ cue skills add MolirForge/universal-quant-tournament-mcp --profile core
 
 ---
 
-<a id="reddiana-ariadnensd"></a>
-## ✨ [reddiana/AriadneNSD](https://github.com/reddiana/AriadneNSD)
+<a id="brunogallo-poe-build-skill"></a>
+## ✨ [brunogallo/Poe-Build-Skill](https://github.com/brunogallo/Poe-Build-Skill)
 
-**★ 3** · strong (score 5.7) · HTML · tags: algorithm-visualization, claude-skill, diagram-editor, nassi-shneiderman, nassi-shneiderman-diagrams
+**★ 1** · strong (score 5.3) · Python · tags: claude-code, claude-skills, path-of-building, path-of-exile, poe2
 
-Free, open-source editor for Nassi–Shneiderman diagrams (NS diagrams) in the browser. Draw by structural editing — select blocks and wrap them. Files are .ns.svg: picture and source in one. Obsidian plugin and Claude skill in beta.
+Path of Exile 2 build calculator for Claude: runs the real Path of Building to compare items, review the passive tree, test gems, compare with poe.ninja characters and price a build on the trade market.
 
 ```bash
-cue skills add reddiana/AriadneNSD --profile core
+cue skills add brunogallo/Poe-Build-Skill --profile core
 ```
 
 ---
@@ -784,12 +751,25 @@ cue skills add Sh0oya/agent-stack-lint --profile core
 <a id="mbotirjondev-skillset-lint"></a>
 ## 🔹 [MBotirjonDev/skillset-lint](https://github.com/MBotirjonDev/skillset-lint)
 
-**★ 1** · potential (score 4.9) · JavaScript · tags: agent-skills, ai-agents, claude-code, claude-skills, codex
+**★ 1** · potential (score 4.8) · JavaScript · tags: agent-skills, ai-agents, claude-code, claude-skills, codex
 
 Lint Agent Skills (SKILL.md) one by one and as a set: spec, triggers, broken paths, risky scripts, overlapping skills. Agent skill + zero-dep CLI + GitHub Action.
 
 ```bash
 cue skills add MBotirjonDev/skillset-lint --profile core
+```
+
+---
+
+<a id="yl1n-antigravity-large-file-drop"></a>
+## 🔹 [YL1N/antigravity-large-file-drop](https://github.com/YL1N/antigravity-large-file-drop)
+
+**★ 1** · potential (score 4.3) · JavaScript
+
+Claude-Code-style local file path references for >10MB files, folders, and Office/data binaries in Google Antigravity Desktop
+
+```bash
+cue skills add YL1N/antigravity-large-file-drop --profile core
 ```
 
 ---
@@ -833,15 +813,15 @@ cue skills add GeorgeAuth26/authentalink-playbook --profile core
 
 ---
 
-<a id="m0shiko-opsec-purge"></a>
-## 🔹 [M0shiko/opsec-purge](https://github.com/M0shiko/opsec-purge)
+<a id="atomicgarybusey-bytecodeagent"></a>
+## 🔹 [AtomicGaryBusey/BytecodeAgent](https://github.com/AtomicGaryBusey/BytecodeAgent)
 
-**★ 1** · potential (score 3.3) · Shell
+**★ 1** · potential (score 3.3) · Python · tags: aarch64, assembly, benchmark, code-generation, evaluation
 
-🧹 Share files without the hidden trail that leads back to you. Strips EXIF/GPS, timezones, author names, home paths, hostnames, IPs, secrets and git history, then proves it with a forensic audit. CLI + Claude Code skill.
+Can LLMs write x86-64 and AArch64 machine code directly? Four emission paths (streamed assembly, structured JSON, portable IR, raw hex), a Unicorn differential harness that proves the code correct, and a fair live eval of 40+ models: Claude, Codex, Gemini, Grok, Kimi, Copilot, Azure Foundry, Fireworks, Apple and local open-weight models.
 
 ```bash
-cue skills add M0shiko/opsec-purge --profile core
+cue skills add AtomicGaryBusey/BytecodeAgent --profile core
 ```
 
 ---
@@ -859,15 +839,15 @@ cue skills add ckanthony/Chisel --profile core
 
 ---
 
-<a id="zarpay-rails-template"></a>
-## 🔹 [zarpay/rails-template](https://github.com/zarpay/rails-template)
+<a id="m0shiko-opsec-purge"></a>
+## 🔹 [M0shiko/opsec-purge](https://github.com/M0shiko/opsec-purge)
 
-**★ 13** · potential (score 3) · Ruby
+**★ 1** · potential (score 3.2) · Shell
 
-Opinionated, agent-native Rails template — the production Rails starter ZAR uses internally, packaged with a CLAUDE.md operating manual, 32 Claude skills, and 17 path-scoped coding rules.
+🧹 Share files without the hidden trail that leads back to you. Strips EXIF/GPS, timezones, author names, home paths, hostnames, IPs, secrets and git history, then proves it with a forensic audit. CLI + Claude Code skill.
 
 ```bash
-cue skills add zarpay/rails-template --profile core
+cue skills add M0shiko/opsec-purge --profile core
 ```
 
 ---

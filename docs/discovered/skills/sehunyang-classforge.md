@@ -1,24 +1,24 @@
 ---
 title: "sehunYang/classforge — Claude Code skill discovered by cue"
-description: "수업 설계서 한 장으로 슬라이드·활동지·정답지·교수학습 과정안을 만드는 Claude Code 스킬 — 17개 품질 게이트, 증거 중심 스타일, Codex 이미지 생성"
+description: "수업 설계서 한 장으로 슬라이드·활동지·정답지·교수학습 과정안을 만드는 Claude Code 스킬 (20개 품질 게이트 + 도메인 검토, 계산해서 그린 삽화)"
 layout: page
-updated: 2026-10-16
+updated: 2026-12-20
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [sehunYang/classforge](https://github.com/sehunYang/classforge)
 
-**★ 0** · exceptional (score 13) · JavaScript · claude-code, claude-skill, codex, education, korean
+**★ 0** · exceptional (score 15) · JavaScript · claude-code, claude-code-skill, claude-skill, codex, education
 
-> 수업 설계서 한 장으로 슬라이드·활동지·정답지·교수학습 과정안을 만드는 Claude Code 스킬 — 17개 품질 게이트, 증거 중심 스타일, Codex 이미지 생성
+> 수업 설계서 한 장으로 슬라이드·활동지·정답지·교수학습 과정안을 만드는 Claude Code 스킬 (20개 품질 게이트 + 도메인 검토, 계산해서 그린 삽화)
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-10-16
-- 🏷️ Tags: claude-code, claude-skill, codex, education, korean, lesson-plan
+- 🗓️ Last pushed: 2026-12-20
+- 🏷️ Tags: claude-code, claude-code-skill, claude-skill, codex, education, korean, lesson-plan, tikz, worksheet
 
 ## Best fit cue profiles
 

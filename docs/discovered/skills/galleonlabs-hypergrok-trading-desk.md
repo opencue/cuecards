@@ -1,22 +1,22 @@
 ---
 title: "galleonlabs/hypergrok-trading-desk — Claude Code skill discovered by cue"
-description: "Hyperliquid trading desk for AI agents: 7 roles, 17 skills and keyless market tools. Research first; execution requires your API wallet and approved tickets. Gr"
+description: "HyperGrok gives an AI agent seven desk roles and 17 skills for Hyperliquid. Research needs no key. Execution requires a wallet and approval by default."
 layout: page
-updated: 2026-12-13
+updated: 2026-12-20
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [galleonlabs/hypergrok-trading-desk](https://github.com/galleonlabs/hypergrok-trading-desk)
 
-**★ 702** · exceptional (score 17.8) · Python · agent-plugins, agent-skills, ai-agents, ai-trading, claude-code
+**★ 761** · exceptional (score 18.8) · Python · agent-plugins, agent-skills, ai-agents, ai-trading, claude-code
 
-> Hyperliquid trading desk for AI agents: 7 roles, 17 skills and keyless market tools. Research first; execution requires your API wallet and approved tickets. Grok Bot, Claude Code, Cursor, Codex, Gemini CLI and Grok Build.
+> HyperGrok gives an AI agent seven desk roles and 17 skills for Hyperliquid. Research needs no key. Execution requires a wallet and approval by default.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 17.8 based on:
-- ⭐ 702 stars
-- 🗓️ Last pushed: 2026-12-13
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18.8 based on:
+- ⭐ 761 stars
+- 🗓️ Last pushed: 2026-12-20
 - 🏷️ Tags: agent-plugins, agent-skills, ai-agents, ai-trading, claude-code, claude-code-plugin, claude-code-skill, claude-plugin, claude-skills, codex, cursor-plugin, defi, gemini-cli-extension, grok-bot, hypergrok, hyperliquid, open-source, trading, trading-bot, trading-desk
 
 ## Best fit cue profiles

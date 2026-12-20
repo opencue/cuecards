@@ -2,19 +2,19 @@
 title: "M0shiko/opsec-purge — Claude Code skill discovered by cue"
 description: "🧹 Share files without the hidden trail that leads back to you. Strips EXIF/GPS, timezones, author names, home paths, hostnames, IPs, secrets and git history, t"
 layout: page
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [claude-code, skill, core]
 ---
 
 # 🔹 [M0shiko/opsec-purge](https://github.com/M0shiko/opsec-purge)
 
-**★ 1** · potential (score 3.3) · Shell
+**★ 1** · potential (score 3.2) · Shell
 
 > 🧹 Share files without the hidden trail that leads back to you. Strips EXIF/GPS, timezones, author names, home paths, hostnames, IPs, secrets and git history, then proves it with a forensic audit. CLI + Claude Code skill.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.2 based on:
 - ⭐ 1 stars
 - 🗓️ Last pushed: 2026-12-18
 - 🏷️ Tags: (none)

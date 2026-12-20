@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,17 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 
 ---
 
-<a id="eulercodes-flatee"></a>
-## 💎 [eulercodes/Flatee](https://github.com/eulercodes/Flatee)
+<a id="orcamedia-plan2tour"></a>
+## 💎 [orcamedia/plan2tour](https://github.com/orcamedia/plan2tour)
 
-**★ 2** · exceptional (score 9) · Python · tags: 3d, ai-agent, claude-skill, fashion-tech, garment
+**★ 0** · exceptional (score 11) · Python · tags: claude-skill, dxf, floor-plan, threejs, virtual-tour
 
-Turn 3D surfaces (STL, OBJ, STEP…) into flat 3- and 4-sided garment pattern pieces, with a JSON format, an AI-agent skill and a web viewer that sews them back into 3D.
+Turn floor plans into immersive 3D experiences.
+
+✅ SKILL.md
 
 ```bash
-cue skills add eulercodes/Flatee --profile threejs
+cue skills add orcamedia/plan2tour --profile threejs
 ```
 
 ---

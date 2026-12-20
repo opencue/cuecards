@@ -2,7 +2,7 @@
 title: "gsongg1/footsteps — Claude Code skill discovered by cue"
 description: "Find people from your school who took a similar path to the job you want. A skill for Codex, Claude Code, Cursor, and more."
 layout: page
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [claude-code, skill, core]
 ---
 

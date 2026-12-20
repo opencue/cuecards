@@ -2,20 +2,20 @@
 title: "853948826-bit/poe2-skills — Claude Code skill discovered by cue"
 description: "流放之路2（PoE2）AI 助手技能包（精简版）：基于 Path of Building 引擎的天赋、宝石、装备、地图词缀、过滤器等 11 个 skill，支持 Claude Code / WorkBuddy / DeepSeek Harness"
 layout: page
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [853948826-bit/poe2-skills](https://github.com/853948826-bit/poe2-skills)
 
-**★ 2** · strong (score 6.5) · Python · agent-skills, claude-code, path-of-building, path-of-exile-2, poe2
+**★ 4** · strong (score 6.8) · Python · agent-skills, claude-code, path-of-building, path-of-exile-2, poe2
 
 > 流放之路2（PoE2）AI 助手技能包（精简版）：基于 Path of Building 引擎的天赋、宝石、装备、地图词缀、过滤器等 11 个 skill，支持 Claude Code / WorkBuddy / DeepSeek Harness
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.5 based on:
-- ⭐ 2 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.8 based on:
+- ⭐ 4 stars
 - 🗓️ Last pushed: 2026-12-19
 - 🏷️ Tags: agent-skills, claude-code, path-of-building, path-of-exile-2, poe2
 

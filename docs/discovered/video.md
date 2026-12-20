@@ -2,7 +2,7 @@
 title: "Claude Code Skills for video"
 description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-19
+updated: 2026-12-20
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
@@ -12,6 +12,21 @@ tags: [claude-code, video, skills, mcp, ai-agents]
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="vincentwei1021-anything2explainer"></a>
+## 💎 [Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer)
+
+**★ 4188** · exceptional (score 23) · TypeScript · tags: agent-skills, ai-agents, ai-video, claude-code, claude-code-skill
+
+Topic in, narrated explainer video out. A Claude Code / Codex skill that turns any topic into a black-canvas motion-graphics explainer video with TTS voiceover, subtitles and a chapter progress bar. Chinese or English; every frame drawn in code with Remotion.
+
+✅ SKILL.md
+
+```bash
+cue skills add Vincentwei1021/anything2explainer --profile video
+```
 
 ---
 
@@ -26,21 +41,6 @@ Autonomous AI video editing studio & MCP server for YouTube vlogs, explainers, S
 
 ```bash
 cue skills add carnoba/cutflow --profile video
-```
-
----
-
-<a id="romeoonchain-recut"></a>
-## 💎 [Romeoonchain/recut](https://github.com/Romeoonchain/recut)
-
-**★ 0** · exceptional (score 11) · Python · tags: captions, claude, claude-skill, ffmpeg, motion-design
-
-Recut: a video editing skill for Claude. Learn any creator's edit, recut your clips in it.
-
-✅ SKILL.md
-
-```bash
-cue skills add Romeoonchain/recut --profile video
 ```
 
 ---

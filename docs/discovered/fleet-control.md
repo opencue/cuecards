@@ -1,68 +1,29 @@
 ---
 title: "Claude Code Skills for fleet-control"
-description: "4 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-17
+updated: 2026-12-20
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `fleet-control`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **fleet-control** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **fleet-control** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="vikashjeyaraman-opencouncil-contract-inspector"></a>
-## 💎 [vikashjeyaraman/opencouncil-contract-inspector](https://github.com/vikashjeyaraman/opencouncil-contract-inspector)
+<a id="shijianxi-molt"></a>
+## 💎 [ShiJianXi/molt](https://github.com/ShiJianXi/molt)
 
-**★ 125** · exceptional (score 15) · HTML · tags: agent-orchestration, ai-agents, ai-hallucination, ai-quality, anthropic
+**★ 1** · exceptional (score 8.3) · tags: agent-skills, ai-agents, anthropic, claude-code, claude-code-on-the-web
 
-Proven 2026 Multi-Agent AI Review System – Verdict-Driven Quality Control
-
-```bash
-cue skills add vikashjeyaraman/opencouncil-contract-inspector --profile fleet-control
-```
-
----
-
-<a id="aadiieee-multi-agent-revenue-orchestrator"></a>
-## 💎 [aadiieee/multi-agent-revenue-orchestrator](https://github.com/aadiieee/multi-agent-revenue-orchestrator)
-
-**★ 1** · exceptional (score 9.3) · HTML · tags: agents, ai-agents, ai-sdr, apollo-io, business-development
-
-2026 Multi-Agent BD Orchestrator – Apollo, Notion, Gmail & Slack Integration
+Claude Code plugin: hand work from a cloud session (Claude Code on the web, claude.ai/code) to a local Claude Desktop or Remote Control session and get the result back
 
 ```bash
-cue skills add aadiieee/multi-agent-revenue-orchestrator --profile fleet-control
-```
-
----
-
-<a id="indie-dev-kevin-ai-practice"></a>
-## 💎 [indie-dev-kevin/ai-practice](https://github.com/indie-dev-kevin/ai-practice)
-
-**★ 1** · exceptional (score 8.3) · Python · tags: agent-skills, ai-agents, ai-practice, claude-code, claude-code-skill
-
-Companion repo for the guide 'AI best practices': tools I use every day, starting with tongchou, an orchestrator skill for Claude Code.
-
-```bash
-cue skills add indie-dev-kevin/ai-practice --profile fleet-control
-```
-
----
-
-<a id="nuttaruj-rolepod"></a>
-## 💎 [nuttaruj/rolepod](https://github.com/nuttaruj/rolepod)
-
-**★ 3** · exceptional (score 8.2) · Shell · tags: agent-orchestration, ai-agents, automation, claude-code, prompt-engineering
-
-Universal AI dev-team workflow for 6 CLIs (Claude Code, Codex, Gemini, Cursor, Antigravity, opencode) — 16 specialist agents, lazy-load rules, parallel-safe by path/concern ownership
-
-```bash
-cue skills add nuttaruj/rolepod --profile fleet-control
+cue skills add ShiJianXi/molt --profile fleet-control
 ```
 
 ---
