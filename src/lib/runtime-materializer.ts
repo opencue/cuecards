@@ -394,6 +394,8 @@ async function withMaterializeLock<T>(
   const ownerFile = join(lockDir, "owner.json");
   const token = `${process.pid}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   const waitingSince = Date.now();
+  // While the lock changes hands its owner is briefly unknown; count that from the last live one.
+  let unknownSince = waitingSince;
   let noticed = false;
   await mkdir(dirname(runtimeDir), { recursive: true });
 
@@ -440,14 +442,13 @@ async function withMaterializeLock<T>(
           /* lock disappeared between checks */
         }
       }
-      const waited = Date.now() - waitingSince;
-      const limit = liveOwner === undefined
-        ? MATERIALIZE_LOCK_WAIT_MS
-        : MATERIALIZE_LOCK_LIVE_WAIT_MS;
-      if (waited >= limit) {
+      const now = Date.now();
+      const waited = now - waitingSince;
+      if (liveOwner !== undefined) unknownSince = now;
+      if (waited >= MATERIALIZE_LOCK_LIVE_WAIT_MS || now - unknownSince >= MATERIALIZE_LOCK_WAIT_MS) {
         throw new Error(
           `Timed out waiting for runtime materialization lock: ${lockDir}` +
-            (liveOwner === undefined ? "" : ` (held by running process ${liveOwner})`),
+            (liveOwner === undefined ? "" : ` (held by running process ${liveOwner}; if that is not cue, delete this directory)`),
         );
       }
       if (!noticed && liveOwner !== undefined && waited >= MATERIALIZE_LOCK_NOTICE_MS) {
