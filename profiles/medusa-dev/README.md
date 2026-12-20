@@ -25,7 +25,7 @@ Medusa Dev is tuned for the user's shop work: backend modules, workflows, storef
 ## MCPs
 
 - `claude-mem`
-- `medusadocs`
+- `medusa`
 - `coolify`
 
 ## Sample Tasks
