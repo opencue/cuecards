@@ -626,7 +626,9 @@ describe("linkPluginCache — atomic swap", () => {
     try {
       await expect(materializeRuntime({
         ...input, profile: { ...input.profile, description: "Changed profile" },
-      })).rejects.toThrow("Plugin state changed");
+      })).rejects.toThrow(
+        `Plugin state changed while staging (${join("marketplaces", "local", "marketplace.json")})`,
+      );
     } finally {
       stageWrite.mockRestore();
     }
@@ -634,6 +636,172 @@ describe("linkPluginCache — atomic swap", () => {
     expect(await readFile(cloneFile, "utf8")).toBe("updated while staging");
     expect(await readFile(join(runtimeDir, ".cue-hash"), "utf8")).toBe(hash);
     expect(await readdir(dirname(runtimeDir))).toEqual(["claude"]);
+  });
+
+  // Runs `change` as each staging attempt writes its registry, i.e. mid-copy.
+  async function rebuildWhile(
+    change: (attempt: number, write: typeof fs.writeFile) => Promise<void>,
+    prepare = async () => {},
+  ) {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir, hash } = await materializeRuntime(input);
+    await rm(join(runtimeDir, "plugins"), { recursive: true });
+    const local = await registerMarketplace(runtimeDir, "local");
+    const { installPath } = await installPlugin(runtimeDir, "local");
+    await mkdir(join(installPath, ".in_use"));
+    await writeFile(join(installPath, ".in_use", "100"), "live");
+    await writeFile(join(installPath, ".in_use", "200"), "exiting");
+    await prepare();
+    const write = fs.writeFile;
+    let attempts = 0;
+    const stageWrite = spyOn(fs, "writeFile").mockImplementation(async (path, ...args) => {
+      await write(path, ...args);
+      if (String(path).startsWith(`${runtimeDir}.tmp.`) && String(path).includes("known_marketplaces.json")) {
+        await change(++attempts, write);
+      }
+    });
+    try {
+      const rebuilt = await materializeRuntime({
+        ...input, profile: { ...input.profile, description: "Changed profile" },
+      });
+      expect(rebuilt.hash).not.toBe(hash);
+    } finally {
+      stageWrite.mockRestore();
+    }
+    expect(await readdir(dirname(runtimeDir))).toEqual(["claude"]);
+    return { attempts, installPath, cloneFile: join(local.installLocation, "marketplace.json") };
+  }
+
+  test("sessions starting and exiting during staging do not disturb a rebuild", async () => {
+    const markers = join(tgt, "plugin-cache", "claude", "plugins", "cache", "local", "codex", "1.0.6", ".in_use");
+    const { attempts, installPath } = await rebuildWhile(async (_attempt, write) => {
+      await write(join(markers, "300"), "starting");
+      await rm(join(markers, "200"));
+    });
+    expect(attempts).toBe(1);
+    expect(await readFile(join(installPath, "hooks.json"), "utf8")).toBe("{}");
+    expect((await readdir(join(installPath, ".in_use"))).sort()).toEqual(["100", "300"]);
+  });
+
+  test("restages when a file exists only while a clone is being copied", async () => {
+    const clone = join(tgt, "plugin-cache", "claude", "plugins", "marketplaces", "local");
+    const { attempts } = await rebuildWhile(async (attempt, write) => {
+      if (attempt > 1) return;
+      await write(join(clone, "index.lock"), "");
+      await rm(join(clone, "index.lock"));
+    });
+    expect(attempts).toBe(2);
+  });
+
+  test("restages when a plugin file changes once during staging", async () => {
+    const clone = join(tgt, "plugin-cache", "claude", "plugins", "marketplaces", "local", "marketplace.json");
+    const { attempts, cloneFile } = await rebuildWhile(async (attempt, write) => {
+      if (attempt === 1) await write(clone, "updated while staging");
+    });
+    expect(attempts).toBe(2);
+    expect(cloneFile).toBe(clone);
+    expect(await readFile(cloneFile, "utf8")).toBe("updated while staging");
+  });
+
+  test("restages when a short-lived file is copied from a plugin version", async () => {
+    const version = join(tgt, "plugin-cache", "claude", "plugins", "cache", "local", "codex", "1.0.6");
+    const copy = fs.cp;
+    let copies = 0;
+    const stageCopy = spyOn(fs, "cp").mockImplementation(async (from, to, options) => {
+      const racing = String(to).endsWith(join("plugins", "cache")) && ++copies === 1;
+      if (racing) await fs.writeFile(join(version, "update.lock"), "");
+      await copy(from, to, options);
+      if (racing) await rm(join(version, "update.lock"));
+    });
+    try {
+      const { installPath } = await rebuildWhile(async () => {});
+      expect(copies).toBe(2);
+      expect((await readdir(installPath)).sort()).toEqual([".in_use", "hooks.json"]);
+    } finally {
+      stageCopy.mockRestore();
+    }
+  });
+
+  test("a session starting just before the swap keeps its usage marker", async () => {
+    const runtimeDir = join(tgt, "plugin-cache", "claude");
+    const marker = join(runtimeDir, "plugins", "cache", "local", "codex", "1.0.6", ".in_use", "400");
+    const move = fs.rename;
+    const swap = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+      if (from === runtimeDir) await fs.writeFile(marker, "starting");
+      await move(from, to);
+    });
+    try {
+      await rebuildWhile(async () => {});
+      expect(await readFile(marker, "utf8")).toBe("starting");
+    } finally {
+      swap.mockRestore();
+    }
+  });
+
+  test("restages when a plugin changes while usage markers are copied", async () => {
+    const clone = join(tgt, "plugin-cache", "claude", "plugins", "marketplaces", "local", "marketplace.json");
+    const copy = fs.copyFile;
+    let changed = false;
+    const markerCopy = spyOn(fs, "copyFile").mockImplementation(async (from, to, mode) => {
+      await copy(from, to, mode);
+      if (!changed && String(from).includes(".in_use")) {
+        changed = true;
+        await fs.writeFile(clone, "updated during markers");
+      }
+    });
+    try {
+      const { cloneFile } = await rebuildWhile(async () => {});
+      expect(changed).toBe(true);
+      expect(await readFile(cloneFile, "utf8")).toBe("updated during markers");
+    } finally {
+      markerCopy.mockRestore();
+    }
+  });
+
+  test("publishes the new runtime with its usage markers already in place", async () => {
+    const runtimeDir = join(tgt, "plugin-cache", "claude");
+    const move = fs.rename;
+    let published: string[] = [];
+    const swap = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+      if (to === runtimeDir) {
+        published = await readdir(join(String(from), "plugins", "cache", "local", "codex", "1.0.6", ".in_use"))
+          .catch(() => []); // the first build has no plugins yet
+      }
+      await move(from, to);
+    });
+    try {
+      await rebuildWhile(async () => {});
+      expect(published.sort()).toEqual(["100", "200"]);
+    } finally {
+      swap.mockRestore();
+    }
+  });
+
+  test("keeps the usage marker of a first plugin installed during staging", async () => {
+    const runtimeDir = join(tgt, "plugin-cache", "claude");
+    const plugins = join(runtimeDir, "plugins");
+    const { attempts, installPath } = await rebuildWhile(async (attempt) => {
+      if (attempt > 1) return;
+      const installed = await installPlugin(runtimeDir, "local");
+      await mkdir(join(installed.installPath, ".in_use"));
+      await writeFile(join(installed.installPath, ".in_use", "600"), "live");
+    }, async () => {
+      await rm(join(plugins, "cache"), { recursive: true });
+      await rm(join(plugins, "installed_plugins.json"));
+    });
+    expect(attempts).toBe(2);
+    expect(await readdir(join(installPath, ".in_use"))).toEqual(["600"]);
+  });
+
+  test("rebuilds a cache that mixes local plugins with links to shared ones in use", async () => {
+    const shared = join(src, "plugins", "cache", "shared");
+    const version = join(shared, "tool", "2.0.0");
+    const link = join(tgt, "plugin-cache", "claude", "plugins", "cache", "shared");
+    await mkdir(join(version, ".in_use"), { recursive: true });
+    await writeFile(join(version, ".in_use", "500"), "elsewhere");
+    const { attempts } = await rebuildWhile(async () => {}, () => fs.symlink(shared, link));
+    expect(attempts).toBe(1);
+    expect(await readFile(join(link, "tool", "2.0.0", ".in_use", "500"), "utf8")).toBe("elsewhere");
   });
 
   test("an account switch carries plugins with the new account identity", async () => {
