@@ -53,6 +53,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
+import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
   getActiveWorkspace,
@@ -457,7 +458,8 @@ async function withMaterializeLock<T>(
           `[cue] another launch (pid ${liveOwner}) is rebuilding this runtime; waiting for it to finish…\n`,
         );
       }
-      await new Promise((resolve) => setTimeout(resolve, 25));
+      await timePhase("waiting for another launch", () =>
+        new Promise((resolve) => setTimeout(resolve, 25)));
     }
   }
 
@@ -1051,7 +1053,7 @@ async function atomicSwapRuntime(
   await rename(tmpDir, runtimeDir);
   if (trashed) {
     // Staging carried the markers it saw; add those of sessions started since.
-    if (hasPluginCache) await carryPluginUsageMarkers(trashDir, runtimeDir);
+    if (hasPluginCache) await carryPluginUsageMarkers(trashDir, runtimeDir, true);
     await rm(trashDir, { recursive: true, force: true }).catch(() => {
       /* the new runtime is already live; a stale .old-* is swept below */
     });
@@ -1214,13 +1216,23 @@ export async function materializeRuntime(
     runtimePathKey(input.runtimeKey ?? input.profile.name),
     agentSubdir(input.agent),
   );
-  return withMaterializeLock(runtimeDir, () =>
-    materializeRuntimeUnlocked(input),
-  );
+  return timePhase("rebuild", () => withMaterializeLock(runtimeDir, async () => {
+    let unfinished: string | undefined;
+    try {
+      return await materializeRuntimeUnlocked(input, (stage) => {
+        unfinished = stage;
+      });
+    } catch (error) {
+      if (unfinished) await rm(unfinished, { recursive: true, force: true }).catch(() => {});
+      throw error;
+    }
+  }));
 }
 
+/** `onStage` names the directory to delete if the build fails, or undefined once it must be kept. */
 async function materializeRuntimeUnlocked(
   input: MaterializeInput,
+  onStage: (stage: string | undefined) => void,
 ): Promise<MaterializeOutput> {
   const { profile, agent, runtimeRoot } = input;
   const runtimeDir = join(
@@ -1356,6 +1368,7 @@ async function materializeRuntimeUnlocked(
   // Build in a sibling tmp dir, atomic-swap at the end.
   await mkdir(dirname(runtimeDir), { recursive: true });
   const tmpDir = await mkdtemp(`${runtimeDir}.tmp.`);
+  onStage(tmpDir);
 
   // 1. Skills — resolve, link flat, write .cue-skills manifest, enforce guard.
   const { slugToSrc, deferredSkills } = await resolveAndLinkSkills(tmpDir, profile, activeSkills, input);
@@ -1501,15 +1514,12 @@ async function materializeRuntimeUnlocked(
   }
   let hasPluginCache = false;
   if (plugins) {
-    try {
-      hasPluginCache = (await stageRuntimePlugins(plugins, tmpDir)).trees.has("cache");
-    } catch (error) {
-      await rm(tmpDir, { recursive: true, force: true }).catch(() => {});
-      throw error;
-    }
+    hasPluginCache = (await stageRuntimePlugins(plugins, tmpDir)).trees.has("cache");
   }
 
   // Codex durable state preservation + 6. Atomic swap + post-swap MCP sync
+  // The swap moves logins and transcripts into tmpDir, so a failure keeps it.
+  onStage(undefined);
   await atomicSwapRuntime(
     runtimeDir, tmpDir, agent, mcpServers, effectiveInput, hasPluginCache,
   );
@@ -2387,21 +2397,77 @@ function isPluginUsageMarker(kind: string, path: string) {
 }
 
 /** Every path under `tree` that a verbatim copy owns: links are leaves, not followed. */
-async function pluginTreeEntries(tree: string, parent = "", paths: string[] = []): Promise<string[]> {
+async function pluginTreeEntries(
+  tree: string, skip: ReadonlySet<string> = new Set(), parent = "", paths: string[] = [],
+): Promise<string[]> {
   for (const entry of await readdir(join(tree, parent), { withFileTypes: true })) {
     const path = join(parent, entry.name);
+    if (skip.has(path)) continue;
     paths.push(path);
-    if (entry.isDirectory()) await pluginTreeEntries(tree, path, paths);
+    if (entry.isDirectory()) await pluginTreeEntries(tree, skip, path, paths);
   }
   return paths;
 }
 
-async function pluginStateFingerprint(state: RuntimePlugins) {
+const ORPHANED_VERSION_GRACE_MS = 86_400_000;
+
+/** Whether a live process still holds a usage marker in this plugin version. */
+async function pluginVersionInUse(version: string) {
+  for (const marker of (await readdir(join(version, ".in_use")).catch(missingPluginPath)) ?? []) {
+    const pid = Number(marker);
+    if (!Number.isInteger(pid) || pid <= 0) return true;
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "ESRCH") return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Cached versions a rebuild can leave behind, as `<marketplace>/<plugin>/<version>`:
+ * Claude Code replaced them over a day ago (it writes the time to .orphaned_at),
+ * no install refers to them and no live session uses them.
+ */
+async function unusedPluginVersions(state: RuntimePlugins) {
+  const unused = new Set<string>();
+  const cache = state.trees.get("cache");
+  // Without an install list nothing shows that a version is unneeded.
+  if (!cache || !state.installs.length) return unused;
+  const installed = [...(await referencedCacheVersions(state)).keys()];
+  for (const install of state.installs) {
+    if (!isRecord(install) || typeof install.installPath !== "string") return unused;
+    const marker = join("plugins", "cache") + sep;
+    const path = resolvePath(install.installPath);
+    const offset = path.lastIndexOf(sep + marker);
+    if (offset >= 0) installed.push(path.slice(offset + marker.length + 1));
+  }
+  const directories = async (path: string) =>
+    ((await readdir(path, { withFileTypes: true }).catch(missingPluginPath)) ?? [])
+      .filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  for (const marketplace of await directories(cache)) {
+    for (const plugin of await directories(join(cache, marketplace))) {
+      for (const version of await directories(join(cache, marketplace, plugin))) {
+        const path = join(marketplace, plugin, version);
+        const stamp = await readFile(join(cache, path, ".orphaned_at"), "utf8").catch(() => "");
+        const orphanedAt = Number(stamp.trim());
+        if (!(orphanedAt > 0) || Date.now() - orphanedAt < ORPHANED_VERSION_GRACE_MS) continue;
+        if (installed.some((used) => used === path || insidePluginPath(path, used) || insidePluginPath(used, path))) continue;
+        if (!(await pluginVersionInUse(join(cache, path)))) unused.add(path);
+      }
+    }
+  }
+  return unused;
+}
+
+async function pluginStateFingerprint(state: RuntimePlugins, unused: ReadonlySet<string>) {
   // Only rebuilds with local state walk the payload. Metadata catches
   // in-place writes and replacements without reading every file's contents.
   const entries = new Map<string, string>();
   for (const [kind, tree] of state.trees) {
-    for (const path of ["", ...await pluginTreeEntries(tree)]) {
+    for (const path of ["", ...await pluginTreeEntries(tree, kind === "cache" ? unused : undefined)]) {
       if (isPluginUsageMarker(kind, path)) continue;
       const info = await lstat(join(tree, path));
       // Creating .in_use moves the times of the version directory holding it.
@@ -2415,6 +2481,7 @@ async function pluginStateFingerprint(state: RuntimePlugins) {
   entries.set(MARKETPLACE_REGISTRY, JSON.stringify(state.registry ?? null));
   entries.set(INSTALLED_PLUGINS, JSON.stringify(state.installed ?? null));
   entries.set("installed plugin versions", JSON.stringify([...await referencedCacheVersions(state)]));
+  entries.set("unused plugin versions", JSON.stringify([...unused].sort()));
   return entries;
 }
 
@@ -2456,23 +2523,52 @@ async function stageRuntimePlugins(initial: RuntimePlugins, stage: string) {
   }
 }
 
+/** Replace a link to a directory with a real directory that links to its entries. */
+async function expandDirectoryLink(path: string) {
+  if (!(await lstat(path)).isSymbolicLink()) return;
+  const target = await realpath(path);
+  const expanded = `${path}.cue-${process.pid}`;
+  await mkdir(expanded);
+  for (const entry of await readdir(target)) await symlink(join(target, entry), join(expanded, entry));
+  await rm(path);
+  await rename(expanded, path);
+}
+
 /**
  * Carry live sessions' usage markers into the new runtime, so Claude Code still
- * sees those plugin versions as in use. Best-effort: a lost marker must not
- * fail a rebuild.
+ * sees those plugin versions as in use. `restoreVersions` also moves over a
+ * version staging left behind that a session began using since. Best-effort: a
+ * lost marker must not fail a rebuild.
  */
-async function carryPluginUsageMarkers(oldRuntime: string, newRuntime: string) {
+async function carryPluginUsageMarkers(oldRuntime: string, newRuntime: string, restoreVersions = false) {
   const children = (path: string) => readdir(path).catch((): string[] => []);
   const from = join(oldRuntime, "plugins", "cache");
   const to = join(newRuntime, "plugins", "cache");
   const physicalTo = join(await realpath(newRuntime), "plugins", "cache");
+  const physicalFrom = join(await realpath(oldRuntime), "plugins", "cache");
   for (const marketplace of await children(from)) {
     for (const plugin of await children(join(from, marketplace))) {
       for (const version of await children(join(from, marketplace, plugin))) {
         const path = join(marketplace, plugin, version);
         const markers = await children(join(from, path, ".in_use"));
+        if (!markers.length) continue;
+        const staged = await realpath(join(to, path)).catch(() => "") === join(physicalTo, path);
+        // Only the runtime's own copy may move: a linked one belongs to another account's cache.
+        if (restoreVersions && !staged && await realpath(join(from, path)).catch(() => "") === join(physicalFrom, path) &&
+          await pluginVersionInUse(join(from, path))) {
+          try {
+            // Without this version, staging may have linked it or its parents to the source cache.
+            for (const parent of [to, join(to, marketplace), join(to, marketplace, plugin)]) {
+              await mkdir(parent, { recursive: true });
+              await expandDirectoryLink(parent);
+            }
+            if ((await lstat(join(to, path)).catch(() => undefined))?.isSymbolicLink()) await rm(join(to, path));
+            await rename(join(from, path), join(to, path));
+          } catch { /* best-effort, see above */ }
+          continue;
+        }
         // A version linked from elsewhere keeps its markers there.
-        if (!markers.length || await realpath(join(to, path)).catch(() => "") !== join(physicalTo, path)) continue;
+        if (!staged) continue;
         await mkdir(join(to, path, ".in_use"), { recursive: true }).catch(() => undefined);
         for (const marker of markers) {
           await copyFile(join(from, path, ".in_use", marker), join(to, path, ".in_use", marker)).catch(() => {});
@@ -2488,15 +2584,20 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
     if (state.sourceDir) await seedPluginLinks(stage, state.sourceDir, state.seeds);
     return;
   }
-  const original = state.preserve ? await pluginStateFingerprint(state) : undefined;
+  const unused = await unusedPluginVersions(state);
+  const original = state.preserve
+    ? await timePhase("plugin checks", () => pluginStateFingerprint(state, unused)) : undefined;
   const dest = join(stage, "plugins");
   await mkdir(dest, { recursive: true });
   for (const [kind, tree] of state.trees) {
-    await cp(tree, join(dest, kind), {
+    await timePhase("plugin copy", () => cp(tree, join(dest, kind), {
       recursive: true,
       verbatimSymlinks: true,
-      filter: (path) => !isPluginUsageMarker(kind, path.slice(tree.length + 1)),
-    });
+      filter: (path) => {
+        const entry = path.slice(tree.length + 1);
+        return !isPluginUsageMarker(kind, entry) && !(kind === "cache" && unused.has(entry));
+      },
+    }));
     // Both fingerprints miss a file that existed only during the copy.
     for (const path of await pluginTreeEntries(join(dest, kind))) {
       const entry = join(kind, path);
@@ -2517,7 +2618,8 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
   // Keep this check last: a plugin write during any step above must restage.
   if (original !== undefined) {
     const current = await inspectRuntimePlugins(dirname(state.live), state.sourceDir);
-    const changed = changedPluginEntry(original, await pluginStateFingerprint(current));
+    const changed = changedPluginEntry(original, await timePhase("plugin checks", async () =>
+      pluginStateFingerprint(current, await unusedPluginVersions(current))));
     if (changed !== undefined) throw pluginStateConflict(changed);
   }
 }

@@ -241,6 +241,8 @@ export interface FetchFailureMark {
    * cooldown. Reset by clearFetchFailure on the first success.
    */
   strikes: number;
+  /** The repo answered but lacks these skills; unset when the fetch itself failed. */
+  missing?: true;
   /**
    * The skills that were being requested when it failed, unioned across
    * attempts.
@@ -296,6 +298,7 @@ export function readFetchFailure(
       reason: String(parsed.reason ?? "unknown"),
       strikes,
       skills,
+      ...(parsed.missing === true ? { missing: true as const } : {}),
     };
   } catch {
     return null;
@@ -319,16 +322,20 @@ export function recordFetchFailure(
   key: string,
   reason: string,
   skills: readonly string[] = [],
+  missing = false,
 ): void {
   try {
     const path = failurePath(layout, key);
     mkdirSync(dirname(path), { recursive: true });
-    const previous = readFetchFailure(layout, key);
+    const remembered = readFetchFailure(layout, key);
+    // An answer from the repo ends an earlier network failure, whatever it was about.
+    const previous = missing && !remembered?.missing ? null : remembered;
     const mark: FetchFailureMark = {
       at: Date.now(),
       reason,
       strikes: (previous?.strikes ?? 0) + 1,
       skills: [...new Set([...(previous?.skills ?? []), ...skills])].sort(),
+      ...(missing ? { missing: true as const } : {}),
     };
     writeFileSync(path, JSON.stringify(mark), "utf8");
   } catch {
@@ -336,9 +343,15 @@ export function recordFetchFailure(
   }
 }
 
-/** Forget any remembered failure for `key` (the fetch succeeded). */
-export function clearFetchFailure(layout: CacheLayout, key: string): void {
+/**
+ * Forget the remembered failure for `key`. A fetch that succeeded passes what it
+ * `fetched`: names the repo lacks stay remembered unless they were among them.
+ */
+export function clearFetchFailure(layout: CacheLayout, key: string, fetched?: readonly string[]): void {
   try {
-    rmSync(failurePath(layout, key), { force: true });
+    const mark = fetched && readFetchFailure(layout, key);
+    const skills = mark?.missing ? mark.skills.filter((skill) => !fetched?.includes(skill)) : [];
+    if (skills.length) writeFileSync(failurePath(layout, key), JSON.stringify({ ...mark, skills }), "utf8");
+    else rmSync(failurePath(layout, key), { force: true });
   } catch {}
 }

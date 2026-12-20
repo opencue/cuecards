@@ -1,6 +1,6 @@
 import { describe, expect, test, beforeEach, afterEach, spyOn } from "bun:test";
 import * as fs from "node:fs/promises";
-import { mkdtemp, mkdir, writeFile, readFile, rm, lstat, readlink, readdir, stat } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, rm, lstat, readlink, readdir, stat, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -802,6 +802,103 @@ describe("linkPluginCache — atomic swap", () => {
     const { attempts } = await rebuildWhile(async () => {}, () => fs.symlink(shared, link));
     expect(attempts).toBe(1);
     expect(await readFile(join(link, "tool", "2.0.0", ".in_use", "500"), "utf8")).toBe("elsewhere");
+  });
+
+  test("a rebuild leaves behind only replaced versions nothing uses", async () => {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir } = await materializeRuntime(input);
+    await rm(join(runtimeDir, "plugins"), { recursive: true });
+    const { installPath } = await installPlugin(runtimeDir, "local");
+    const day = 86_400_000;
+    const version = async (name: string, orphanedAt?: number, pid?: number) => {
+      const path = join(dirname(installPath), name);
+      await mkdir(join(path, ".in_use"), { recursive: true });
+      await writeFile(join(path, "hooks.json"), "{}");
+      if (orphanedAt) await writeFile(join(path, ".orphaned_at"), String(orphanedAt));
+      if (pid) await writeFile(join(path, ".in_use", String(pid)), "{}");
+    };
+    const exited = Bun.spawn(["true"]);
+    await exited.exited;
+    await version("1.0.6", Date.now() - 9 * day);
+    await version("0.1.0", Date.now() - 2 * day);
+    await version("0.2.0", Date.now() - 2 * day, exited.pid);
+    await version("0.3.0", Date.now() - 2 * day, process.pid);
+    await version("0.4.0", Date.now() - 1_000);
+    await version("0.5.0");
+    await materializeRuntime({ ...input, profile: { ...input.profile, description: "Changed profile" } });
+    expect((await readdir(dirname(installPath))).sort()).toEqual(["0.3.0", "0.4.0", "0.5.0", "1.0.6"]);
+  });
+
+  test.each([false, true])("a left-behind version used just before the swap is restored (source cache: %p)", async (fromSource) => {
+    const input = runtimeInput(tgt, src);
+    if (fromSource) await installPlugin(src, "local");
+    const { runtimeDir } = await materializeRuntime(input);
+    await rm(join(runtimeDir, "plugins"), { recursive: true });
+    if (!fromSource) await installPlugin(runtimeDir, "local");
+    const codex = join(runtimeDir, "plugins", "cache", "local", "codex");
+    const old = join(codex, "0.1.0");
+    await mkdir(join(old, ".in_use"), { recursive: true });
+    await writeFile(join(old, "hooks.json"), "old");
+    await writeFile(join(old, ".orphaned_at"), String(Date.now() - 2 * 86_400_000));
+    const move = fs.rename;
+    const swap = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+      if (from === runtimeDir) await writeFile(join(old, ".in_use", String(process.pid)), "{}");
+      await move(from, to);
+    });
+    try {
+      await materializeRuntime({ ...input, profile: { ...input.profile, description: "Changed profile" } });
+    } finally {
+      swap.mockRestore();
+    }
+    expect(await readFile(join(old, "hooks.json"), "utf8")).toBe("old");
+    expect(await readdir(join(old, ".in_use"))).toEqual([String(process.pid)]);
+    expect(await readFile(join(codex, "1.0.6", "hooks.json"), "utf8")).toBe("{}");
+    if (fromSource) expect(await readdir(join(src, "plugins", "cache", "local", "codex"))).toEqual(["1.0.6"]);
+  });
+
+  test("a version in use in another account's linked cache is never moved out of it", async () => {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir } = await materializeRuntime(input);
+    await rm(join(runtimeDir, "plugins"), { recursive: true });
+    await installPlugin(runtimeDir, "local");
+    const other = await mkdtemp(join(tmpdir(), "cue-other-account-"));
+    const version = join(other, "codex", "2.0.0");
+    await mkdir(join(version, ".in_use"), { recursive: true });
+    await writeFile(join(version, "hooks.json"), "other");
+    await writeFile(join(version, ".in_use", String(process.pid)), "{}");
+    const move = fs.rename;
+    const swap = spyOn(fs, "rename").mockImplementation(async (from, to) => {
+      // Linked after staging, so the new runtime lacks it.
+      if (from === runtimeDir) await symlink(other, join(runtimeDir, "plugins", "cache", "shared"));
+      await move(from, to);
+    });
+    try {
+      await materializeRuntime({ ...input, profile: { ...input.profile, description: "Changed profile" } });
+    } finally {
+      swap.mockRestore();
+    }
+    expect(await readFile(join(version, "hooks.json"), "utf8")).toBe("other");
+    await rm(other, { recursive: true, force: true });
+  });
+
+  test("a build that fails before the swap removes its directory", async () => {
+    const input = runtimeInput(tgt, src);
+    const { runtimeDir } = await materializeRuntime(input);
+    const write = fs.writeFile;
+    const failing = spyOn(fs, "writeFile").mockImplementation(async (path, ...args) => {
+      if (String(path).startsWith(`${runtimeDir}.tmp.`) && String(path).endsWith("settings.json")) {
+        throw new Error("disk full");
+      }
+      await write(path, ...args);
+    });
+    try {
+      await expect(materializeRuntime({
+        ...input, profile: { ...input.profile, description: "Changed profile" },
+      })).rejects.toThrow("disk full");
+    } finally {
+      failing.mockRestore();
+    }
+    expect(await readdir(dirname(runtimeDir))).toEqual(["claude"]);
   });
 
   test("an account switch carries plugins with the new account identity", async () => {

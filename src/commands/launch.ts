@@ -29,6 +29,7 @@ import { homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
 import { profilesDir } from "../lib/repo-root";
 import { touchRuntime, maybeAutoGc } from "../lib/runtime-gc";
+import { formatLaunchTiming, timePhase } from "../lib/launch-timing";
 import { debug, debugEnabled } from "../lib/debug-log";
 import { fitLine } from "../lib/picker/ui";
 import { syncCodexAuth } from "../lib/codex-auth";
@@ -1841,6 +1842,8 @@ export { formatNpxDegraded } from "../lib/launch-format";
 interface ApplyMcpPruningOpts {
   agentKind: AgentKind;
   parsed: Pick<ParsedArgs, "disableMcp" | "forcePickMcps" | "dryRun">;
+  /** `--cue-pick-mcps` was typed: open the menu even when it offers no real choice. */
+  pickMcpsRequested: boolean;
   pinDir: string;
   loadoutActive: boolean;
   runtimeKey: string;
@@ -1905,6 +1908,7 @@ async function applyMcpPruning(
 
       let kept: Set<string> | null = null;
       let reviewed = false;
+      let menuSkipped = false;
 
       // Effective non-interactive prune mode: a RECOGNIZED `CUE_PRUNE_MCPS` env
       // (including an explicit `off`) overrides the profile's declared default;
@@ -1972,7 +1976,7 @@ async function applyMcpPruning(
             overrideValid,
           })
         ) {
-          const { pickMcps } = await import("../lib/mcp-picker");
+          const { pickMcps, selectionWithoutMenu } = await import("../lib/mcp-picker");
           // RAM per MCP, from the last `cue mcps measure` (one small JSON read).
           const { loadMcpMemory, formatMemory } = await import("../lib/mcp-memory");
           const memory = new Map(
@@ -1989,7 +1993,7 @@ async function applyMcpPruning(
           // aware suggestion (unpinned MCPs no full skill needs start
           // unchecked; Enter persists it as the normal override), else the
           // picker's built-in defaults.
-          kept = await pickMcps({
+          const choices = {
             profileMcpIds: allMcpIds,
             pinned,
             needed,
@@ -1999,8 +2003,12 @@ async function applyMcpPruning(
               : loadoutActive
                 ? new Set(autoPrunableMcps(allMcpIds, pinned, needed.keys()))
                 : undefined,
-          });
-          reviewed = kept !== null; // null = user cancelled → persist nothing
+          };
+          const unattended = opts.pickMcpsRequested ? null : selectionWithoutMenu(choices);
+          menuSkipped = unattended !== null;
+          kept = unattended ?? await timePhase("menus", () => pickMcps(choices));
+          // null = user cancelled → persist nothing; nor a choice nobody saw.
+          reviewed = kept !== null && !menuSkipped;
           // Cancelling the review must not silently re-enable everything when a
           // remembered choice exists — fall back to it, same as a non-picking launch.
           if (kept === null && overrideValid) kept = applyRememberedOverride();
@@ -2109,7 +2117,9 @@ async function applyMcpPruning(
           mcpDisabledIds = disabled;
           process.stderr.write(
             `[cue] MCPs: ${keptSet.size} on · ${disabled.length} disabled (${disabled.join(", ")}) · ${
-              parsed.forcePickMcps && isAlwaysPickEnabled(process.env.CUE_ALWAYS_PICK_MCPS)
+              menuSkipped
+                ? "nothing usable to pick, menu skipped · --cue-pick-mcps to open it"
+                : parsed.forcePickMcps && isAlwaysPickEnabled(process.env.CUE_ALWAYS_PICK_MCPS)
                 ? "asked every launch (CUE_ALWAYS_PICK_MCPS) · unset it to remember"
                 : "--cue-pick-mcps to change"
             }\n`,
@@ -2611,7 +2621,7 @@ export async function run(args: string[]): Promise<number> {
     } catch (err) {
       debug("launch:combo-history", err);
     }
-    const picked = await runPicker({
+    const picked = await timePhase("menus", () => runPicker({
       cwd,
       options,
       noPin: isAccountAlias,
@@ -2639,7 +2649,7 @@ export async function run(args: string[]): Promise<number> {
         }
         return formatProfileSummary(loaded, parts);
       } : undefined,
-    });
+    }));
     profileName = picked.profile;
   } else {
     profileName = (resolved as { source: string; profile: string }).profile;
@@ -2869,6 +2879,7 @@ export async function run(args: string[]): Promise<number> {
   const { profile: mcpPrunedProfile, mcpDisabledIds } = await applyMcpPruning(profile, {
     agentKind,
     parsed,
+    pickMcpsRequested: (args.includes("--") ? args.slice(0, args.indexOf("--")) : args).includes("--cue-pick-mcps"),
     pinDir,
     loadoutActive: loadout !== undefined,
     runtimeKey,
@@ -2977,14 +2988,14 @@ export async function run(args: string[]): Promise<number> {
     const warmCodexLaunch = agentKind === "codex" && isTTY && !parsed.dryRun &&
       existingProfile === profileName && process.env.CUE_NPX_FORCE !== "1" &&
       existsSync(join(runtimeDirFor(runtimeKey, agentKind), ".cue-hash"));
-    const npxSkillMap = await resolveNpxSkillSources(profile, {
+    const npxSkillMap = await timePhase("remote skills", () => resolveNpxSkillSources(profile, {
       agent: agentKind,
       offline: warmCodexLaunch ? true : undefined,
       onDegraded: (failures) => {
         // Deferred: the loader owns the terminal until the finally below.
         npxDegraded.push(...failures);
       },
-    });
+    }));
     if (npxSkillMap.size > 0) {
       const existingIds = new Set(profile.skills.local.map((skill) => skill.id));
       const newSkills = [...npxSkillMap.keys()]
@@ -3027,6 +3038,10 @@ export async function run(args: string[]): Promise<number> {
     // Always restore the terminal before the warning block / exec, even if
     // materialize threw. stop() is idempotent and a no-op when loader is null.
     loader?.stop();
+  }
+
+  if (process.env.CUE_TIMING === "1" || (runtime.rebuilt && process.stderr.isTTY)) {
+    process.stderr.write(`[cue] ${formatLaunchTiming(performance.now())}\n`);
   }
 
   // Printed after the loader releases the terminal so the warning survives.

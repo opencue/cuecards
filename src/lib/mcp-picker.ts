@@ -137,6 +137,17 @@ export async function pickMcps(input: McpPickInput): Promise<Set<string> | null>
   return kept;
 }
 
+/**
+ * What pressing Enter would select, when the menu offers no real choice: every
+ * server it lists was down at the last measurement and no active skill uses it.
+ * Null when the menu is worth showing.
+ */
+export function selectionWithoutMenu(input: McpPickInput): Set<string> | null {
+  const { prunable, pinnedIds } = buildMcpRows(input);
+  if (prunable.some((row) => row.group === "used" || row.memoryLabel !== "down")) return null;
+  return new Set([...pinnedIds, ...prunable.filter((row) => row.preselect).map((row) => row.id)]);
+}
+
 export interface McpRow {
   id: string;
   preselect: boolean;

@@ -15,7 +15,7 @@
  *     reusing the same helper the launch-exit path uses.
  */
 
-import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
@@ -138,6 +138,74 @@ async function deleteRuntime(entry: RuntimeEntry): Promise<void> {
   rmSync(entry.path, { recursive: true, force: true });
 }
 
+/** A build that died leaves `<runtime>/<agent>.tmp.XXXXXX`; a live one is never this old. */
+const LEFTOVER_BUILD = /^(claude|codex)\.tmp\.[A-Za-z0-9]{6}$/;
+const LEFTOVER_MIN_AGE_MS = DAY_MS;
+/**
+ * What cue itself generates in a build. A build that died mid-swap can also hold
+ * state moved out of the old runtime, so a leftover with any other real file or
+ * directory is kept. The swap moves more for Codex: there hooks.json, plugins
+ * and any link can be the user's own.
+ */
+const GENERATED_ENTRIES: Record<string, ReadonlySet<string>> = {
+  claude: new Set([
+    ".credentials.json", ".cue-hash", ".cue-skills", "CLAUDE.md", "agents", "commands", "hooks",
+    "playbooks", "plugins", "quality-gates", "rules", "settings.json", "skills",
+  ]),
+  codex: new Set([
+    ".cue-codex-defaults.json", ".cue-hash", ".cue-hooks.json", ".cue-skills",
+    "AGENTS.md", "config.toml", "playbooks", "rules", "skills",
+  ]),
+};
+
+/** Whether a live launch holds this build lock. A lock without a readable owner counts as held. */
+function buildLockHeld(lock: string): boolean {
+  if (!existsSync(lock)) return false;
+  try {
+    const { pid } = JSON.parse(readFileSync(join(lock, "owner.json"), "utf8")) as { pid?: number };
+    if (typeof pid !== "number") return true;
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code !== "ESRCH";
+  }
+}
+
+/** Leftover builds that hold nothing but generated files, as absolute paths. */
+export function findLeftoverBuilds(entries: RuntimeEntry[], nowMs: number): string[] {
+  const found: string[] = [];
+  for (const { path: runtime } of entries) {
+    try {
+      if (lstatSync(runtime).isSymbolicLink()) continue;
+      for (const name of readdirSync(runtime)) {
+        const agent = LEFTOVER_BUILD.exec(name)?.[1];
+        if (!agent || buildLockHeld(join(runtime, `${agent}.lock`))) continue;
+        const path = join(runtime, name);
+        const info = lstatSync(path);
+        if (!info.isDirectory() || nowMs - info.mtimeMs < LEFTOVER_MIN_AGE_MS) continue;
+        const onlyGenerated = readdirSync(path, { withFileTypes: true })
+          .every((entry) => GENERATED_ENTRIES[agent]!.has(entry.name) || (agent === "claude" && entry.isSymbolicLink()));
+        if (onlyGenerated) found.push(path);
+      }
+    } catch {
+      /* unreadable or changing under us — leave it for the next sweep */
+    }
+  }
+  return found;
+}
+
+/** Delete a leftover build, unless its login is not safely back in its account. */
+async function deleteLeftoverBuild(path: string): Promise<boolean> {
+  if (existsSync(join(path, ".credentials.json"))) {
+    const { accountHasLogin, listKnownAccountDirs, rescueRuntimeCredentials } = await import("./credentials-sync");
+    const accounts = await listKnownAccountDirs(homedir());
+    await rescueRuntimeCredentials(path, accounts);
+    if (!(await accountHasLogin(path, accounts))) return false;
+  }
+  rmSync(path, { recursive: true, force: true });
+  return true;
+}
+
 export interface GcOptions {
   maxAgeDays: number;
   keepKey?: string;
@@ -150,9 +218,11 @@ export interface GcResult {
   scanned: number;
   victims: RuntimeEntry[];
   deleted: string[];
+  /** Leftovers of builds that never finished: the deleted ones, or the candidates on a dryRun. */
+  leftovers: string[];
 }
 
-/** Scan, select, and (unless dryRun) delete stale runtimes. */
+/** Scan, select, and (unless dryRun) delete stale runtimes and leftover builds. */
 export async function runGc(opts: GcOptions): Promise<GcResult> {
   const nowMs = opts.nowMs ?? Date.now();
   const entries = scanRuntimes(opts.runtimeRoot);
@@ -161,6 +231,9 @@ export async function runGc(opts: GcOptions): Promise<GcResult> {
     maxAgeDays: opts.maxAgeDays,
     keepKey: opts.keepKey,
   });
+  let leftovers = opts.maxAgeDays <= 0
+    ? []
+    : findLeftoverBuilds(entries.filter((entry) => !victims.includes(entry)), nowMs);
   const deleted: string[] = [];
   if (!opts.dryRun) {
     for (const v of victims) {
@@ -171,8 +244,17 @@ export async function runGc(opts: GcOptions): Promise<GcResult> {
         /* skip a runtime that won't delete; report the rest */
       }
     }
+    const candidates = leftovers;
+    leftovers = [];
+    for (const path of candidates) {
+      try {
+        if (await deleteLeftoverBuild(path)) leftovers.push(path);
+      } catch {
+        /* the next sweep retries */
+      }
+    }
   }
-  return { scanned: entries.length, victims, deleted };
+  return { scanned: entries.length, victims, deleted, leftovers };
 }
 
 const GC_STAMP = ".gc-stamp";

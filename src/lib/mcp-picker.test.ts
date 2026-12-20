@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { buildMcpRows, formatMemBytes, renderMcpFrame, type McpRow } from "./mcp-picker";
+import { buildMcpRows, formatMemBytes, renderMcpFrame, selectionWithoutMenu, type McpRow } from "./mcp-picker";
 
 describe("buildMcpRows", () => {
   const needed = new Map([
@@ -110,6 +110,29 @@ describe("buildMcpRows", () => {
       initialDisabled: new Set(["higgsfield"]),
     });
     expect(prunable[0].preselect).toBe(false);
+  });
+});
+
+describe("selectionWithoutMenu", () => {
+  const input = {
+    profileMcpIds: ["codegraph", "postgres"],
+    pinned: new Set(["codegraph"]),
+    needed: new Map(),
+    initialDisabled: new Set(["postgres"]),
+    memory: new Map([["postgres", { label: "down" }]]),
+  };
+
+  test("keeps the preset choice when every listed server is down and unused", () => {
+    expect(selectionWithoutMenu(input)).toEqual(new Set(["codegraph"]));
+    expect(selectionWithoutMenu({ ...input, initialDisabled: new Set() }))
+      .toEqual(new Set(["codegraph", "postgres"]));
+  });
+
+  test("leaves the decision to the menu when a server is used, running or unmeasured", () => {
+    const needed = new Map([["postgres", { skills: ["sql"], source: "explicit" as const }]]);
+    expect(selectionWithoutMenu({ ...input, needed })).toBeNull();
+    expect(selectionWithoutMenu({ ...input, memory: new Map([["postgres", { label: "~60 MB" }]]) })).toBeNull();
+    expect(selectionWithoutMenu({ ...input, memory: undefined })).toBeNull();
   });
 });
 
