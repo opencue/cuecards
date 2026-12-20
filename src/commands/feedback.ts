@@ -11,7 +11,7 @@
  * Sharing redacts obvious secrets and home paths from the issue payload.
  */
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 import { spawnSync } from "node:child_process";
@@ -19,6 +19,7 @@ import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
 import { configDir } from "../lib/config-paths";
 import { STAR_REPO } from "../lib/star-prompt";
+import { redactSensitiveText } from "../lib/telemetry-redact";
 
 const KINDS = ["bug", "idea", "praise", "other"] as const;
 type FeedbackKind = typeof KINDS[number];
@@ -69,6 +70,8 @@ function loadEntries(): FeedbackEntry[] {
 function saveEntry(entry: FeedbackEntry): void {
   const path = logPath();
   mkdirSync(dirname(path), { recursive: true });
+  // `mode` only applies to a new file; tighten logs written by older versions.
+  if (existsSync(path)) chmodSync(path, 0o600);
   appendFileSync(path, JSON.stringify(entry) + "\n", { mode: 0o600 });
 }
 
@@ -103,8 +106,9 @@ async function viewCmd(): Promise<number> {
 
 function redact(text: string): string {
   const home = homedir();
-  return text.replace(/\bBearer\s+[A-Za-z0-9._~+\/=-]+/gi, "Bearer [redacted]")
-    .replace(/\b(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]+/gi, "[redacted]")
+  const masked = text.replace(/\bBearer\s+[A-Za-z0-9._~+\/=-]+/gi, "Bearer [redacted]")
+    .replace(/\b(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]+/gi, "[redacted]");
+  return redactSensitiveText(masked)
     .replaceAll(home, "~")
     .replaceAll(home.replaceAll("\\", "/"), "~")
     .replace(/\r\n?/g, "\n")
@@ -243,7 +247,9 @@ Examples:
   const interactive = !!(process.stdin.isTTY && process.stdout.isTTY);
   if (values.share) {
     if (values.view || values.message !== undefined || values.kind !== undefined || values.json ||
-        positionals.length > 1 || (!interactive && positionals.length === 0)) return invalidUsage();
+        positionals.length > 1 || positionals.some(id => !id.trim()) ||
+        // --yes approves one exact text, so it must never fall back to the latest entry.
+        ((!interactive || values.yes) && positionals.length === 0)) return invalidUsage();
     return shareCmd(positionals[0], { dryRun: !!values["dry-run"], approved: interactive || !!values.yes });
   }
   if (positionals.length || values.yes || values["dry-run"]) return invalidUsage();

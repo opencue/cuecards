@@ -16,7 +16,13 @@ export async function run(args: string[]): Promise<number> {
     return 1;
   }
   if (choice === "--check") {
-    process.stdout.write(hasStarResponse() ? "Star prompt recorded.\n" : "Star prompt not recorded.\n");
+    // Sessions of one profile share a guidance file, so each launch also marks
+    // its own child env. Only a marked session may ask.
+    process.stdout.write(
+      hasStarResponse() ? "skip: a response is already recorded\n"
+        : process.env.CUE_FEEDBACK_ASK === "1" ? "ask: no response recorded yet\n"
+          : "skip: no response recorded, but this session was not asked to prompt\n",
+    );
     return 0;
   }
   if (!choice) {

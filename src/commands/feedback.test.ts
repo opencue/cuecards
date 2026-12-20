@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -96,6 +96,29 @@ test("previews the exact redacted payload and only posts after explicit approval
   expect(preview.stdout).toContain(`Title: ${ghArgs[ghArgs.indexOf("--title") + 1]}\n`);
   expect(preview.stdout).toEndWith(`Body:\n${ghArgs[ghArgs.indexOf("--body") + 1]}\n`);
   expect(JSON.parse(readFileSync(log, "utf8")).shared_issue_url).toBe("https://example.test/issues/1");
+});
+
+test("--yes never falls back to the latest entry", () => {
+  expect(feedback("--message", "private draft").status).toBe(0);
+  for (const args of [["--share", "--yes"], ["--share", "", "--yes"], ["--share", " ", "--yes"]]) {
+    expect(feedback(...args).status).toBe(1);
+  }
+  expect(existsSync(ghLog)).toBe(false);
+});
+
+test("masks the token formats cue already knows", () => {
+  const token = "xoxb-" + "1234567890abcdef";
+  const { id } = JSON.parse(feedback("--message", `log ${token}`, "--json").stdout);
+  const preview = feedback("--share", id).stdout;
+  expect(preview).toContain("log <redacted>");
+  expect(preview).not.toContain(token);
+});
+
+test("tightens permissions on a log an older version created", () => {
+  writeFileSync(log, "");
+  chmodSync(log, 0o644);
+  expect(feedback("--message", "hello").status).toBe(0);
+  expect(statSync(log).mode & 0o777).toBe(0o600);
 });
 
 test("reads and previews older questionnaire entries", () => {

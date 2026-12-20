@@ -1440,14 +1440,14 @@ async function buildUserClaudeMd(
 async function updateFeedbackGuidance(
   runtimeDir: string,
   agent: AgentKind,
-  interactive: boolean,
+  ask: boolean,
 ): Promise<void> {
   const file = join(runtimeDir, agent === "claude-code" ? "CLAUDE.md" : "AGENTS.md");
   const content = await readFile(file, "utf8");
   const start = content.lastIndexOf(FEEDBACK_ASK_START);
   const end = start < 0 ? -1 : content.indexOf(FEEDBACK_ASK_END, start);
   const base = end < 0 ? content : content.slice(0, start) + content.slice(end + FEEDBACK_ASK_END.length);
-  const next = shouldAskForFeedback(interactive) ? base + FEEDBACK_ASK : base;
+  const next = ask ? base + FEEDBACK_ASK : base;
   if (next === content) return;
 
   // Keep the session-dependent block out of the materializer's hash. Stage
@@ -2934,6 +2934,7 @@ export async function run(args: string[]): Promise<number> {
   };
 
   let runtime!: Awaited<ReturnType<typeof materializeRuntime>>;
+  let askForFeedback = false;
   const npxDegraded: NpxEntryFailure[] = [];
   try {
     // Skill subsetting runs ONLY when this launch carries a real prompt:
@@ -3055,11 +3056,12 @@ export async function run(args: string[]): Promise<number> {
       disabledMcpIds: mcpDisabledIds,
     });
     const nonInteractiveAgent = agentKind === "claude-code"
-      ? parsed.passthrough.some(arg => arg === "--print" || arg === "-p")
+      ? parsed.passthrough.some(arg => arg === "--print" || /^-[a-z]*p/i.test(arg))
       : parsed.passthrough.some(arg => arg === "exec" || arg === "e" || arg === "review");
     try {
-      await updateFeedbackGuidance(runtime.runtimeDir, agentKind,
+      askForFeedback = shouldAskForFeedback(
         isTTY && process.stdout.isTTY === true && !parsed.dryRun && !parsed.rematerialize && !nonInteractiveAgent);
+      await updateFeedbackGuidance(runtime.runtimeDir, agentKind, askForFeedback);
     } catch (err) {
       debug("launch:feedback-guidance", err);
     }
@@ -3228,6 +3230,8 @@ export async function run(args: string[]): Promise<number> {
   }
 
   const { childEnv, envKey } = await buildLaunchEnv(agentKind, runtime, depth, profileName);
+  if (askForFeedback) childEnv.CUE_FEEDBACK_ASK = "1";
+  else delete childEnv.CUE_FEEDBACK_ASK;
 
   if (parsed.dryRun) {
     process.stdout.write(

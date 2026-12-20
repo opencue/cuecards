@@ -18,7 +18,7 @@ beforeEach(() => {
 
 afterEach(() => rmSync(home, { recursive: true, force: true }));
 
-function cue(args: string[], ghExit = "0", answer?: string) {
+function cue(args: string[], ghExit = "0", answer?: string, ask?: string) {
   const command = answer === undefined ? [cli, ...args] : ["-e", [
     'Object.defineProperty(process.stdin, "isTTY", { value: true });',
     'Object.defineProperty(process.stdout, "isTTY", { value: true });',
@@ -27,18 +27,19 @@ function cue(args: string[], ghExit = "0", answer?: string) {
   ].join("\n"), "--", ...args];
   return spawnSync(process.execPath, command, {
     encoding: "utf8", timeout: 5000, input: answer,
-    env: { ...process.env, HOME: home, XDG_CONFIG_HOME: home, PATH: home, GH_LOG: ghLog, GH_EXIT: ghExit },
+    env: { ...process.env, HOME: home, XDG_CONFIG_HOME: home, PATH: home, GH_LOG: ghLog, GH_EXIT: ghExit, CUE_FEEDBACK_ASK: ask },
   });
 }
 
 test("--check reads only the local flag, and --no records it without gh", () => {
   const before = cue(["star", "--check"]);
   expect(before.status).toBe(0);
-  expect(before.stdout).toContain("not recorded");
+  expect(before.stdout).toStartWith("skip: no response recorded");
+  expect(cue(["star", "--check"], "0", undefined, "1").stdout).toStartWith("ask:");
   expect(existsSync(flag)).toBe(false);
   expect(cue(["star", "--no"]).status).toBe(0);
   expect(existsSync(flag)).toBe(true);
-  expect(cue(["star", "--check"]).stdout).toContain("Star prompt recorded");
+  expect(cue(["star", "--check"], "0", undefined, "1").stdout).toStartWith("skip: a response is already recorded");
   expect(existsSync(ghLog)).toBe(false);
 });
 

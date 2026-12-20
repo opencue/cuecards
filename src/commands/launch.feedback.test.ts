@@ -19,7 +19,7 @@ beforeEach(() => {
   mkdirSync(configs);
   mkdirSync(bin);
   for (const agent of ["claude", "codex"]) {
-    writeFileSync(join(bin, agent), "#!/bin/sh\nexit 0\n", { mode: 0o755 });
+    writeFileSync(join(bin, agent), `#!/bin/sh\necho "$CUE_FEEDBACK_ASK" > "$HOME/ask.log"\n`, { mode: 0o755 });
   }
   writeFileSync(join(bin, "gh"), '#!/bin/sh\necho "$@" >> "$HOME/gh.log"\nexit 1\n', { mode: 0o755 });
 
@@ -50,6 +50,7 @@ function runLaunch(agent: string, opts: { tty?: boolean; optOut?: boolean; args?
     "const { run } = await import(" + JSON.stringify(launch) + ");",
     "process.exitCode = await run(" + JSON.stringify(args) + ");",
   ].join("\n");
+  rmSync(join(home, "ask.log"), { force: true });
   const result = spawnSync(process.execPath, ["-e", script], {
     encoding: "utf8", timeout: 5000, cwd: home,
     env: {
@@ -64,21 +65,27 @@ function runLaunch(agent: string, opts: { tty?: boolean; optOut?: boolean; args?
   return {
     guidance: readFileSync(join(dir, agent === "claude" ? "CLAUDE.md" : "AGENTS.md"), "utf8"),
     hash: readFileSync(join(dir, ".cue-hash"), "utf8"),
+    // The child's own marker; absent when --dry-run never starts the agent.
+    ask: existsSync(join(home, "ask.log")) ? readFileSync(join(home, "ask.log"), "utf8").trim() : "",
   };
 }
 
 test.each(["claude", "codex"])("%s updates guidance on warm launches without spawning gh", (agent) => {
   const analytics = join(configs, "analytics.jsonl");
   writeFileSync(analytics, '{"event":"start"}\n'.repeat(9) + '{"event":"end"}\n');
+  // A brand-new Claude runtime rebuilds once more on its second launch.
+  runLaunch(agent);
   const initial = runLaunch(agent);
   expect(initial.guidance).not.toContain(marker);
   writeFileSync(analytics, '{"event":"start"}\n', { flag: "a" });
 
   expect(runLaunch(agent, { tty: false })).toEqual(initial);
   expect(runLaunch(agent, { optOut: true })).toEqual(initial);
-  expect(runLaunch(agent, { args: ["--dry-run"] })).toEqual(initial);
+  expect(runLaunch(agent, { args: ["--dry-run"] }).guidance).toBe(initial.guidance);
   expect(runLaunch(agent, { args: [agent === "claude" ? "--print" : "exec"] })).toEqual(initial);
+  if (agent === "claude") expect(runLaunch(agent, { args: ["-cp"] })).toEqual(initial);
   const eligible = runLaunch(agent);
+  expect(eligible.ask).toBe("1");
   expect(eligible.hash).toBe(initial.hash);
   expect(eligible.guidance).toContain(marker);
   expect(eligible.guidance).toContain("cue star --yes");
