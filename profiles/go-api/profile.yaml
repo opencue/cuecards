@@ -26,6 +26,6 @@ skills:
       pin: git@545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf
       skills: [golang-code-style, golang-performance, golang-design-patterns]
     - repo: jeffallan/claude-skills
-      pin: git@423e1cf8ef44014d91bcb562fa8743d20bcf891a
+      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
       skills: [golang-pro]
 mcps: []

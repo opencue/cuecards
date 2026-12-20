@@ -107,7 +107,7 @@ skills:
       pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [neon-postgres]
     - repo: jeffallan/claude-skills
-      pin: git@423e1cf8ef44014d91bcb562fa8743d20bcf891a
+      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
       skills: [shopify-expert]
 plugins:
   - claude-mem@thedotmack

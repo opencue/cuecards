@@ -65,10 +65,10 @@ skills:
       pin: git@49f948faa9258a0c61caceaf225e179651397431
       skills: [linear]
     - repo: davila7/claude-code-templates
-      pin: git@98fdb7011376923435410664bda4f85e8f7c3e6f
+      pin: git@1700a93c87f85bd3a2902ef1d6e27a63bd8ac8d1
       skills: [linear]
     - repo: jeffallan/claude-skills
-      pin: git@423e1cf8ef44014d91bcb562fa8743d20bcf891a
+      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
       skills:
         - chaos-engineer
         - cloud-architect

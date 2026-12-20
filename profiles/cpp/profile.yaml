@@ -5,6 +5,6 @@ inherits: core
 skills:
   npx:
     - repo: jeffallan/claude-skills
-      pin: git@423e1cf8ef44014d91bcb562fa8743d20bcf891a
+      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
       skills: [cpp-pro, embedded-systems, game-developer]
 mcps: []
