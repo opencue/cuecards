@@ -144,7 +144,7 @@ describe.skipIf(!existsSync(PYTHON) || process.platform !== "linux")("cue-mcp-la
     await s.close();
   });
 
-  test("a crash or a missing program is an error answer, not a hang", async () => {
+  test("a crash or a missing program is an error answer, not a hang", async () => { // waits for two timeouts
     const { home } = fixture();
     const s = session(home);
     await s.greet();
@@ -161,5 +161,5 @@ describe.skipIf(!existsSync(PYTHON) || process.platform !== "linux")("cue-mcp-la
     const none = session(home, "600", [join(home, "missing")]);
     expect((await none.ask("initialize", { protocolVersion: "1" })).error?.message).toContain("could not be started");
     await none.close();
-  });
+  }, 20_000);
 });

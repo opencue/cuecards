@@ -18,6 +18,7 @@ import queue
 import select
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import threading
@@ -36,7 +37,8 @@ def cache_path(command, scope, setting):
     for part in [shutil.which(command[0]) or command[0], *command[1:]]:
         try:
             info = os.stat(part)
-            key.append([os.path.realpath(part), info.st_mtime_ns, info.st_size])
+            if stat.S_ISREG(info.st_mode):  # a folder changes with every file in it
+                key.append([os.path.realpath(part), info.st_mtime_ns, info.st_size])
         except OSError:
             pass
     if scope:
