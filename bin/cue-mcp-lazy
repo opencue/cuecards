@@ -24,7 +24,7 @@ import threading
 import time
 
 LISTS = ("tools/list", "prompts/list", "resources/list", "resources/templates/list")
-OURS = "cue-lazy"  # id of the requests we send ourselves
+HELLO, TOOLS = "cue-lazy-hello", "cue-lazy-tools"  # ids of the requests we send ourselves
 IDLE_SECONDS = float(os.environ.get("CUE_LAZY_MCP_IDLE_SECONDS", "600"))
 START_SECONDS = float(os.environ.get("CUE_LAZY_MCP_START_SECONDS", "30"))  # then a silent server counts as failed
 MAX_AGE = 7 * 86400  # the server is asked again at least this often
@@ -58,6 +58,7 @@ class Server:
         self.outbox = queue.SimpleQueue()
         threading.Thread(target=self.write, args=(proxy.hello,), daemon=True).start()
         threading.Thread(target=proxy.read_server, args=(self,), daemon=True).start()
+        threading.Thread(target=proxy.watch, args=(self,), daemon=True).start()
 
     def write(self, hello):
         def send(message):
@@ -65,13 +66,13 @@ class Server:
             self.process.stdin.flush()
         try:
             if self.introduced:
-                send({"jsonrpc": "2.0", "id": OURS, "method": "initialize", "params": hello})
+                send({"jsonrpc": "2.0", "id": HELLO, "method": "initialize", "params": hello})
                 if not self.greeted.wait(START_SECONDS):
                     self.process.kill()  # the reader then answers every open request with an error
                     return
                 send({"jsonrpc": "2.0", "method": "notifications/initialized"})
                 # What we told the client may be out of date: compare, and correct it for this and later sessions.
-                send({"jsonrpc": "2.0", "id": OURS, "method": "tools/list"})
+                send({"jsonrpc": "2.0", "id": TOOLS, "method": "tools/list"})
             while (line := self.outbox.get()) is not None:
                 send(line)
             self.process.stdin.close()
@@ -151,15 +152,16 @@ class Proxy:
                 if "method" in message:
                     if isinstance(identity, (str, int)):
                         self.asked.add(identity)
-                elif identity == OURS:
-                    result = message.get("result")
-                    if not server.greeted.is_set():
-                        if not isinstance(result, dict):
-                            server.process.kill()
-                            continue
-                        self.remember("initialize", result)
+                elif identity == HELLO:
+                    if isinstance(message.get("result"), dict):
+                        self.remember("initialize", message["result"])
                         server.greeted.set()
-                    elif isinstance(result, dict) and not result.get("nextCursor") and result != self.cache.get("tools/list"):
+                    else:
+                        server.process.kill()
+                    continue
+                elif identity == TOOLS:
+                    result = message.get("result")
+                    if isinstance(result, dict) and not result.get("nextCursor") and result != self.cache.get("tools/list"):
                         self.remember("tools/list", result)
                         self.to_client({"jsonrpc": "2.0", "method": "notifications/tools/list_changed"})
                     continue
@@ -169,11 +171,20 @@ class Proxy:
                         self.remember(method, message["result"])
                 self.last_use = time.monotonic()
                 self.to_client(line)
+        self.ended(server)
+
+    def ended(self, server):
         server.process.wait()
         with self.lock:
             if self.server is server:  # it ended by itself
                 self.server = None
                 self.fail_open()
+
+    def watch(self, server):
+        """A program the server started may hold its output open after it died, so the reader alone would wait forever."""
+        server.process.wait()
+        time.sleep(1)  # let the reader finish first
+        self.ended(server)
 
     def fail_open(self):
         for identity in self.waiting:
@@ -210,7 +221,9 @@ class Proxy:
                 whole = not (message.get("params") or {}).get("cursor")
                 self.waiting[identity] = method if whole and (method == "initialize" or method in LISTS) else None
             elif method == "notifications/cancelled":
-                self.waiting.pop((message.get("params") or {}).get("requestId"), None)
+                cancelled = (message.get("params") or {}).get("requestId")
+                if isinstance(cancelled, (str, int)):
+                    self.waiting.pop(cancelled, None)
             elif method == "notifications/initialized" and self.server.introduced:
                 return  # we already said so
             self.server.outbox.put(line)
@@ -250,7 +263,11 @@ def parse(line):
         message = json.loads(line)
     except ValueError:
         return {}
-    return message if isinstance(message, dict) else {}
+    if not isinstance(message, dict):
+        return {}
+    if not isinstance(message.get("params", {}), dict):
+        del message["params"]
+    return message
 
 
 def failure(identity, text):

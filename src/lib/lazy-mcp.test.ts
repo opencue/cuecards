@@ -49,6 +49,8 @@ for line in sys.stdin:
     if m["method"] == "initialize": r = {"protocolVersion": m["params"]["protocolVersion"], "capabilities": {"tools": {}}, "serverInfo": {"name": "fake"}}
     elif m["method"] == "tools/list": r = {"tools": [{"name": open(d + "/tools").read()}]}
     elif m["params"]["name"] == "crash": sys.exit(1)
+    elif m["params"]["name"] == "leave-child":
+        import subprocess; subprocess.Popen(["sleep", "4"]); sys.exit(1)
     else: r = {"pid": os.getpid()}
     print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}), flush=True)
 `;
@@ -148,6 +150,7 @@ describe.skipIf(!existsSync(PYTHON) || process.platform !== "linux")("cue-mcp-la
     await s.greet();
     expect((await s.call("crash")).error?.message).toContain("stopped before it answered");
     expect((await s.call("work")).result.pid).toBeGreaterThan(0);
+    expect((await s.call("leave-child")).error?.message).toContain("stopped before it answered");
     await s.close();
     writeFileSync(join(home, "mute"), "");
     const mute = session(home);
