@@ -380,21 +380,13 @@ export const COMMANDS = {
     summary: "Auto-evolve profiles: detect gaps, suggest skills, prune unused",
     load: () => import("./evolve"),
   },
+  star: {
+    summary: "Star the cue repo or record a response to the prompt",
+    load: () => import("./star"),
+  },
   sponsor: {
     summary: "Star the repo / show support links",
-    load: async () => ({
-      run: async () => {
-        const { maybePromptStar } = await import("../lib/star-prompt");
-        // Force the prompt regardless of session count
-        const { existsSync, unlinkSync } = await import("node:fs");
-        const { join } = await import("node:path");
-        const { configDir } = await import("../lib/config-paths");
-        const flag = join(configDir(), ".star-prompted");
-        if (existsSync(flag)) unlinkSync(flag);
-        await maybePromptStar();
-        return 0;
-      },
-    }),
+    load: () => import("./star"),
   },
   "migrate-symlinks": {
     summary: "Rewrite ~/.codex and ~/.claude-accounts symlinks from soul/ to cue/ to cue/",

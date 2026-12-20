@@ -9,8 +9,6 @@
 
 import { createHash, randomUUID } from "node:crypto";
 import type { UserSkill } from "./user-skills";
-import http from "node:http";
-import https from "node:https";
 import {
   mkdir,
   rename,
@@ -2656,8 +2654,12 @@ async function isProxyReachable(
   const baseUrl = parseLoopbackProxyUrl(rawUrl);
   if (!baseUrl) return true;
   const healthUrl = new URL("/health", baseUrl);
+  // Loaded on demand: the bundle hoists static node: imports, and node:http
+  // pulls in undici on every cue command.
+  const client = healthUrl.protocol === "https:"
+    ? await import("node:https")
+    : await import("node:http");
   return await new Promise<boolean>((resolveProbe) => {
-    const client = healthUrl.protocol === "https:" ? https : http;
     let settled = false;
     const finish = (ok: boolean): void => {
       if (settled) return;

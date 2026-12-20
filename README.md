@@ -92,6 +92,8 @@ Follow any PATH hint `setup` prints and open a new shell. From then on plain `cl
 | Command | What it does |
 | --- | --- |
 | `cue launch [claude\|codex]` | Pick profiles (Space to stack, Enter to start) and launch |
+| `cue star [--yes\|--no\|--check]` | Star the repository, decline the prompt, or check whether a response is recorded |
+| `cue feedback --message "<text>"` | Save feedback locally and print its ID |
 | `cue auto-detect` | Suggest a profile for this repo |
 | `cue current` | Show the pinned profile (`--plan` to preview what loads) |
 | `cue list` | Browse profiles ([catalog](docs/data/profiles.md)) |

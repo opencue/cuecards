@@ -33,6 +33,24 @@ to `cue launch <agent> "$@"`. This is the hot path:
             4. exec real claude    ← with CLAUDE_CONFIG_DIR set
 ```
 
+Interactive launches that spend more than 250 ms preparing the runtime show
+a one-line loader on stderr. Elapsed seconds appear after three seconds.
+Set `NO_COLOR` for plain text or `CUE_REDUCED_MOTION=1` for a static label.
+
+After ten recorded session starts, eligible interactive launches add a
+one-time request to the agent's guidance. The agent asks after the user's
+task ends. Set `CUE_NO_STAR_PROMPT=1` to opt out. `cue star --yes` stars
+`opencue/cuecards` through `gh`, and `cue star --no` records a decline.
+`cue star --check` says whether this session may ask, and hands out that one
+ask only once. Launch checks
+eligibility locally and refreshes the guidance without rebuilding the runtime.
+
+Use `cue feedback --message "<text>" [--kind bug|idea|praise|other] [--json]`
+to save feedback locally and get its ID. To share, first run
+`cue feedback --share <id> --dry-run` and show the user the redacted title and
+body. Once they approve that exact text, `cue feedback --share <id> --yes`
+posts it as an issue under their GitHub identity.
+
 ## Start an isolated GitGuardex task
 
 In a GitGuardex-managed repository with `gx` on PATH:
