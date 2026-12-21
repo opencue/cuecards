@@ -2,7 +2,7 @@
 title: "khasky/agent-skills — Claude Code skill discovered by cue"
 description: "Skills for AI coding agents: code review, debugging, security audits, refactoring, cleaning up AI-written code and text, and more."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-21
 tags: [claude-code, skill, cybersecurity]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, cybersecurity]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-18
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: agent, agent-skills, ai, ai-coding, ai-skill, ai-slop, chatgpt, claude, claude-code, claude-skill, code-review, codex, cursor, refactoring, security-audit, skills, vibe-coding
 
 ## Best fit cue profiles

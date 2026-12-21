@@ -2,21 +2,21 @@
 title: "devbaj-stastny-jakub/better-grill — Claude Code skill discovered by cue"
 description: "Grill sessions for Claude Code, in your browser instead of the terminal."
 layout: page
-updated: 2026-10-14
+updated: 2026-12-21
 tags: [claude-code, skill, frontend]
 ---
 
 # 💎 [devbaj-stastny-jakub/better-grill](https://github.com/devbaj-stastny-jakub/better-grill)
 
-**★ 3** · exceptional (score 8.7) · TypeScript · ai, browser-ui, claude, claude-code, claude-code-plugin
+**★ 6** · exceptional (score 9.1) · TypeScript · ai, browser-ui, claude, claude-code, claude-code-plugin
 
 > Grill sessions for Claude Code, in your browser instead of the terminal.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.7 based on:
-- ⭐ 3 stars
-- 🗓️ Last pushed: 2026-10-14
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.1 based on:
+- ⭐ 6 stars
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: ai, browser-ui, claude, claude-code, claude-code-plugin, claude-code-skill, grill, interview, planning
 
 ## Best fit cue profiles

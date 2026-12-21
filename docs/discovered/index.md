@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "81 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "87 community Claude Code skills curated by cue across 13 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,24 +10,26 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **81 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
-> Last updated: 2026-12-20 · refreshed nightly via GitHub Code Search.
+> **87 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **13 profiles**.
+> Last updated: 2026-12-21 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 63 | `hypergrok-trading-desk`, `thesis-defense-pptx-skill`, `mp3-librarian` |
-| [**creative-media**](./creative-media.md) | 5 | `anything2explainer`, `odysseus`, `living-photos` |
-| [**cybersecurity**](./cybersecurity.md) | 3 | `Claude-OSINT`, `sanctuary-framework`, `recusal` |
-| [**video**](./video.md) | 2 | `anything2explainer`, `cutflow` |
-| [**backend**](./backend.md) | 2 | `placecall`, `redesigned-pancake` |
-| [**frontend**](./frontend.md) | 2 | `awesome-claude-ui-armory`, `nightly` |
-| [**docs-writer**](./docs-writer.md) | 2 | `codebase-documenter`, `repo-engineering-skills` |
+| [**core**](./core.md) | 63 | `inn-check-ru`, `jike-skill`, `agent-rules-skill` |
+| [**frontend**](./frontend.md) | 5 | `awesome-claude-ui-armory`, `better-grill`, `ionik-capacitor-flux-patterns` |
+| [**backend**](./backend.md) | 4 | `aisense-free-public-rest-apis`, `brewpage-openapi`, `DevShop` |
+| [**docs-writer**](./docs-writer.md) | 3 | `brewpage-openapi`, `codebase-documenter`, `repo-engineering-skills` |
+| [**creative-media**](./creative-media.md) | 3 | `true-scale`, `cosmosambassador`, `redesigned-pancake` |
+| [**cybersecurity**](./cybersecurity.md) | 3 | `Claude-OSINT`, `agent-airlock`, `agent-skills` |
+| [**video**](./video.md) | 2 | `cutflow`, `framed` |
+| [**threejs**](./threejs.md) | 2 | `true-scale`, `plan2tour` |
+| [**python**](./python.md) | 2 | `agent-airlock`, `debloat-skill` |
+| [**nextjs**](./nextjs.md) | 2 | `DOMO-Motion-Choreography`, `payload-cms-skills` |
 | [**research**](./research.md) | 2 | `cosmosambassador`, `skillassay` |
-| [**threejs**](./threejs.md) | 1 | `plan2tour` |
-| [**fleet-control**](./fleet-control.md) | 1 | `molt` |
-| [**python**](./python.md) | 1 | `debloat-skill` |
+| [**medusa-dev**](./medusa-dev.md) | 1 | `etsy-ugc-compliance-harvester` |
+| [**fleet-control**](./fleet-control.md) | 1 | `orchestor` |
 
 ## How scoring works
 

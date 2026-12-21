@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "2 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -28,6 +28,32 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
+<a id="devbaj-stastny-jakub-better-grill"></a>
+## 💎 [devbaj-stastny-jakub/better-grill](https://github.com/devbaj-stastny-jakub/better-grill)
+
+**★ 6** · exceptional (score 9.1) · TypeScript · tags: ai, browser-ui, claude, claude-code, claude-code-plugin
+
+Grill sessions for Claude Code, in your browser instead of the terminal.
+
+```bash
+cue skills add devbaj-stastny-jakub/better-grill --profile frontend
+```
+
+---
+
+<a id="cs32dasdasd-ionik-capacitor-flux-patterns"></a>
+## 💎 [cs32dasdasd/ionik-capacitor-flux-patterns](https://github.com/cs32dasdasd/ionik-capacitor-flux-patterns)
+
+**★ 0** · exceptional (score 9) · HTML · tags: agent, agents, ai, ai-coding, android
+
+Ionic Capacitor Pro 2026: AI-Powered Hybrid App Builder for React, Angular & Vue
+
+```bash
+cue skills add cs32dasdasd/ionik-capacitor-flux-patterns --profile frontend
+```
+
+---
+
 <a id="gamemann-nightly"></a>
 ## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
 
@@ -37,6 +63,19 @@ A database and web panel that autonomous @claude Code runs work from: a queue of
 
 ```bash
 cue skills add gamemann/nightly --profile frontend
+```
+
+---
+
+<a id="harshavarma02-domo-motion-choreography"></a>
+## ✨ [harshavarma02/DOMO-Motion-Choreography](https://github.com/harshavarma02/DOMO-Motion-Choreography)
+
+**★ 1** · strong (score 7.3) · TypeScript · tags: accessibility, agent-skills, claude-code, claude-code-plugin, claude-code-skill
+
+Framer-style fluid scroll choreography for React & Next.js — an AI agent skill for Lenis + GSAP ScrollTrigger with native mobile touch, reversible parallax, sticky storytelling, and reduced-motion fallbacks.
+
+```bash
+cue skills add harshavarma02/DOMO-Motion-Choreography --profile frontend
 ```
 
 ---

@@ -2,7 +2,7 @@
 title: "orcamedia/plan2tour — Claude Code skill discovered by cue"
 description: "Turn floor plans into immersive 3D experiences."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skill, threejs]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, threejs]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-20
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: claude-skill, dxf, floor-plan, threejs, virtual-tour, webxr
 
 ## Best fit cue profiles

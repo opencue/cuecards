@@ -2,7 +2,7 @@
 title: "open-data-benchmarks/ai-visibility-geo-audit — Claude Code skill discovered by cue"
 description: "Open-source 6-engine GEO / AI Visibility audit MCP server, CLI & Agent Skill ($0.05 vs $0.195 per 40-row audit, Named vs Named First score & citation URL leader"
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-20
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: ai-seo, ai-visibility, brand-visibility, chatgpt-citations, citation-tracker, claude-code, claude-code-skill, cli, cline, codex, cursor, gemini-cli-extension, generative-engine-optimization, geo-audit, google-ai-overview, llm-seo, mcp, mcp-server, model-context-protocol, perplexity-seo
 
 ## Best fit cue profiles

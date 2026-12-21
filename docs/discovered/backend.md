@@ -1,29 +1,57 @@
 ---
 title: "Claude Code Skills for backend"
-description: "2 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="voygr-tech-placecall"></a>
-## 💎 [voygr-tech/placecall](https://github.com/voygr-tech/placecall)
+<a id="aisenseapi-aisense-free-public-rest-apis"></a>
+## 💎 [aisenseapi/aisense-free-public-rest-apis](https://github.com/aisenseapi/aisense-free-public-rest-apis)
 
-**★ 124** · exceptional (score 18) · Python · tags: agent-skills, ai-agent, calls, claude-code, claude-code-plugins
+**★ 1** · exceptional (score 14.3) · HTML · tags: ai-agents, claude-skill, claude-skills, free-api, free-apis
 
-The phone is your last API. Give your agent a voice to call any US business - reservations, inquiries, quotes. Verified outcome + transcript. Your first calls are on us.
+Free public REST APIs from AI SENSE AS, with no account or API key: encoding, hashing, time, QR codes and barcodes, images, PDF, audio and music, and agent workflows, plus a free MCP server, skills for Claude and OpenClaw, and clients for Python, JavaScript and OpenAI function calling.
+
+✅ SKILL.md
 
 ```bash
-cue skills add voygr-tech/placecall --profile backend
+cue skills add aisenseapi/aisense-free-public-rest-apis --profile backend
+```
+
+---
+
+<a id="kochetkov-ma-brewpage-openapi"></a>
+## 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
+
+**★ 6** · exceptional (score 14.2) · TypeScript · tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting
+
+Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
+
+```bash
+cue skills add kochetkov-ma/brewpage-openapi --profile backend
+```
+
+---
+
+<a id="jrnoorbaloch-devshop"></a>
+## ✨ [jrnoorbaloch/DevShop](https://github.com/jrnoorbaloch/DevShop)
+
+**★ 0** · strong (score 6) · Python · tags: awesome-list, claude-code-plugin, claude-skill, developer-tools, devops
+
+🛒 DevShop — searchable directory of 1,300+ free developer tiers: hosting, databases, CI/CD, auth, email, monitoring & AI APIs. Fast static site, JSON API, PWA, auto-synced weekly.
+
+```bash
+cue skills add jrnoorbaloch/DevShop --profile backend
 ```
 
 ---

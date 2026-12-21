@@ -2,7 +2,7 @@
 title: "gamemann/nightly — Claude Code skill discovered by cue"
 description: "A database and web panel that autonomous @claude Code runs work from: a queue of tasks, schedules, run reports, a live board where concurrent agents claim paths"
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skill, frontend]
 ---
 

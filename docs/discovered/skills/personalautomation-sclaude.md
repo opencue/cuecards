@@ -2,19 +2,19 @@
 title: "personalautomation/SClaude — Claude Code skill discovered by cue"
 description: "Manageable, scalable AI coding for a team — an orchestrator for Claude Code: one fixed path from issue to production, guardrails, metrics. Open source, MIT."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [personalautomation/SClaude](https://github.com/personalautomation/SClaude)
 
-**★ 6** · exceptional (score 9.1) · Python · agentic-sdlc, ai-agents, ai-code-review, ai-coding, ai-sdlc
+**★ 6** · exceptional (score 9) · Python · agentic-sdlc, ai-agents, ai-code-review, ai-coding, ai-sdlc
 
 > Manageable, scalable AI coding for a team — an orchestrator for Claude Code: one fixed path from issue to production, guardrails, metrics. Open source, MIT.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.1 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9 based on:
 - ⭐ 6 stars
 - 🗓️ Last pushed: 2026-12-20
 - 🏷️ Tags: agentic-sdlc, ai-agents, ai-code-review, ai-coding, ai-sdlc, anthropic, claude, claude-code, claude-code-review, code-review, orchestrator, sdlc, spec-driven-development

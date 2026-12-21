@@ -2,7 +2,7 @@
 title: "carnoba/cutflow — Claude Code skill discovered by cue"
 description: "Autonomous AI video editing studio & MCP server for YouTube vlogs, explainers, Shorts/Reels, and beat-synced montages."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skill, video]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, video]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.8 based on:
 - ✅ Contains SKILL.md
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-20
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: ai-agent, amv, claude-code, claude-skill, claude-skills, demucs, ffmpeg, free-video-creation, free-video-generator, free-video-tool, instagram-reels-generator, mcp, opencode, video-editing, youtube
 
 ## Best fit cue profiles

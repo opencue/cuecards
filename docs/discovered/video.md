@@ -2,7 +2,7 @@
 title: "Claude Code Skills for video"
 description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
@@ -12,21 +12,6 @@ tags: [claude-code, video, skills, mcp, ai-agents]
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="vincentwei1021-anything2explainer"></a>
-## 💎 [Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer)
-
-**★ 4188** · exceptional (score 23) · TypeScript · tags: agent-skills, ai-agents, ai-video, claude-code, claude-code-skill
-
-Topic in, narrated explainer video out. A Claude Code / Codex skill that turns any topic into a black-canvas motion-graphics explainer video with TTS voiceover, subtitles and a chapter progress bar. Chinese or English; every frame drawn in code with Remotion.
-
-✅ SKILL.md
-
-```bash
-cue skills add Vincentwei1021/anything2explainer --profile video
-```
 
 ---
 
@@ -41,6 +26,21 @@ Autonomous AI video editing studio & MCP server for YouTube vlogs, explainers, S
 
 ```bash
 cue skills add carnoba/cutflow --profile video
+```
+
+---
+
+<a id="djovanovski-framed"></a>
+## 💎 [djovanovski/framed](https://github.com/djovanovski/framed)
+
+**★ 10** · exceptional (score 14.2) · Python · tags: agent-skills, ai-agents, app-preview, app-store, app-store-screenshots
+
+Store pictures, and a video that talks, from the app you already have. A free skill for Claude Code, Codex and other agents.
+
+✅ SKILL.md
+
+```bash
+cue skills add djovanovski/framed --profile video
 ```
 
 ---

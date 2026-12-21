@@ -2,7 +2,7 @@
 title: "Claude Code Skills for fleet-control"
 description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 
 ---
 
-<a id="shijianxi-molt"></a>
-## 💎 [ShiJianXi/molt](https://github.com/ShiJianXi/molt)
+<a id="paulhowever-orchestor"></a>
+## 💎 [paulhowever/orchestor](https://github.com/paulhowever/orchestor)
 
-**★ 1** · exceptional (score 8.3) · tags: agent-skills, ai-agents, anthropic, claude-code, claude-code-on-the-web
+**★ 2** · exceptional (score 8.5) · Python · tags: agent-orchestration, ai-agents, anthropic, claude, claude-code
 
-Claude Code plugin: hand work from a cloud session (Claude Code on the web, claude.ai/code) to a local Claude Desktop or Remote Control session and get the result back
+Claude Code plugin for parallel work in isolated Git worktrees. Checks agent reports against commits and CI before asking for approval.
 
 ```bash
-cue skills add ShiJianXi/molt --profile fleet-control
+cue skills add paulhowever/orchestor --profile fleet-control
 ```
 
 ---

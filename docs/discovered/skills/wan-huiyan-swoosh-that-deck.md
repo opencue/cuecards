@@ -2,7 +2,7 @@
 title: "wan-huiyan/swoosh-that-deck — Claude Code skill discovered by cue"
 description: "💨 A Claude Code skill that gives HTML slide decks hand-built motion: slides swoosh in, letters rise, numbers count up, lines draw themselves. Three themes, one"
 layout: page
-updated: 2026-12-16
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-16
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: animation, claude-code, claude-code-plugin, claude-code-skill, html-slides, kinetic-typography, motion-design, presentation, slides
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "Excelsus4/sprezzatura — Claude Code skill discovered by cue"
 description: "Read-only QA audit skill for Claude Code, Antigravity, and Codex CLI: catches locale, clock, path, crash, and concurrency bugs that pass local tests."
 layout: page
-updated: 2026-11-25
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-25
+- 🗓️ Last pushed: 2026-12-20
 - 🏷️ Tags: agent-skills, ai-agents, antigravity, claude-code, code-review, codex-cli, llm, qa-audit
 
 ## Best fit cue profiles

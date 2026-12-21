@@ -2,7 +2,7 @@
 title: "YL1N/antigravity-large-file-drop — Claude Code skill discovered by cue"
 description: "Claude-Code-style local file path references for >10MB files, folders, and Office/data binaries in Google Antigravity Desktop"
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 

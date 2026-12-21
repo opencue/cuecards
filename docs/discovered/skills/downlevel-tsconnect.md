@@ -2,7 +2,7 @@
 title: "downlevel/tsconnect — Claude Code skill discovered by cue"
 description: "Claude Code skill that lets Claude reach any Linux machine in your Tailscale network over SSH, within the limits     you set."
 layout: page
-updated: 2026-12-18
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-18
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: claude-code, claude-skill, claude-skills, homelab, ssh, tailscale
 
 ## Best fit cue profiles

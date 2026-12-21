@@ -2,21 +2,21 @@
 title: "kinlace/parent-recap — Claude Code skill discovered by cue"
 description: "Parent Recap, by Kinlace: an evening email about your kids' school, club and parent-group messages, in each parent's language. Runs on your own Mac or Windows P"
 layout: page
-updated: 2026-12-18
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [kinlace/parent-recap](https://github.com/kinlace/parent-recap)
 
-**★ 38** · exceptional (score 11.2) · Python · agent-skills, claude-code, claude-code-plugin, claude-code-plugins, claude-code-skills
+**★ 50** · exceptional (score 13.3) · Python · agent-skills, claude-code, claude-code-plugin, claude-code-plugins, claude-code-skills
 
 > Parent Recap, by Kinlace: an evening email about your kids' school, club and parent-group messages, in each parent's language. Runs on your own Mac or Windows PC as a Claude Code / Codex plugin.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.2 based on:
-- ⭐ 38 stars
-- 🗓️ Last pushed: 2026-12-18
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.3 based on:
+- ⭐ 50 stars
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: agent-skills, claude-code, claude-code-plugin, claude-code-plugins, claude-code-skills, claude-skill, codex, digest, family, local-first, macos, parents, school, whatsapp, wilma
 
 ## Best fit cue profiles

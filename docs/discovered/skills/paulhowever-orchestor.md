@@ -1,8 +1,8 @@
 ---
 title: "paulhowever/orchestor — Claude Code skill discovered by cue"
-description: "/orchestrate — a Claude Code skill: one message in, parallel sessions out, each with its own model. Nothing ships without your yes."
+description: "Claude Code plugin for parallel work in isolated Git worktrees. Checks agent reports against commits and CI before asking for approval."
 layout: page
-updated: 2026-11-01
+updated: 2026-12-21
 tags: [claude-code, skill, fleet-control]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, fleet-control]
 
 **★ 2** · exceptional (score 8.5) · Python · agent-orchestration, ai-agents, anthropic, claude, claude-code
 
-> /orchestrate — a Claude Code skill: one message in, parallel sessions out, each with its own model. Nothing ships without your yes.
+> Claude Code plugin for parallel work in isolated Git worktrees. Checks agent reports against commits and CI before asking for approval.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-01
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: agent-orchestration, ai-agents, anthropic, claude, claude-code, claude-code-skill, developer-tools, git-worktree
 
 ## Best fit cue profiles

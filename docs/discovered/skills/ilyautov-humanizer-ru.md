@@ -1,22 +1,22 @@
 ---
 title: "ilyautov/humanizer-ru — Claude Code skill discovered by cue"
-description: "humanizer-ru: редактура русского текста для AI-агентов. Убирает канцелярит и шаблонные обороты, сверяет смысл и факты. 67 признаков, 21 жёсткий запрет, сканер, "
+description: "Помогает очеловечить текст на русском после ChatGPT, Claude и других нейросетей. Убирает нейрослоп, сохраняя смысл и голос автора. Скилл для AI-агентов, редакто"
 layout: page
-updated: 2026-12-12
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [ilyautov/humanizer-ru](https://github.com/ilyautov/humanizer-ru)
 
-**★ 666** · exceptional (score 16.9) · Python · agent-skills, ai-detection, anthropic, anti-ai-detector, claude
+**★ 697** · exceptional (score 16.9) · Python · agent-skills, ai-detection, anthropic, anti-ai-detector, claude
 
-> humanizer-ru: редактура русского текста для AI-агентов. Убирает канцелярит и шаблонные обороты, сверяет смысл и факты. 67 признаков, 21 жёсткий запрет, сканер, CLI, MCP и расширение Chrome. | Russian text editing for AI agents: removes bureaucratese and template phrasing, checks facts.
+> Помогает очеловечить текст на русском после ChatGPT, Claude и других нейросетей. Убирает нейрослоп, сохраняя смысл и голос автора. Скилл для AI-агентов, редактор для Chrome, онлайн-проверка, CLI и MCP. | Humanize Russian text and remove AI slop.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.9 based on:
-- ⭐ 666 stars
-- 🗓️ Last pushed: 2026-12-12
+- ⭐ 697 stars
+- 🗓️ Last pushed: 2026-12-21
 - 🏷️ Tags: agent-skills, ai-detection, anthropic, anti-ai-detector, claude, claude-code, claude-code-skills, claude-cowork, claude-skill, claude-skills, codex-cli, copywriting, cursor, gemini-cli-extension, humanizer, humanizer-ru, russian, skill-md, text-humanizer, ux-writing
 
 ## Best fit cue profiles

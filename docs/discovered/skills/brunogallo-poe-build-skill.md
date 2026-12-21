@@ -2,7 +2,7 @@
 title: "brunogallo/Poe-Build-Skill — Claude Code skill discovered by cue"
 description: "Path of Exile 2 build calculator for Claude: runs the real Path of Building to compare items, review the passive tree, test gems, compare with poe.ninja charact"
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 

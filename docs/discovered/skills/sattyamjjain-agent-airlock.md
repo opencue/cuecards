@@ -1,27 +1,27 @@
 ---
 title: "sattyamjjain/agent-airlock — Claude Code skill discovered by cue"
-description: "A type-checker and contract layer for AI agent tool calls, deny-by-default, in-process, Pydantic-only. Strict argument validation, ghost-argument stripping, and"
+description: "Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against."
 layout: page
-updated: 2026-08-21
-tags: [claude-code, skill, python]
+updated: 2026-12-21
+tags: [claude-code, skill, python, cybersecurity]
 ---
 
 # 💎 [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock)
 
-**★ 13** · exceptional (score 9.1) · Python · ai-agents, ai-security, crewai, firewall, langchain
+**★ 25** · exceptional (score 10.6) · Python · agent-security, ai-agents, ai-security, claude-code, coding-agents
 
-> A type-checker and contract layer for AI agent tool calls, deny-by-default, in-process, Pydantic-only. Strict argument validation, ghost-argument stripping, and self-healing retries for MCP servers and agent frameworks.
+> Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against. In-process for Python tools, and the same decision in front of Claude Code, Codex and other coding agents, MCP servers and gateways. Pydantic-only core.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.1 based on:
-- ⭐ 13 stars
-- 🗓️ Last pushed: 2026-08-21
-- 🏷️ Tags: ai-agents, ai-security, crewai, firewall, langchain, llm-safety, mcp-server, openai, pii-masking, pydantic-ai, python, rbac, sandbox, tool-validation, zero-trust
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.6 based on:
+- ⭐ 25 stars
+- 🗓️ Last pushed: 2026-12-21
+- 🏷️ Tags: agent-security, ai-agents, ai-security, claude-code, coding-agents, crewai, langchain, llm-safety, mcp, model-context-protocol, openai, owasp, pii-masking, policy-engine, prompt-injection, pydantic-ai, python, rbac, tool-calling, tool-validation
 
 ## Best fit cue profiles
 
-[python](../python.md)
+[python](../python.md), [cybersecurity](../cybersecurity.md)
 
 
 

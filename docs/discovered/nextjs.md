@@ -1,29 +1,42 @@
 ---
 title: "Claude Code Skills for nextjs"
-description: "1 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-19
+updated: 2026-12-21
 tags: [claude-code, nextjs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `nextjs`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **nextjs** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **nextjs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="ditakebede1-personal-knowledge-nexus"></a>
-## 💎 [ditakebede1/personal-knowledge-nexus](https://github.com/ditakebede1/personal-knowledge-nexus)
+<a id="harshavarma02-domo-motion-choreography"></a>
+## ✨ [harshavarma02/DOMO-Motion-Choreography](https://github.com/harshavarma02/DOMO-Motion-Choreography)
 
-**★ 0** · exceptional (score 9) · HTML · tags: ai-tools, book-intelligence, claude-code, claude-plugin, claude-skill
+**★ 1** · strong (score 7.3) · TypeScript · tags: accessibility, agent-skills, claude-code, claude-code-plugin, claude-code-skill
 
-Library OS 2026: Auto-Publish Your Deep Book Notes to Your Website
+Framer-style fluid scroll choreography for React & Next.js — an AI agent skill for Lenis + GSAP ScrollTrigger with native mobile touch, reversible parallax, sticky storytelling, and reduced-motion fallbacks.
 
 ```bash
-cue skills add ditakebede1/personal-knowledge-nexus --profile nextjs
+cue skills add harshavarma02/DOMO-Motion-Choreography --profile nextjs
+```
+
+---
+
+<a id="ramezhany-payload-cms-skills"></a>
+## ✨ [RamezHany/payload-cms-skills](https://github.com/RamezHany/payload-cms-skills)
+
+**★ 0** · strong (score 6) · JavaScript · tags: agent-skills, antigravity, claude, claude-skill, claude-skills
+
+Agent Skills that make coding agents build Payload CMS 3 and Next.js websites the same way every time.
+
+```bash
+cue skills add RamezHany/payload-cms-skills --profile nextjs
 ```
 
 ---

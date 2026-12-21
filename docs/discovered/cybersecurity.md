@@ -2,7 +2,7 @@
 title: "Claude Code Skills for cybersecurity"
 description: "3 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
@@ -18,7 +18,7 @@ tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3315** · exceptional (score 10.6) · Python · tags: agentskills, claude, skills
+**★ 3322** · exceptional (score 10.6) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -28,28 +28,28 @@ cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
 
 ---
 
-<a id="eriknewton-sanctuary-framework"></a>
-## 💎 [eriknewton/sanctuary-framework](https://github.com/eriknewton/sanctuary-framework)
+<a id="sattyamjjain-agent-airlock"></a>
+## 💎 [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock)
 
-**★ 10** · exceptional (score 10.5) · TypeScript · tags: agent-infrastructure, ai-agent-security, ai-agents, claude-code, decentralized-identity
+**★ 25** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
 
-Open source security for AI agents: an OS-enforced egress wall on macOS, and on Ubuntu 24.04 x86-64 via a separate package; keys only the operator holds; a hash-chained audit record. One command wraps Claude Code, Cursor, Hermes, OpenClaw or Cline on tested config paths. No vendor in the path. Claims trace to the Assurance Matrix.
+Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against. In-process for Python tools, and the same decision in front of Claude Code, Codex and other coding agents, MCP servers and gateways. Pydantic-only core.
 
 ```bash
-cue skills add eriknewton/sanctuary-framework --profile cybersecurity
+cue skills add sattyamjjain/agent-airlock --profile cybersecurity
 ```
 
 ---
 
-<a id="philpaz-recusal"></a>
-## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
+<a id="khasky-agent-skills"></a>
+## 💎 [khasky/agent-skills](https://github.com/khasky/agent-skills)
 
-**★ 8** · exceptional (score 9.8) · Python · tags: agent-governance, agent-security, agentic-ai, ai-agents, ai-governance
+**★ 0** · exceptional (score 8) · Python · tags: agent, agent-skills, ai, ai-coding, ai-skill
 
-Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph, or any agent loop. Pin approved capabilities, detect drift, and refuse unsafe or unapproved actions before execution. No model in the decision path. On PyPI: https://pypi.org/project/recusal/
+Skills for AI coding agents: code review, debugging, security audits, refactoring, cleaning up AI-written code and text, and more.
 
 ```bash
-cue skills add philpaz/recusal --profile cybersecurity
+cue skills add khasky/agent-skills --profile cybersecurity
 ```
 
 ---

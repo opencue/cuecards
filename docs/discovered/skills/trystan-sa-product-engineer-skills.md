@@ -2,20 +2,20 @@
 title: "Trystan-SA/product-engineer-skills — Claude Code skill discovered by cue"
 description: "Agent skills for product engineers: count the clicks on your happy path, test flows against a UX budget, plan adoption, instrument analytics, and design and rea"
 layout: page
-updated: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills)
 
-**★ 2084** · exceptional (score 12.9) · Python
+**★ 2086** · exceptional (score 12.9) · Python
 
 > Agent skills for product engineers: count the clicks on your happy path, test flows against a UX budget, plan adoption, instrument analytics, and design and read A/B tests. For Claude Code, Codex and any SKILL.md agent.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.9 based on:
-- ⭐ 2084 stars
+- ⭐ 2086 stars
 - 🗓️ Last pushed: 2026-11-23
 - 🏷️ Tags: (none)
 
