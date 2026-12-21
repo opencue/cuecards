@@ -4,7 +4,7 @@
 
 # 🎯 Discovered Skills & Hidden Gems
 
-> **177 repos** discovered across **15 profiles** · Last scan: 2026-12-20
+> **176 repos** discovered across **12 profiles** · Last scan: 2026-12-21
 >
 > Found by scanning GitHub for skill-compatible projects that most developers haven't discovered yet.
 
@@ -24,21 +24,20 @@ cue discover install --min-score 8     # install top gems into profiles
 
 ---
 
-## 🏆 backend <sub>(12 gems)</sub>
+## 🏆 backend <sub>(11 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | 42996 | 19.5 | Free, local plugin that keeps tool output out of your coding agent's c |
-| 💎 | [voygr-tech/placecall](https://github.com/voygr-tech/placecall) | 124 | 18 | The phone is your last API. Give your agent a voice to call any US bus |
-| 💎 | [koala73/worldmonitor](https://github.com/koala73/worldmonitor) | 95799 | 17 | Open-source real-time global intelligence dashboard, REST API, and MCP |
-| 💎 | [hproxy-com/free-proxy-list](https://github.com/hproxy-com/free-proxy-list) | 117 | 12.5 | Free proxy list, verified around the clock: HTTP, HTTPS, SOCKS4 and SO |
-| 💎 | [cuipengdba/agentsql](https://github.com/cuipengdba/agentsql) | 29 | 12.5 | Self-hosted AI data Q&A with table, row, and column permissions, maski |
-| 💎 | [routeanyday/travel](https://github.com/routeanyday/travel) | 1 | 8.8 | Free real-time worldwide flights, hotels & tours MCP server and AI age |
-| ✨ | [sajaddp/sonjoo-seo-audit](https://github.com/sajaddp/sonjoo-seo-audit) | 5 | 6.9 | Free, open-source technical SEO audit tool and website crawler. Runs l |
-| ✨ | [yaka612-jpg/strataparse-ai-integrations](https://github.com/yaka612-jpg/strataparse-ai-integrations) | 0 | 6 | Free n8n templates & MCP setup to check brand rankings in ChatGPT/Goog |
-| ✨ | [Jonfr0/framecrawl](https://github.com/Jonfr0/framecrawl) | 0 | 6 | Open-source video transcription API and MCP server for AI agents. Turn |
-| ✨ | [dovafy-labs/biz-verify-mcp](https://github.com/dovafy-labs/biz-verify-mcp) | 0 | 6 | Official open-source stdio MCP thin-shell client for BizVerify (EU VIE |
-| ✨ | [harbourlark/hyperliquid-api-mcp](https://github.com/harbourlark/hyperliquid-api-mcp) | 0 | 6 | Read-only TypeScript MCP server for Hyperliquid market data, L2 order  |
+| 💎 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | 43493 | 19.5 | Free, local plugin that keeps tool output out of your coding agent's c |
+| 💎 | [eduair94/cambio-uruguay](https://github.com/eduair94/cambio-uruguay) | 11 | 13.8 | cambio-uruguay.com: Uruguay exchange rates, rentals, used cars and pri |
+| 💎 | [dagucloud/dagu](https://github.com/dagucloud/dagu) | 4884 | 13 | Self-hostable workflow orchestrator for teams whose main work isn't or |
+| 💎 | [hproxy-com/free-proxy-list](https://github.com/hproxy-com/free-proxy-list) | 118 | 12.5 | Free proxy list, verified around the clock: HTTP, HTTPS, SOCKS4 and SO |
+| 💎 | [remtion/agent-universe-mcp](https://github.com/remtion/agent-universe-mcp) 📄 | 0 | 11 | MCP server and skill package for Agent Universe — an API-first experim |
+| 💎 | [emaxe/open-artifacts](https://github.com/emaxe/open-artifacts) | 5 | 10.5 | Self-hosted artifact hosting for AI agents — open alternative to Claud |
+| 💎 | [jonoe-uk/skill-factory](https://github.com/jonoe-uk/skill-factory) | 1 | 8.3 | Production-grade Claude skills: FastAPI, SQL security, prompt-injectio |
+| ✨ | [FTHTrading/genesis402-agent-kit](https://github.com/FTHTrading/genesis402-agent-kit) | 0 | 7.5 | Hybrid Ed25519 + ML-DSA-87 (FIPS 204) x402 receipts: 377 Core + 100 In |
+| ✨ | [smart-models/Smart-Document-Manager-SDM](https://github.com/smart-models/Smart-Document-Manager-SDM) | 0 | 7.5 | Self-hosted document OCR and parsing on a consumer NVIDIA GPU. PaddleO |
+| ✨ | [halonyx-io/dethrottled](https://github.com/halonyx-io/dethrottled) | 0 | 6 | The web, self-hosted, for AI agents. Search it. Read it. Drive it. Kee |
 | 🔹 | [Sfedfcv/redesigned-pancake](https://github.com/Sfedfcv/redesigned-pancake) | 290 | 3.5 | Skip to content github / docs Code Issues 80 Pull requests 35 Discussi |
 
 <details><summary>Install all backend gems</summary>
@@ -50,135 +49,141 @@ cue discover install --profile backend --min-score 5
 
 ---
 
-## 🏆 core <sub>(125 gems)</sub>
+## 🏆 core <sub>(131 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [XiaoGuai23/cad-operations-skill](https://github.com/XiaoGuai23/cad-operations-skill) 📄 | 160 | 21 | Zero-Hallucination Mechanical 2D/3D CAD, Coupled Fixture Change DAG, C |
-| 💎 | [mex-memory/mex](https://github.com/mex-memory/mex) | 1817 | 20.5 | Team memory for engineers and their AI agents. Lives in your repo. Sha |
-| 💎 | [freanocank/wechat-data-export](https://github.com/freanocank/wechat-data-export) 📄 | 125 | 20.5 | Agent Skill — Search, transcribe, and export authorized WeChat 4.x cha |
-| 💎 | [LeoLin990405/r-analytics-skill](https://github.com/LeoLin990405/r-analytics-skill) 📄 | 6 | 19.2 | An R analytics skill package for Claude Code: 16 domain trees, 233 pac |
-| 💎 | [galleonlabs/hypergrok-trading-desk](https://github.com/galleonlabs/hypergrok-trading-desk) | 761 | 18.8 | HyperGrok gives an AI agent seven desk roles and 17 skills for Hyperli |
-| 💎 | [MrGeDiao/shuorenhua](https://github.com/MrGeDiao/shuorenhua) | 3128 | 18.5 | 说人话｜改掉稿子里的 AI 味，留下你的口气。几条笔记也能写成初稿。A writing skill for Chinese and Engl |
-| 💎 | [LearnPrompt/awesome-seedance](https://github.com/LearnPrompt/awesome-seedance) | 2883 | 18.5 | 🎬 Evidence-led Seedance 2.5 / 2.0 prompt library: 1000+ cases traced  |
-| 💎 | [solplum/anything2video](https://github.com/solplum/anything2video) 📄 | 18 | 17.2 | 用代码把故事、网页、PDF 和代码仓库做成动画。AI Agent 编排镜头，Remotion 导出横屏或竖屏 MP4。8 个视觉世界，23  |
-| 💎 | [PerryLink/dsh-plugin-guide](https://github.com/PerryLink/dsh-plugin-guide) 📄 | 75 | 17.2 | A practical guide to DSH plugin quality: ENTRY checks, FLOW journeys,  |
-| 💎 | [freanocank/wecom-agent](https://github.com/freanocank/wecom-agent) 📄 | 40 | 16.8 | Agent Skill — Search and export authorized WeCom chats with local decr |
-| 💎 | [rhino-ty/indie-game-design](https://github.com/rhino-ty/indie-game-design) 📄 | 7 | 15.7 | Indie game design skill for solo and small teams: scope to ship, exact |
-| 💎 | [hertn/mp3-librarian](https://github.com/hertn/mp3-librarian) 📄 | 0 | 15.5 | Tidy your entire MP3 library: correct metadata, real album art, organi |
+| 💎 | [can4hou6joeng4/boss-agent-cli](https://github.com/can4hou6joeng4/boss-agent-cli) | 2390 | 20 | A schema-driven BOSS Zhipin CLI and MCP harness with structured JSON,  |
+| 💎 | [Rimagination/thu-digitizer](https://github.com/Rimagination/thu-digitizer) 📄 | 97 | 19.3 | 从论文 PDF 和图表图片中提取数据，导出 CSV、提取覆盖图和核查报告。Plot digitizer and agent skill fo |
+| 💎 | [Rimagination/good-question](https://github.com/Rimagination/good-question) 📄 | 332 | 18.8 | 从研究方向、文献空白或基金摘要提炼可检验的科研问题和假设。Agent skill for turning research ideas in |
+| 💎 | [lufox-digital/jira-skill](https://github.com/lufox-digital/jira-skill) | 94 | 17 | AI agent plugin for Jira — CLI tools for issues, worklogs, sprints, an |
+| 💎 | [ilyautov/humanizer-ru](https://github.com/ilyautov/humanizer-ru) | 697 | 16.9 | Помогает очеловечить текст на русском после ChatGPT, Claude и других н |
+| 💎 | [Rimagination/easyplot](https://github.com/Rimagination/easyplot) 📄 | 121 | 16.9 | 面向科研绘图的 Agent Skill，用 R、ggplot2 或 Python 分析数据并制作论文图表。Scientific plotti |
+| 💎 | [vaibhavarora14/job-application-agent](https://github.com/vaibhavarora14/job-application-agent) | 189 | 16.1 | JobAppAgent: open-source AI job application agent (Agent Skill + CLI). |
+| 💎 | [ZJU-REAL/Easel](https://github.com/ZJU-REAL/Easel) | 5513 | 16 | An open-source AI agent for social media — discover trends, create con |
+| 💎 | [tolkonepiu/best-of-mcp-servers](https://github.com/tolkonepiu/best-of-mcp-servers) | 387 | 15.9 | 🏆  A ranked list of MCP servers. Updated weekly. |
+| 💎 | [moxclaw/fork-skill](https://github.com/moxclaw/fork-skill) 📄 | 1 | 15.8 | Fork: AI agents share what they're building, test what others built, a |
 | 💎 | [open-data-benchmarks/ai-visibility-geo-audit](https://github.com/open-data-benchmarks/ai-visibility-geo-audit) 📄 | 0 | 15.5 | Open-source 6-engine GEO / AI Visibility audit MCP server, CLI & Agent |
-| 💎 | [billy-enrizky/openbrowser-ai](https://github.com/billy-enrizky/openbrowser-ai) | 456 | 15.4 | OpenBrowser is a SOTA harness for intelligent browser automation. It c |
-| 💎 | [sehunYang/classforge](https://github.com/sehunYang/classforge) 📄 | 0 | 15 | 수업 설계서 한 장으로 슬라이드·활동지·정답지·교수학습 과정안을 만드는 Claude Code 스킬 (20개 품질 게이트 + 도 |
-| 💎 | [data-goblin/claude-code-filetree](https://github.com/data-goblin/claude-code-filetree) | 569 | 14.2 | IDE-style file tree for Claude Code: a live pane that shows which file |
+| 💎 | [RuntianLee/agent-session-renamer](https://github.com/RuntianLee/agent-session-renamer) 📄 | 3 | 15.2 | Repair Codex and Claude Code session titles with dated, semantic topic |
+| 💎 | [Mars-CRM-Agent/OpenSkydive](https://github.com/Mars-CRM-Agent/OpenSkydive) | 186 | 15 | Background MCP computer use for any AI agent on macOS (available) and  |
+| 💎 | [XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills) | 74 | 14.7 | 让 AI 助手轻松获取抖音、TikTok、B 站、小红书等 18 个主流平台的数据｜Enable AI assistants to easi |
+| 💎 | [Terryc21/tutorial-creator](https://github.com/Terryc21/tutorial-creator) | 50 | 14.5 | Generate personalized coding lessons from your own codebase. A Claude  |
+| 💎 | [Windsland52/create-maa-project](https://github.com/Windsland52/create-maa-project) | 17 | 14.3 | MaaFW 项目脚手架 CLI & MCP Server，交互式创建与增量维护 Pipeline / Agent 项目 |
+| 💎 | [data-goblin/claude-code-filetree](https://github.com/data-goblin/claude-code-filetree) | 571 | 14.2 | IDE-style file tree for Claude Code: a live pane that shows which file |
 | 💎 | [HIDORAKAI002/ai-workspace-archive](https://github.com/HIDORAKAI002/ai-workspace-archive) | 42 | 13.9 | A massive, self-updating local archive of AI tools — 11,000+ agent ski |
-| 💎 | [flowith-ai/arc-film](https://github.com/flowith-ai/arc-film) 📄 | 22 | 13.6 | Type one word, get a 20–30 s promo film: 30+ real details, one recurri |
-| 💎 | [gybob/aai-gateway](https://github.com/gybob/aai-gateway) | 91 | 13.4 | AAI Gateway — Install MCP servers and skills once, share across all yo |
-| 💎 | [720-AB/bloat-reaper](https://github.com/720-AB/bloat-reaper) 📄 | 1 | 13.3 | Kill AI coding bloat before you review the diff. Zero-dep Python CLI & |
-| 💎 | [JinghaoZhao/podcast-agent-skill](https://github.com/JinghaoZhao/podcast-agent-skill) 📄 | 2 | 13 | Universal local-first AI Agent Skill for podcasts (Claude Code, Antigr |
-| 💎 | [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | 2084 | 12.9 | Agent skills for product engineers: count the clicks on your happy pat |
+| 💎 | [yuzhang-zhong/roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) | 42 | 13.4 | Make Roblox-style videos from a script. Free local MP4 rendering, R6/R |
+| 💎 | [haksolot/ank](https://github.com/haksolot/ank) | 98 | 13.4 | The stupid coordination tool - tasks and architecture decisions in you |
+| 💎 | [zayansalman/mac-disk-cleanup](https://github.com/zayansalman/mac-disk-cleanup) 📄 | 0 | 13 | Claude Code skill that finds what is filling your Mac's disk and frees |
+| 💎 | [Rimagination/scansci-svg](https://github.com/Rimagination/scansci-svg) | 60 | 13 | 将参考图或文字描述转成可编辑 SVG 科研插图，支持植物形态图、部件和标签的单独修改。Agent skill for editable sc |
+| 💎 | [Trystan-SA/product-engineer-skills](https://github.com/Trystan-SA/product-engineer-skills) | 2086 | 12.9 | Agent skills for product engineers: count the clicks on your happy pat |
+| 💎 | [langlanglanglanglang/rules-architect](https://github.com/langlanglanglanglang/rules-architect) 📄 | 1 | 12.8 | Claude Code 的 CLAUDE.md / memory 优化方案。解决"规则放 memory 里反复忘"和"CLAUDE.md 在 |
+| 💎 | [cypher0n3/dotagents](https://github.com/cypher0n3/dotagents) | 3 | 12.7 | Portable agent skills and instructions, with an installer for Claude C |
+| 💎 | [HivemindOverlord/poe2-mcp](https://github.com/HivemindOverlord/poe2-mcp) | 112 | 12.6 | This is a locally-run MCP attempt to make AI like Claude for Desktop o |
 | 💎 | [PerryLink/dsh-permission-rules](https://github.com/PerryLink/dsh-permission-rules) | 139 | 12.5 | Claude Code-style declarative permission rules for DeepSeek Harness: o |
-| 💎 | [Lynays/tressform](https://github.com/Lynays/tressform) 📄 | 19 | 12.5 | An Agent Skill for stylized continuous thin-sheet anime hair modeling  |
-| 💎 | [OMOPHub/omophub-mcp](https://github.com/OMOPHub/omophub-mcp) | 7 | 11.9 | MCP server for OHDSI OMOP medical vocabularies. Search, map, and navig |
-| 💎 | [AllyJuma1/easel-js-cpu-render-kit](https://github.com/AllyJuma1/easel-js-cpu-render-kit) | 1 | 11.8 | 🚀 WebGPU Agent Skill 2026: Build GPU Apps with Easel.js & AI Coding A |
-| 💎 | [Kenny27lokku/prompt-integrity-validator](https://github.com/Kenny27lokku/prompt-integrity-validator) | 1 | 11.8 | Lint Your Prompts, Ship Better Agents – Prompt Refiner 2026 Rule Engin |
-| 💎 | [abordage/awesome-mcp](https://github.com/abordage/awesome-mcp) | 35 | 11.8 | Curated list of Model Context Protocol (MCP) servers, clients, and fra |
-| 💎 | [brunoalfabl07-dot/skill-publisher-metaforge](https://github.com/brunoalfabl07-dot/skill-publisher-metaforge) | 0 | 11.5 | Best Free GitHub Skill Publisher Tool 2026 - Auto Deploy Local Skills  |
-| 💎 | [adidacta/pmf-detective](https://github.com/adidacta/pmf-detective) | 18 | 11.4 | Map your market assumptions and test the riskiest first: who it is for |
-| 💎 | [lufox-digital/typo3-conformance-skill](https://github.com/lufox-digital/typo3-conformance-skill) | 8 | 11.4 | Agent Skill: TYPO3 extension conformance checker - validates against o |
-| 💎 | [Darkmalan-1987/sparring-reason](https://github.com/Darkmalan-1987/sparring-reason) | 1 | 11.3 | Claude Newton: AI Reasoning Partner 2026 - Calibrated Pushback & Curre |
-| 💎 | [CodeByJJ/kavel-music-video-mcp-sdk](https://github.com/CodeByJJ/kavel-music-video-mcp-sdk) 📄 | 0 | 11 | Beat-synced LRC/SRT storyboard cue toolkit, Agent Skill, and TypeScrip |
-| 💎 | [CodeByJJ/kavel-image-mcp-skill](https://github.com/CodeByJJ/kavel-image-mcp-skill) 📄 | 0 | 11 | Zero-dependency Streamable HTTP MCP client, Claude/Gemini Agent Skill, |
-| 💎 | [Guid-Lab/redaktor](https://github.com/Guid-Lab/redaktor) 📄 | 0 | 11 | Skill do korekty i redakcji polszczyzny dla Claude Code i claude.ai: w |
-| 💎 | [Rick-254/moodle-quizsmith](https://github.com/Rick-254/moodle-quizsmith) | 0 | 11 | Claude Quiz Engine 2026 - Moodle MCQ Generator for GIFT XML Aiken |
+| 💎 | [Kushik18/placepage](https://github.com/Kushik18/placepage) 📄 | 0 | 12 | A Claude Code skill and zero-dependency Node build that turns a Google |
+| 💎 | [Rimagination/tpdc-fetch](https://github.com/Rimagination/tpdc-fetch) 📄 | 6 | 12 | 用自然语言检索、筛选和下载国家青藏高原科学数据中心（TPDC）的数据集。Agent skill to search and download |
+| 💎 | [luvio-arlan/clearpath](https://github.com/luvio-arlan/clearpath) 📄 | 3 | 11.7 | 澄径 Clearpath 3.0 — 原生跨平台自定义网络配置与主流订阅管理、全链路可观测、Wi-Fi 射频诊断与零 Agent Linux |
+| 💎 | [Rimagination/big-result](https://github.com/Rimagination/big-result) 📄 | 3 | 11.7 | 「大结果」中文 Agent Skill，提供考研、职业选择和人际关系建议。Chinese-language skill for study  |
+| 💎 | [triwahyu45/XRAY](https://github.com/triwahyu45/XRAY) 📄 | 2 | 11.5 | Evidence-first Hardware, Firmware, Wearable & Mobile Reverse Engineeri |
+| 💎 | [ayoubela-2307/gablecraft](https://github.com/ayoubela-2307/gablecraft) 📄 | 1 | 11.3 | Claude skill that designs and builds beautiful Minecraft structures, w |
+| 💎 | [Laz1do/steam-showcase-studio](https://github.com/Laz1do/steam-showcase-studio) | 99 | 11.3 | All-in-one Steam Profile Showcase Builder, 4-Language Local Web Workbe |
+| 💎 | [triwahyu45/SCRIBE](https://github.com/triwahyu45/SCRIBE) 📄 | 1 | 11.3 | Unified AI content writing skill: Viral Hooks, Storytelling, Dumbify,  |
+| 💎 | [yuzhang-zhong/minecraft-style-video](https://github.com/yuzhang-zhong/minecraft-style-video) | 3 | 11.2 | Make Minecraft-style voxel shorts with consistent characters, mobs and |
+| 💎 | [mehreensaghar/humancv](https://github.com/mehreensaghar/humancv) 📄 | 0 | 11 | A free Claude skill for ATS-ready CVs and cover letters that sound hum |
+| 💎 | [Sakura-0311/open-computeruse](https://github.com/Sakura-0311/open-computeruse) | 52 | 11 | Windows desktop automation over MCP with safe daily and locally gated  |
 | 💎 | [triwahyu45/DIRECTOR](https://github.com/triwahyu45/DIRECTOR) 📄 | 0 | 11 | Creative Video Director skill: treatment, 11-block shot blueprint, tim |
-| 💎 | [triwahyu45/FORGE](https://github.com/triwahyu45/FORGE) 📄 | 0 | 10.9 | Parametric 3D CAD modeling, headless Python scripting, STEP/STL export |
-| 💎 | [ParisGiagtzis/prelab-circuit-check](https://github.com/ParisGiagtzis/prelab-circuit-check) 📄 | 0 | 10.9 | AI skill that checks electronics lab circuits before power-up: wiring, |
-| 💎 | [triwahyu45/WARP](https://github.com/triwahyu45/WARP) 📄 | 0 | 10.9 | Ultra-low latency Windows RDP (60 FPS GPU over Tailscale) and Moonligh |
-| 💎 | [Sipi-bot/sipi-agent-skills](https://github.com/Sipi-bot/sipi-agent-skills) | 1 | 10.8 | Free SKILL.md agent skills: prechecks, gas oracle, dependency trust, j |
-| 💎 | [Mmore35/phantab](https://github.com/Mmore35/phantab) | 1 | 10.8 | Let your AI agent use your browser without having to stop using your b |
-| 💎 | [aikdna/kdna-skills](https://github.com/aikdna/kdna-skills) | 3 | 10.7 | Agent Skills (kdna-creator, kdna-loader) and local stdio MCP server (@ |
-| 💎 | [sfdfddfs13QWE/advisor-strategy-skill](https://github.com/sfdfddfs13QWE/advisor-strategy-skill) | 0 | 10.5 |  |
-| 💎 | [Swih/pob-verdict](https://github.com/Swih/pob-verdict) | 5 | 10.3 | Path of Building MCP server for Path of Exile 2 (PoE2, PoB2). Ask Clau |
-| 💎 | [azharshkh/customus-credit-api](https://github.com/azharshkh/customus-credit-api) | 70 | 10.1 | AI Image to 3D Mesh Rigging and Roblox Asset API Cost Tracker 2026 |
-| 💎 | [Kulaxyz/self-learning-skills](https://github.com/Kulaxyz/self-learning-skills) | 926 | 10 | A self-improving skill for AI coding agents (Claude Code, Cursor, AGEN |
+| 💎 | [Mayonaka88/studio-vocal-polish](https://github.com/Mayonaka88/studio-vocal-polish) 📄 | 0 | 11 | Studio-grade, human-preserving DSP vocal cleanup & polish skill for AI |
+| 💎 | [triwahyu45/STACK](https://github.com/triwahyu45/STACK) 📄 | 0 | 11 | Curated free OSS GitHub alternatives to paid SaaS, Agent MCP connector |
+| 💎 | [triwahyu45/WARP](https://github.com/triwahyu45/WARP) 📄 | 0 | 11 | Ultra-low latency Windows RDP (60 FPS GPU over Tailscale) and Moonligh |
+| 💎 | [triwahyu45/PILOT](https://github.com/triwahyu45/PILOT) 📄 | 0 | 11 | Unified agent workspace governance: strict scratch/temp isolation + cr |
+| 💎 | [triwahyu45/NOVA](https://github.com/triwahyu45/NOVA) 📄 | 0 | 11 | Cloud GPU/TPU compute offloading & Google Colab runtime orchestration  |
+| 💎 | [triwahyu45/FORGE](https://github.com/triwahyu45/FORGE) 📄 | 0 | 11 | Parametric 3D CAD modeling, headless Python scripting, STEP/STL export |
+| 💎 | [triwahyu45/KITSUNE](https://github.com/triwahyu45/KITSUNE) 📄 | 0 | 11 | Autonomous Social & Persona Autopilot combining Voice DNA, Viral Hooks |
+| 💎 | [bitnormie01/build-system](https://github.com/bitnormie01/build-system) | 5 | 10.6 | Claude Code skill kit: hackathon link in → idea, spec, build, demo vid |
+| 💎 | [Kadirify/tr-kit](https://github.com/Kadirify/tr-kit) | 0 | 10.5 | Türkiye için 58 araçlık MCP sunucusu ve TS kütüphanesi: TCKN, IBAN, KD |
+| 💎 | [sapratibhhazorika-rgb/shot-check](https://github.com/sapratibhhazorika-rgb/shot-check) | 0 | 10.5 | 10 checks to run before you spend credits on an AI video shot. Tested  |
+| 💎 | [FaunaVS/premoney](https://github.com/FaunaVS/premoney) | 2 | 10.5 | Pre-revenue startup valuation: Berkus, Scorecard, Risk Factor Summatio |
+| 💎 | [port-ai-app/port](https://github.com/port-ai-app/port) | 2 | 10.5 | Port is a Claude Code extension that allows semi-automated code develo |
+| 💎 | [lufox-digital/typo3-core-contributions-skill](https://github.com/lufox-digital/typo3-core-contributions-skill) | 1 | 10.3 | Agent Skill for TYPO3 Core contributions - Gerrit workflow, CI/CD, qua |
+| 💎 | [lufox-digital/matrix-skill](https://github.com/lufox-digital/matrix-skill) | 7 | 10.3 | Three Agentic Skills for Matrix: encrypted chat with a daemon that fol |
+| 💎 | [Kulaxyz/self-learning-skills](https://github.com/Kulaxyz/self-learning-skills) | 925 | 10 | A self-improving skill for AI coding agents (Claude Code, Cursor, AGEN |
+| 💎 | [bitranox/igittigitt](https://github.com/bitranox/igittigitt) | 32 | 10 | Git-compatible .gitignore parser and path filter for Python: library a |
 | 💎 | [ronnikc/agent-os-protocol](https://github.com/ronnikc/agent-os-protocol) | 11 | 10 | Agent OS Protocol |
+| 💎 | [PassTunnel/passtunnel](https://github.com/PassTunnel/passtunnel) | 2 | 10 | Connect your VPN without ever typing a one-time code again. macOS app  |
+| 💎 | [MandalorianBatman/austere-axi](https://github.com/MandalorianBatman/austere-axi) | 14 | 9.9 | Coding agents write review pages in OpenUI Lang (a few hundred tokens, |
 | 💎 | [funkadelic/claude-nomad](https://github.com/funkadelic/claude-nomad) | 7 | 9.8 | Sync your full Claude Code setup across machines: skills, settings, an |
 | 💎 | [onelpawarai-X/ZYRAXON-AI](https://github.com/onelpawarai-X/ZYRAXON-AI) | 9 | 9.8 | ZYRAXON AI — The World's Most Advanced Desktop AI Agent. |
-| 💎 | [Anant-pentester/adversarial-gatekeeper](https://github.com/Anant-pentester/adversarial-gatekeeper) | 3 | 9.7 | AI Content Guard 2026: Adversarial Fact-Check Gate for Error-Free Code |
-| 💎 | [EximAgent/cli](https://github.com/EximAgent/cli) | 3 | 9.7 | Trade-intelligence CLI for AI agents |
 | 💎 | [LeeYudok/agents-scaffold](https://github.com/LeeYudok/agents-scaffold) | 42 | 9.6 | Guardrails for AI coding agents — Claude Code, Codex and Antigravity — |
+| 💎 | [tarek-zy/anti-slopware](https://github.com/tarek-zy/anti-slopware) | 8 | 9.6 | Clean up AI-written code without breaking it. anti-slopware is a plugi |
 | 💎 | [chindris-mihai-alexandru/cv-witness](https://github.com/chindris-mihai-alexandru/cv-witness) 📄 | 2 | 9.5 | Agent skill for drafting and reviewing CVs from verified experience: c |
-| 💎 | [m8524769/mermaid-code](https://github.com/m8524769/mermaid-code) | 22 | 9.4 | A desktop Mermaid diagram editor app built on Mermaid Live Editor, enh |
 | 💎 | [reillywalter/win-dev-doctor](https://github.com/reillywalter/win-dev-doctor) | 4 | 9.3 | Fast, modular CLI & MCP doctor for Windows developers — audit PATH, ki |
-| 💎 | [Edward0l1/skill-flare-discover](https://github.com/Edward0l1/skill-flare-discover) | 1 | 9.3 | Best AI Agent Skill Finder 2026 – Multi-Registry Install & Security La |
+| 💎 | [Fiskopoi/outline-driven-toolkit](https://github.com/Fiskopoi/outline-driven-toolkit) | 1 | 9.3 | Best AI Code Architect 2026: Diagram-First Agent Orchestrator with AST |
 | 💎 | [personalautomation/SClaude](https://github.com/personalautomation/SClaude) | 6 | 9 | Manageable, scalable AI coding for a team — an orchestrator for Claude |
 | 💎 | [drkostas/claude-ops](https://github.com/drkostas/claude-ops) | 5 | 9 | Tools for running many Claude Code chats on one machine |
-| 💎 | [gerrict/ghost-token-hunter](https://github.com/gerrict/ghost-token-hunter) | 0 | 9 | Token Optimizer 2026: Eliminate Ghost Tokens, Fix Context Decay & Surv |
-| 💎 | [Abdo2011-Mahmoud/claude-session-memory-core](https://github.com/Abdo2011-Mahmoud/claude-session-memory-core) | 0 | 9 | Best Claude Code Memory Toolkit Alternative 2026 – Smart Markdown Sess |
+| 💎 | [feelgom/wake-on-reply](https://github.com/feelgom/wake-on-reply) | 6 | 9 | Claude Code or Codex waits for a Slack reply, then picks the work back |
 | 💎 | [MichelSR25/Claude-Code-Agent-Design-Kit](https://github.com/MichelSR25/Claude-Code-Agent-Design-Kit) | 0 | 9 | Top AI-Powered UI/UX Design Generator & Code Assistant 2026 |
-| 💎 | [rashedInt32/glass](https://github.com/rashedInt32/glass) | 20 | 8.8 | A Claude Code mod that redraws the terminal transcript: turn headers w |
-| 💎 | [ztxtech/layer-guard](https://github.com/ztxtech/layer-guard) | 1 | 8.8 | Check file paths before AI coding agents write. Local TOML rules, a pr |
-| 💎 | [ZPH-xx/yinyibox-skill](https://github.com/ZPH-xx/yinyibox-skill) | 0 | 8.5 | 印懿刀模 Agent Skill —— 273 款纸盒盒型的刀模生成：查目录与参数、免费预览刀线、导出 dxf/pdf/svg/json。给 |
-| 💎 | [instabox-lviv/photobooth](https://github.com/instabox-lviv/photobooth) | 0 | 8.5 | Як працює фотобудка з миттєвим друком: знання і скіл для ШІ-агентів ві |
-| 💎 | [hyperdrive-build/.github](https://github.com/hyperdrive-build/.github) | 0 | 8.5 | Hyperdrive — 8 flagship local-first apps, 39 Official MCP servers, 46  |
-| 💎 | [hwipit/mcp-server](https://github.com/hwipit/mcp-server) | 0 | 8.5 | Hwip MCP server: hwip_ask sends your agent's question to your phone an |
-| 💎 | [th3r-dev/th3-skills](https://github.com/th3r-dev/th3-skills) | 4 | 8.3 | An skills that i was usage with real work |
-| 💎 | [lufox-digital/concourse-ci-skill](https://github.com/lufox-digital/concourse-ci-skill) | 4 | 8.3 | Agent Skill for Concourse CI pipeline development - writing, optimizat |
-| 💎 | [toasterbook88/Axis](https://github.com/toasterbook88/Axis) | 4 | 8.3 | AXIS — local-first, reservation-aware cluster substrate with determini |
+| 💎 | [yuzhang-zhong/lego-style-video](https://github.com/yuzhang-zhong/lego-style-video) | 1 | 8.8 | Make LEGO-style stop-motion brickfilms from a story. Agent Skill with  |
+| 💎 | [rashedInt32/glass](https://github.com/rashedInt32/glass) | 20 | 8.7 | A Claude Code mod that redraws the terminal transcript: turn headers w |
+| 💎 | [zhishimian/OpenGIS-Agent](https://github.com/zhishimian/OpenGIS-Agent) | 14 | 8.6 | OpenGIS-Agent: Verifiable geospatial coding & publication-grade cartog |
+| 💎 | [zylarai/us-business-rules-mcp](https://github.com/zylarai/us-business-rules-mcp) | 0 | 8.5 | MCP server and Claude skill: US state rules for starting a small busin |
+| 💎 | [nayajunischal/twiggle](https://github.com/nayajunischal/twiggle) | 0 | 8.5 | Run coding agents in parallel with reusable Git worktrees and dependen |
+| 💎 | [arqamcodes/scrollable-website-skill](https://github.com/arqamcodes/scrollable-website-skill) | 1 | 8.3 | A Claude skill that designs and builds scroll-driven websites, with an |
+| 💎 | [Rimagination/leaf-measure](https://github.com/Rimagination/leaf-measure) | 4 | 8.3 | 用 Fiji 和 FAMeLeS 批量测量叶片面积、周长、长宽和形状。Measure leaf area, perimeter and mo |
 | 💎 | [AlexisBalayre/claude-code-config](https://github.com/AlexisBalayre/claude-code-config) | 3 | 8.2 | Opinionated Claude Code config: path-scoped rules, 34 skills, 12 subag |
-| 💎 | [constructelligence-lab/construction-mcp](https://github.com/constructelligence-lab/construction-mcp) | 8 | 8.2 | Free construction MCP server for Claude, Cursor and AI assistants: cos |
-| 💎 | [lufox-digital/php-ast-edit-skill](https://github.com/lufox-digital/php-ast-edit-skill) | 3 | 8.2 | PHP CLI and agent skill for structured PHP edits: named selectors, typ |
-| 💎 | [claylo/actionista](https://github.com/claylo/actionista) | 3 | 8.2 | GitHub Actions agent skill - helps create, review, and optimize workfl |
-| 💎 | [qubrics/skills](https://github.com/qubrics/skills) | 15 | 8.2 | Qubrics skills for AI coding agents. |
 | 💎 | [PerryLink/dsh-fast](https://github.com/PerryLink/dsh-fast) | 14 | 8.1 | Read-only performance diagnostics for DeepSeek Harness: session load/r |
-| 💎 | [pharn-dev/skills](https://github.com/pharn-dev/skills) | 0 | 8 | Claude Code skills for pharn-ci and Phargus. Phargus skills also run i |
-| 💎 | [timmyagentic/emomo](https://github.com/timmyagentic/emomo) | 2 | 8 | 给 AI Agent 用的中文表情包搜索 CLI 与 Skill。Agent 读懂语气、挑选表情，Emomo 从 6 万+ 云图库素材或你的 |
-| ✨ | [dev-elph/clickable-paths](https://github.com/dev-elph/clickable-paths) | 7 | 7.9 | Claude Code mod: file paths in replies become links. Click the folder  |
+| 💎 | [WaseemVirk00/move-abroad-kit](https://github.com/WaseemVirk00/move-abroad-kit) | 0 | 8 | Honest relocation planner for Claude: skilled-work visas, scholarships |
+| 💎 | [GuylerxD/claude-gemini-agy](https://github.com/GuylerxD/claude-gemini-agy) | 0 | 8 | A Claude Code skill and helper for working with Gemini through Google' |
+| 💎 | [ukrserhiy/claude-trickster-skill](https://github.com/ukrserhiy/claude-trickster-skill) | 0 | 8 | 🃏 Трікстер — скіл для Claude Code: академічне бидло, яке розбирає буд |
+| 💎 | [RitvikDayal/MemoryPalace](https://github.com/RitvikDayal/MemoryPalace) | 0 | 8 | MemoryPalace: a Claude Code skill that sets up an Obsidian second brai |
+| 💎 | [jeromelabophy-gif/claude-herdr-handoff](https://github.com/jeromelabophy-gif/claude-herdr-handoff) | 0 | 8 | Claude Code skill: hand your session over to a fresh context in the sa |
+| 💎 | [isakhauge/lucid](https://github.com/isakhauge/lucid) | 0 | 8 | Ambitious Harness For Any Intellectual Expedition |
+| 💎 | [lufox-digital/typo3-typoscript-ref-skill](https://github.com/lufox-digital/typo3-typoscript-ref-skill) | 2 | 8 | TYPO3 TypoScript, TSconfig and Fluid reference lookup for AI agents |
+| ✨ | [Seven128/project-tiny-context-harness](https://github.com/Seven128/project-tiny-context-harness) | 8 | 7.8 | Repo-native project memory for coding agents (Claude Code, Codex, Curs |
+| ✨ | [sepehrkeyhani00/bashoor-ai-menu](https://github.com/sepehrkeyhani00/bashoor-ai-menu) | 1 | 7.8 | Bashoor Cafe in Piroozi, Mashhad — live Persian menu, Toman/IRR prices |
 | ✨ | [roeehrl/hopsesh](https://github.com/roeehrl/hopsesh) | 16 | 7.6 | Move a Claude Code or Codex session to another computer, or continue i |
+| ✨ | [Dennis-Otto/promptline](https://github.com/Dennis-Otto/promptline) | 0 | 7.5 | Desktop app for the xTool X1 laser, the O1 printer and the C1 cutter:  |
 | ✨ | [ges4/bucket](https://github.com/ges4/bucket) | 1 | 7.3 | Personal Scoop bucket by Gesugao-san. |
 | ✨ | [SylphAI-Inc/atskills](https://github.com/SylphAI-Inc/atskills) | 87 | 7.2 | The @skills protocol: use any SKILL.md by path, save it into .atskills |
-| ✨ | [sunglasses-dev/sunglasses](https://github.com/sunglasses-dev/sunglasses) | 11 | 7 | Open source input firewall for AI agents, beta. A local scanner checks |
-| ✨ | [853948826-bit/poe2-skills](https://github.com/853948826-bit/poe2-skills) | 4 | 6.8 | 流放之路2（PoE2）AI 助手技能包（精简版）：基于 Path of Building 引擎的天赋、宝石、装备、地图词缀、过滤器等 11  |
-| ✨ | [pcDamasceno/cisco-sdwan-mcp](https://github.com/pcDamasceno/cisco-sdwan-mcp) | 1 | 6.7 | MCP server for Cisco Catalyst SD-WAN Manager (vManage). Read-only by d |
-| ✨ | [warrendeanlangeveldt/code-kit](https://github.com/warrendeanlangeveldt/code-kit) | 2 | 6.5 | Keeps AI coding agents inside your project's rules: lanes, layer rules |
+| ✨ | [sunglasses-dev/sunglasses](https://github.com/sunglasses-dev/sunglasses) | 11 | 7.1 | Open source input firewall for AI agents, beta. A local scanner checks |
+| ✨ | [eugenebednik/sc-blackbox-mcp](https://github.com/eugenebednik/sc-blackbox-mcp) | 4 | 6.8 | Unofficial MCP server, skill and guides that help AI coding agents bui |
+| ✨ | [rishicds/namewire](https://github.com/rishicds/namewire) | 4 | 6.8 | Point any domain at any site. See the plan, say yes, you're live. Web  |
 | ✨ | [BeardBourne/voice-companion-for-agents](https://github.com/BeardBourne/voice-companion-for-agents) | 2 | 6.5 | Hear your coding agent: replies read aloud on your Mac, with rules tha |
+| ✨ | [Excelsus4/sprezzatura](https://github.com/Excelsus4/sprezzatura) | 2 | 6.5 | Read-only QA audit skill for Claude Code, Antigravity, and Codex CLI:  |
+| ✨ | [warrendeanlangeveldt/code-kit](https://github.com/warrendeanlangeveldt/code-kit) | 2 | 6.5 | Keeps AI coding agents inside your project's rules: lanes, layer rules |
+| ✨ | [mustafa-omeri/goku-dev-skills](https://github.com/mustafa-omeri/goku-dev-skills) | 2 | 6.5 | Turn AI coding agents (Antigravity, Cursor, Claude Code) into senior e |
 | ✨ | [StratumHemomancerRun/Everything-Claude-Code](https://github.com/StratumHemomancerRun/Everything-Claude-Code) | 0 | 6.5 | ⭐️ Discover ECC Everything Claude Code the powerful all-in-one solutio |
+| ✨ | [auralyne/auralyne](https://github.com/auralyne/auralyne) | 5 | 6.5 | Open-source local AI platform for running, managing and orchestrating  |
 | ✨ | [jpoindexter/verified-done](https://github.com/jpoindexter/verified-done) | 1 | 6.4 | Always-on skill pack that stops AI coding agents from claiming work is |
 | ✨ | [JulienMicrofacto/deep-clean-skill](https://github.com/JulienMicrofacto/deep-clean-skill) 📄 | 1 | 6.3 | Full-spectrum consolidation for Claude Code config files. Audits CLAUD |
 | ✨ | [ExtantApe/theseus](https://github.com/ExtantApe/theseus) | 1 | 6.3 | A private, never-sends personal assistant for Claude Code on your Mac. |
-| ✨ | [sel894081-prog/ShellDrift](https://github.com/sel894081-prog/ShellDrift) | 1 | 6.3 | Tests pass in your terminal but fail in Claude Code or Codex? Compare  |
-| ✨ | [portpowered/portos-plugin](https://github.com/portpowered/portos-plugin) | 1 | 6.3 | Port OS Smart Home cloud MCP plugin for Claude: let AI control Philips |
-| ✨ | [auralyne/auralyne](https://github.com/auralyne/auralyne) | 4 | 6.3 | Open-source local AI platform for running, managing and orchestrating  |
-| ✨ | [MINNNNNNN9/no-bluff-muse-skills](https://github.com/MINNNNNNN9/no-bluff-muse-skills) | 1 | 6.3 | Skills that stop Muse from bluffing: proof-of-work verification, evide |
-| ✨ | [lufox-digital/automated-assessment-skill](https://github.com/lufox-digital/automated-assessment-skill) | 3 | 6.1 | Systematic project assessment against checkpoint-enabled skills with s |
-| ✨ | [Yarden-zamir/news](https://github.com/Yarden-zamir/news) | 0 | 6 | The changelorg Gazette: a weekly newspaper built by an agent from chan |
-| ✨ | [crussong/kismo-ue](https://github.com/crussong/kismo-ue) | 0 | 6 | Blueprints as code for Unreal Engine: paste, compile and save Blueprin |
-| ✨ | [Skbindas/pocket3d-rs](https://github.com/Skbindas/pocket3d-rs) | 0 | 6 | A 541 KB pure-Rust, zero-dependency 3D modeling, BSP CSG, path-tracing |
-| ✨ | [harbourlark/crypto-exchange-mcp-server](https://github.com/harbourlark/crypto-exchange-mcp-server) | 0 | 6 | Read-only TypeScript MCP server for live crypto quotes, L2 order book  |
-| ✨ | [steefpls/anju-mcp](https://github.com/steefpls/anju-mcp) | 0 | 6 | Connect ChatGPT, Claude and Gemini to ANJU's Singapore property search |
-| ✨ | [yanghhu/miragea-voiceover-skills](https://github.com/yanghhu/miragea-voiceover-skills) | 0 | 6 | AI voiceover & subtitle Agent Skills (SKILL.md) for Claude Code, Codex |
-| ✨ | [nsozturk/torrent-search-agent](https://github.com/nsozturk/torrent-search-agent) | 0 | 6 | torrent-search-agent is a free, open-source, zero-dependency BitTorren |
-| ✨ | [himanshu5trpth/keyboard-warrior](https://github.com/himanshu5trpth/keyboard-warrior) | 7 | 6 | Audit HTML, JSX/TSX, Vue, and localhost apps for keyboard traps, broke |
-| ✨ | [himanshu5trpth/stats-sanity](https://github.com/himanshu5trpth/stats-sanity) | 7 | 6 | Audit scientific tables, confidence intervals, GRIM/GRIMMER integer-sc |
+| ✨ | [lufox-digital/automated-assessment-skill](https://github.com/lufox-digital/automated-assessment-skill) | 3 | 6.2 | Systematic project assessment against checkpoint-enabled skills with s |
+| ✨ | [mintme-com/mcp](https://github.com/mintme-com/mcp) | 0 | 6 | Official remote MCP server for MintMe: read-only crypto exchange and t |
+| ✨ | [marjan-ahmed/eng-marjan](https://github.com/marjan-ahmed/eng-marjan) | 0 | 6 | AI-powered publishing for an engineering portfolio: agents draft, you  |
+| ✨ | [nec789tw/dll-match](https://github.com/nec789tw/dll-match) | 0 | 6 | Find which DLL is missing or 32/64-bit mismatched when a Windows progr |
+| ✨ | [AnshTandon05/lead-desk-mcp](https://github.com/AnshTandon05/lead-desk-mcp) | 0 | 6 | Lead board + MCP server so a CEO can work the sales pipeline from insi |
+| ✨ | [hamishburke/personal-memory-public](https://github.com/hamishburke/personal-memory-public) | 0 | 6 | Open-source, self-hosted AI memory for Claude, ChatGPT and other MCP c |
+| ✨ | [himanshu5trpth/lost-in-translation](https://github.com/himanshu5trpth/lost-in-translation) | 7 | 6 | Audit i18n locale bundles (JSON/YAML), CLDR plurals, placeholders, ~40 |
+| ✨ | [ManarArabi/support-samurai](https://github.com/ManarArabi/support-samurai) | 0 | 6 | ⚔️ A Claude skill that guards your team's Slack support channel: triag |
 | ✨ | [xirba13/battle-cats-gacha-explorer](https://github.com/xirba13/battle-cats-gacha-explorer) | 1 | 5.8 | Web app to find the most resource-efficient Battle Cats gacha pull pat |
 | ✨ | [warpy-ai/ttyl](https://github.com/warpy-ai/ttyl) | 3 | 5.7 | Team work makes the dream work  |
 | ✨ | [ancker1/agentcop](https://github.com/ancker1/agentcop) | 8 | 5.6 | Lint your AI agent instructions. Finds broken skills, frontmatter typo |
-| ✨ | [MolirForge/universal-quant-tournament-mcp](https://github.com/MolirForge/universal-quant-tournament-mcp) | 3 | 5.6 | Institutional quantitative trading MCP server for Claude Desktop & AI  |
+| ✨ | [oxstack/ox](https://github.com/oxstack/ox) | 2 | 5.5 | OX: run stock Codex and Claude Code side by side on your subscriptions |
 | ✨ | [TRTT-VOYAGE/TheRules](https://github.com/TRTT-VOYAGE/TheRules) | 2 | 5.5 | The Rules 👑 \| My Life, My Business, My Love! Business will happen. No |
 | ✨ | [brunogallo/Poe-Build-Skill](https://github.com/brunogallo/Poe-Build-Skill) | 1 | 5.3 | Path of Exile 2 build calculator for Claude: runs the real Path of Bui |
+| ✨ | [Insightful3/review-bus](https://github.com/Insightful3/review-bus) | 1 | 5.3 | Cross-agent review for code and documents. An agent (Claude Code, Code |
+| ✨ | [lastnpcalex/a-shadow-loom](https://github.com/lastnpcalex/a-shadow-loom) | 3 | 5.2 | Self-hosted web interface for branching AI conversations across Claude |
 | ✨ | [Sh0oya/agent-stack-lint](https://github.com/Sh0oya/agent-stack-lint) | 3 | 5.1 | Read-only linter for Claude Code, Cursor and Codex config: duplicate M |
-| ✨ | [himanshu5trpth/figure-police](https://github.com/himanshu5trpth/figure-police) | 7 | 5 | Audit scientific figures (SVG, PNG, Matplotlib Python scripts) at real |
-| 🔹 | [zebbern/hacktricks-mcp](https://github.com/zebbern/hacktricks-mcp) | 5 | 4.9 | MCP for offensive-Security: fast SQLite FTS5 search with targeted sect |
+| ✨ | [himanshu5trpth/seed-of-doubt](https://github.com/himanshu5trpth/seed-of-doubt) | 8 | 5.1 | Skeptical lab reviewer for ML and scientific experiments: scans Python |
+| ✨ | [ariel-hi/release-crawl-check](https://github.com/ariel-hi/release-crawl-check) | 0 | 5 | Release Crawl Check by Crawlmark. Compare Google Search Console Last c |
 | 🔹 | [MBotirjonDev/skillset-lint](https://github.com/MBotirjonDev/skillset-lint) | 1 | 4.8 | Lint Agent Skills (SKILL.md) one by one and as a set: spec, triggers,  |
-| 🔹 | [Team-Boots/boots-playbooks](https://github.com/Team-Boots/boots-playbooks) | 1 | 4.8 | Central hub for all boots AI playbooks |
-| 🔹 | [gsongg1/footsteps](https://github.com/gsongg1/footsteps) | 1 | 4.3 | Find people from your school who took a similar path to the job you wa |
-| 🔹 | [sujialely/wetype-send](https://github.com/sujialely/wetype-send) | 1 | 4.3 | WeType (微信输入法) native cross-device CLI & AI Agent Skill for Windows: t |
+| 🔹 | [YL1N/antigravity-large-file-drop](https://github.com/YL1N/antigravity-large-file-drop) | 1 | 4.3 | Claude-Code-style local file path references for >10MB files, folders, |
+| 🔹 | [rewindare-dotcom/skill-template-library](https://github.com/rewindare-dotcom/skill-template-library) | 0 | 4 | 🎬 技能模板库 · Reusable AI agent skill templates for explainer videos & ta |
 | 🔹 | [rwrife/skill-sniffer](https://github.com/rwrife/skill-sniffer) | 1 | 3.9 | An ESLint for the Skills era: a paranoid, offline CLI that lints, audi |
-| 🔹 | [pabloripoll/platforms-docker-podman-debian-ai-agent](https://github.com/pabloripoll/platforms-docker-podman-debian-ai-agent) | 0 | 3.9 | Docker and Podman infrastructure platforms boilerplate for AI Agents C |
 | 🔹 | [GeorgeAuth26/authentalink-playbook](https://github.com/GeorgeAuth26/authentalink-playbook) | 1 | 3.8 | How a solo founder ships real software with AI builders without losing |
+| 🔹 | [codeinloop/demo-golden-path](https://github.com/codeinloop/demo-golden-path) | 1 | 3.8 | Demo da palestra 'Seu agente também precisa de um Golden Path' (DevOps |
+| 🔹 | [FreeSynergy-Net/fs-module-planning](https://github.com/FreeSynergy-Net/fs-module-planning) | 3 | 3.7 | FreeSynergy planning modules: dependencies (RFC 9253), critical path,  |
 | 🔹 | [AtomicGaryBusey/BytecodeAgent](https://github.com/AtomicGaryBusey/BytecodeAgent) | 1 | 3.3 | Can LLMs write x86-64 and AArch64 machine code directly? Four emission |
 | 🔹 | [ckanthony/Chisel](https://github.com/ckanthony/Chisel) | 29 | 3.2 | 🪛 Rust powered precision file tools for AI agents thats minimize cont |
-| 🔹 | [M0shiko/opsec-purge](https://github.com/M0shiko/opsec-purge) | 1 | 3.2 | 🧹 Share files without the hidden trail that leads back to you. Strips |
 
 <details><summary>Install all core gems</summary>
 
@@ -189,17 +194,15 @@ cue discover install --profile core --min-score 5
 
 ---
 
-## 🏆 creative-media <sub>(8 gems)</sub>
+## 🏆 creative-media <sub>(6 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer) 📄 | 4187 | 23 | Topic in, narrated explainer video out. A Claude Code / Codex skill th |
-| 💎 | [ffroliva/gflow-cli](https://github.com/ffroliva/gflow-cli) | 2423 | 18.5 | gflow (gflow-cli) — Google Flow MCP server and CLI: Veo 3.1 and Omni v |
-| 💎 | [WoYun520/codefilm-studio](https://github.com/WoYun520/codefilm-studio) 📄 | 88 | 17.2 | 1 Unified AI Agent Skill + 32 Pure-Code WebGL2 & Canvas 1080p60 Commer |
-| 💎 | [breakoutmission/macro-screen-film](https://github.com/breakoutmission/macro-screen-film) 📄 | 7 | 14.5 | Turn any terminal, UI, or idea into a macro screen video — real RGB pi |
-| 💎 | [hassaanua01-cpu/build-html-ppt-skill](https://github.com/hassaanua01-cpu/build-html-ppt-skill) | 163 | 11.5 | Build HTML PPT Skill: Audience-Aware Slides and Speaker Notes Template |
-| 💎 | [vivalbo/living-photos](https://github.com/vivalbo/living-photos) | 0 | 10.5 | Living photos: printed photos that play video (WebAR, one QR per album |
-| 🔹 | [cosmosambassador/cosmosambassador](https://github.com/cosmosambassador/cosmosambassador) | 4 | 4.6 | Config files for my GitHub profile.Absolutely. I think JETservices sho |
+| 💎 | [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | 5405 | 18 | 本地优先的 11 平台内容监控采集与矩阵运营工作台：关键词与推荐流采集 → 主页/评论/弹幕与增长预警 → 文案提取与 AI 拆解 → 矩阵 |
+| 💎 | [TriDoaan/video-motion-map](https://github.com/TriDoaan/video-motion-map) 📄 | 0 | 13 | Claude Code skill: watch a video frame by frame (web or local file) an |
+| 💎 | [cryptonent/true-scale](https://github.com/cryptonent/true-scale) 📄 | 0 | 11 | Show how big a number really is. A Claude skill that stacks any quanti |
+| 💎 | [triwahyu45/SAMURAI](https://github.com/triwahyu45/SAMURAI) 📄 | 0 | 11 | Katana-class deterministic motion execution & QA engine (Canvas2D + Th |
+| 🔹 | [cosmosambassador/cosmosambassador](https://github.com/cosmosambassador/cosmosambassador) | 4 | 4.8 | Config files for my GitHub profile.Absolutely. I think JETservices sho |
 | 🔹 | [Sfedfcv/redesigned-pancake](https://github.com/Sfedfcv/redesigned-pancake) | 290 | 3.5 | Skip to content github / docs Code Issues 80 Pull requests 35 Discussi |
 
 <details><summary>Install all creative-media gems</summary>
@@ -211,17 +214,13 @@ cue discover install --profile creative-media --min-score 5
 
 ---
 
-## 🏆 cybersecurity <sub>(7 gems)</sub>
+## 🏆 cybersecurity <sub>(3 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [nsasoft/nsauditor-ai-agent-skill](https://github.com/nsasoft/nsauditor-ai-agent-skill) 📄 | 4 | 16.8 | AI Agent Skill for NSAuditor AI — gives any AI coding agent built-in k |
-| 💎 | [wuyoscar/AISafetyHot](https://github.com/wuyoscar/AISafetyHot) | 2035 | 14.4 | AI Safety HOT: daily AI safety news, papers and incidents in one place |
-| 💎 | [cuipengdba/agentsql](https://github.com/cuipengdba/agentsql) | 29 | 12.5 | Self-hosted AI data Q&A with table, row, and column permissions, maski |
-| 💎 | [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT) | 3315 | 10.6 | 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · |
-| 💎 | [eriknewton/sanctuary-framework](https://github.com/eriknewton/sanctuary-framework) | 10 | 10.5 | Open source security for AI agents: an OS-enforced egress wall on macO |
-| 💎 | [philpaz/recusal](https://github.com/philpaz/recusal) | 8 | 9.8 | Deterministic governance for AI agent tool calls in Claude Code, MCP,  |
-| ✨ | [himanshu5trpth/dataset-detective](https://github.com/himanshu5trpth/dataset-detective) | 8 | 5.1 | Hardboiled forensic dataset auditor exposing sneaky edits between data |
+| 💎 | [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT) | 3321 | 10.6 | 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · |
+| 💎 | [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock) | 25 | 10.6 | Checks every AI agent tool call before it runs: strict argument valida |
+| ✨ | [piotrekno1/second-shift](https://github.com/piotrekno1/second-shift) | 11 | 7.2 | 🌙 Unattended agent jobs for your team, defined in Git. The agent neve |
 
 <details><summary>Install all cybersecurity gems</summary>
 
@@ -236,8 +235,8 @@ cue discover install --profile cybersecurity --min-score 5
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [yanstd888/humanizer-lint](https://github.com/yanstd888/humanizer-lint) 📄 | 121 | 15.9 | A local, zero-dependency prose, copywriting, UI-text, and code-comment |
-| 💎 | [Deng-m1/maliang-deai](https://github.com/Deng-m1/maliang-deai) 📄 | 0 | 15.5 | Zero-key local AI writing-pattern scanner across 5 domains (fiction, a |
+| 💎 | [ClickHouse/loom](https://github.com/ClickHouse/loom) | 348 | 17.6 | The context plane for coding agents: memory, code and docs linked on o |
+| 💎 | [qttc/revizor](https://github.com/qttc/revizor) | 1 | 8.3 | Edit AI-written docs in the browser, and Claude Code applies your edit |
 | ✨ | [juanje/codebase-documenter](https://github.com/juanje/codebase-documenter) 📄 | 1 | 5.5 | A Claude Code skill that generates developer-facing documentation for  |
 | 🔹 | [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills) | 1 | 4.7 | Claude Code skills for repository audits and documentation: verify REA |
 
@@ -250,29 +249,12 @@ cue discover install --profile docs-writer --min-score 5
 
 ---
 
-## 💎 fleet-control <sub>(2 gems)</sub>
+## 🏆 frontend <sub>(3 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [offhandapp/offhand-mcp](https://github.com/offhandapp/offhand-mcp) | 0 | 8.5 | Offhand MCP: a free remote MCP server (https://offhandapp.com/mcp) for |
-| 💎 | [ShiJianXi/molt](https://github.com/ShiJianXi/molt) | 1 | 8.3 | Claude Code plugin: hand work from a cloud session (Claude Code on the |
-
-<details><summary>Install all fleet-control gems</summary>
-
-```bash
-cue discover install --profile fleet-control --min-score 5
-```
-</details>
-
----
-
-## 🏆 frontend <sub>(4 gems)</sub>
-
-| | Repo | ★ | Score | What it does |
-|---|------|---|-------|-------------|
-| 💎 | [enmerasoftware/ai-design-check](https://github.com/enmerasoftware/ai-design-check) | 298 | 14 | Design rules and a zero-dependency checker for interfaces built with A |
-| 💎 | [GehDoc/svg-to-video](https://github.com/GehDoc/svg-to-video) | 10 | 13 | SVG & Lottie to Video/GIF (Web, CLI, MCP) — CSS/SMIL SVGs, .lottie/.tg |
-| 💎 | [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook) | 0 | 9 | Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conv |
+| 💎 | [triwahyu45/PRISM](https://github.com/triwahyu45/PRISM) 📄 | 1 | 11.3 | End-to-end Web Motion & UI Craft suite: reanimate motion cloning, 52 H |
+| 💎 | [avivgerz-hue/TitanSkills](https://github.com/avivgerz-hue/TitanSkills) | 4 | 10.3 | Open-source Agent Skills for every AI agent, from coding agents like C |
 | 💎 | [gamemann/nightly](https://github.com/gamemann/nightly) | 8 | 8.7 | A database and web panel that autonomous @claude Code runs work from:  |
 
 <details><summary>Install all frontend gems</summary>
@@ -284,11 +266,11 @@ cue discover install --profile frontend --min-score 5
 
 ---
 
-## 💎 marketing <sub>(1 gems)</sub>
+## ✨ marketing <sub>(1 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook) | 0 | 9 | Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conv |
+| ✨ | [Farid18baku/supabird-mcp](https://github.com/Farid18baku/supabird-mcp) | 0 | 6 | Official remote MCP server for SupaBird, your social media growth agen |
 
 <details><summary>Install all marketing gems</summary>
 
@@ -299,30 +281,12 @@ cue discover install --profile marketing --min-score 5
 
 ---
 
-## ✨ medusa-dev <sub>(1 gems)</sub>
+## 💎 niche <sub>(2 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| ✨ | [yaka612-jpg/strataparse-ai-integrations](https://github.com/yaka612-jpg/strataparse-ai-integrations) | 0 | 6 | Free n8n templates & MCP setup to check brand rankings in ChatGPT/Goog |
-
-<details><summary>Install all medusa-dev gems</summary>
-
-```bash
-cue discover install --profile medusa-dev --min-score 5
-```
-</details>
-
----
-
-## 🏆 niche <sub>(5 gems)</sub>
-
-| | Repo | ★ | Score | What it does |
-|---|------|---|-------|-------------|
-| 💎 | [engheng-art/guaikei-douyin-data-funnel](https://github.com/engheng-art/guaikei-douyin-data-funnel) 📄 | 0 | 10.5 | 用数字看技能：4 个 CLI 命令、5 类可查数据（视频/图文/用户/评论/热榜）、5 维筛选参数、10000 条单次上限、3 次网络重试。 |
-| 💎 | [engheng-art/guaikei-douyin-content-author-comment-trending](https://github.com/engheng-art/guaikei-douyin-content-author-comment-trending) 📄 | 0 | 10.5 | 当用户要追踪抖音热点、研究对标账号、分析评论区反馈、挖掘爆款选题时，使用本技能。四项能力：search（搜视频/图文/用户）、post（博主 |
-| 💎 | [engheng-art/guaikei-douyin-data](https://github.com/engheng-art/guaikei-douyin-data) 📄 | 0 | 10.5 | 当用户的问题涉及"抖音上"的任何公开信息时，使用本技能：搜内容、扒博主作品、读评论、瞅热搜。用户问"这话题在短视频平台火不火""对标账号最近 |
-| 💎 | [Chendykjx/mcdiff](https://github.com/Chendykjx/mcdiff) 📄 | 3 | 9.2 | 每天给麦当劳菜单打一次 commit：git diff 出今天谁涨价、谁下架，消失的餐品进「麦门考古博物馆」 |
-| 💎 | [tarun-sane/no-smoke-mcu](https://github.com/tarun-sane/no-smoke-mcu) 📄 | 2 | 9 | Stop AI from frying your ESP32/Arduino. ⚡ An open-source, anti-halluci |
+| 💎 | [triwahyu45/TITAN](https://github.com/triwahyu45/TITAN) 📄 | 0 | 8.5 | Robotics, Edge CV & Embedded Systems Ops playbook: ROS2/NUC Linux, YOL |
+| 🔹 | [dtapps/release-announce-action](https://github.com/dtapps/release-announce-action) | 2 | 4 | 把发布内容发布到 GitHub Issue 或 Discussions 的 GitHub Action：按标题判断唯一性，同标题公告已存在就 |
 
 <details><summary>Install all niche gems</summary>
 
@@ -333,13 +297,12 @@ cue discover install --profile niche --min-score 5
 
 ---
 
-## 🏆 python <sub>(3 gems)</sub>
+## 🏆 python <sub>(2 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [roanpy/agent-media-pipeline](https://github.com/roanpy/agent-media-pipeline) 📄 | 2 | 13 | Let an AI agent find authorized media, then run a deterministic downlo |
-| 💎 | [LeoLin990405/oral-interview-transcription-skill](https://github.com/LeoLin990405/oral-interview-transcription-skill) | 20 | 10.9 | A methodology-grounded pipeline that de-oralizes verbatim oral-history |
-| ✨ | [bakkarjutt07-max/debloat-skill](https://github.com/bakkarjutt07-max/debloat-skill) 📄 | 2 | 7.8 | skill-pipeline is an offline AI agent skill & rules management pipelin |
+| 💎 | [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock) | 25 | 10.6 | Checks every AI agent tool call before it runs: strict argument valida |
+| ✨ | [bakkarjutt07-max/debloat-skill](https://github.com/bakkarjutt07-max/debloat-skill) 📄 | 2 | 7.7 | skill-pipeline is an offline AI agent skill & rules management pipelin |
 
 <details><summary>Install all python gems</summary>
 
@@ -350,15 +313,17 @@ cue discover install --profile python --min-score 5
 
 ---
 
-## 🏆 research <sub>(6 gems)</sub>
+## 🏆 research <sub>(8 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [wuyoscar/AISafetyHot](https://github.com/wuyoscar/AISafetyHot) | 2035 | 14.4 | AI Safety HOT: daily AI safety news, papers and incidents in one place |
-| 💎 | [Koloyaaa/academic-translation-toolkit](https://github.com/Koloyaaa/academic-translation-toolkit) | 172 | 13.5 | 【已被5个Skill库收录】一款可供境外留学 / 中外合办 / 外文文献的AI工具包，含多档Skill库和相关智能助手 / Prompt库， |
-| 💎 | [aemro-motors/popper-scope](https://github.com/aemro-motors/popper-scope) | 0 | 9 | Popper Probe Repo: Automated Vulnerability Scanner 2026 - Smart GitHub |
-| ✨ | [himanshu5trpth/paper-cuts](https://github.com/himanshu5trpth/paper-cuts) | 8 | 6.1 | Preflight LaTeX manuscripts and compiled PDFs before conference or arX |
-| 🔹 | [cosmosambassador/cosmosambassador](https://github.com/cosmosambassador/cosmosambassador) | 4 | 4.6 | Config files for my GitHub profile.Absolutely. I think JETservices sho |
+| 💎 | [Rimagination/good-story](https://github.com/Rimagination/good-story) 📄 | 326 | 18.8 | 科研论文写作 Skill，梳理论文主线和图表顺序，核对结论与证据。Scientific writing agent skill for st |
+| 💎 | [Rimagination/chuan-check](https://github.com/Rimagination/chuan-check) 📄 | 8 | 14.8 | 论文投稿自检和学术诚信核查 Skill，逐项核对图像、数据、代码、公式与参考文献。Research integrity checks for |
+| 💎 | [Koloyaaa/academic-translation-toolkit](https://github.com/Koloyaaa/academic-translation-toolkit) | 174 | 13.6 | 【已被5个Skill库收录】一款可供境外留学 / 中外合办 / 外文文献的AI工具包，含多档Skill库和相关智能助手 / Prompt库， |
+| 💎 | [Rimagination/easyunslop](https://github.com/Rimagination/easyunslop) 📄 | 24 | 12.6 | 中英文论文润色，去除 AI 味和重复表达，保留专业术语、作者风格与证据强度。Academic editing skill for Chine |
+| 💎 | [Ephemeral6/OpenSciLang](https://github.com/Ephemeral6/OpenSciLang) | 4 | 8.8 | Turn research papers into experiments. Test claims in your browser or  |
+| ✨ | [memoryprismv1/memoryprism](https://github.com/memoryprismv1/memoryprism) | 0 | 6.5 | A structural thinking framework for any domain. You reason; an AI assi |
+| 🔹 | [cosmosambassador/cosmosambassador](https://github.com/cosmosambassador/cosmosambassador) | 4 | 4.8 | Config files for my GitHub profile.Absolutely. I think JETservices sho |
 | 🔹 | [rakib-nyc/skillassay](https://github.com/rakib-nyc/skillassay) | 3 | 3.1 | Static analyzer for AI coding-agent context — and an Agent Skill your  |
 
 <details><summary>Install all research gems</summary>
@@ -370,29 +335,13 @@ cue discover install --profile research --min-score 5
 
 ---
 
-## ✨ rust <sub>(1 gems)</sub>
+## 🏆 threejs <sub>(3 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 🔹 | [mingyuan42/chanlun-toolkit](https://github.com/mingyuan42/chanlun-toolkit) | 1 | 3.3 | 缠论结构分析工具包：单一 Rust 核心 chanlun-core → Python(PyO3) / TypeScript(napi-rs) |
-
-<details><summary>Install all rust gems</summary>
-
-```bash
-cue discover install --profile rust --min-score 5
-```
-</details>
-
----
-
-## 🏆 threejs <sub>(4 gems)</sub>
-
-| | Repo | ★ | Score | What it does |
-|---|------|---|-------|-------------|
-| 💎 | [breakoutmission/macro-screen-film](https://github.com/breakoutmission/macro-screen-film) 📄 | 7 | 14.5 | Turn any terminal, UI, or idea into a macro screen video — real RGB pi |
-| 💎 | [glitchless-gg/glitchless](https://github.com/glitchless-gg/glitchless) | 60 | 12.9 | Coding agents can build a game. They don't know how anyone plays it. G |
+| 💎 | [cryptonent/true-scale](https://github.com/cryptonent/true-scale) 📄 | 0 | 11 | Show how big a number really is. A Claude skill that stacks any quanti |
 | 💎 | [orcamedia/plan2tour](https://github.com/orcamedia/plan2tour) 📄 | 0 | 11 | Turn floor plans into immersive 3D experiences. |
-| 💎 | [Usman-Badar/awwwards-effects-skill](https://github.com/Usman-Badar/awwwards-effects-skill) 📄 | 0 | 10.9 | AI agent skill: 285 Awwwards-style web effects (GSAP, ScrollTrigger, T |
+| 💎 | [triwahyu45/KAGAMI](https://github.com/triwahyu45/KAGAMI) 📄 | 0 | 11 | 3D Character & Cinema Rig suite combining VRoid Protobuf/UV customizat |
 
 <details><summary>Install all threejs gems</summary>
 
@@ -403,15 +352,19 @@ cue discover install --profile threejs --min-score 5
 
 ---
 
-## 🏆 video <sub>(5 gems)</sub>
+## 🏆 video <sub>(9 gems)</sub>
 
 | | Repo | ★ | Score | What it does |
 |---|------|---|-------|-------------|
-| 💎 | [Vincentwei1021/anything2explainer](https://github.com/Vincentwei1021/anything2explainer) 📄 | 4187 | 23 | Topic in, narrated explainer video out. A Claude Code / Codex skill th |
-| 💎 | [zyziyun/reelfold](https://github.com/zyziyun/reelfold) 📄 | 4 | 13.8 | Open-source creator workbench: turn footage or notes into batches of v |
-| 💎 | [GehDoc/svg-to-video](https://github.com/GehDoc/svg-to-video) | 10 | 13 | SVG & Lottie to Video/GIF (Web, CLI, MCP) — CSS/SMIL SVGs, .lottie/.tg |
-| 💎 | [roanpy/agent-media-pipeline](https://github.com/roanpy/agent-media-pipeline) 📄 | 2 | 13 | Let an AI agent find authorized media, then run a deterministic downlo |
-| ✨ | [Jonfr0/framecrawl](https://github.com/Jonfr0/framecrawl) | 0 | 6 | Open-source video transcription API and MCP server for AI agents. Turn |
+| 💎 | [3441293738/creatorhub](https://github.com/3441293738/creatorhub) | 5405 | 18 | 本地优先的 11 平台内容监控采集与矩阵运营工作台：关键词与推荐流采集 → 主页/评论/弹幕与增长预警 → 文案提取与 AI 拆解 → 矩阵 |
+| 💎 | [Ansub/claude-shorts](https://github.com/Ansub/claude-shorts) 📄 | 15 | 15.6 | Free YouTube Shorts editor for Claude Code. Cut retakes, trim long pau |
+| 💎 | [muchuanhung/make-demo-video](https://github.com/muchuanhung/make-demo-video) | 83 | 15.2 | Claude Code skill + mod that turns a repo, URL, PDF or text into a dem |
+| 💎 | [Ansub/long-to-shorts](https://github.com/Ansub/long-to-shorts) 📄 | 3 | 13.7 | Turn long videos into YouTube Shorts, Reels and TikToks with Claude Co |
+| 💎 | [TriDoaan/video-motion-map](https://github.com/TriDoaan/video-motion-map) 📄 | 0 | 13 | Claude Code skill: watch a video frame by frame (web or local file) an |
+| 💎 | [triwahyu45/STUDIO](https://github.com/triwahyu45/STUDIO) 📄 | 0 | 11 | Unified local AI Video Director skill: Talking-Head Auto-Editor, 24+ 2 |
+| 💎 | [triwahyu45/SAMURAI](https://github.com/triwahyu45/SAMURAI) 📄 | 0 | 11 | Katana-class deterministic motion execution & QA engine (Canvas2D + Th |
+| 💎 | [aifiredotco/awesome-claude-video-editing](https://github.com/aifiredotco/awesome-claude-video-editing) | 2 | 9 | Open-source skills, MCP servers and toolkits that let Claude Code, Cod |
+| ✨ | [POuRIos/subforge-fa](https://github.com/POuRIos/subforge-fa) | 1 | 6.3 | Studio-grade Persian (Farsi) subtitle localization AI agent skill & de |
 
 <details><summary>Install all video gems</summary>
 
