@@ -201,6 +201,25 @@ describe("profile MCPs are synced into Claude Code's 2.1.x `.config.json`", () =
     }
   }
 
+  test("two files naming two accounts both stay when the source names none", async () => {
+    const source = join(root, "logged-out");
+    await mkdir(source);
+    const input = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/${id}`,
+      mcpRegistry: registry,
+      userClaudeMd: "",
+      credentialsSource: source,
+      profile: base([{ id: "claude-mem" }]),
+    };
+    const { runtimeDir } = await materializeRuntime(input);
+    await writeFile(join(runtimeDir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: "a" } }));
+    await writeFile(join(runtimeDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "b" } }));
+    await materializeRuntime(input);
+    expect((await readJson(join(runtimeDir, ".claude.json"))).oauthAccount).toEqual({ accountUuid: "b" });
+  });
+
   test("a corrupt .config.json leaves .claude.json in place", async () => {
     const input = {
       agent: "claude-code" as const,

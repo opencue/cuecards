@@ -1656,7 +1656,10 @@ async function syncMcpsIntoClaudeJson(
 ): Promise<void> {
   const target = join(runtimeDir, ".claude.json");
   if (await syncMcpsIntoConfigJson(runtimeDir, mcpServers, disabledIds)) {
-    await retireUnusedClaudeJson(target);
+    // Two accounts named: keep both files, or credentials-sync would trust the one left.
+    const config = await accountUuidAt(join(runtimeDir, ".config.json"));
+    const legacy = await accountUuidAt(target);
+    if (!config || !legacy || config === legacy) await retireUnusedClaudeJson(target);
     return;
   }
   let parsed: Record<string, unknown> = {};
