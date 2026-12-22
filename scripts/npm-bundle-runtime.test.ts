@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -12,8 +12,11 @@ afterAll(() => rmSync(dir, { recursive: true, force: true }));
 // From source, "two levels up" from the materializer is the repo; from dist/cue.js it is outside the package. Unit
 // tests only see the first case, so npm installs ran without commands, hooks, playbooks and personas unnoticed.
 test("a runtime built by the npm bundle has its commands, hooks, playbooks, personas and lazy MCP servers", () => {
-  const dist = join(dir, "node_modules", "cue-ai", "dist");
-  mkdirSync(dist, { recursive: true });
+  // Laid out like an install and started through the real launcher, which is what tells the bundle where it lives.
+  const pkg = join(dir, "node_modules", "cue-ai");
+  mkdirSync(join(pkg, "bin"), { recursive: true });
+  for (const file of ["package.json", "bin/cue.mjs", "bin/cue-mcp-lazy"]) copyFileSync(join(repo, file), join(pkg, file));
+  for (const folder of ["resources", "profiles"]) symlinkSync(join(repo, folder), join(pkg, folder));
   const entry = join(dir, "entry.ts");
   writeFileSync(entry, `
     import { materializeRuntime } from ${JSON.stringify(join(repo, "src/lib/runtime-materializer.ts"))};
@@ -27,13 +30,12 @@ test("a runtime built by the npm bundle has its commands, hooks, playbooks, pers
     });
     console.log(out.runtimeDir);
   `);
-  const options = {
-    cwd: dir, encoding: "utf8",
-    env: { ...process.env, HOME: dir, XDG_CONFIG_HOME: join(dir, "config"), CUE_REPO_ROOT: repo, CUE_LAZY_MCP: "" },
-  } as const;
-  const build = spawnSync(process.execPath, ["build", entry, "--target=node", `--outfile=${join(dist, "cue.mjs")}`], options);
+  const { CUE_REPO_ROOT: _cue, SOUL_REPO_ROOT: _soul, CUE_PROFILES_DIR: _profiles, ...inherited } = process.env;
+  const env = { ...inherited, HOME: dir, XDG_CONFIG_HOME: join(dir, "config"), CUE_LAZY_MCP: "" };
+  const options = { cwd: dir, encoding: "utf8", env } as const;
+  const build = spawnSync(process.execPath, ["build", entry, "--target=node", `--outfile=${join(pkg, "dist", "cue.js")}`], options);
   expect(build.status, build.stderr).toBe(0);
-  const run = spawnSync("node", [join(dist, "cue.mjs")], options);
+  const run = spawnSync("node", [join(pkg, "bin", "cue.mjs")], options);
   expect(run.status, run.stderr).toBe(0);
 
   const runtime = run.stdout.trim().split("\n").at(-1)!;
@@ -44,6 +46,6 @@ test("a runtime built by the npm bundle has its commands, hooks, playbooks, pers
   const persona = readFileSync(join(repo, "resources/personas/codegraph-routing.md"), "utf8").trim().split("\n")[0]!;
   expect(readFileSync(join(runtime, "CLAUDE.md"), "utf8")).toContain(persona);
   if (process.platform === "linux") {
-    expect(readFileSync(join(runtime, ".claude.json"), "utf8")).toContain("cue-mcp-lazy");
+    expect(readFileSync(join(runtime, ".claude.json"), "utf8")).toContain(join(pkg, "bin", "cue-mcp-lazy"));
   }
 }, 60_000);
