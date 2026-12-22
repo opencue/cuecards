@@ -1,10 +1,10 @@
 import { afterAll, describe, expect, test } from "bun:test";
 import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { createInterface } from "node:readline";
-import { lazyMcpServers } from "./lazy-mcp.ts";
+import { findPython, lazyMcpServers } from "./lazy-mcp.ts";
 
 const ROOT = resolve(import.meta.dir, "../..");
 const PYTHON = "/usr/bin/python3";
@@ -35,6 +35,14 @@ describe("lazyMcpServers", () => {
     expect(wrap("context-mode").codegraph).toBe(servers.codegraph);
     expect(wrap("context-mode")["context-mode"]!.command).toBe(PYTHON);
   });
+});
+
+test("findPython skips a Python that is too old for the proxy", () => {
+  const old = join(dir, "python3");
+  writeFileSync(old, "#!/bin/sh\nexit 1\n");
+  chmodSync(old, 0o755);
+  expect(findPython([old])).toBeNull();
+  if (existsSync(PYTHON) && process.platform === "linux") expect(findPython([old, PYTHON])).toBe(PYTHON);
 });
 
 // A small MCP server that logs every start; `tools` and `crash` change its behaviour.

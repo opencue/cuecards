@@ -8,6 +8,7 @@
  * CUE_LAZY_MCP=0 turns it off; CUE_LAZY_MCP=id,id replaces the list.
  */
 
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -27,8 +28,14 @@ export interface LazyMcpOptions {
   python?: string | null;
 }
 
-function findPython(): string | null {
-  return ["/usr/bin/python3", "/opt/homebrew/bin/python3", "/usr/local/bin/python3"].find((path) => existsSync(path)) ?? null;
+let foundPython: string | null | undefined;
+
+/** The proxy needs Python 3.8; an older one would break every wrapped server. */
+export function findPython(paths = ["/usr/bin/python3", "/opt/homebrew/bin/python3", "/usr/local/bin/python3"]): string | null {
+  return paths.find((path) => existsSync(path) &&
+    // Never run the macOS stub: it opens an installer.
+    !(process.platform === "darwin" && path === "/usr/bin/python3") &&
+    spawnSync(path, ["-IS", "-c", "import sys; sys.exit(sys.version_info < (3, 8))"], { timeout: 5000 }).status === 0) ?? null;
 }
 
 export function lazyMcpServers(
@@ -40,7 +47,7 @@ export function lazyMcpServers(
   if (["0", "off", "false"].includes(setting.toLowerCase())) return servers;
   // On macOS /usr/bin/python3 may be a stub that opens an installer, so only a real one counts there.
   const platform = options.platform ?? process.platform;
-  const python = options.python === undefined ? findPython() : options.python;
+  const python = options.python === undefined ? (foundPython ??= findPython()) : options.python;
   const proxy = join(repoRoot, "bin", "cue-mcp-lazy");
   if (platform === "win32" || !python || (platform === "darwin" && python === "/usr/bin/python3") || !existsSync(proxy)) {
     return servers;

@@ -26,7 +26,7 @@ describe.skipIf(!existsSync("/usr/bin/python3") || process.platform !== "linux")
     process.env.XDG_CONFIG_HOME = join(root, "config");
     delete process.env.CUE_LAZY_MCP;
 
-    const { runtimeDir } = await materializeRuntime({
+    const build = () => materializeRuntime({
       profile: {
         name: "p", description: "t", agents: ["claude-code"], skills: { local: [], npx: [] },
         mcps: [{ id: "context7" }], plugins: [], env: {}, inheritanceChain: ["p"],
@@ -38,7 +38,14 @@ describe.skipIf(!existsSync("/usr/bin/python3") || process.platform !== "linux")
       userClaudeMd: "",
     });
 
-    const { mcpServers } = JSON.parse(await readFile(join(runtimeDir, ".claude.json"), "utf8"));
-    expect(mcpServers.context7.args).toContain(join(root, "pkg", "bin", "cue-mcp-lazy"));
+    const context7 = async () => {
+      const { runtimeDir } = await build();
+      return JSON.parse(await readFile(join(runtimeDir, ".claude.json"), "utf8")).mcpServers.context7;
+    };
+    expect((await context7()).args).toContain(join(root, "pkg", "bin", "cue-mcp-lazy"));
+
+    // The package is gone (upgraded, or a deleted checkout): the same runtime must not keep the dead path.
+    await rm(join(root, "pkg", "bin", "cue-mcp-lazy"));
+    expect(await context7()).toEqual({ command: "context7-mcp", args: [] });
   });
 });
