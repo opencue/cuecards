@@ -36,7 +36,6 @@ import {
   isAbsolute,
   sep,
 } from "node:path";
-import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 
 import type {
@@ -65,17 +64,9 @@ import {
 } from "./skill-router";
 import { CODEX_BRIEF_POINTER } from "./project-brief";
 
-const REPO_ROOT = resolvePath(
-  dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-);
-const RESOURCES_COMMANDS = join(REPO_ROOT, "resources", "commands");
-const RESOURCES_SUBAGENTS = join(REPO_ROOT, "resources", "subagents");
-const RESOURCES_HOOKS = join(REPO_ROOT, "resources", "hooks");
-const RESOURCES_PLAYBOOKS = join(REPO_ROOT, "resources", "playbooks");
-const RESOURCES_QUALITY_GATES = join(REPO_ROOT, "resources", "quality-gates");
-const RESOURCES_PERSONAS = join(REPO_ROOT, "resources", "personas");
+// Resolved through repoRoot(), never from import.meta.url: in the npm bundle (dist/cue.js) "two levels up" is
+// node_modules, and every profile then silently ran without its commands, hooks, playbooks and personas.
+const resourcesDir = (kind: string) => join(repoRoot(), "resources", kind);
 
 /** Char count past which Claude Code warns about (and is slowed by) a memory file. */
 const MEMORY_FILE_WARN_CHARS = 40_000;
@@ -173,7 +164,7 @@ function agentSubdir(agent: AgentKind): string {
 /** Directory profiles are read from (CUE_PROFILES_DIR override → repo profiles/).
  * Read lazily so tests can point it at a temp dir. */
 function profilesDir(): string {
-  return process.env.CUE_PROFILES_DIR ?? join(REPO_ROOT, "profiles");
+  return process.env.CUE_PROFILES_DIR ?? join(repoRoot(), "profiles");
 }
 
 /**
@@ -279,7 +270,9 @@ function sortedJson(value: unknown): string {
 //       situation — generated content changed, no profile field did.
 //   v5: Codex profile hooks share hooks.json with installed runtime hooks.
 //   v6: Retain runtime approvals, track hook ownership, deduplicate instructions.
-const MATERIALIZER_VERSION = 6;
+//   v7: npm installs link commands, hooks, playbooks, subagents and personas
+//       (they were looked up outside the package and skipped).
+const MATERIALIZER_VERSION = 7;
 
 /** The line cue writes into a Claude runtime's CLAUDE.md to load the user's
  *  global ~/.claude/CLAUDE.md, which Claude Code skips once CLAUDE_CONFIG_DIR
@@ -320,7 +313,7 @@ async function readPersonaIncludes(profile: ResolvedProfile): Promise<string> {
   for (const ref of refs) {
     const path = isAbsolute(ref)
       ? ref
-      : join(RESOURCES_PERSONAS, ref.endsWith(".md") ? ref : `${ref}.md`);
+      : join(resourcesDir("personas"), ref.endsWith(".md") ? ref : `${ref}.md`);
     try {
       const content = (await readFile(path, "utf8")).trim();
       if (content && !included.has(content)) {
@@ -1386,7 +1379,7 @@ async function materializeRuntimeUnlocked(
   // 1b. Commands — symlink each <ref>.md into commands/ (Claude reads .claude/commands/*.md)
   // 1b. Commands — symlink each <ref>.md into commands/ (Claude reads .claude/commands/*.md)
   if (agent === "claude-code") {
-    await symlinkResources(profileCommands, join(tmpDir, "commands"), RESOURCES_COMMANDS, ".md");
+    await symlinkResources(profileCommands, join(tmpDir, "commands"), resourcesDir("commands"), ".md");
   }
 
   // 1b2. Subagents — symlink each <ref>.md FLAT into agents/ (Claude reads
@@ -1397,11 +1390,11 @@ async function materializeRuntimeUnlocked(
   // overlay step to skip the user's ~/.claude/agents passthrough (existing real
   // dir is left untouched) — the profile's curated set wins, by design.
   if (agent === "claude-code") {
-    await symlinkResources(profileSubagents, join(tmpDir, "agents"), RESOURCES_SUBAGENTS, ".md");
+    await symlinkResources(profileSubagents, join(tmpDir, "agents"), resourcesDir("subagents"), ".md");
   }
 
   // 1c. Rules — symlink into rules/ for on-demand reads.
-  await symlinkResources(profileRules, join(tmpDir, "rules"), join(repoRoot(), "resources", "rules"), ".md");
+  await symlinkResources(profileRules, join(tmpDir, "rules"), resourcesDir("rules"), ".md");
 
   // 1d. Hooks — symlink scripts into hooks/. settings.json wiring happens in buildClaudeSettings.
   // A hook ref points at a `.json` config; its referenced script (e.g. `<stem>.sh`)
@@ -1412,7 +1405,7 @@ async function materializeRuntimeUnlocked(
     await symlinkResources(
       profileHooks,
       join(tmpDir, "hooks"),
-      RESOURCES_HOOKS,
+      resourcesDir("hooks"),
       "",
       [".sh", ".py", ".js", ".mjs", ".ts"],
     );
@@ -1420,7 +1413,7 @@ async function materializeRuntimeUnlocked(
 
   // 1e. Playbooks (Phase 2) — symlink markdown protocols into playbooks/.
   // Indexed in CLAUDE.md so Claude knows to consult them; bodies lazy-loaded.
-  await symlinkResources(profile.playbooks ?? [], join(tmpDir, "playbooks"), RESOURCES_PLAYBOOKS, ".md");
+  await symlinkResources(profile.playbooks ?? [], join(tmpDir, "playbooks"), resourcesDir("playbooks"), ".md");
 
   // 1f. Quality gates (Phase 3) — symlink validator scripts into quality-gates/.
   // The Stop hook (cue-quality-gates.sh, see resources/hooks/) iterates this
@@ -1430,7 +1423,7 @@ async function materializeRuntimeUnlocked(
   // `.../resources/quality-gates/lint-skill-pass` (no such file) and the
   // lstat fails silently, leaving the gate undeployed at Stop time.
   if (agent === "claude-code") {
-    await symlinkResources(profile.qualityGates ?? [], join(tmpDir, "quality-gates"), RESOURCES_QUALITY_GATES, ".sh");
+    await symlinkResources(profile.qualityGates ?? [], join(tmpDir, "quality-gates"), resourcesDir("quality-gates"), ".sh");
   }
 
   // 2. settings.json (Claude) or config.toml (Codex) — Claude-only first cut.
@@ -1604,7 +1597,7 @@ function collectProfileMcps(
     const reg = registry[m.id];
     if (reg !== undefined) out[m.id] = reg;
   }
-  return agent === "claude-code" ? lazyMcpServers(out, REPO_ROOT) : out;
+  return agent === "claude-code" ? lazyMcpServers(out, repoRoot()) : out;
 }
 
 // Merge the profile's MCPs over whatever a Claude user-config file already
@@ -2748,7 +2741,7 @@ async function buildClaudeSettings(
   // symlink phase and settings.json wiring stay consistent.
   const declaredHooks = effectiveHookList(profile, agent);
   for (const ref of declaredHooks) {
-    const src = resolveResourcePath(ref, RESOURCES_HOOKS);
+    const src = resolveResourcePath(ref, resourcesDir("hooks"));
     try {
       const raw = await readFile(src, "utf8");
       const parsed = JSON.parse(raw) as { hooks?: Record<string, unknown[]> };
