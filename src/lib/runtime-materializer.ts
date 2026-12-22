@@ -992,6 +992,7 @@ async function atomicSwapRuntime(
   const preserveFiles = sameAccount
     ? [
         ".claude.json",
+        ".claude.json.cue-unused",
         ".config.json",
         ".credentials.json",
         "backups",
@@ -1640,8 +1641,10 @@ function mergeMcpServers(
 // when THAT file exists Claude ignores `.claude.json` entirely — `mcpServers`
 // included. Syncing only the legacy file therefore silently starts zero
 // profile MCPs on a migrated runtime (codegraph / context7 / ego-browser were
-// all missing from every session, 2026-09-11). `.claude.json` is still written
-// for pre-2.1 clients and for cue's own readers (`readRuntimeMcpServerIds`).
+// all missing from every session, 2026-09-11). Only ONE of the two may exist:
+// with both, Claude prints "Two Claude Code config files exist" on every exit
+// (2.1.355). A runtime with a usable `.config.json` therefore gets no
+// `.claude.json`; every other runtime gets only that one.
 //
 // We dereference any symlink first and write a real file in its place so
 // per-profile MCP additions don't leak back into a shared account-level
@@ -1652,6 +1655,10 @@ async function syncMcpsIntoClaudeJson(
   disabledIds: string[] = [],
 ): Promise<void> {
   const target = join(runtimeDir, ".claude.json");
+  if (await syncMcpsIntoConfigJson(runtimeDir, mcpServers, disabledIds)) {
+    await retireUnusedClaudeJson(target);
+    return;
+  }
   let parsed: Record<string, unknown> = {};
   try {
     const raw = await readFile(target, "utf8"); // follows symlink
@@ -1672,8 +1679,20 @@ async function syncMcpsIntoClaudeJson(
   // Replace whatever's there (symlink or stale file) with a real file copy.
   await rm(target, { force: true });
   await writeFile(target, JSON.stringify(parsed, null, 2));
+}
 
-  await syncMcpsIntoConfigJson(runtimeDir, mcpServers, disabledIds);
+// Claude ignores this file next to `.config.json`. A link or an overlay copy
+// comes back from the account on each launch, so only the first real file is
+// kept aside: it can hold per-profile state from before the move.
+async function retireUnusedClaudeJson(target: string): Promise<void> {
+  try {
+    const aside = `${target}.cue-unused`;
+    const keep = (await lstat(target)).isFile() && !(await lstat(aside).catch(() => undefined));
+    if (keep) await rename(target, aside);
+    else await rm(target, { force: true });
+  } catch {
+    /* not there, or not removable: the runtime works either way */
+  }
 }
 
 // The 2.1.x user config. Only ever UPDATED, never created: a runtime without
@@ -1681,12 +1700,12 @@ async function syncMcpsIntoClaudeJson(
 // an empty `.config.json` would make a newer client ignore that file. Written
 // via tmp + rename with the original mode preserved — Claude keeps the file
 // read-only (0444) and may re-read it while a session runs, so an in-place
-// truncating write is not safe.
+// truncating write is not safe. Resolves to false when there is no usable file.
 async function syncMcpsIntoConfigJson(
   runtimeDir: string,
   mcpServers: Record<string, McpServerConfig>,
   disabledIds: string[],
-): Promise<void> {
+): Promise<boolean> {
   const target = join(runtimeDir, ".config.json");
   let parsed: Record<string, unknown>;
   let mode: number;
@@ -1697,9 +1716,9 @@ async function syncMcpsIntoConfigJson(
   } catch {
     // Missing, unreadable or corrupt: leave it alone. A corrupt file is
     // Claude's own to repair; rewriting it from a stub would drop auth state.
-    return;
+    return false;
   }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
   const rawExisting = parsed.mcpServers;
   const existing =
     rawExisting && typeof rawExisting === "object" && !Array.isArray(rawExisting)
@@ -1718,6 +1737,7 @@ async function syncMcpsIntoConfigJson(
   } finally {
     await rm(tmp, { force: true });
   }
+  return true;
 }
 
 // Build the merged Claude Code settings.json content (string).

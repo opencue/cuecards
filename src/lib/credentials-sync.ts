@@ -96,7 +96,8 @@ async function readAccountUuid(dir: string): Promise<string | undefined> {
     }
   };
 
-  const inDir = await uuidAt(join(dir, ".claude.json"));
+  // Claude reads `.config.json` instead when it exists (see runtime-materializer).
+  const inDir = (await uuidAt(join(dir, ".config.json"))) ?? (await uuidAt(join(dir, ".claude.json")));
   if (inDir) return inDir;
   if (basename(dir) === ".claude") return await uuidAt(join(dirname(dir), ".claude.json"));
   return undefined;

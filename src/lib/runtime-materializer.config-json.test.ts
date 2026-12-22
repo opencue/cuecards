@@ -1,5 +1,5 @@
 import { describe, expect, test, beforeEach, afterEach } from "bun:test";
-import { mkdtemp, writeFile, readFile, rm, stat } from "node:fs/promises";
+import { lstat, mkdir, mkdtemp, writeFile, readFile, rm, stat } from "node:fs/promises";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -86,9 +86,11 @@ describe("profile MCPs are synced into Claude Code's 2.1.x `.config.json`", () =
     expect(after.oauthAccount).toEqual({ accountUuid: "acc-1" });
     expect(after.numStartups).toBe(7);
     expect((await stat(configJson)).mode & 0o777).toBe(0o444);
-    // The legacy file is still written for older clients.
-    const legacy = await readJson(join(first.runtimeDir, ".claude.json"));
-    expect(Object.keys(legacy.mcpServers as object).sort()).toEqual(["claude-mem", "gbrain"]);
+    // Two config files make Claude print a warning on every exit: the one it ignores is set aside, not deleted.
+    const legacyPath = join(first.runtimeDir, ".claude.json");
+    await expect(stat(legacyPath)).rejects.toThrow();
+    const aside = await readJson(`${legacyPath}.cue-unused`);
+    expect(Object.keys(aside.mcpServers as object)).toEqual(["claude-mem"]);
 
     // Build 3 is a CACHE HIT (same profile): the sync still runs every launch,
     // so a server Claude dropped from its own file comes back.
@@ -99,6 +101,49 @@ describe("profile MCPs are synced into Claude Code's 2.1.x `.config.json`", () =
     const again = await readJson(configJson);
     expect(Object.keys(again.mcpServers as object).sort()).toEqual(["claude-mem", "gbrain", "userMcp"]);
     expect((await stat(configJson)).mode & 0o777).toBe(0o444);
+    await expect(stat(legacyPath)).rejects.toThrow();
+
+    // Build 4 rebuilds again: still one file, and the copy set aside survives.
+    await materializeRuntime({ ...common, profile: base([{ id: "gbrain" }]) });
+    await expect(stat(legacyPath)).rejects.toThrow();
+    expect(await readJson(`${legacyPath}.cue-unused`)).toEqual(aside);
+  });
+
+  test("the account's .claude.json does not come back beside .config.json", async () => {
+    const source = join(root, "account");
+    await mkdir(source);
+    await writeFile(join(source, ".claude.json"), JSON.stringify({ numStartups: 1 }));
+    const input = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/${id}`,
+      mcpRegistry: registry,
+      userClaudeMd: "",
+      credentialsSource: source,
+      profile: base([{ id: "claude-mem" }]),
+    };
+    const { runtimeDir } = await materializeRuntime(input);
+    await writeFile(join(runtimeDir, ".config.json"), JSON.stringify({ numStartups: 9 }));
+    for (let launch = 0; launch < 2; launch++) {
+      await materializeRuntime(input);
+      await expect(lstat(join(runtimeDir, ".claude.json"))).rejects.toThrow();
+    }
+    expect(await readJson(join(source, ".claude.json"))).toEqual({ numStartups: 1 });
+  });
+
+  test("a corrupt .config.json leaves .claude.json in place", async () => {
+    const input = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/${id}`,
+      mcpRegistry: registry,
+      userClaudeMd: "",
+      profile: base([{ id: "claude-mem" }]),
+    };
+    const { runtimeDir } = await materializeRuntime(input);
+    await writeFile(join(runtimeDir, ".config.json"), "{");
+    await materializeRuntime(input);
+    expect(Object.keys((await readJson(join(runtimeDir, ".claude.json"))).mcpServers as object)).toEqual(["claude-mem"]);
   });
 
   test("a disabled MCP is evicted from .config.json too; the user's own MCP is never touched", async () => {

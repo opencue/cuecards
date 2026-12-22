@@ -508,11 +508,11 @@ describe("linkPluginCache — atomic swap", () => {
       ]),
     ];
     const finish = [
+      "readFile live/.config.json",
+      "stat live/.config.json",
       "readFile live/.claude.json",
       "rm live/.claude.json",
       "writeFile live/.claude.json",
-      "readFile live/.config.json",
-      "stat live/.config.json",
       "readFile live.lock/owner.json",
       "rm live.lock",
     ];
@@ -557,6 +557,7 @@ describe("linkPluginCache — atomic swap", () => {
       "lstat live/.claude.json",
       "rm stage/.claude.json",
       "rename live/.claude.json stage/.claude.json",
+      "lstat live/.claude.json.cue-unused",
       "lstat live/.config.json",
       "lstat live/.credentials.json",
       "lstat live/backups",

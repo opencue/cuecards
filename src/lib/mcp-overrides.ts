@@ -187,11 +187,13 @@ export function autoPruneEnabled(value: string | undefined): boolean {
 /**
  * Read the MCP server ids present in a runtime `.claude.json` (top-level
  * `mcpServers`). Used by `all`-mode prune to discover user-global servers that
- * aren't profile-declared. Best-effort: missing/garbage file → empty list.
+ * aren't profile-declared. A `.config.json` beside it wins, as it does for Claude.
+ * Best-effort: missing/garbage file → empty list.
  */
 export function readRuntimeMcpServerIds(claudeJsonPath: string): string[] {
+  const configJson = join(dirname(claudeJsonPath), ".config.json");
   try {
-    const parsed = JSON.parse(readFileSync(claudeJsonPath, "utf8")) as { mcpServers?: unknown };
+    const parsed = JSON.parse(readFileSync(existsSync(configJson) ? configJson : claudeJsonPath, "utf8")) as { mcpServers?: unknown };
     const ms = parsed.mcpServers;
     return ms && typeof ms === "object" && !Array.isArray(ms) ? Object.keys(ms) : [];
   } catch {
