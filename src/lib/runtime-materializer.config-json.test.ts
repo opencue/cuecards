@@ -1,9 +1,10 @@
 import { describe, expect, test, beforeEach, afterEach } from "bun:test";
-import { mkdtemp, writeFile, readFile, rm, stat } from "node:fs/promises";
+import { lstat, mkdir, mkdtemp, writeFile, readFile, rm, stat } from "node:fs/promises";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { rescueRuntimeCredentials } from "./credentials-sync";
 import { materializeRuntime } from "./runtime-materializer";
 import type { ResolvedProfile } from "../../profiles/_types";
 
@@ -86,9 +87,11 @@ describe("profile MCPs are synced into Claude Code's 2.1.x `.config.json`", () =
     expect(after.oauthAccount).toEqual({ accountUuid: "acc-1" });
     expect(after.numStartups).toBe(7);
     expect((await stat(configJson)).mode & 0o777).toBe(0o444);
-    // The legacy file is still written for older clients.
-    const legacy = await readJson(join(first.runtimeDir, ".claude.json"));
-    expect(Object.keys(legacy.mcpServers as object).sort()).toEqual(["claude-mem", "gbrain"]);
+    // Two config files make Claude print a warning on every exit: the one it ignores is set aside, not deleted.
+    const legacyPath = join(first.runtimeDir, ".claude.json");
+    await expect(stat(legacyPath)).rejects.toThrow();
+    const aside = await readJson(`${legacyPath}.cue-unused`);
+    expect(Object.keys(aside.mcpServers as object)).toEqual(["claude-mem"]);
 
     // Build 3 is a CACHE HIT (same profile): the sync still runs every launch,
     // so a server Claude dropped from its own file comes back.
@@ -99,6 +102,137 @@ describe("profile MCPs are synced into Claude Code's 2.1.x `.config.json`", () =
     const again = await readJson(configJson);
     expect(Object.keys(again.mcpServers as object).sort()).toEqual(["claude-mem", "gbrain", "userMcp"]);
     expect((await stat(configJson)).mode & 0o777).toBe(0o444);
+    await expect(stat(legacyPath)).rejects.toThrow();
+
+    // Build 4 rebuilds again: still one file, and the copy set aside survives.
+    await materializeRuntime({ ...common, profile: base([{ id: "gbrain" }]) });
+    await expect(stat(legacyPath)).rejects.toThrow();
+    expect(await readJson(`${legacyPath}.cue-unused`)).toEqual(aside);
+  });
+
+  test("the account's .claude.json does not come back beside .config.json", async () => {
+    const source = join(root, "account");
+    await mkdir(source);
+    await writeFile(join(source, ".claude.json"), JSON.stringify({ numStartups: 1 }));
+    const input = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/${id}`,
+      mcpRegistry: registry,
+      userClaudeMd: "",
+      credentialsSource: source,
+      profile: base([{ id: "claude-mem" }]),
+    };
+    const { runtimeDir } = await materializeRuntime(input);
+    await writeFile(join(runtimeDir, ".config.json"), JSON.stringify({ numStartups: 9 }));
+    for (let launch = 0; launch < 2; launch++) {
+      await materializeRuntime(input);
+      await expect(lstat(join(runtimeDir, ".claude.json"))).rejects.toThrow();
+    }
+    expect(await readJson(join(source, ".claude.json"))).toEqual({ numStartups: 1 });
+  });
+
+  test("an account switch on a cache hit does not pair the new tokens with the old identity", async () => {
+    const account = async (name: string) => {
+      const dir = join(root, name);
+      await mkdir(dir);
+      await writeFile(join(dir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: name } }));
+      await writeFile(join(dir, ".credentials.json"), JSON.stringify({ claudeAiOauth: { accessToken: `tok-${name}`, refreshToken: `r-${name}`, expiresAt: Date.now() + 3_600_000 } }));
+      return dir;
+    };
+    const a = await account("a");
+    const input = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/${id}`,
+      mcpRegistry: registry,
+      userClaudeMd: "",
+      credentialsSource: a,
+      profile: base([{ id: "claude-mem" }]),
+    };
+    const { runtimeDir } = await materializeRuntime(input);
+    await writeFile(join(runtimeDir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: "b" } }));
+
+    expect((await materializeRuntime(input)).rebuilt).toBe(false);
+    await expect(stat(join(runtimeDir, ".config.json"))).rejects.toThrow();
+    const live = await readJson(join(runtimeDir, ".claude.json"));
+    expect(live.oauthAccount).toEqual({ accountUuid: "a" });
+    expect(Object.keys(live.mcpServers as object)).toEqual(["claude-mem"]);
+    expect(await readFile(join(runtimeDir, ".credentials.json"), "utf8")).toContain("tok-a");
+  });
+
+  // A folder left by an older cue can hold two files that name two accounts.
+  for (const [config, legacy] of [["a", "b"], ["b", "a"]] as const) {
+    for (const rebuild of [false, true]) {
+      test(`.config.json of ${config}, .claude.json of ${legacy}, ${rebuild ? "rebuild" : "cache hit"}: no account gets the other's tokens`, async () => {
+        const account = async (name: string) => {
+          const dir = join(root, name);
+          await mkdir(dir);
+          await writeFile(join(dir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: name } }));
+          await writeFile(join(dir, ".credentials.json"), tokens(name, 1));
+          return dir;
+        };
+        const tokens = (name: string, hours: number) =>
+          JSON.stringify({ claudeAiOauth: { accessToken: `tok-${name}`, refreshToken: `r-${name}`, expiresAt: Date.now() + hours * 3_600_000 } });
+        const dirs = [await account("a"), await account("b")];
+        const input = {
+          agent: "claude-code" as const,
+          runtimeRoot: join(root, "runtime"),
+          skillSourceLookup: async (id: string) => `/fake/${id}`,
+          mcpRegistry: registry,
+          userClaudeMd: "",
+          credentialsSource: dirs[0]!,
+          profile: base([{ id: "claude-mem" }]),
+        };
+        const { runtimeDir } = await materializeRuntime(input);
+        await writeFile(join(runtimeDir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: config } }));
+        await writeFile(join(runtimeDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: legacy } }));
+        await writeFile(join(runtimeDir, ".credentials.json"), tokens("b", 5));
+
+        await rescueRuntimeCredentials(runtimeDir, dirs);
+        await materializeRuntime(rebuild ? { ...input, profile: base([{ id: "gbrain" }]) } : input);
+        await rescueRuntimeCredentials(runtimeDir, dirs);
+
+        expect(await readFile(join(dirs[0]!, ".credentials.json"), "utf8")).toContain("tok-a");
+        expect(await readFile(join(dirs[1]!, ".credentials.json"), "utf8")).toContain("tok-b");
+        expect(await readFile(join(runtimeDir, ".credentials.json"), "utf8")).toContain("tok-a");
+        expect((await readJson(join(runtimeDir, ".claude.json"))).oauthAccount).toEqual({ accountUuid: "a" });
+      });
+    }
+  }
+
+  test("two files naming two accounts both stay when the source names none", async () => {
+    const source = join(root, "logged-out");
+    await mkdir(source);
+    const input = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/${id}`,
+      mcpRegistry: registry,
+      userClaudeMd: "",
+      credentialsSource: source,
+      profile: base([{ id: "claude-mem" }]),
+    };
+    const { runtimeDir } = await materializeRuntime(input);
+    await writeFile(join(runtimeDir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: "a" } }));
+    await writeFile(join(runtimeDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "b" } }));
+    await materializeRuntime(input);
+    expect((await readJson(join(runtimeDir, ".claude.json"))).oauthAccount).toEqual({ accountUuid: "b" });
+  });
+
+  test("a corrupt .config.json leaves .claude.json in place", async () => {
+    const input = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/${id}`,
+      mcpRegistry: registry,
+      userClaudeMd: "",
+      profile: base([{ id: "claude-mem" }]),
+    };
+    const { runtimeDir } = await materializeRuntime(input);
+    await writeFile(join(runtimeDir, ".config.json"), "{");
+    await materializeRuntime(input);
+    expect(Object.keys((await readJson(join(runtimeDir, ".claude.json"))).mcpServers as object)).toEqual(["claude-mem"]);
   });
 
   test("a disabled MCP is evicted from .config.json too; the user's own MCP is never touched", async () => {

@@ -36,7 +36,6 @@ import {
   isAbsolute,
   sep,
 } from "node:path";
-import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 
 import type {
@@ -65,17 +64,9 @@ import {
 } from "./skill-router";
 import { CODEX_BRIEF_POINTER } from "./project-brief";
 
-const REPO_ROOT = resolvePath(
-  dirname(fileURLToPath(import.meta.url)),
-  "..",
-  "..",
-);
-const RESOURCES_COMMANDS = join(REPO_ROOT, "resources", "commands");
-const RESOURCES_SUBAGENTS = join(REPO_ROOT, "resources", "subagents");
-const RESOURCES_HOOKS = join(REPO_ROOT, "resources", "hooks");
-const RESOURCES_PLAYBOOKS = join(REPO_ROOT, "resources", "playbooks");
-const RESOURCES_QUALITY_GATES = join(REPO_ROOT, "resources", "quality-gates");
-const RESOURCES_PERSONAS = join(REPO_ROOT, "resources", "personas");
+// Resolved through repoRoot(), never from import.meta.url: in the npm bundle (dist/cue.js) "two levels up" is
+// node_modules, and every profile then silently ran without its commands, hooks, playbooks and personas.
+const resourcesDir = (kind: string) => join(repoRoot(), "resources", kind);
 
 /** Char count past which Claude Code warns about (and is slowed by) a memory file. */
 const MEMORY_FILE_WARN_CHARS = 40_000;
@@ -173,7 +164,7 @@ function agentSubdir(agent: AgentKind): string {
 /** Directory profiles are read from (CUE_PROFILES_DIR override → repo profiles/).
  * Read lazily so tests can point it at a temp dir. */
 function profilesDir(): string {
-  return process.env.CUE_PROFILES_DIR ?? join(REPO_ROOT, "profiles");
+  return process.env.CUE_PROFILES_DIR ?? join(repoRoot(), "profiles");
 }
 
 /**
@@ -279,7 +270,9 @@ function sortedJson(value: unknown): string {
 //       situation — generated content changed, no profile field did.
 //   v5: Codex profile hooks share hooks.json with installed runtime hooks.
 //   v6: Retain runtime approvals, track hook ownership, deduplicate instructions.
-const MATERIALIZER_VERSION = 6;
+//   v7: npm installs link commands, hooks, playbooks, subagents and personas
+//       (they were looked up outside the package and skipped).
+const MATERIALIZER_VERSION = 7;
 
 /** The line cue writes into a Claude runtime's CLAUDE.md to load the user's
  *  global ~/.claude/CLAUDE.md, which Claude Code skips once CLAUDE_CONFIG_DIR
@@ -320,7 +313,7 @@ async function readPersonaIncludes(profile: ResolvedProfile): Promise<string> {
   for (const ref of refs) {
     const path = isAbsolute(ref)
       ? ref
-      : join(RESOURCES_PERSONAS, ref.endsWith(".md") ? ref : `${ref}.md`);
+      : join(resourcesDir("personas"), ref.endsWith(".md") ? ref : `${ref}.md`);
     try {
       const content = (await readFile(path, "utf8")).trim();
       if (content && !included.has(content)) {
@@ -971,10 +964,10 @@ async function atomicSwapRuntime(
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".config.json"))) ??
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".claude.json")));
     // 2.1.x keeps the identity in .config.json; older clients in .claude.json.
-    const oldUuid =
-      (await accountUuidAt(join(runtimeDir, ".config.json"))) ??
-      (await accountUuidAt(join(runtimeDir, ".claude.json")));
-    if (srcUuid && oldUuid && srcUuid !== oldUuid) sameAccount = false;
+    const oldConfig = await accountUuidAt(join(runtimeDir, ".config.json"));
+    const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
+    // Either file naming another account makes the runtime's tokens doubtful.
+    if (srcUuid && [oldConfig, oldLegacy].some((uuid) => uuid && uuid !== srcUuid)) sameAccount = false;
   }
   // `.config.json` is Claude Code 2.1.x's user config (session state, oauth
   // account, mcpServers). Dropping it on a rebuild would hand a migrated client
@@ -992,6 +985,7 @@ async function atomicSwapRuntime(
   const preserveFiles = sameAccount
     ? [
         ".claude.json",
+        ".claude.json.cue-unused",
         ".config.json",
         ".credentials.json",
         "backups",
@@ -1385,7 +1379,7 @@ async function materializeRuntimeUnlocked(
   // 1b. Commands — symlink each <ref>.md into commands/ (Claude reads .claude/commands/*.md)
   // 1b. Commands — symlink each <ref>.md into commands/ (Claude reads .claude/commands/*.md)
   if (agent === "claude-code") {
-    await symlinkResources(profileCommands, join(tmpDir, "commands"), RESOURCES_COMMANDS, ".md");
+    await symlinkResources(profileCommands, join(tmpDir, "commands"), resourcesDir("commands"), ".md");
   }
 
   // 1b2. Subagents — symlink each <ref>.md FLAT into agents/ (Claude reads
@@ -1396,11 +1390,11 @@ async function materializeRuntimeUnlocked(
   // overlay step to skip the user's ~/.claude/agents passthrough (existing real
   // dir is left untouched) — the profile's curated set wins, by design.
   if (agent === "claude-code") {
-    await symlinkResources(profileSubagents, join(tmpDir, "agents"), RESOURCES_SUBAGENTS, ".md");
+    await symlinkResources(profileSubagents, join(tmpDir, "agents"), resourcesDir("subagents"), ".md");
   }
 
   // 1c. Rules — symlink into rules/ for on-demand reads.
-  await symlinkResources(profileRules, join(tmpDir, "rules"), join(repoRoot(), "resources", "rules"), ".md");
+  await symlinkResources(profileRules, join(tmpDir, "rules"), resourcesDir("rules"), ".md");
 
   // 1d. Hooks — symlink scripts into hooks/. settings.json wiring happens in buildClaudeSettings.
   // A hook ref points at a `.json` config; its referenced script (e.g. `<stem>.sh`)
@@ -1411,7 +1405,7 @@ async function materializeRuntimeUnlocked(
     await symlinkResources(
       profileHooks,
       join(tmpDir, "hooks"),
-      RESOURCES_HOOKS,
+      resourcesDir("hooks"),
       "",
       [".sh", ".py", ".js", ".mjs", ".ts"],
     );
@@ -1419,7 +1413,7 @@ async function materializeRuntimeUnlocked(
 
   // 1e. Playbooks (Phase 2) — symlink markdown protocols into playbooks/.
   // Indexed in CLAUDE.md so Claude knows to consult them; bodies lazy-loaded.
-  await symlinkResources(profile.playbooks ?? [], join(tmpDir, "playbooks"), RESOURCES_PLAYBOOKS, ".md");
+  await symlinkResources(profile.playbooks ?? [], join(tmpDir, "playbooks"), resourcesDir("playbooks"), ".md");
 
   // 1f. Quality gates (Phase 3) — symlink validator scripts into quality-gates/.
   // The Stop hook (cue-quality-gates.sh, see resources/hooks/) iterates this
@@ -1429,7 +1423,7 @@ async function materializeRuntimeUnlocked(
   // `.../resources/quality-gates/lint-skill-pass` (no such file) and the
   // lstat fails silently, leaving the gate undeployed at Stop time.
   if (agent === "claude-code") {
-    await symlinkResources(profile.qualityGates ?? [], join(tmpDir, "quality-gates"), RESOURCES_QUALITY_GATES, ".sh");
+    await symlinkResources(profile.qualityGates ?? [], join(tmpDir, "quality-gates"), resourcesDir("quality-gates"), ".sh");
   }
 
   // 2. settings.json (Claude) or config.toml (Codex) — Claude-only first cut.
@@ -1603,8 +1597,6 @@ function collectProfileMcps(
     const reg = registry[m.id];
     if (reg !== undefined) out[m.id] = reg;
   }
-  // repoRoot(), not REPO_ROOT: the npm bundle is dist/cue.js, where "two levels up" is node_modules/, so the proxy
-  // was never found. bin/cue.mjs sets CUE_REPO_ROOT to the package.
   return agent === "claude-code" ? lazyMcpServers(out, repoRoot()) : out;
 }
 
@@ -1642,8 +1634,10 @@ function mergeMcpServers(
 // when THAT file exists Claude ignores `.claude.json` entirely — `mcpServers`
 // included. Syncing only the legacy file therefore silently starts zero
 // profile MCPs on a migrated runtime (codegraph / context7 / ego-browser were
-// all missing from every session, 2026-09-11). `.claude.json` is still written
-// for pre-2.1 clients and for cue's own readers (`readRuntimeMcpServerIds`).
+// all missing from every session, 2026-09-11). Only ONE of the two may exist:
+// with both, Claude prints "Two Claude Code config files exist" on every exit
+// (2.1.355). A runtime with a usable `.config.json` therefore gets no
+// `.claude.json`; every other runtime gets only that one.
 //
 // We dereference any symlink first and write a real file in its place so
 // per-profile MCP additions don't leak back into a shared account-level
@@ -1654,6 +1648,13 @@ async function syncMcpsIntoClaudeJson(
   disabledIds: string[] = [],
 ): Promise<void> {
   const target = join(runtimeDir, ".claude.json");
+  if (await syncMcpsIntoConfigJson(runtimeDir, mcpServers, disabledIds)) {
+    // Two accounts named: keep both files, or credentials-sync would trust the one left.
+    const config = await accountUuidAt(join(runtimeDir, ".config.json"));
+    const legacy = await accountUuidAt(target);
+    if (!config || !legacy || config === legacy) await retireUnusedClaudeJson(target);
+    return;
+  }
   let parsed: Record<string, unknown> = {};
   try {
     const raw = await readFile(target, "utf8"); // follows symlink
@@ -1674,8 +1675,20 @@ async function syncMcpsIntoClaudeJson(
   // Replace whatever's there (symlink or stale file) with a real file copy.
   await rm(target, { force: true });
   await writeFile(target, JSON.stringify(parsed, null, 2));
+}
 
-  await syncMcpsIntoConfigJson(runtimeDir, mcpServers, disabledIds);
+// Claude ignores this file next to `.config.json`. A link or an overlay copy
+// comes back from the account on each launch, so only the first real file is
+// kept aside: it can hold per-profile state from before the move.
+async function retireUnusedClaudeJson(target: string): Promise<void> {
+  try {
+    const aside = `${target}.cue-unused`;
+    const keep = (await lstat(target)).isFile() && !(await lstat(aside).catch(() => undefined));
+    if (keep) await rename(target, aside);
+    else await rm(target, { force: true });
+  } catch {
+    /* not there, or not removable: the runtime works either way */
+  }
 }
 
 // The 2.1.x user config. Only ever UPDATED, never created: a runtime without
@@ -1683,12 +1696,12 @@ async function syncMcpsIntoClaudeJson(
 // an empty `.config.json` would make a newer client ignore that file. Written
 // via tmp + rename with the original mode preserved — Claude keeps the file
 // read-only (0444) and may re-read it while a session runs, so an in-place
-// truncating write is not safe.
+// truncating write is not safe. Resolves to false when there is no usable file.
 async function syncMcpsIntoConfigJson(
   runtimeDir: string,
   mcpServers: Record<string, McpServerConfig>,
   disabledIds: string[],
-): Promise<void> {
+): Promise<boolean> {
   const target = join(runtimeDir, ".config.json");
   let parsed: Record<string, unknown>;
   let mode: number;
@@ -1699,9 +1712,9 @@ async function syncMcpsIntoConfigJson(
   } catch {
     // Missing, unreadable or corrupt: leave it alone. A corrupt file is
     // Claude's own to repair; rewriting it from a stub would drop auth state.
-    return;
+    return false;
   }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return false;
   const rawExisting = parsed.mcpServers;
   const existing =
     rawExisting && typeof rawExisting === "object" && !Array.isArray(rawExisting)
@@ -1720,6 +1733,7 @@ async function syncMcpsIntoConfigJson(
   } finally {
     await rm(tmp, { force: true });
   }
+  return true;
 }
 
 // Build the merged Claude Code settings.json content (string).
@@ -1824,11 +1838,17 @@ async function overlaySourceState(
       ? await accountUuidAt(join(dirname(dir), ".claude.json"))
       : undefined);
   const srcAccount = await identityOf(sourceDir);
-  const dstAccount = await identityOf(targetDir);
+  const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
+  const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison
   // below is a no-op when the files agree, and refusing to compare would put us
   // back on the unconditional stamp this guard exists to prevent.
-  const sameAccount = !srcAccount || !dstAccount || srcAccount === dstAccount;
+  const sameAccount = !srcAccount || [dstConfig, dstLegacy].every((uuid) => !uuid || uuid === srcAccount);
+  // The tokens below follow the source, so the identity must too: a stale
+  // `.config.json` would name the other account, and credentials-sync would then
+  // write these tokens into that account's folder. Same trade-off as the
+  // `.claude.json` swap below.
+  if (!sameAccount) await rm(join(targetDir, ".config.json"), { force: true });
   const accountSessionsDir = dirname(sourceResolved);
   const accountSessionsRoot = dirname(accountSessionsDir);
   const authmuxProjects =
@@ -2721,7 +2741,7 @@ async function buildClaudeSettings(
   // symlink phase and settings.json wiring stay consistent.
   const declaredHooks = effectiveHookList(profile, agent);
   for (const ref of declaredHooks) {
-    const src = resolveResourcePath(ref, RESOURCES_HOOKS);
+    const src = resolveResourcePath(ref, resourcesDir("hooks"));
     try {
       const raw = await readFile(src, "utf8");
       const parsed = JSON.parse(raw) as { hooks?: Record<string, unknown[]> };

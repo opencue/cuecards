@@ -366,7 +366,7 @@ mcps:
   - postiz
   - marva-blog
 env:
-  CLAUDE_CODE_SUBAGENT_MODEL: "claude-sonnet-4-6"
+  CLAUDE_CODE_SUBAGENT_MODEL: "claude-sonnet-5-6"
   SUPABASE_ACCESS_TOKEN: "${SUPABASE_ACCESS_TOKEN}"
   RESEND_API_KEY: "${RESEND_API_KEY}"
   STRIPE_API_KEY: "${STRIPE_API_KEY}"

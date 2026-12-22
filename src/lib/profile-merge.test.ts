@@ -49,7 +49,7 @@ describe("mergeProfiles", () => {
     // inheriting profile and is the one automatic Opus→Sonnet lever. Surfaced
     // into settings.json `env` by buildClaudeSettings (runtime-materializer).
     const core = await loadProfile("core");
-    expect(core.env.CLAUDE_CODE_SUBAGENT_MODEL).toBe("claude-sonnet-4-6");
+    expect(core.env.CLAUDE_CODE_SUBAGENT_MODEL).toBe("claude-sonnet-5-6");
   });
 
   test("skill conflicts are deduped to unique pairs (not per-directive)", async () => {

@@ -15,6 +15,12 @@ import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+// Linux: a launcher lives as long as its session. Under the generic name "node" an OOM guard such as earlyoom picks it
+// first and takes the session down with it, so give it a name that can be excluded. The command line stays as it is.
+if (process.platform === "linux" && process.argv[2] === "launch") {
+  try { writeFileSync("/proc/self/comm", "cue-launch"); } catch {}
+}
+
 const pkgRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const bundle = resolve(pkgRoot, "dist", "cue.js");
 const scope = dirname(pkgRoot);
