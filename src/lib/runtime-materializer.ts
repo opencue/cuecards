@@ -971,10 +971,10 @@ async function atomicSwapRuntime(
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".config.json"))) ??
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".claude.json")));
     // 2.1.x keeps the identity in .config.json; older clients in .claude.json.
-    const oldUuid =
-      (await accountUuidAt(join(runtimeDir, ".config.json"))) ??
-      (await accountUuidAt(join(runtimeDir, ".claude.json")));
-    if (srcUuid && oldUuid && srcUuid !== oldUuid) sameAccount = false;
+    const oldConfig = await accountUuidAt(join(runtimeDir, ".config.json"));
+    const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
+    // Either file naming another account makes the runtime's tokens doubtful.
+    if (srcUuid && [oldConfig, oldLegacy].some((uuid) => uuid && uuid !== srcUuid)) sameAccount = false;
   }
   // `.config.json` is Claude Code 2.1.x's user config (session state, oauth
   // account, mcpServers). Dropping it on a rebuild would hand a migrated client
@@ -1842,11 +1842,12 @@ async function overlaySourceState(
       ? await accountUuidAt(join(dirname(dir), ".claude.json"))
       : undefined);
   const srcAccount = await identityOf(sourceDir);
-  const dstAccount = await identityOf(targetDir);
+  const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
+  const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison
   // below is a no-op when the files agree, and refusing to compare would put us
   // back on the unconditional stamp this guard exists to prevent.
-  const sameAccount = !srcAccount || !dstAccount || srcAccount === dstAccount;
+  const sameAccount = !srcAccount || [dstConfig, dstLegacy].every((uuid) => !uuid || uuid === srcAccount);
   // The tokens below follow the source, so the identity must too: a stale
   // `.config.json` would name the other account, and credentials-sync would then
   // write these tokens into that account's folder. Same trade-off as the

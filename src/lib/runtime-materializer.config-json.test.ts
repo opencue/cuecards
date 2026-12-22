@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+import { rescueRuntimeCredentials } from "./credentials-sync";
 import { materializeRuntime } from "./runtime-materializer";
 import type { ResolvedProfile } from "../../profiles/_types";
 
@@ -159,6 +160,46 @@ describe("profile MCPs are synced into Claude Code's 2.1.x `.config.json`", () =
     expect(Object.keys(live.mcpServers as object)).toEqual(["claude-mem"]);
     expect(await readFile(join(runtimeDir, ".credentials.json"), "utf8")).toContain("tok-a");
   });
+
+  // A folder left by an older cue can hold two files that name two accounts.
+  for (const [config, legacy] of [["a", "b"], ["b", "a"]] as const) {
+    for (const rebuild of [false, true]) {
+      test(`.config.json of ${config}, .claude.json of ${legacy}, ${rebuild ? "rebuild" : "cache hit"}: no account gets the other's tokens`, async () => {
+        const account = async (name: string) => {
+          const dir = join(root, name);
+          await mkdir(dir);
+          await writeFile(join(dir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: name } }));
+          await writeFile(join(dir, ".credentials.json"), tokens(name, 1));
+          return dir;
+        };
+        const tokens = (name: string, hours: number) =>
+          JSON.stringify({ claudeAiOauth: { accessToken: `tok-${name}`, refreshToken: `r-${name}`, expiresAt: Date.now() + hours * 3_600_000 } });
+        const dirs = [await account("a"), await account("b")];
+        const input = {
+          agent: "claude-code" as const,
+          runtimeRoot: join(root, "runtime"),
+          skillSourceLookup: async (id: string) => `/fake/${id}`,
+          mcpRegistry: registry,
+          userClaudeMd: "",
+          credentialsSource: dirs[0]!,
+          profile: base([{ id: "claude-mem" }]),
+        };
+        const { runtimeDir } = await materializeRuntime(input);
+        await writeFile(join(runtimeDir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: config } }));
+        await writeFile(join(runtimeDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: legacy } }));
+        await writeFile(join(runtimeDir, ".credentials.json"), tokens("b", 5));
+
+        await rescueRuntimeCredentials(runtimeDir, dirs);
+        await materializeRuntime(rebuild ? { ...input, profile: base([{ id: "gbrain" }]) } : input);
+        await rescueRuntimeCredentials(runtimeDir, dirs);
+
+        expect(await readFile(join(dirs[0]!, ".credentials.json"), "utf8")).toContain("tok-a");
+        expect(await readFile(join(dirs[1]!, ".credentials.json"), "utf8")).toContain("tok-b");
+        expect(await readFile(join(runtimeDir, ".credentials.json"), "utf8")).toContain("tok-a");
+        expect((await readJson(join(runtimeDir, ".claude.json"))).oauthAccount).toEqual({ accountUuid: "a" });
+      });
+    }
+  }
 
   test("a corrupt .config.json leaves .claude.json in place", async () => {
     const input = {

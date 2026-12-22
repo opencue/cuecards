@@ -97,7 +97,12 @@ async function readAccountUuid(dir: string): Promise<string | undefined> {
   };
 
   // Claude reads `.config.json` instead when it exists (see runtime-materializer).
-  const inDir = (await uuidAt(join(dir, ".config.json"))) ?? (await uuidAt(join(dir, ".claude.json")));
+  // Two files naming two accounts: nobody can tell whose tokens lie here, so
+  // report "unknown", which keeps every sync direction from moving them.
+  const config = await uuidAt(join(dir, ".config.json"));
+  const legacy = await uuidAt(join(dir, ".claude.json"));
+  if (config && legacy && config !== legacy) return undefined;
+  const inDir = config ?? legacy;
   if (inDir) return inDir;
   if (basename(dir) === ".claude") return await uuidAt(join(dirname(dir), ".claude.json"));
   return undefined;
