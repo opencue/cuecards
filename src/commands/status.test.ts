@@ -25,11 +25,15 @@ function fakeProfile(opts: {
   skills?: Array<string | { id: string }>;
   mcps?: Array<string | { id: string }>;
   plugins?: Array<string | { id: string }>;
+  hooks?: string[];
+  playbooks?: string[];
 } = {}) {
   return {
     skills: { local: opts.skills ?? [] },
     mcps: opts.mcps ?? [],
     plugins: opts.plugins ?? [],
+    hooks: opts.hooks ?? [],
+    playbooks: opts.playbooks ?? [],
   };
 }
 
@@ -208,6 +212,34 @@ describe("quickDiagnose — D12 plugin install state", () => {
     seed([], []);
     const profile = fakeProfile({ plugins: [{ id: "no-marketplace-here" }, "" as never] });
     expect(quickDiagnose(FAKE_NAME, profile).filter((w: Warning) => w.code === "D12")).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// D13 — declared resource file missing from this install
+// ---------------------------------------------------------------------------
+
+describe("quickDiagnose — D13 missing resource files", () => {
+  const d13 = (profile: ReturnType<typeof fakeProfile>, agent?: "claude-code" | "codex") =>
+    quickDiagnose(FAKE_NAME, profile, agent).filter((w: Warning) => w.code === "D13");
+
+  test("resources that exist produce no warning", () => {
+    expect(d13(fakeProfile({ hooks: ["careful-mode.json"], playbooks: ["sprint"] }))).toEqual([]);
+  });
+
+  test("everything missing is reported in one warning", () => {
+    const [warning, ...rest] = d13(
+      fakeProfile({ hooks: ["no-a.json", "no-b.json", "careful-mode.json"], playbooks: ["no-c"] }),
+    );
+    expect(rest).toEqual([]);
+    expect(warning?.message).toContain('2 hooks, playbook "no-c"');
+    expect(warning?.message).toContain(`cue validate ${FAKE_NAME}`);
+  });
+
+  test("codex is not warned about files only Claude Code loads", () => {
+    const profile = fakeProfile({ hooks: ["no-a.json"] });
+    expect(d13(profile, "codex")).toEqual([]);
+    expect(d13(profile, "claude-code")).toHaveLength(1);
   });
 });
 
