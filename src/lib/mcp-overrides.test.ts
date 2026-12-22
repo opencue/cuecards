@@ -186,6 +186,11 @@ describe("all-mode universe includes globals; profile-mode does not", () => {
 });
 
 describe("readRuntimeMcpServerIds", () => {
+  test("reads .config.json instead when it is there, as Claude does", async () => {
+    await writeFileAsync(join(dir, ".claude.json"), JSON.stringify({ mcpServers: { old: {} } }));
+    await writeFileAsync(join(dir, ".config.json"), JSON.stringify({ mcpServers: { live: {} } }));
+    expect(readRuntimeMcpServerIds(join(dir, ".claude.json"))).toEqual(["live"]);
+  });
   test("reads top-level mcpServers keys", async () => {
     const p = join(dir, "rt.claude.json");
     await writeFileAsync(p, JSON.stringify({ mcpServers: { higgsfield: { url: "x" }, gbrain: { command: "g" } } }));
