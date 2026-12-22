@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -15,23 +15,8 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 
 ---
 
-<a id="cryptonent-true-scale"></a>
-## 💎 [cryptonent/true-scale](https://github.com/cryptonent/true-scale)
-
-**★ 0** · exceptional (score 11) · JavaScript · tags: 3d, agent-skills, claude, claude-skill, data-visualization
-
-Show how big a number really is. A Claude skill that stacks any quantity at true size beside real landmarks, as a 3D web page and video.
-
-✅ SKILL.md
-
-```bash
-cue skills add cryptonent/true-scale --profile threejs
-```
-
----
-
-<a id="orcamedia-plan2tour"></a>
-## 💎 [orcamedia/plan2tour](https://github.com/orcamedia/plan2tour)
+<a id="orcamedia-drafttour"></a>
+## 💎 [orcamedia/drafttour](https://github.com/orcamedia/drafttour)
 
 **★ 0** · exceptional (score 11) · Python · tags: claude-skill, dxf, floor-plan, threejs, virtual-tour
 
@@ -40,7 +25,22 @@ Turn floor plans into immersive 3D experiences.
 ✅ SKILL.md
 
 ```bash
-cue skills add orcamedia/plan2tour --profile threejs
+cue skills add orcamedia/drafttour --profile threejs
+```
+
+---
+
+<a id="artmpa3b-plush-christmas-tree"></a>
+## 💎 [artmpa3b/plush-christmas-tree](https://github.com/artmpa3b/plush-christmas-tree)
+
+**★ 0** · exceptional (score 11) · JavaScript · tags: 3d, agent-skills, christmas-tree, claude-skill, landing-page
+
+A Claude skill and a WebGL2 template: a furry 3D Christmas tree for your web page. Decorate it, light the garland, shake it and everything falls off.
+
+✅ SKILL.md
+
+```bash
+cue skills add artmpa3b/plush-christmas-tree --profile threejs
 ```
 
 ---

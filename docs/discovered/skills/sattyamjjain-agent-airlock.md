@@ -2,21 +2,21 @@
 title: "sattyamjjain/agent-airlock — Claude Code skill discovered by cue"
 description: "Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, skill, python, cybersecurity]
 ---
 
 # 💎 [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock)
 
-**★ 25** · exceptional (score 10.6) · Python · agent-security, ai-agents, ai-security, claude-code, coding-agents
+**★ 26** · exceptional (score 10.6) · Python · agent-security, ai-agents, ai-security, claude-code, coding-agents
 
 > Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against. In-process for Python tools, and the same decision in front of Claude Code, Codex and other coding agents, MCP servers and gateways. Pydantic-only core.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.6 based on:
-- ⭐ 25 stars
-- 🗓️ Last pushed: 2026-12-21
+- ⭐ 26 stars
+- 🗓️ Last pushed: 2026-12-22
 - 🏷️ Tags: agent-security, ai-agents, ai-security, claude-code, coding-agents, crewai, langchain, llm-safety, mcp, model-context-protocol, openai, owasp, pii-masking, policy-engine, prompt-injection, pydantic-ai, python, rbac, tool-calling, tool-validation
 
 ## Best fit cue profiles

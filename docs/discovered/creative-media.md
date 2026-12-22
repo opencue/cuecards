@@ -2,7 +2,7 @@
 title: "Claude Code Skills for creative-media"
 description: "3 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,17 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 
 ---
 
-<a id="cryptonent-true-scale"></a>
-## 💎 [cryptonent/true-scale](https://github.com/cryptonent/true-scale)
+<a id="utomoabimail-ui-ux-design-principle"></a>
+## 💎 [UtomoAbimail/ui-ux-design-principle](https://github.com/UtomoAbimail/ui-ux-design-principle)
 
-**★ 0** · exceptional (score 11) · JavaScript · tags: 3d, agent-skills, claude, claude-skill, data-visualization
+**★ 0** · exceptional (score 13) · tags: accessibility, claude-code, claude-code-skill, design-principles, ui-design
 
-Show how big a number really is. A Claude skill that stacks any quantity at true size beside real landmarks, as a 3D web page and video.
+A Claude Code skill with UI/UX design guidelines based on Figma's seven UI design principles, plus interaction feedback and a verification checklist.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add cryptonent/true-scale --profile creative-media
+cue skills add UtomoAbimail/ui-ux-design-principle --profile creative-media
 ```
 
 ---

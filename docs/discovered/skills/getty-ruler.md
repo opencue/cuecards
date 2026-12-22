@@ -1,8 +1,8 @@
 ---
 title: "Getty/ruler — Claude Code skill discovered by cue"
-description: "Claude Code plugin: keeps CLAUDE.md and the rules without paths in context across every compaction, and their copies out of the compaction summary. Python stdli"
+description: "Claude Code plugin: keeps CLAUDE.md and the rules without paths in context across every compaction, and their copies out of the compaction summary."
 layout: page
-updated: 2026-12-11
+updated: 2026-12-22
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 1** · strong (score 6.3) · TypeScript · ai-agents, claude-code, claude-code-plugin, codex, python
 
-> Claude Code plugin: keeps CLAUDE.md and the rules without paths in context across every compaction, and their copies out of the compaction summary. Python stdlib only.
+> Claude Code plugin: keeps CLAUDE.md and the rules without paths in context across every compaction, and their copies out of the compaction summary.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-11
+- 🗓️ Last pushed: 2026-12-22
 - 🏷️ Tags: ai-agents, claude-code, claude-code-plugin, codex, python
 
 ## Best fit cue profiles

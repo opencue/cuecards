@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for backend"
-description: "4 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -30,28 +30,54 @@ cue skills add aisenseapi/aisense-free-public-rest-apis --profile backend
 
 ---
 
-<a id="kochetkov-ma-brewpage-openapi"></a>
-## 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
+<a id="contember-zerops-contrib"></a>
+## 💎 [contember/zerops-contrib](https://github.com/contember/zerops-contrib)
 
-**★ 6** · exceptional (score 14.2) · TypeScript · tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting
+**★ 0** · exceptional (score 9.5) · TypeScript · tags: claude-code, claude-skill, cli, deployment, paas
 
-Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
+Claude Code plugin for Zerops: a skill covering the platform, plus zops — a CLI generated from the Zerops OpenAPI document with complete public API coverage.
 
 ```bash
-cue skills add kochetkov-ma/brewpage-openapi --profile backend
+cue skills add contember/zerops-contrib --profile backend
 ```
 
 ---
 
-<a id="jrnoorbaloch-devshop"></a>
-## ✨ [jrnoorbaloch/DevShop](https://github.com/jrnoorbaloch/DevShop)
+<a id="hyperextendedreality-terser"></a>
+## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
 
-**★ 0** · strong (score 6) · Python · tags: awesome-list, claude-code-plugin, claude-skill, developer-tools, devops
+**★ 4** · exceptional (score 9.3) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
 
-🛒 DevShop — searchable directory of 1,300+ free developer tiers: hosting, databases, CI/CD, auth, email, monitoring & AI APIs. Fast static site, JSON API, PWA, auto-synced weekly.
+Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
 
 ```bash
-cue skills add jrnoorbaloch/DevShop --profile backend
+cue skills add HyperExtendedReality/terser --profile backend
+```
+
+---
+
+<a id="polycoolapp-mcp-polymarket-mcp"></a>
+## 💎 [polycoolapp-mcp/polymarket-mcp](https://github.com/polycoolapp-mcp/polymarket-mcp)
+
+**★ 0** · exceptional (score 8.5) · Python · tags: agent-skills, api, claude-code-plugins, claude-skill, gemini-cli-extension
+
+Free Polymarket MCP server and REST API by Polycool: top traders, smart money, whale trades, leaderboard, market stats. Read-only, no API key.
+
+```bash
+cue skills add polycoolapp-mcp/polymarket-mcp --profile backend
+```
+
+---
+
+<a id="stillopen-stillopen"></a>
+## ✨ [stillopen/stillopen](https://github.com/stillopen/stillopen)
+
+**★ 0** · strong (score 5) · Python · tags: appsec, claude-skill, detection-engineering, express, fastapi
+
+Security audit for SaaS apps on Next.js, Express or FastAPI with Supabase, Stripe and Vercel: 57 code checks, 12 read-only live probes and 205 Sigma rules for log hunting. Runs as a Claude Code skill or a standalone Python tool.
+
+```bash
+cue skills add stillopen/stillopen --profile backend
 ```
 
 ---

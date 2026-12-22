@@ -2,7 +2,7 @@
 title: "roeehrl/hopsesh — Claude Code skill discovered by cue"
 description: "Move a Claude Code or Codex session to another computer, or continue it in the other agent and back. Resume where you left off over SSH/Tailscale: repo, worktre"
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, skill, core]
 ---
 

@@ -2,7 +2,7 @@
 title: "iakacer/agent-hub — Claude Code skill discovered by cue"
 description: "Shared memory and coordination for parallel AI coding sessions on one project: claims, a change log, the owner's rules, path notes, build locks and guards. A Cl"
 layout: page
-updated: 2026-12-09
+updated: 2026-12-22
 tags: [claude-code, skill, fleet-control]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, fleet-control]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-09
+- 🗓️ Last pushed: 2026-12-22
 - 🏷️ Tags: agent-coordination, agent-memory, agents-md, ai-agents, claude-code, claude-code-plugin, coding-agents, developer-tools, llm, multi-agent
 
 ## Best fit cue profiles

@@ -1,24 +1,39 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "3 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
+<a id="kasparovabi-claude-audit-20"></a>
+## 💎 [kasparovabi/claude-audit-20](https://github.com/kasparovabi/claude-audit-20)
+
+**★ 1** · exceptional (score 14.8) · tags: ai-agents, anthropic, claude, claude-code, claude-skill
+
+guard-20 + audit-20 for Claude Code: twenty failure classes as write-time coding rules, then a twenty-pass verification gate with a false-positive filter
+
+✅ SKILL.md
+
+```bash
+cue skills add kasparovabi/claude-audit-20 --profile cybersecurity
+```
+
+---
+
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3322** · exceptional (score 10.6) · Python · tags: agentskills, claude, skills
+**★ 3327** · exceptional (score 10.6) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -31,7 +46,7 @@ cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
 <a id="sattyamjjain-agent-airlock"></a>
 ## 💎 [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock)
 
-**★ 25** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
+**★ 26** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
 
 Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against. In-process for Python tools, and the same decision in front of Claude Code, Codex and other coding agents, MCP servers and gateways. Pydantic-only core.
 
@@ -41,15 +56,28 @@ cue skills add sattyamjjain/agent-airlock --profile cybersecurity
 
 ---
 
-<a id="khasky-agent-skills"></a>
-## 💎 [khasky/agent-skills](https://github.com/khasky/agent-skills)
+<a id="phpcraftdream-rust-intel"></a>
+## 💎 [PHPCraftdream/rust-intel](https://github.com/PHPCraftdream/rust-intel)
 
-**★ 0** · exceptional (score 8) · Python · tags: agent, agent-skills, ai, ai-coding, ai-skill
+**★ 4** · exceptional (score 9.3) · JavaScript · tags: audit, claude-code, claude-code-plugin, claude-code-skill, code-review
 
-Skills for AI coding agents: code review, debugging, security audits, refactoring, cleaning up AI-written code and text, and more.
+A living spec defending against the 26 categories of mistakes LLMs systematically make in Rust. Claude Code skill + 3 slash commands (rust-audit, rust-fix, rust-plan) built on a single source of truth.
 
 ```bash
-cue skills add khasky/agent-skills --profile cybersecurity
+cue skills add PHPCraftdream/rust-intel --profile cybersecurity
+```
+
+---
+
+<a id="stillopen-stillopen"></a>
+## ✨ [stillopen/stillopen](https://github.com/stillopen/stillopen)
+
+**★ 0** · strong (score 5) · Python · tags: appsec, claude-skill, detection-engineering, express, fastapi
+
+Security audit for SaaS apps on Next.js, Express or FastAPI with Supabase, Stripe and Vercel: 57 code checks, 12 read-only live probes and 205 Sigma rules for log hunting. Runs as a Claude Code skill or a standalone Python tool.
+
+```bash
+cue skills add stillopen/stillopen --profile cybersecurity
 ```
 
 ---

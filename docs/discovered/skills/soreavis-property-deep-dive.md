@@ -2,21 +2,21 @@
 title: "soreavis/property-deep-dive — Claude Code skill discovered by cue"
 description: "Pre-purchase property due-diligence across 126 countries × 41 user-invocable sections + 4 cross-cutting layers — tax, risks, yield, visa, mortgage, schools, sca"
 layout: page
-updated: 2026-11-23
+updated: 2026-12-22
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [soreavis/property-deep-dive](https://github.com/soreavis/property-deep-dive)
 
-**★ 3** · exceptional (score 9.2) · Python · anti-hallucination, claude-code, claude-skill, due-diligence, eu
+**★ 4** · exceptional (score 9.3) · Python · anti-hallucination, claude-code, claude-skill, due-diligence, eu
 
 > Pre-purchase property due-diligence across 126 countries × 41 user-invocable sections + 4 cross-cutting layers — tax, risks, yield, visa, mortgage, schools, scams, title-fraud monitoring, seller-withholding, foreign-buyer language/remote/relocation, home-country tax. Primary-gov-sourced; every claim dated & confidence-labelled.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.2 based on:
-- ⭐ 3 stars
-- 🗓️ Last pushed: 2026-11-23
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.3 based on:
+- ⭐ 4 stars
+- 🗓️ Last pushed: 2026-12-22
 - 🏷️ Tags: anti-hallucination, claude-code, claude-skill, due-diligence, eu, markdown, property, real-estate, regulatory-watch, tax
 
 ## Best fit cue profiles

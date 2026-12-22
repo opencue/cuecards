@@ -1,27 +1,27 @@
 ---
 title: "HopLittleBunny/write-like-me — Claude Code skill discovered by cue"
-description: "Open-source writing skill that preserves meaning, learns evidenced voice patterns, and removes generic AI texture."
+description: "Write Like Me by Amit Sharma · Free, open-source writing assistant for ChatGPT and Claude. Draft LinkedIn posts and emails in your own voice. Reuse your English"
 layout: page
-updated: 2026-12-16
-tags: [claude-code, skill, core]
+updated: 2026-12-22
+tags: [claude-code, skill, docs-writer]
 ---
 
 # 💎 [HopLittleBunny/write-like-me](https://github.com/HopLittleBunny/write-like-me)
 
-**★ 8** · exceptional (score 11.8) · Python · ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill
+**★ 9** · exceptional (score 11.9) · Python · ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill
 
-> Open-source writing skill that preserves meaning, learns evidenced voice patterns, and removes generic AI texture.
+> Write Like Me by Amit Sharma · Free, open-source writing assistant for ChatGPT and Claude. Draft LinkedIn posts and emails in your own voice. Reuse your English writing profile as a Markdown file.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.8 based on:
-- ⭐ 8 stars
-- 🗓️ Last pushed: 2026-12-16
-- 🏷️ Tags: ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill, codex-plugin, linguistics, open-source, semantic-preservation, writing-assistant, writing-tools
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.9 based on:
+- ⭐ 9 stars
+- 🗓️ Last pushed: 2026-12-22
+- 🏷️ Tags: ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill, codex-plugin, email-writing, linguistics, linkedin-posts, markdown, open-source, personal-writing, semantic-preservation, writing-assistant, writing-style, writing-tools
 
 ## Best fit cue profiles
 
-[core](../core.md)
+[docs-writer](../docs-writer.md)
 
 
 
@@ -29,7 +29,7 @@ cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-
 
 ```bash
 npm install -g cue-ai
-cue skills add HopLittleBunny/write-like-me --profile core
+cue skills add HopLittleBunny/write-like-me --profile docs-writer
 ```
 
 ## About

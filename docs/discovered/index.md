@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "87 community Claude Code skills curated by cue across 13 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "88 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,26 +10,24 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **87 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **13 profiles**.
-> Last updated: 2026-12-21 · refreshed nightly via GitHub Code Search.
+> **88 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
+> Last updated: 2026-12-22 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 63 | `inn-check-ru`, `jike-skill`, `agent-rules-skill` |
-| [**frontend**](./frontend.md) | 5 | `awesome-claude-ui-armory`, `better-grill`, `ionik-capacitor-flux-patterns` |
-| [**backend**](./backend.md) | 4 | `aisense-free-public-rest-apis`, `brewpage-openapi`, `DevShop` |
-| [**docs-writer**](./docs-writer.md) | 3 | `brewpage-openapi`, `codebase-documenter`, `repo-engineering-skills` |
-| [**creative-media**](./creative-media.md) | 3 | `true-scale`, `cosmosambassador`, `redesigned-pancake` |
-| [**cybersecurity**](./cybersecurity.md) | 3 | `Claude-OSINT`, `agent-airlock`, `agent-skills` |
-| [**video**](./video.md) | 2 | `cutflow`, `framed` |
-| [**threejs**](./threejs.md) | 2 | `true-scale`, `plan2tour` |
+| [**core**](./core.md) | 59 | `sansheng-write`, `hwpx`, `Pixelbolt` |
+| [**frontend**](./frontend.md) | 6 | `kubai-icons`, `app-design-md`, `ui-ux-design-principle` |
+| [**backend**](./backend.md) | 6 | `aisense-free-public-rest-apis`, `zerops-contrib`, `terser` |
+| [**cybersecurity**](./cybersecurity.md) | 5 | `claude-audit-20`, `Claude-OSINT`, `agent-airlock` |
+| [**docs-writer**](./docs-writer.md) | 4 | `write-like-me`, `lab`, `codebase-documenter` |
+| [**video**](./video.md) | 3 | `agentcall`, `pointercut`, `reelreader` |
+| [**creative-media**](./creative-media.md) | 3 | `ui-ux-design-principle`, `cosmosambassador`, `redesigned-pancake` |
+| [**threejs**](./threejs.md) | 2 | `drafttour`, `plush-christmas-tree` |
 | [**python**](./python.md) | 2 | `agent-airlock`, `debloat-skill` |
-| [**nextjs**](./nextjs.md) | 2 | `DOMO-Motion-Choreography`, `payload-cms-skills` |
 | [**research**](./research.md) | 2 | `cosmosambassador`, `skillassay` |
-| [**medusa-dev**](./medusa-dev.md) | 1 | `etsy-ugc-compliance-harvester` |
-| [**fleet-control**](./fleet-control.md) | 1 | `orchestor` |
+| [**fleet-control**](./fleet-control.md) | 1 | `agent-hub` |
 
 ## How scoring works
 

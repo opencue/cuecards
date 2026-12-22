@@ -2,21 +2,21 @@
 title: "alaigned/strategy-one-pager — Claude Code skill discovered by cue"
 description: "Turn the strategy docs you already have into one aligned Strategy One-Pager per team. Claude Code plugin / Agent Skill, validated against the Alaigned methodolo"
 layout: page
-updated: 2026-11-06
+updated: 2026-12-22
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [alaigned/strategy-one-pager](https://github.com/alaigned/strategy-one-pager)
 
-**★ 0** · exceptional (score 8) · Python · agent-skills, alignment, claude-code, claude-plugin, claude-skill
+**★ 0** · exceptional (score 9.5) · Python · agent-skills, alignment, claude-code, claude-plugin, claude-skill
 
 > Turn the strategy docs you already have into one aligned Strategy One-Pager per team. Claude Code plugin / Agent Skill, validated against the Alaigned methodology.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-06
+- 🗓️ Last pushed: 2026-12-22
 - 🏷️ Tags: agent-skills, alignment, claude-code, claude-plugin, claude-skill, leadership, okr, one-pager, strategic-planning, strategy
 
 ## Best fit cue profiles

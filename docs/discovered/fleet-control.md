@@ -2,7 +2,7 @@
 title: "Claude Code Skills for fleet-control"
 description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 
 ---
 
-<a id="paulhowever-orchestor"></a>
-## 💎 [paulhowever/orchestor](https://github.com/paulhowever/orchestor)
+<a id="iakacer-agent-hub"></a>
+## ✨ [iakacer/agent-hub](https://github.com/iakacer/agent-hub)
 
-**★ 2** · exceptional (score 8.5) · Python · tags: agent-orchestration, ai-agents, anthropic, claude, claude-code
+**★ 1** · strong (score 5.3) · JavaScript · tags: agent-coordination, agent-memory, agents-md, ai-agents, claude-code
 
-Claude Code plugin for parallel work in isolated Git worktrees. Checks agent reports against commits and CI before asking for approval.
+Shared memory and coordination for parallel AI coding sessions on one project: claims, a change log, the owner's rules, path notes, build locks and guards. A Claude Code plugin, with AGENTS.md for other tools. | 让同一个项目里并行的多个 AI 编程 session 共用一套记忆和协作规则。
 
 ```bash
-cue skills add paulhowever/orchestor --profile fleet-control
+cue skills add iakacer/agent-hub --profile fleet-control
 ```
 
 ---

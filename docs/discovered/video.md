@@ -1,46 +1,59 @@
 ---
 title: "Claude Code Skills for video"
-description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="carnoba-cutflow"></a>
-## 💎 [carnoba/cutflow](https://github.com/carnoba/cutflow)
+<a id="pattern-ai-labs-agentcall"></a>
+## 💎 [pattern-ai-labs/agentcall](https://github.com/pattern-ai-labs/agentcall)
 
-**★ 1** · exceptional (score 15.8) · Python · tags: ai-agent, amv, claude-code, claude-skill, claude-skills
+**★ 269** · exceptional (score 24.3) · Python · tags: agent-skills, agentcall, ai-agent, ai-meeting-assistant, claude-code
 
-Autonomous AI video editing studio & MCP server for YouTube vlogs, explainers, Shorts/Reels, and beat-synced montages.
+AgentCall lets AI Agents join meetings with voice, video & screen-share to build together. Supports Google Meet, Teams, Zoom (Beta)
 
 ✅ SKILL.md
 
 ```bash
-cue skills add carnoba/cutflow --profile video
+cue skills add pattern-ai-labs/agentcall --profile video
 ```
 
 ---
 
-<a id="djovanovski-framed"></a>
-## 💎 [djovanovski/framed](https://github.com/djovanovski/framed)
+<a id="bagusardin25-pointercut"></a>
+## 💎 [bagusardin25/pointercut](https://github.com/bagusardin25/pointercut)
 
-**★ 10** · exceptional (score 14.2) · Python · tags: agent-skills, ai-agents, app-preview, app-store, app-store-screenshots
+**★ 0** · exceptional (score 13) · JavaScript · tags: claude-code, claude-skill, demo-video, hackathon, screen-recording
 
-Store pictures, and a video that talks, from the app you already have. A free skill for Claude Code, Codex and other agents.
+A Claude Code skill that turns your live app into a finished demo video: voice-over, music, subtitles, and a camera that follows the pointer.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add djovanovski/framed --profile video
+cue skills add bagusardin25/pointercut --profile video
+```
+
+---
+
+<a id="jstevoh-reelreader"></a>
+## ✨ [jstevoh/reelreader](https://github.com/jstevoh/reelreader)
+
+**★ 0** · strong (score 7) · JavaScript · tags: agent-skills, claude-code, claude-skill, cli, color-grading
+
+Watch any video link and report on it
+
+```bash
+cue skills add jstevoh/reelreader --profile video
 ```
 
 ---

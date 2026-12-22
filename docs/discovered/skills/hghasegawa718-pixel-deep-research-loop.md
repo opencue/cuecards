@@ -2,7 +2,7 @@
 title: "hghasegawa718-pixel/deep-research-loop — Claude Code skill discovered by cue"
 description: "极高强度证据驱动深度研究 Agent Skill（4 大研究模式 · 红队盲审 · ACH · 逐句溯源 · 定量沙盒 · 全球一手源与 30+ 社媒取证）"
 layout: page
-updated: 2026-12-21
+updated: 2026-12-22
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-21
+- 🗓️ Last pushed: 2026-12-22
 - 🏷️ Tags: agent-skill, agent-skills, ai-agent, claude-skill, codex-skill, deep-research, fact-checking, python
 
 ## Best fit cue profiles
