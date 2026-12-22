@@ -1603,7 +1603,9 @@ function collectProfileMcps(
     const reg = registry[m.id];
     if (reg !== undefined) out[m.id] = reg;
   }
-  return agent === "claude-code" ? lazyMcpServers(out, REPO_ROOT) : out;
+  // repoRoot(), not REPO_ROOT: the npm bundle is dist/cue.js, where "two levels up" is node_modules/, so the proxy
+  // was never found. bin/cue.mjs sets CUE_REPO_ROOT to the package.
+  return agent === "claude-code" ? lazyMcpServers(out, repoRoot()) : out;
 }
 
 // Merge the profile's MCPs over whatever a Claude user-config file already
