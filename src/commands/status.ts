@@ -5,7 +5,7 @@
  */
 
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { isAbsolute, join } from "node:path";
 import { existsSync, readFileSync, readdirSync, } from "node:fs";
 
 import { configDir } from "../lib/config-paths";
@@ -136,6 +136,40 @@ export function quickDiagnose(
           : `plugin "${ref}" is not installed — marketplace "${marketplace}" is not registered; add it, then \`claude plugin install ${ref}\``,
       });
     }
+  }
+
+  // D13: a declared resource file must exist. The materializer skips missing
+  // ones, so an incomplete install runs without its hooks and nothing says so
+  // (the npm package shipped without resources/hooks and more until 2026-12-22).
+  // One warning for all of them; Codex never loads the Claude-only kinds.
+  const resources = join(repoRoot(), "resources");
+  const kinds: [label: string, refs: string[] | undefined, dir: string, ext: string][] = [
+    ["playbook", profile.playbooks, "playbooks", ".md"],
+    ["persona", profile.personaIncludes, "personas", ".md"],
+    ["rule", profile.rules, "rules", ".md"],
+  ];
+  if (agent !== "codex") {
+    kinds.unshift(
+      ["hook", profile.hooks, "hooks", ""],
+      ["command", profile.commands, "commands", ".md"],
+      ["subagent", profile.subagents, "subagents", ".md"],
+      ["quality gate", profile.qualityGates, "quality-gates", ".sh"],
+    );
+  }
+  const missingResources: string[] = [];
+  for (const [label, refs, dir, ext] of kinds) {
+    const missing = (refs ?? []).filter((ref) => {
+      const file = ref.endsWith(ext) ? ref : `${ref}${ext}`;
+      return !existsSync(isAbsolute(file) ? file : join(resources, dir, file));
+    });
+    if (missing.length === 1) missingResources.push(`${label} "${missing[0]}"`);
+    else if (missing.length > 1) missingResources.push(`${missing.length} ${label}s`);
+  }
+  if (missingResources.length > 0) {
+    warnings.push({
+      code: "D13",
+      message: `running without ${missingResources.join(", ")} — files not found; run \`cue validate ${profileName}\` for the list`,
+    });
   }
 
   // D4: Skill → MCP dependency check

@@ -3128,10 +3128,13 @@ export async function run(args: string[]): Promise<number> {
     // absent, silently, and hook-carrying plugins fail invisibly by design —
     // so the one-time generic pointer is exactly what the user does not get.
     // Every other D-code describes something still visible elsewhere.
-    const pluginWarnings = warnings.filter((w) => w.code === "D12");
-    if (pluginWarnings.length > 0) {
+    //
+    // D13 (declared hook, playbook… missing from this install) is the same case.
+    const isAlwaysShown = (w: { code: string }) => w.code === "D12" || w.code === "D13";
+    const alwaysShown = warnings.filter(isAlwaysShown);
+    if (alwaysShown.length > 0) {
       const c = colorFns();
-      for (const w of pluginWarnings) {
+      for (const w of alwaysShown) {
         process.stderr.write(`${c.yellow("⚠")} ${w.message}\n`);
       }
     }
@@ -3146,10 +3149,10 @@ export async function run(args: string[]): Promise<number> {
           ".doctor-done",
         );
         if (!existsSync(doctorFlag)) {
-          // D12 already printed its own text above; counting it again here
-          // would report it twice on a rebuild.
+          // These already printed their own text above; counting them again
+          // here would report them twice on a rebuild.
           const lines = formatDoctorWarnings(
-            warnings.filter((w) => w.code !== "D12"),
+            warnings.filter((w) => !isAlwaysShown(w)),
           );
           if (lines.length > 0) {
             process.stderr.write("\n");
