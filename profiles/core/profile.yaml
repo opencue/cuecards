@@ -69,7 +69,7 @@ codex:
 # session model is unaffected (set it per-launch / via /model); see the
 # "Model selection" persona block below for when to reach for Opus vs Sonnet.
 env:
-  CLAUDE_CODE_SUBAGENT_MODEL: claude-sonnet-4-6
+  CLAUDE_CODE_SUBAGENT_MODEL: claude-sonnet-5-6
 persona_includes:
   - integrity-protocol-compact  # resources/personas/integrity-protocol-compact.md — compact 7-tag system inline; full protocol + examples load on demand (integrity-protocol.md / meta/integrity-tags). Fans out via inheritance.
   - codegraph-routing    # resources/personas/codegraph-routing.md — compact source-navigation rule: use CodeGraph before broad repo reads/grep so code exploration burns fewer tokens. Fans out via inheritance.
