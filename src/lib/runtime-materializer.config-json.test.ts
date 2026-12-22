@@ -131,6 +131,35 @@ describe("profile MCPs are synced into Claude Code's 2.1.x `.config.json`", () =
     expect(await readJson(join(source, ".claude.json"))).toEqual({ numStartups: 1 });
   });
 
+  test("an account switch on a cache hit does not pair the new tokens with the old identity", async () => {
+    const account = async (name: string) => {
+      const dir = join(root, name);
+      await mkdir(dir);
+      await writeFile(join(dir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: name } }));
+      await writeFile(join(dir, ".credentials.json"), JSON.stringify({ claudeAiOauth: { accessToken: `tok-${name}`, refreshToken: `r-${name}`, expiresAt: Date.now() + 3_600_000 } }));
+      return dir;
+    };
+    const a = await account("a");
+    const input = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/${id}`,
+      mcpRegistry: registry,
+      userClaudeMd: "",
+      credentialsSource: a,
+      profile: base([{ id: "claude-mem" }]),
+    };
+    const { runtimeDir } = await materializeRuntime(input);
+    await writeFile(join(runtimeDir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: "b" } }));
+
+    expect((await materializeRuntime(input)).rebuilt).toBe(false);
+    await expect(stat(join(runtimeDir, ".config.json"))).rejects.toThrow();
+    const live = await readJson(join(runtimeDir, ".claude.json"));
+    expect(live.oauthAccount).toEqual({ accountUuid: "a" });
+    expect(Object.keys(live.mcpServers as object)).toEqual(["claude-mem"]);
+    expect(await readFile(join(runtimeDir, ".credentials.json"), "utf8")).toContain("tok-a");
+  });
+
   test("a corrupt .config.json leaves .claude.json in place", async () => {
     const input = {
       agent: "claude-code" as const,

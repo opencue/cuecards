@@ -1847,6 +1847,11 @@ async function overlaySourceState(
   // below is a no-op when the files agree, and refusing to compare would put us
   // back on the unconditional stamp this guard exists to prevent.
   const sameAccount = !srcAccount || !dstAccount || srcAccount === dstAccount;
+  // The tokens below follow the source, so the identity must too: a stale
+  // `.config.json` would name the other account, and credentials-sync would then
+  // write these tokens into that account's folder. Same trade-off as the
+  // `.claude.json` swap below.
+  if (!sameAccount) await rm(join(targetDir, ".config.json"), { force: true });
   const accountSessionsDir = dirname(sourceResolved);
   const accountSessionsRoot = dirname(accountSessionsDir);
   const authmuxProjects =
