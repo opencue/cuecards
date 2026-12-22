@@ -253,6 +253,12 @@ skills:
     - repo: greensock/gsap-skills
       pin: git@aed9cfd3277740755f6bfc1155c7aa645403b760
       skills: [gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-plugins, gsap-react, gsap-frameworks, gsap-performance, gsap-utils]
+    # ── last30days social + web research (mvanhorn/last30days-skill, MIT) ──
+    # /last30days: what people said about a topic in the last 30 days (Reddit, HN,
+    # YouTube, GitHub, web). Works without API keys; keys only add more sources.
+    - repo: mvanhorn/last30days-skill
+      pin: git@262391603f3c2807606bffa0170547273fc273e5
+      skills: [last30days]
     # github-actions-docs dropped from core 2026-06-01 — CI-docs is not universal
     # baseline. Add it back per-profile (ops, the deploy-touching ones) if needed.
 mcps:
@@ -262,6 +268,7 @@ mcps:
   - { id: context7, pin: true }    # Up-to-date, version-specific library docs (Upstash @upstash/context7-mcp). No API key needed; set CONTEXT7_API_KEY for higher limits. Pairs with tools/context7 skill.
   - { id: ego-browser, pin: true } # Chromium browser bridge — one JS heredoc drives navigation, forms, login flows, semantic snapshots and screenshots. Pinned so smart-prune keeps the browser available to every core-inheriting profile. Pairs with the browser/ego-browser skill.
   - { id: openviking, pin: true, when: { env: OPENVIKING_API_KEY } }  # Local Haszno dev context DB (127.0.0.1:1933); inert without the key, so gated on it.
+  - { id: rea, pin: true, agents: [claude-code], when: { has_dir: /opt/hopper } }  # REA reverse-engineering MCP (rea-agents via npx) backed by the Hopper disassembler; gated on Hopper being installed. Claude Code only: 170 tools / ~2 MB of schemas, which Claude defers behind tool search.
 plugins:
   - claude-mem@thedotmack
   # Disabled 2026-05-30: OMC's PreToolUse auto-mode classifier was intermittently
