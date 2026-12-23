@@ -1741,7 +1741,7 @@ function startCredentialReconciler(runtimeKey: string): () => void {
  */
 async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<void> {
   try {
-    const { listKnownAccountDirs, rescueRuntimeCredentials } =
+    const { listKnownAccountDirs, shareRotation } =
       await import("../lib/credentials-sync");
     // basename() pins the path inside the runtime tree — this helper WRITES
     // token files, so a runtime key with a path separator must not escape.
@@ -1751,7 +1751,7 @@ async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<void> {
       basename(runtimeKey),
       "claude",
     );
-    const result = await rescueRuntimeCredentials(
+    const result = await shareRotation(
       runtimeClaudeDir,
       await listKnownAccountDirs(homedir()),
     );
