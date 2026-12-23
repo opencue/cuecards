@@ -2,7 +2,7 @@
 title: "Claude Code Skills for docs-writer"
 description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,28 @@ tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 
 ---
 
-<a id="hoplittlebunny-write-like-me"></a>
-## 💎 [HopLittleBunny/write-like-me](https://github.com/HopLittleBunny/write-like-me)
+<a id="kochetkov-ma-brewpage-openapi"></a>
+## 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
 
-**★ 9** · exceptional (score 11.9) · Python · tags: ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill
+**★ 6** · exceptional (score 14.2) · TypeScript · tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting
 
-Write Like Me by Amit Sharma · Free, open-source writing assistant for ChatGPT and Claude. Draft LinkedIn posts and emails in your own voice. Reuse your English writing profile as a Markdown file.
+Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
 
 ```bash
-cue skills add HopLittleBunny/write-like-me --profile docs-writer
+cue skills add kochetkov-ma/brewpage-openapi --profile docs-writer
 ```
 
 ---
 
-<a id="isamu-lab"></a>
-## 💎 [isamu/lab](https://github.com/isamu/lab)
+<a id="qttc-revizor"></a>
+## 💎 [qttc/revizor](https://github.com/qttc/revizor)
 
-**★ 2** · exceptional (score 9) · TypeScript · tags: agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill
+**★ 1** · exceptional (score 8.3) · Python · tags: ai-slop, ai-writing, claude, claude-code, claude-skill
 
-chaff: a prose linter for English and Japanese that finds what makes writing hard to read and never rewrites it. Runs as a CLI or as a Claude Code skill. Also scoria, a code quality assay for TypeScript.
+Edit AI-written docs in the browser, and Claude Code applies your edits. Flags AI slop, learns your writing style. Local, Python stdlib, no dependencies.
 
 ```bash
-cue skills add isamu/lab --profile docs-writer
+cue skills add qttc/revizor --profile docs-writer
 ```
 
 ---
@@ -59,7 +59,7 @@ cue skills add juanje/codebase-documenter --profile docs-writer
 <a id="basitalisandhu-repo-engineering-skills"></a>
 ## 🔹 [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
 
-**★ 1** · potential (score 4.7) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+**★ 1** · potential (score 4.6) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
 
 Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
 

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -30,17 +30,15 @@ cue skills add orcamedia/drafttour --profile threejs
 
 ---
 
-<a id="artmpa3b-plush-christmas-tree"></a>
-## 💎 [artmpa3b/plush-christmas-tree](https://github.com/artmpa3b/plush-christmas-tree)
+<a id="nezirer-homeplot"></a>
+## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
 
-**★ 0** · exceptional (score 11) · JavaScript · tags: 3d, agent-skills, christmas-tree, claude-skill, landing-page
+**★ 3** · exceptional (score 8.2) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
 
-A Claude skill and a WebGL2 template: a furry 3D Christmas tree for your web page. Decorate it, light the garland, shake it and everything falls off.
-
-✅ SKILL.md
+Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
 
 ```bash
-cue skills add artmpa3b/plush-christmas-tree --profile threejs
+cue skills add nezirer/homeplot --profile threejs
 ```
 
 ---

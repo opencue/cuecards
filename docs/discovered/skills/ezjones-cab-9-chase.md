@@ -2,20 +2,20 @@
 title: "ezjones/cab-9-chase — Claude Code skill discovered by cue"
 description: "A rusty flying taxi, four police cars and a rain-soaked neon city, path traced from scratch in C++ and Vulkan. Made with Claude Opus 5.6."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [ezjones/cab-9-chase](https://github.com/ezjones/cab-9-chase)
 
-**★ 6** · strong (score 7) · C++
+**★ 37** · strong (score 6.8) · C++
 
 > A rusty flying taxi, four police cars and a rain-soaked neon city, path traced from scratch in C++ and Vulkan. Made with Claude Opus 5.6.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
-- ⭐ 6 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.8 based on:
+- ⭐ 37 stars
 - 🗓️ Last pushed: 2026-12-22
 - 🏷️ Tags: (none)
 

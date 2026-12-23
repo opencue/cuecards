@@ -2,7 +2,7 @@
 title: "ramdron/ramdron-fpv-mentor — Claude Code skill discovered by cue"
 description: "Mentor de drones FPV en español para tu IA: volar, encontrar fallas y grabar tus vuelos. FPV drone mentor skill for Claude, answers in Spanish."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-22
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: ai-skill, betaflight, claude-skill, drones, espanol, fpv, fpv-drone, mentor
 
 ## Best fit cue profiles

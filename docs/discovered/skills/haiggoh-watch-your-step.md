@@ -2,7 +2,7 @@
 title: "haiggoh/watch-your-step — Claude Code skill discovered by cue"
 description: "🛘🥾 Catches command traps before a Claude Code tool call runs: backticks or $40 in double quotes, a mistyped home path, truncate-before-read, zsh's ==== abort."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 

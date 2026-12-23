@@ -2,21 +2,21 @@
 title: "qttc/revizor — Claude Code skill discovered by cue"
 description: "Edit AI-written docs in the browser, and Claude Code applies your edits. Flags AI slop, learns your writing style. Local, Python stdlib, no dependencies."
 layout: page
-updated: 2026-11-25
+updated: 2026-12-23
 tags: [claude-code, skill, docs-writer]
 ---
 
 # 💎 [qttc/revizor](https://github.com/qttc/revizor)
 
-**★ 0** · exceptional (score 8) · Python · ai-slop, ai-writing, claude, claude-code, claude-skill
+**★ 1** · exceptional (score 8.3) · Python · ai-slop, ai-writing, claude, claude-code, claude-skill
 
 > Edit AI-written docs in the browser, and Claude Code applies your edits. Flags AI slop, learns your writing style. Local, Python stdlib, no dependencies.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-25
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: ai-slop, ai-writing, claude, claude-code, claude-skill, llm, local-first, markdown, review-tool, writing-style
 
 ## Best fit cue profiles

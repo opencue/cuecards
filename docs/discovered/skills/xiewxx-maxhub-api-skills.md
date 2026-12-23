@@ -1,24 +1,23 @@
 ---
 title: "XieWxx/maxhub-api-skills — Claude Code skill discovered by cue"
-description: "让 AI 助手轻松获取抖音、TikTok、B 站、小红书等 21 个主流平台的数据｜Enable AI assistants to easily access data from 21 mainstream platforms including Douyin, TikTok, Bilibili, Xiaohongsh"
+description: "让 AI Agent 直接查询小红书、抖音、TikTok、B站等 19 个主流平台数据｜AI Agent skills for Xiaohongshu, Douyin, TikTok & Bilibili data collection via API and MCP"
 layout: page
-updated: 2026-06-18
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [XieWxx/maxhub-api-skills](https://github.com/XieWxx/maxhub-api-skills)
 
-**★ 6** · exceptional (score 15) · Shell · ai-skill, ai-skills, automation, claude-code, claude-skill
+**★ 76** · exceptional (score 18.8) · Python · agent-skill, ai-agent, ai-skills, api, automation
 
-> 让 AI 助手轻松获取抖音、TikTok、B 站、小红书等 21 个主流平台的数据｜Enable AI assistants to easily access data from 21 mainstream platforms including Douyin, TikTok, Bilibili, Xiaohongshu｜AI アシスタントが抖音・TikTok・Bilibili・小紅書など 21 の主流プラットフォームのデータを簡単に取得｜AI 어시스턴트가 도우인, 틱톡, 빌리빌리, 샤오홍슈 등 21개 주류 플랫폼 데이터를 간편하게 확보
+> 让 AI Agent 直接查询小红书、抖音、TikTok、B站等 19 个主流平台数据｜AI Agent skills for Xiaohongshu, Douyin, TikTok & Bilibili data collection via API and MCP
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15 based on:
-- ✅ Contains SKILL.md
-- ⭐ 6 stars
-- 🗓️ Last pushed: 2026-06-18
-- 🏷️ Tags: ai-skill, ai-skills, automation, claude-code, claude-skill, claude-skills, custom-skill, gent-skill, llm-agent, openclaw, openclaw-skill, openclaw-skills, skills
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18.8 based on:
+- ⭐ 76 stars
+- 🗓️ Last pushed: 2026-12-23
+- 🏷️ Tags: agent-skill, ai-agent, ai-skills, api, automation, bilibili, claude-code, claude-skill, claude-skills, custom-skill, data-collection, douyin, llm-agent, mcp, openclaw, openclaw-skill, openclaw-skills, skills, tiktok, xiaohongshu
 
 ## Best fit cue profiles
 

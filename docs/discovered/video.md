@@ -1,46 +1,59 @@
 ---
 title: "Claude Code Skills for video"
-description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="pattern-ai-labs-agentcall"></a>
-## 💎 [pattern-ai-labs/agentcall](https://github.com/pattern-ai-labs/agentcall)
+<a id="threerocks-article2media"></a>
+## 💎 [threerocks/article2media](https://github.com/threerocks/article2media)
 
-**★ 269** · exceptional (score 24.3) · Python · tags: agent-skills, agentcall, ai-agent, ai-meeting-assistant, claude-code
+**★ 736** · exceptional (score 16.5) · JavaScript · tags: agent-skills, bilibili, chinese, claude-code, claude-code-plugin
 
-AgentCall lets AI Agents join meetings with voice, video & screen-share to build together. Supports Google Meet, Teams, Zoom (Beta)
-
-✅ SKILL.md
+把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。
 
 ```bash
-cue skills add pattern-ai-labs/agentcall --profile video
+cue skills add threerocks/article2media --profile video
 ```
 
 ---
 
-<a id="bagusardin25-pointercut"></a>
-## 💎 [bagusardin25/pointercut](https://github.com/bagusardin25/pointercut)
+<a id="haiderfarooq3-physics-reel"></a>
+## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
 
-**★ 0** · exceptional (score 13) · JavaScript · tags: claude-code, claude-skill, demo-video, hackathon, screen-recording
+**★ 1** · exceptional (score 13.3) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
 
-A Claude Code skill that turns your live app into a finished demo video: voice-over, music, subtitles, and a camera that follows the pointer.
+Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add bagusardin25/pointercut --profile video
+cue skills add haiderfarooq3/physics-reel --profile video
+```
+
+---
+
+<a id="haiderfarooq3-collage-reel"></a>
+## 💎 [haiderfarooq3/collage-reel](https://github.com/haiderfarooq3/collage-reel)
+
+**★ 0** · exceptional (score 12) · JavaScript · tags: agent-skills, ai-video, animation, claude-code, claude-code-skill
+
+Free Claude Code skill: true stories as paper collage films. Old photos, torn paper and ransom letters on one wall with a real 3D camera, plus voice, sound, subtitles and checks. Runs on your own computer, no API keys.
+
+✅ SKILL.md
+
+```bash
+cue skills add haiderfarooq3/collage-reel --profile video
 ```
 
 ---

@@ -2,21 +2,21 @@
 title: "threerocks/article2media — Claude Code skill discovered by cue"
 description: "把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。"
 layout: page
-updated: 2026-11-11
+updated: 2026-12-23
 tags: [claude-code, skill, video]
 ---
 
 # 💎 [threerocks/article2media](https://github.com/threerocks/article2media)
 
-**★ 82** · exceptional (score 14.2) · JavaScript · agent-skills, bilibili, chinese, claude-code, claude-code-plugin
+**★ 736** · exceptional (score 16.5) · JavaScript · agent-skills, bilibili, chinese, claude-code, claude-code-plugin
 
 > 把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.2 based on:
-- ⭐ 82 stars
-- 🗓️ Last pushed: 2026-11-11
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.5 based on:
+- ⭐ 736 stars
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: agent-skills, bilibili, chinese, claude-code, claude-code-plugin, claude-code-skill, claude-skills, codex, content-repurposing, douyin, infographic, rednote, short-video, text-to-video, transcript, tts, video-to-text, wechat, whisper, xiaohongshu
 
 ## Best fit cue profiles

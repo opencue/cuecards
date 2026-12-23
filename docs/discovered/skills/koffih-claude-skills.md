@@ -2,21 +2,21 @@
 title: "koffih/claude-skills — Claude Code skill discovered by cue"
 description: "Catalog of koffih's Claude Code skills: one repository per skill, installable by name."
 layout: page
-updated: 2026-12-03
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [koffih/claude-skills](https://github.com/koffih/claude-skills)
 
-**★ 0** · exceptional (score 10.5) · Shell · agent-skill, claude-code, claude-code-skill
+**★ 0** · exceptional (score 12) · Shell · agent-skill, claude-code, claude-code-skill
 
 > Catalog of koffih's Claude Code skills: one repository per skill, installable by name.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-03
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: agent-skill, claude-code, claude-code-skill
 
 ## Best fit cue profiles

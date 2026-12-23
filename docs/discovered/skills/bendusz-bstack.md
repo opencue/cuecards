@@ -2,21 +2,21 @@
 title: "bendusz/bstack — Claude Code skill discovered by cue"
 description: "A Project/Product Manager skill for Claude Code: Claude orchestrates delivery — discover, plan, sign-off, then build/review/ship via subagents."
 layout: page
-updated: 2026-11-21
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [bendusz/bstack](https://github.com/bendusz/bstack)
 
-**★ 3** · exceptional (score 10.2) · Shell · ai-agents, claude-code, claude-plugin, claude-skill, project-management
+**★ 5** · exceptional (score 11.6) · Shell · ai-agents, claude-code, claude-plugin, claude-skill, project-management
 
 > A Project/Product Manager skill for Claude Code: Claude orchestrates delivery — discover, plan, sign-off, then build/review/ship via subagents.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.2 based on:
-- ⭐ 3 stars
-- 🗓️ Last pushed: 2026-11-21
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.6 based on:
+- ⭐ 5 stars
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: ai-agents, claude-code, claude-plugin, claude-skill, project-management
 
 ## Best fit cue profiles

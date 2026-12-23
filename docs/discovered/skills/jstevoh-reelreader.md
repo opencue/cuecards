@@ -2,7 +2,7 @@
 title: "jstevoh/reelreader — Claude Code skill discovered by cue"
 description: "Watch any video link and report on it"
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, skill, video]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, video]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-22
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: agent-skills, claude-code, claude-skill, cli, color-grading, contact-sheet, ffmpeg, shot-detection, slit-scan, video-analysis, video-editing, vj
 
 ## Best fit cue profiles

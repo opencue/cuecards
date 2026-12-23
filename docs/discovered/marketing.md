@@ -2,7 +2,7 @@
 title: "Claude Code Skills for marketing"
 description: "2 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-19
+updated: 2026-12-23
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
@@ -15,30 +15,28 @@ tags: [claude-code, marketing, skills, mcp, ai-agents]
 
 ---
 
-<a id="sundosgutty-de-ai"></a>
-## 💎 [SundosGutty/De-AI](https://github.com/SundosGutty/De-AI)
+<a id="agricidaniel-claude-seo"></a>
+## 💎 [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)
 
-**★ 0** · exceptional (score 13) · Python · tags: ai, ai-design, branding, claude-code, claude-skill
+**★ 36661** · exceptional (score 18) · Python · tags: ai, ai-seo, claude-code, claude-code-skill, marketing-automation
 
-A Claude Code skill for marketers: one command strips the generic AI look from any website (purple gradients, eyebrow badges, cards, buzzwords) and resets it to your brand.
-
-✅ SKILL.md
+Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions for live SEO data.
 
 ```bash
-cue skills add SundosGutty/De-AI --profile marketing
+cue skills add AgriciDaniel/claude-seo --profile marketing
 ```
 
 ---
 
-<a id="nextcorebdofficial-sitewright"></a>
-## 💎 [nextcorebdofficial/sitewright](https://github.com/nextcorebdofficial/sitewright)
+<a id="sakshibhatiaaa-creator-cmo-plusplus-ad-intel"></a>
+## 💎 [sakshibhatiaaa-creator/cmo-plusplus-ad-intel](https://github.com/sakshibhatiaaa-creator/cmo-plusplus-ad-intel)
 
-**★ 1** · exceptional (score 10.3) · JavaScript · tags: agent-skills, ai-website-builder, anti-slop, claude-code, claude-code-plugin
+**★ 0** · exceptional (score 8) · HTML · tags: ad-intelligence, apify, claude, claude-code, claude-code-plugin
 
-AI website builder skill for Claude Code, Codex and Cursor. Plans, designs, builds, tests and launches sites in any stack or CMS. By NextCore BD
+Free Claude skill and Claude Code plugin for competitor ad analysis: Meta Ad Library, Google Ads Transparency Center and LinkedIn ads, scored, with the gap.
 
 ```bash
-cue skills add nextcorebdofficial/sitewright --profile marketing
+cue skills add sakshibhatiaaa-creator/cmo-plusplus-ad-intel --profile marketing
 ```
 
 ---

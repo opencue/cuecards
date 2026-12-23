@@ -2,21 +2,21 @@
 title: "DeadInternetStudios/100x-engineer-skill — Claude Code skill discovered by cue"
 description: "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code"
 layout: page
-updated: 2026-12-19
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)
 
-**★ 7944** · exceptional (score 16) · JavaScript · agent-skill, agent-tools, agentic-engineering, ai-agent-skills, ai-code-review
+**★ 9166** · exceptional (score 16) · JavaScript · agent-skill, agent-tools, agentic-engineering, ai-agent-skills, ai-code-review
 
 > 100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16 based on:
-- ⭐ 7944 stars
-- 🗓️ Last pushed: 2026-12-19
+- ⭐ 9166 stars
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: agent-skill, agent-tools, agentic-engineering, ai-agent-skills, ai-code-review, ai-coding-agent, ai-skills, claude-code-plugins, claude-code-skill, codex-cli, codex-skill, cursor-ai, formal-methods, formal-verification, model-checking, openai-codex, property-based-testing, skill-library, verification, windsurf
 
 ## Best fit cue profiles

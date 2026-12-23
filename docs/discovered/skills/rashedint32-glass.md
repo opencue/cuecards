@@ -2,21 +2,21 @@
 title: "rashedInt32/glass — Claude Code skill discovered by cue"
 description: "A Claude Code mod that redraws the terminal transcript: turn headers with a dot per tool call, a tool tree with timings, code and diff cards, colored commands a"
 layout: page
-updated: 2026-12-21
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [rashedInt32/glass](https://github.com/rashedInt32/glass)
 
-**★ 20** · exceptional (score 8.7) · TypeScript · claude-code, claude-code-mod, claude-code-plugin, developer-tools, markdown
+**★ 20** · exceptional (score 8.8) · TypeScript · claude-code, claude-code-mod, claude-code-plugin, developer-tools, markdown
 
 > A Claude Code mod that redraws the terminal transcript: turn headers with a dot per tool call, a tool tree with timings, code and diff cards, colored commands and paths, 13 palettes.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.8 based on:
 - ⭐ 20 stars
-- 🗓️ Last pushed: 2026-12-20
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: claude-code, claude-code-mod, claude-code-plugin, developer-tools, markdown, syntax-highlighting, terminal-ui
 
 ## Best fit cue profiles

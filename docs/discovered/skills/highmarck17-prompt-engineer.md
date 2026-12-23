@@ -1,8 +1,8 @@
 ---
 title: "HighMarck17/prompt-engineer — Claude Code skill discovered by cue"
-description: "A Claude skill that writes or improves your prompt, then attacks its own draft and fixes the weak spots before you use it. Works in Claude Code, claude.ai and t"
+description: "A Claude skill that asks for the rules you left out. Say what you need in one line, answer a few questions, get a structured prompt you can reuse. For Claude Co"
 layout: page
-updated: 2026-12-12
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 0** · exceptional (score 10) · ai-tool, anthropic, anthropic-skills, claude, claude-ai
 
-> A Claude skill that writes or improves your prompt, then attacks its own draft and fixes the weak spots before you use it. Works in Claude Code, claude.ai and the Claude API.
+> A Claude skill that asks for the rules you left out. Say what you need in one line, answer a few questions, get a structured prompt you can reuse. For Claude Code, claude.ai and the Claude API.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-12
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: ai-tool, anthropic, anthropic-skills, claude, claude-ai, claude-api, claude-code, claude-code-plugin, claude-code-skill, claude-plugin, claude-skill, llm, llm-agents, llm-tools, prompt, prompt-engineering, prompt-optimization, prompt-optimization-tools, prompt-optimizer, red-teaming
 
 ## Best fit cue profiles

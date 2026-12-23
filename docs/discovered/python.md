@@ -2,7 +2,7 @@
 title: "Claude Code Skills for python"
 description: "2 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 
@@ -18,7 +18,7 @@ tags: [claude-code, python, skills, mcp, ai-agents]
 <a id="sattyamjjain-agent-airlock"></a>
 ## 💎 [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock)
 
-**★ 26** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
+**★ 27** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
 
 Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against. In-process for Python tools, and the same decision in front of Claude Code, Codex and other coding agents, MCP servers and gateways. Pydantic-only core.
 
@@ -31,7 +31,7 @@ cue skills add sattyamjjain/agent-airlock --profile python
 <a id="bakkarjutt07-max-debloat-skill"></a>
 ## ✨ [bakkarjutt07-max/debloat-skill](https://github.com/bakkarjutt07-max/debloat-skill)
 
-**★ 2** · strong (score 7.7) · Python
+**★ 2** · strong (score 7.6) · Python
 
 skill-pipeline is an offline AI agent skill & rules management pipeline (Python CLI + native SKILL.md). Built for Claude Code, Cursor, Roo Code & Gemini CLI to scan prompt injections, catch dead paths & rule conflicts, deduplicate skills, and sync rule files.
 

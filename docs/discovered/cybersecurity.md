@@ -1,52 +1,24 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "5 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="kasparovabi-claude-audit-20"></a>
-## 💎 [kasparovabi/claude-audit-20](https://github.com/kasparovabi/claude-audit-20)
-
-**★ 1** · exceptional (score 14.8) · tags: ai-agents, anthropic, claude, claude-code, claude-skill
-
-guard-20 + audit-20 for Claude Code: twenty failure classes as write-time coding rules, then a twenty-pass verification gate with a false-positive filter
-
-✅ SKILL.md
-
-```bash
-cue skills add kasparovabi/claude-audit-20 --profile cybersecurity
-```
-
----
-
-<a id="elementalsouls-claude-osint"></a>
-## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
-
-**★ 3327** · exceptional (score 10.6) · Python · tags: agentskills, claude, skills
-
-8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
-
-```bash
-cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
-```
-
----
-
 <a id="sattyamjjain-agent-airlock"></a>
 ## 💎 [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock)
 
-**★ 26** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
+**★ 27** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
 
 Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against. In-process for Python tools, and the same decision in front of Claude Code, Codex and other coding agents, MCP servers and gateways. Pydantic-only core.
 
@@ -56,15 +28,28 @@ cue skills add sattyamjjain/agent-airlock --profile cybersecurity
 
 ---
 
-<a id="phpcraftdream-rust-intel"></a>
-## 💎 [PHPCraftdream/rust-intel](https://github.com/PHPCraftdream/rust-intel)
+<a id="elementalsouls-claude-osint"></a>
+## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 4** · exceptional (score 9.3) · JavaScript · tags: audit, claude-code, claude-code-plugin, claude-code-skill, code-review
+**★ 3328** · exceptional (score 10.5) · Python · tags: agentskills, claude, skills
 
-A living spec defending against the 26 categories of mistakes LLMs systematically make in Rust. Claude Code skill + 3 slash commands (rust-audit, rust-fix, rust-plan) built on a single source of truth.
+8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
 ```bash
-cue skills add PHPCraftdream/rust-intel --profile cybersecurity
+cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
+```
+
+---
+
+<a id="philpaz-recusal"></a>
+## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
+
+**★ 8** · exceptional (score 9.8) · Python · tags: agent-governance, agent-security, agentic-ai, ai-agents, ai-governance
+
+Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph, or any agent loop. Pin approved capabilities, detect drift, and refuse unsafe or unapproved actions before execution. No model in the decision path. On PyPI: https://pypi.org/project/recusal/
+
+```bash
+cue skills add philpaz/recusal --profile cybersecurity
 ```
 
 ---

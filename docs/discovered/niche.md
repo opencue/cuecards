@@ -2,7 +2,7 @@
 title: "Claude Code Skills for niche"
 description: "1 community Claude Code skills curated by cue for the niche profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-06
+updated: 2026-12-23
 tags: [claude-code, niche, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,17 @@ tags: [claude-code, niche, skills, mcp, ai-agents]
 
 ---
 
-<a id="bonniegeng-max-book-traces"></a>
-## 💎 [bonniegeng-max/book-traces](https://github.com/bonniegeng-max/book-traces)
+<a id="nana7mi0721-anima-prompt-naturalang"></a>
+## 💎 [Nana7mi0721/anima-prompt-naturalang](https://github.com/Nana7mi0721/anima-prompt-naturalang)
 
-**★ 1** · exceptional (score 11.3) · Python · tags: agent-skill, book-notes, book-review, claude-skill, knowledge-management
+**★ 8** · exceptional (score 12.8) · tags: agent-skill, anima, chinese-to-english, claude-skill, image-generation
 
-读书全流程工作流，把「读完就完了」变成「读完留三层痕」，编排读/挖/成文/查/发各环节。让每本书沉淀成可复用的内容、方法、工具三层资产。
+让LLM模型将描述转化为用于ANIMA模型的自然语言提示词
 
 ✅ SKILL.md
 
 ```bash
-cue skills add bonniegeng-max/book-traces --profile niche
+cue skills add Nana7mi0721/anima-prompt-naturalang --profile niche
 ```
 
 ---

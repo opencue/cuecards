@@ -2,7 +2,7 @@
 title: "stillopen/stillopen — Claude Code skill discovered by cue"
 description: "Security audit for SaaS apps on Next.js, Express or FastAPI with Supabase, Stripe and Vercel: 57 code checks, 12 read-only live probes and 205 Sigma rules for l"
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, skill, backend, cybersecurity]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, backend, cybersecurity]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-22
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: appsec, claude-skill, detection-engineering, express, fastapi, mitre-attack, nextjs, purple-team, python, row-level-security, saas, security-audit, sigma, stripe, supabase, threat-hunting, vercel
 
 ## Best fit cue profiles

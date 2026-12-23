@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "6 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,7 +18,7 @@ tags: [claude-code, frontend, skills, mcp, ai-agents]
 <a id="kubai087-kubai-icons"></a>
 ## 💎 [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons)
 
-**★ 2277** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
+**★ 2295** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
 
 An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
 
@@ -30,47 +30,15 @@ cue skills add kubai087/kubai-icons --profile frontend
 
 ---
 
-<a id="peredchicago-app-design-md"></a>
-## 💎 [peredchicago/app-design-md](https://github.com/peredchicago/app-design-md)
+<a id="scrolltide-ai-studio-skill"></a>
+## 💎 [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill)
 
-**★ 3** · exceptional (score 13.7) · Python · tags: agent-skills, claude-code, claude-skill, claude-skills, design-md
+**★ 1806** · exceptional (score 13.5) · JavaScript · tags: agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin
 
-Measure a mobile app's design system (colors, type, spacing) from screenshots or a screen recording. Local, every value traced to pixels.
-
-✅ SKILL.md
+Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.
 
 ```bash
-cue skills add peredchicago/app-design-md --profile frontend
-```
-
----
-
-<a id="utomoabimail-ui-ux-design-principle"></a>
-## 💎 [UtomoAbimail/ui-ux-design-principle](https://github.com/UtomoAbimail/ui-ux-design-principle)
-
-**★ 0** · exceptional (score 13) · tags: accessibility, claude-code, claude-code-skill, design-principles, ui-design
-
-A Claude Code skill with UI/UX design guidelines based on Figma's seven UI design principles, plus interaction feedback and a verification checklist.
-
-✅ SKILL.md
-
-```bash
-cue skills add UtomoAbimail/ui-ux-design-principle --profile frontend
-```
-
----
-
-<a id="utomoabimail-toms-user-experience-skill"></a>
-## 💎 [UtomoAbimail/toms-user-experience-skill](https://github.com/UtomoAbimail/toms-user-experience-skill)
-
-**★ 0** · exceptional (score 13) · tags: browser-testing, claude-code, claude-code-skill, qa, usability-testing
-
-Claude Code skill that tests your own app or website like a first-time user and reports severity-ranked UX findings with suggested fixes.
-
-✅ SKILL.md
-
-```bash
-cue skills add UtomoAbimail/toms-user-experience-skill --profile frontend
+cue skills add scrolltide/ai-studio-skill --profile frontend
 ```
 
 ---

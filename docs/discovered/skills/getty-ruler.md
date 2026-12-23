@@ -2,7 +2,7 @@
 title: "Getty/ruler — Claude Code skill discovered by cue"
 description: "Claude Code plugin: keeps CLAUDE.md and the rules without paths in context across every compaction, and their copies out of the compaction summary."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [claude-code, skill, core]
 ---
 
