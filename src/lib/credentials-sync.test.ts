@@ -161,6 +161,10 @@ describe("nextReconcileDelayMs", () => {
     expect(nextReconcileDelayMs(EXPIRES, EXPIRES + 5 * MIN)).toBe(RECONCILE_ROTATION_MS);
   });
 
+  test("is already fast when the most staggered sibling may refresh", () => {
+    expect(nextReconcileDelayMs(EXPIRES, EXPIRES - MAX_STAGGER_MS - 5 * MIN)).toBe(RECONCILE_ROTATION_MS);
+  });
+
   test("drops back once the window has passed", () => {
     expect(nextReconcileDelayMs(EXPIRES, EXPIRES + 120 * MIN)).toBe(RECONCILE_IDLE_MS);
   });
@@ -568,6 +572,23 @@ describe("reconcileCredentials", () => {
     expect(mine.claudeAiOauth.refreshToken).toBe("rt-fresh");
   });
 
+  test("hands a rotated token to the account's other runtimes at once", async () => {
+    const now = Date.now();
+    const account = join(root, "accounts", "account2");
+    await writeAccountDir(account, UUID_B, { refreshToken: "rt-old", expiresAt: now + 600_000 });
+    const runtime = (key: string) => join(root, "runtime", key, "claude");
+    await writeAccountDir(runtime("rotated"), UUID_B, { refreshToken: "rt-new", expiresAt: now + 8 * 3_600_000 });
+    await writeAccountDir(runtime("sibling"), UUID_B, { refreshToken: "rt-old", expiresAt: now + 600_000 });
+    await writeAccountDir(runtime("other-account"), UUID_A, { refreshToken: "rt-a", expiresAt: now + 600_000 });
+
+    await reconcileCredentials(runtime("rotated"), [account]);
+    const tokenIn = async (dir: string) =>
+      JSON.parse(await readFile(join(dir, ".credentials.json"), "utf8")).claudeAiOauth.refreshToken;
+    expect(await tokenIn(account)).toBe("rt-new");
+    expect(await tokenIn(runtime("sibling"))).toBe("rt-new");
+    expect(await tokenIn(runtime("other-account"))).toBe("rt-a");
+  });
+
   test("settles — an already-agreed pair produces no writes in either direction", async () => {
     // Guards against a push/pull ping-pong between two reconcilers.
     const account = join(root, "accounts", "account2");
@@ -650,6 +671,20 @@ describe("expiry staggering", () => {
     const dst = join(root, "near-dst.json");
     await writeStaggeredCopy(src, dst, "/runtime/alpha/claude", now);
 
+    expect(await readExpiry(dst)).toBe(trueExpiry);
+  });
+
+  test("does not pull a new runtime's expiry into Claude Code's own refresh lead", async () => {
+    // Otherwise a one-off launch rotates the token and logs out the open windows.
+    const now = Date.now();
+    const trueExpiry = now + 10 * 60_000 + 1_000;
+    const src = join(root, "lead.json");
+    await writeFile(src, JSON.stringify({ claudeAiOauth: { refreshToken: "r", expiresAt: trueExpiry } }));
+    const key = Array.from({ length: 200 }, (_, i) => `/runtime/p${i}/claude`)
+      .find((k) => staggerOffsetFor(k) === MAX_STAGGER_MS)!;
+
+    const dst = join(root, "lead-dst.json");
+    await writeStaggeredCopy(src, dst, key, now - 5 * 60_000);
     expect(await readExpiry(dst)).toBe(trueExpiry);
   });
 

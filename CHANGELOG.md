@@ -6,6 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- A short launch no longer logs out the open Claude windows of the same account: a renewed login reaches every runtime at once, and a new runtime does not renew a login that has minutes left.
 - On Linux `cue launch` runs under the process name `cue-launch` instead of `node`, so an OOM guard such as earlyoom can be told to spare it.
 - The launch loader highlights the active stage and shows elapsed seconds on slower launches. It honors `NO_COLOR` and `CUE_REDUCED_MOTION=1`.
 - Eligible interactive sessions get a one-time star or feedback request in agent guidance after the task. `cue star` and `cue sponsor` use the same command.

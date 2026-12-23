@@ -161,9 +161,11 @@ const STAGGER_BUCKETS = 8;
 /** The widest an expiry is pulled forward. */
 export const MAX_STAGGER_MS = (STAGGER_BUCKETS - 1) * STAGGER_STEP_MS;
 
-/** Never write an expiry this close to now — staggering must not fabricate an
- *  already-expired token and send every runtime to refresh at once. */
-const STAGGER_FLOOR_MS = 60_000;
+/** Never write an expiry this close to now. Claude Code refreshes a few minutes
+ *  before expiry, so a copy that lands inside that lead rotates the token the
+ *  moment it starts: a short `claude -p` launch then logs out every open window
+ *  of the account (2026-12-23: four windows). Such a copy keeps the true expiry. */
+const STAGGER_FLOOR_MS = 10 * 60_000;
 
 /**
  * What a runtime's copy of `sourceExpiresAt` should read once staggered.
@@ -510,11 +512,32 @@ export async function reconcileCredentials(
   accountDirs: string[],
 ): Promise<{ pushed: string[]; pulled?: string }> {
   const pushed: string[] = [];
-  const push = await rescueRuntimeCredentials(runtimeClaudeDir, accountDirs);
+  const push = await shareRotation(runtimeClaudeDir, accountDirs);
   if (push.rescued) pushed.push(push.to);
 
   const pull = await pullFreshestToRuntime(runtimeClaudeDir, accountDirs);
   return pull.pulled ? { pushed, pulled: pull.from } : { pushed };
+}
+
+/**
+ * Publish this runtime's rotated token to its account dir and, in the same
+ * step, to every other runtime of that account.
+ *
+ * The others hold a token that the rotation has just revoked. Waiting for each
+ * of them to poll leaves up to a minute in which one can present it and land on
+ * a login prompt.
+ */
+export async function shareRotation(
+  runtimeClaudeDir: string,
+  accountDirs: string[],
+): Promise<Awaited<ReturnType<typeof rescueRuntimeCredentials>>> {
+  const result = await rescueRuntimeCredentials(runtimeClaudeDir, accountDirs);
+  if (result.rescued) {
+    const owner = accountDirs.find((dir) => result.to.startsWith(join(dir, ".credentials.json")));
+    // `<runtimeRoot>/<key>/claude`
+    if (owner) await syncSourceToRuntimes(owner, dirname(dirname(runtimeClaudeDir)));
+  }
+  return result;
 }
 
 /** Reconcile cadence away from a rotation. Token lifetimes are ~8h, so a
@@ -524,8 +547,10 @@ export const RECONCILE_IDLE_MS = 60_000;
 /** Cadence across the rotation window. See `nextReconcileDelayMs`. */
 export const RECONCILE_ROTATION_MS = 5_000;
 
-/** Start polling fast this long before expiry… */
-const ROTATION_LEAD_MS = 10 * 60_000;
+/** Start polling fast this long before expiry… A sibling's copy may expire up to
+ *  MAX_STAGGER_MS before ours, and Claude Code refreshes it some minutes earlier
+ *  still, so the lead has to cover both. */
+const ROTATION_LEAD_MS = MAX_STAGGER_MS + 10 * 60_000;
 /** …and drop back this long after it, by which point any session that was
  *  going to contend for the rotation already has. */
 const ROTATION_TRAIL_MS = 30 * 60_000;
