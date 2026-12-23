@@ -589,6 +589,20 @@ describe("reconcileCredentials", () => {
     expect(await tokenIn(runtime("other-account"))).toBe("rt-a");
   });
 
+  test("fans out from the account dir that has the true expiry", async () => {
+    const trueExpiry = Date.now() + 8 * 3_600_000;
+    const current = join(root, "accounts", "current");
+    const behind = join(root, "accounts", "behind");
+    await writeAccountDir(current, UUID_B, { refreshToken: "rt-new", expiresAt: trueExpiry });
+    await writeAccountDir(behind, UUID_B, { refreshToken: "rt-old", expiresAt: 1000 });
+    const runtime = (key: string) => join(root, "runtime", key, "claude");
+    await writeAccountDir(runtime("pushing"), UUID_B, { refreshToken: "rt-new", expiresAt: trueExpiry - MAX_STAGGER_MS });
+    await writeAccountDir(runtime("sibling"), UUID_B, { refreshToken: "rt-old", expiresAt: 1000 });
+
+    await reconcileCredentials(runtime("pushing"), [behind, current]);
+    expect(await readExpiresAt(runtime("sibling"))).toBe(trueExpiry - staggerOffsetFor(runtime("sibling")));
+  });
+
   test("settles — an already-agreed pair produces no writes in either direction", async () => {
     // Guards against a push/pull ping-pong between two reconcilers.
     const account = join(root, "accounts", "account2");

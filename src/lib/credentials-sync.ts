@@ -533,9 +533,18 @@ export async function shareRotation(
 ): Promise<Awaited<ReturnType<typeof rescueRuntimeCredentials>>> {
   const result = await rescueRuntimeCredentials(runtimeClaudeDir, accountDirs);
   if (result.rescued) {
-    const owner = accountDirs.find((dir) => result.to.startsWith(join(dir, ".credentials.json")));
+    // Two account dirs can hold one account. Fan out from the one with the latest
+    // expiry: a rescued copy may carry this runtime's early expiry, and the others
+    // would subtract their own offset from it again.
+    const uuid = await readAccountUuid(runtimeClaudeDir);
+    let owner: { dir: string; expiresAt: number } | undefined;
+    for (const dir of accountDirs) {
+      if ((await readAccountUuid(dir)) !== uuid) continue;
+      const expiresAt = await readExpiresAt(dir);
+      if (!owner || expiresAt > owner.expiresAt) owner = { dir, expiresAt };
+    }
     // `<runtimeRoot>/<key>/claude`
-    if (owner) await syncSourceToRuntimes(owner, dirname(dirname(runtimeClaudeDir)));
+    if (owner) await syncSourceToRuntimes(owner.dir, dirname(dirname(runtimeClaudeDir)));
   }
   return result;
 }
