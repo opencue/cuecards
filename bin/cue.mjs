@@ -65,8 +65,10 @@ async function globalNpm(path) {
       : spawnSync("npm", args, options);
   }
   const globalRoot = npm(["root", "-g"], 2_000);
-  if (globalRoot.status !== 0 || !globalRoot.stdout.trim()) return null;
-  if (join(realpathSync(globalRoot.stdout.trim()), "cue-ai") !== pkgRoot) return;
+  const root = globalRoot.status === 0 && globalRoot.stdout.trim();
+  if (!root) return null;
+  // npm prints the folder it would use, so it may not exist yet.
+  if (!existsSync(root) || join(realpathSync(root), "cue-ai") !== pkgRoot) return;
   return npm;
 }
 
