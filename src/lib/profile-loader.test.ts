@@ -966,3 +966,17 @@ describe("mcpPrune resolution", () => {
     expect((await loadProfile("cp-off+cp-off2")).mcpPrune).toBeUndefined();
   });
 });
+
+describe("userSkills resolution", () => {
+  test("leaf wins, and a composite takes the union or everything", async () => {
+    await writeProfile("us-all", "name: us-all\ndescription: no list\n");
+    await writeProfile("us-none", "name: us-none\ndescription: none\nuserSkills: []\n");
+    await writeProfile("us-one", "name: us-one\ndescription: one\ninherits: us-none\nuserSkills: [a]\n");
+    await writeProfile("us-inherit", "name: us-inherit\ndescription: inherits\ninherits: us-none\n");
+    expect((await loadProfile("us-all")).userSkills).toBeUndefined();
+    expect((await loadProfile("us-one")).userSkills).toEqual(["a"]);
+    expect((await loadProfile("us-inherit")).userSkills).toEqual([]);
+    expect((await loadProfile("us-none+us-one")).userSkills).toEqual(["a"]);
+    expect((await loadProfile("us-none+us-all")).userSkills).toBeUndefined();
+  });
+});

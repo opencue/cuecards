@@ -9,6 +9,7 @@ import { isAbsolute, join } from "node:path";
 import { existsSync, readFileSync, readdirSync, } from "node:fs";
 
 import { configDir } from "../lib/config-paths";
+import { readUserMcps } from "../lib/user-mcps";
 import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
 import { loadProfile, listProfiles } from "../lib/profile-loader";
@@ -72,7 +73,7 @@ export function quickDiagnose(
   }
 
   // Check MCPs exist in registry
-  const mcpIds = new Set<string>();
+  const mcpIds = new Set<string>(Object.keys(readUserMcps()));
   for (const file of ["claude.sanitized.json", "claude_runtime.sanitized.json", "codex.sanitized.json"]) {
     try {
       const raw = JSON.parse(readFileSync(join(mcpConfigsDir, file), "utf8"));

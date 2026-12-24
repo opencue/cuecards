@@ -68,6 +68,12 @@
       "enum": ["off", "profile", "all"],
       "description": "Default non-interactive MCP prune mode at launch. off (default): keep all MCPs. profile: drop unused profile-declared MCPs. all: also drop unused global servers from the runtime .claude.json. Only ever drops MCPs no active skill needs and that aren't pinned. Leaf-wins through inheritance; most-aggressive wins across composite parts; env CUE_PRUNE_MCPS overrides."
     },
+    "userSkills": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true,
+      "description": "Names from ~/.config/cue/user-skills this profile takes. Omit for all of them, [] for none. Leaf-wins through inheritance; a composite takes the union, or all when any part omits the field."
+    },
     "contextWindow": {
       "type": "integer",
       "minimum": 1,

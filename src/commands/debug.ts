@@ -14,6 +14,7 @@ import { existsSync, readFileSync, lstatSync, readlinkSync } from "node:fs";
 import { homedir } from "node:os";
 
 import { loadProfile } from "../lib/profile-loader";
+import { readUserMcps } from "../lib/user-mcps";
 import { resolveProfileForCwd } from "../lib/cwd-resolver";
 import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 
@@ -95,7 +96,7 @@ export async function run(args: string[]): Promise<number> {
 
   // 4. MCPs
   process.stdout.write(`\n  ${bold("④ MCPs")} (${profile.mcps.length})\n`);
-  const mcpIds = new Set<string>();
+  const mcpIds = new Set<string>(Object.keys(readUserMcps()));
   for (const file of ["claude_runtime.sanitized.json", "claude.sanitized.json", "codex.sanitized.json"]) {
     try {
       const raw = JSON.parse(readFileSync(join(MCP_CONFIGS_DIR, file), "utf8"));

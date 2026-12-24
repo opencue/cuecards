@@ -22,7 +22,9 @@ import { loadProfile } from "../lib/profile-loader";
 import { resolveActiveProfile } from "../lib/cwd-resolver";
 import { repoRoot } from "../lib/repo-root";
 import { loadMcpMemory, saveMcpMemory, type McpMemoryEntry } from "../lib/mcp-memory";
+import { loadAllMcpIds } from "../lib/mcp-catalog";
 import { loadMcpRegistry } from "../lib/runtime-install";
+import { readUserMcps } from "../lib/user-mcps";
 
 const PROFILES_DIR = process.env.CUE_PROFILES_DIR ?? join(repoRoot(), "profiles");
 const MCP_CONFIGS_DIR = join(repoRoot(), "resources", "mcps", "configs");
@@ -120,17 +122,6 @@ async function resolveMcpLaunchConfig(id: string): Promise<McpServerConfig | nul
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function loadAllMcpIds(): string[] {
-  const ids = new Set<string>();
-  for (const file of ["claude.sanitized.json", "claude_runtime.sanitized.json", "codex.sanitized.json"]) {
-    try {
-      const raw = JSON.parse(readFileSync(join(MCP_CONFIGS_DIR, file), "utf8"));
-      if (raw.servers) for (const id of Object.keys(raw.servers)) ids.add(id);
-    } catch { /* file may not exist */ }
-  }
-  return [...ids].sort();
-}
 
 function getMcpDescription(id: string): string {
   try {
@@ -489,6 +480,8 @@ function shallowCheck(id: string, config: McpServerConfig | null): ProbeResult {
 }
 
 function loadMcpConfig(id: string): Record<string, unknown> | null {
+  const own = readUserMcps()[id];
+  if (own) return own;
   for (const file of ["claude_runtime.sanitized.json", "claude.sanitized.json"]) {
     try {
       const raw = JSON.parse(readFileSync(join(MCP_CONFIGS_DIR, file), "utf8"));

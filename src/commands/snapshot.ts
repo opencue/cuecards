@@ -49,6 +49,7 @@ export function snapshotProfile(profile: ResolvedProfile): Profile {
     iconImage: profile.iconImage,
     model: profile.model,
     mcpPrune: profile.mcpPrune,
+    userSkills: profile.userSkills ? [...profile.userSkills] : undefined,
     contextWindow: profile.contextWindow,
     bundles: profile.bundles ? [...profile.bundles] : undefined,
     agents: [...profile.agents],

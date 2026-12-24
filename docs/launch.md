@@ -221,6 +221,35 @@ Every entry whose target holds a `SKILL.md` is linked into the runtime's flat
 name wins. Adding or removing a link rebuilds the runtime on the next launch.
 The folder is machine-local; shipped profiles never reference it.
 
+A profile takes every user skill unless it names the ones it wants:
+
+```yaml
+userSkills: [pricing-strategist]   # only this one; [] takes none
+```
+
+### Your own MCP servers
+
+`~/.config/cue/mcps.json` adds servers to cue's catalog. It has the same shape as Claude Code's `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "my-server": {
+      "type": "http",
+      "url": "https://example.com/mcp",
+      "headers": { "Authorization": "Bearer ${MY_TOKEN}" }
+    }
+  }
+}
+```
+
+List the id under `mcps:` in a profile to load it. An entry replaces a shipped server with the same id, for Claude Code
+and Codex. Write secrets as `${VAR}`, never as plain text.
+
+Codex does not expand `${VAR}` itself. cue translates `Authorization: Bearer ${VAR}`, a header whose whole value is
+`${VAR}`, and an `env` entry named after its variable (`"API_KEY": "${API_KEY}"`). Other references, for example inside
+`url` or `args`, work in Claude Code only. So does a server with `"type": "sse"`: Codex has no SSE transport.
+
 When `CUE_REAL_CODEX` wraps a materialized Codex launch in Oh My Codex, Cue
 declares that it owns this runtime. An OMX version that supports
 `OMX_DEFERRED_UPDATE_SETUP=external` still updates after you accept and exit,

@@ -34,6 +34,7 @@ import { reconcileCodexHooks } from "../lib/codex-hooks";
 import { parseBaseCodexConfig } from "../lib/codex-config";
 import { runtimePathKey } from "../lib/runtime-materializer";
 import { configDir } from "../lib/config-paths";
+import { readUserMcps } from "../lib/user-mcps";
 
 const PROFILES_DIR = process.env.CUE_PROFILES_DIR ?? join(repoRoot(), "profiles");
 const SKILLS_ROOT = localSkillsRoot();
@@ -72,7 +73,7 @@ export interface Issue {
 }
 
 function loadAllMcpIds(): Set<string> {
-  const ids = new Set<string>();
+  const ids = new Set<string>(Object.keys(readUserMcps()));
   for (const file of ["claude.sanitized.json", "claude_runtime.sanitized.json", "codex.sanitized.json"]) {
     try {
       const raw = JSON.parse(readFileSync(join(MCP_CONFIGS_DIR, file), "utf8"));

@@ -30,7 +30,7 @@ import { join } from "node:path";
 
 import type { AgentKind, ResolvedProfile } from "../../profiles/_types";
 import { materializeRuntime } from "./runtime-materializer";
-import { resolveNpxSkillSources } from "../commands/launch";
+import { resolveNpxSkillSources } from "./npx-skill-sources";
 
 let root: string;
 

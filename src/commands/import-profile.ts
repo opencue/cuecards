@@ -194,7 +194,7 @@ async function cmdExport(args: string[]): Promise<number> {
   if (!validateProfileName(name)) throw new Error("Choose a valid export --name (required for composite profiles)");
   const data: Profile = {
     name, description: profile.description, icon: profile.icon, kind: profile.kind, model: profile.model,
-    contextWindow: profile.contextWindow, mcpPrune: profile.mcpPrune, agents: profile.agents,
+    contextWindow: profile.contextWindow, mcpPrune: profile.mcpPrune, userSkills: profile.userSkills, agents: profile.agents,
     skills: { local: profile.skills.local, npx: profile.skills.npx }, mcps: profile.mcps, plugins: profile.plugins,
     persona: profile.persona, persona_routing: profile.personaRouting, rules: profile.rules,
     commands: profile.commands, subagents: profile.subagents, hooks: profile.hooks,

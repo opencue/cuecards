@@ -20,6 +20,7 @@ import { loadProfile } from "../lib/profile-loader";
 import { resolveActiveProfile } from "../lib/cwd-resolver";
 import { getAdapter, AGENT_IDS, } from "../lib/agent-adapters";
 import { repoRoot, localSkillsRoot } from "../lib/repo-root";
+import { readUserMcps } from "../lib/user-mcps";
 
 const SKILLS_ROOT = localSkillsRoot();
 const MCP_CONFIGS_DIR = join(repoRoot(), "resources", "mcps", "configs");
@@ -31,13 +32,14 @@ function loadSkillContent(id: string): { id: string; content: string } | null {
 }
 
 function loadMcpRegistry(): Record<string, unknown> {
+  const own = readUserMcps();
   for (const file of ["claude_runtime.sanitized.json", "claude.sanitized.json"]) {
     try {
       const raw = JSON.parse(readFileSync(join(MCP_CONFIGS_DIR, file), "utf8"));
-      if (raw.servers) return raw.servers;
+      if (raw.servers) return { ...raw.servers, ...own };
     } catch {}
   }
-  return {};
+  return own;
 }
 
 export async function run(args: string[]): Promise<number> {

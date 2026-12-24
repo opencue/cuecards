@@ -22,6 +22,9 @@ test("lists linked skill dirs with a SKILL.md and skips broken, empty and badly 
   symlinkSync(empty, join(dir, "no-skill-md"));
   symlinkSync(clone, join(dir, ".hidden"));
 
-  expect(readUserSkills(dir)).toEqual([{ slug: "pricing-strategist", src: clone }]);
-  expect(readUserSkills(join(root, "nope"))).toEqual([]);
+  expect(readUserSkills(undefined, dir)).toEqual([{ slug: "pricing-strategist", src: clone }]);
+  expect(readUserSkills(undefined, join(root, "nope"))).toEqual([]);
+  expect(readUserSkills([], dir)).toEqual([]);
+  expect(readUserSkills(["other"], dir)).toEqual([]);
+  expect(readUserSkills(["pricing-strategist"], dir)).toHaveLength(1);
 });
