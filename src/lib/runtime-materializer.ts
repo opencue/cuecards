@@ -519,7 +519,7 @@ export async function copyUnlessPresent(src: string, dest: string): Promise<void
 
 const HOOK_SCRIPT_EXTS = [".sh", ".py", ".js", ".mjs", ".ts"] as const;
 
-/** Name and content of the hook files a runtime copies, so that a new version of one rebuilds the runtime. */
+/** Name and content of the hook or quality gate files a runtime copies, so that a new version of one rebuilds the runtime. */
 export async function hookFilesText(refs: string[], dir: string): Promise<string> {
   let text = "";
   for (const ref of refs) {
@@ -1345,7 +1345,8 @@ async function materializeRuntimeUnlocked(
         ? "\nuser-claude-md-import"
         : "") +
       (agent === "claude-code" && isNpmManaged(resourcesDir("hooks"))
-        ? await hookFilesText(effectiveHookList(profile, agent), resourcesDir("hooks"))
+        ? await hookFilesText(effectiveHookList(profile, agent), resourcesDir("hooks")) +
+          await hookFilesText(profile.qualityGates ?? [], resourcesDir("quality-gates"))
         : ""),
     effectiveInput.skillSourceFingerprint,
     conditionalSkills.length ? conditionalSkills : undefined,
@@ -1460,7 +1461,8 @@ async function materializeRuntimeUnlocked(
   // `.../resources/quality-gates/lint-skill-pass` (no such file) and the
   // lstat fails silently, leaving the gate undeployed at Stop time.
   if (agent === "claude-code") {
-    await symlinkResources(profile.qualityGates ?? [], join(tmpDir, "quality-gates"), resourcesDir("quality-gates"), ".sh");
+    await symlinkResources(profile.qualityGates ?? [], join(tmpDir, "quality-gates"), resourcesDir("quality-gates"), ".sh",
+      undefined, isNpmManaged(resourcesDir("quality-gates")) ? copyUnlessPresent : linkUnlessPresent);
   }
 
   // 2. settings.json (Claude) or config.toml (Codex) — Claude-only first cut.

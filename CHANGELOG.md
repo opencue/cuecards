@@ -6,7 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- Hooks of open Claude sessions keep working while npm updates cue: a runtime of an npm install now has its own copy of them. Before, they failed for a few seconds with "No such file or directory".
+- Hooks and quality gates of open Claude sessions keep working while npm updates cue: a runtime of an npm install, once built by this version, has its own copy of them. Before, they failed for a few seconds with "No such file or directory".
 - cue updates itself also when another Node is first on `PATH`: it uses the npm next to its own copy. When no npm manages the copy, it says so.
 - `cue sync` and `cue install` run inside a session link runtimes to the account folder, not to the session's temporary one, so the links no longer break when the session ends.
 - `cue doctor` no longer reports Codex hooks as stale (D11) when the user's context-mode installation added them.

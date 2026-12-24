@@ -2434,11 +2434,13 @@ describe("materializeRuntime", () => {
       hooks: { Stop: [{ hooks: [{ type: "command", command: "bash ${CLAUDE_CONFIG_DIR}/hooks/demo.sh" }] }] },
     }));
     await writeFile(join(hooks, "demo.sh"), "echo one\n");
+    await mkdir(join(pkg, "resources", "quality-gates"));
+    await writeFile(join(pkg, "resources", "quality-gates", "gate.sh"), "exit 0\n");
     const before = process.env.CUE_REPO_ROOT;
     process.env.CUE_REPO_ROOT = pkg;
     try {
       const build = () => materializeRuntime({
-        profile: { ...sampleProfile, name: "test-npm-hooks", inheritanceChain: ["test-npm-hooks"], rules: [], commands: [], hooks: ["demo.json"] },
+        profile: { ...sampleProfile, name: "test-npm-hooks", inheritanceChain: ["test-npm-hooks"], rules: [], commands: [], hooks: ["demo.json"], qualityGates: ["gate"] },
         agent: "claude-code",
         runtimeRoot: join(root, "runtime"),
         skillSourceLookup: async (id) => `/fake/source/${id}`,
@@ -2453,6 +2455,7 @@ describe("materializeRuntime", () => {
       // npm takes the package away while it installs the next version.
       await rm(pkg, { recursive: true });
       expect(await readFile(script, "utf8")).toBe("echo two\n");
+      expect(await readFile(join(dirname(script), "..", "quality-gates", "gate.sh"), "utf8")).toBe("exit 0\n");
     } finally {
       if (before === undefined) delete process.env.CUE_REPO_ROOT;
       else process.env.CUE_REPO_ROOT = before;
