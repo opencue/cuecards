@@ -35,6 +35,7 @@ import { join } from "node:path";
 
 import { ProfileError, type ResolvedProfile } from "../../profiles/_types";
 import { repoRoot } from "./repo-root";
+import { userMcpsFor } from "./user-mcps";
 
 // ---------------------------------------------------------------------------
 // Errors
@@ -150,7 +151,8 @@ async function readSanitized(
   }
   return {
     server_key: serverKey,
-    servers: servers as Record<string, unknown>,
+    // The user's own mcps.json extends the shipped catalog only, never an explicitly chosen root.
+    servers: root === DEFAULT_CONFIGS_ROOT ? { ...servers, ...userMcpsFor(agent) } : servers as Record<string, unknown>,
     source: typeof obj.source === "string" ? obj.source : undefined,
     source_path:
       typeof obj.source_path === "string" ? obj.source_path : undefined,

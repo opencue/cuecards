@@ -20,6 +20,8 @@ import {
   filterUnavailableMcpServers,
   type CommandAvailabilityOptions,
 } from "./mcp-availability";
+import { formatNpxDegraded } from "./launch-format";
+import { resolveNpxSkillSources, withNpxSkills } from "./npx-skill-sources";
 import { listAllSkillIds, createLocalSkillResolver } from "./resolver-local";
 import {
   materializeRuntime,
@@ -28,6 +30,7 @@ import {
   type McpServerConfig,
   type MaterializeOutput,
 } from "./runtime-materializer";
+import { userMcpsFor } from "./user-mcps";
 
 export type RuntimeAgent = Extract<AgentKind, "claude-code" | "codex">;
 
@@ -135,6 +138,11 @@ export async function loadMcpRegistry(
     }
   } catch (err) {
     debug("runtime-install:master-config", err);
+  }
+
+  // The user's own ~/.config/cue/mcps.json wins; a caller with its own root gets only that root.
+  if (options.root === undefined) {
+    Object.assign(merged, userMcpsFor(agent === "claude-code" ? "claude" : "codex"));
   }
 
   const available = filterUnavailableMcpServers(
@@ -305,14 +313,25 @@ export interface PrepareRuntimeOptions {
 export async function prepareRuntime(
   options: PrepareRuntimeOptions,
 ): Promise<MaterializeOutput> {
+  // Same npx skills as `cue launch`; without them a rebuild drops every skill that comes from a remote repo.
+  const npxSkills = await resolveNpxSkillSources(options.profile, {
+    agent: options.agent,
+    onDegraded: (failures) => {
+      for (const line of formatNpxDegraded(failures, { detailed: true })) process.stderr.write(`${line}\n`);
+    },
+  });
+  const resolveLocalSkill = createLocalSkillResolver();
   return materializeRuntime({
-    profile: options.profile,
+    profile: withNpxSkills(options.profile, npxSkills),
     agent: options.agent,
     // Same user skills as `cue launch`, so a sync/install rebuild does not drop their links.
-    userSkills: readUserSkills(),
+    userSkills: readUserSkills(options.profile.userSkills),
     runtimeRoot: join(configDir(), "runtime"),
     runtimeKey: options.runtimeKey,
-    skillSourceLookup: createLocalSkillResolver(),
+    skillSourceLookup: (id) => {
+      const path = npxSkills.get(id);
+      return path ? Promise.resolve(path) : resolveLocalSkill(id);
+    },
     mcpRegistry: await loadMcpRegistry(options.agent),
     userClaudeMd:
       options.userMemory ?? (await readUserAgentMemory(options.agent)),

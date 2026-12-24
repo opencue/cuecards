@@ -85,10 +85,8 @@ import {
 import { ensureClaudeLogoPath } from "../lib/claude-logo";
 import { createLocalSkillResolver } from "../lib/resolver-local";
 import { createCatalogSkillStore } from "../lib/catalog-skill-updates";
-import {
-  resolveNpxDetailed,
-  type NpxEntryFailure,
-} from "../lib/resolver-npx";
+import { type NpxEntryFailure } from "../lib/resolver-npx";
+import { resolveNpxSkillSources, withNpxSkills } from "../lib/npx-skill-sources";
 import {
   expandSkillWildcards,
   forceInlineUserClaudeMd,
@@ -109,7 +107,7 @@ import {
   serviceCompanions,
   type CompanionSignal,
 } from "../lib/companion-detect";
-import type { AgentKind, LinkPlan, ResolvedProfile } from "../../profiles/_types";
+import type { AgentKind, ResolvedProfile } from "../../profiles/_types";
 import type {
   ProfileAffinity,
   UniversalSuggestion,
@@ -1768,74 +1766,6 @@ async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<void> {
 // authmuxAccountTag — moved to src/lib/launch-format.ts; re-exported for back-compat.
 export { authmuxAccountTag } from "../lib/launch-format";
 
-interface ResolveNpxSkillSourcesOptions {
-  resolveNpx?: (profile: ResolvedProfile) => Promise<LinkPlan[]>;
-  offline?: true;
-  /**
-   * Called when some remote skills could not be fetched and the launch is
-   * continuing without them. Not called on a clean resolve.
-   */
-  onDegraded?: (failures: NpxEntryFailure[]) => void;
-  /**
-   * Drop npx entries scoped to a different agent. Omit to resolve every entry,
-   * which is what the diagnostics callers (doctor, validate) want.
-   */
-  agent?: AgentKind;
-}
-
-/**
- * Locate profile npx skills for either Claude Code or Codex materialization.
- *
- * A remote skill repo is a network dependency, and the network is not a
- * launch-blocking dependency: when a fetch fails after its retries, the entry
- * degrades to whatever is already cached (often everything, since the cache is
- * keyed by repo+pin) and the launch proceeds. Missing skills are reported to
- * `onDegraded`, never thrown — losing one skill must not cost the session.
- *
- * `agents:` on an entry scopes it the same way it already scopes local skills,
- * MCPs, and plugins in the materializer. Without this filter a profile that
- * serves one agent from npx and the other from a plugin (ponytail) would link
- * the same skills twice on the plugin side.
- */
-export async function resolveNpxSkillSources(
-  profile: ResolvedProfile,
-  opts: ResolveNpxSkillSourcesOptions = {},
-): Promise<Map<string, string>> {
-  const sources = new Map<string, string>();
-  const scoped = opts.agent === undefined
-    ? profile
-    : {
-      ...profile,
-      skills: {
-        ...profile.skills,
-        npx: profile.skills.npx.filter((entry) =>
-          !entry.agents || entry.agents.length === 0 || entry.agents.includes(opts.agent!),
-        ),
-      },
-    };
-  if (scoped.skills.npx.length === 0) return sources;
-
-  // Always honor the profile's repo+pin through Cue's cache. A same-named
-  // marketplace skill has no trustworthy provenance and must not override it.
-  if (opts.resolveNpx) {
-    for (const plan of await opts.resolveNpx(scoped)) {
-      sources.set(basename(plan.target), plan.source);
-    }
-    return sources;
-  }
-
-  const { plans, failures } = await resolveNpxDetailed(scoped, {
-    offline: opts.offline,
-    tolerateFetchFailure: true,
-  });
-  for (const plan of plans) {
-    sources.set(basename(plan.target), plan.source);
-  }
-  if (failures.length > 0) opts.onDegraded?.(failures);
-
-  return sources;
-}
-
 /** An explicit npx entry wins over a catalog alias even if its fetch fails. */
 export function catalogSkillsForLaunch(
   profile: ResolvedProfile,
@@ -3037,21 +2967,7 @@ export async function run(args: string[]): Promise<number> {
         npxDegraded.push(...failures);
       },
     }));
-    if (npxSkillMap.size > 0) {
-      const existingIds = new Set(profile.skills.local.map((skill) => skill.id));
-      const newSkills = [...npxSkillMap.keys()]
-        .filter((id) => !existingIds.has(id))
-        .map((id) => ({ id }));
-      if (newSkills.length > 0) {
-        profile = {
-          ...profile,
-          skills: {
-            ...profile.skills,
-            local: [...profile.skills.local, ...newSkills],
-          },
-        };
-      }
-    }
+    profile = withNpxSkills(profile, npxSkillMap);
 
     progress("Preparing…", "");
     const resolveLocalSkill = createLocalSkillResolver();
@@ -3072,7 +2988,7 @@ export async function run(args: string[]): Promise<number> {
       credentialsSource,
       codexBaseConfig: canonicalCodexConfigPath(),
       codexExternalSkillPaths,
-      userSkills: readUserSkills(),
+      userSkills: readUserSkills(profile.userSkills),
       disabledMcpIds: mcpDisabledIds,
     });
     const nonInteractiveAgent = agentKind === "claude-code"

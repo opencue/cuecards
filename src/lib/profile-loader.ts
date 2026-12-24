@@ -596,6 +596,7 @@ function foldChain(chain: Profile[]): ResolvedProfile {
       contextWindow: child.contextWindow ?? acc.contextWindow,
       // Prune mode is leaf-wins through single inheritance, same as model.
       mcpPrune: child.mcpPrune ?? acc.mcpPrune,
+      userSkills: child.userSkills ?? acc.userSkills,
       // Codex config.toml overrides merge key by key, child wins.
       codex: mergeCodexConfig(acc.codex, child.codex),
       // agents: arrays merge by dedupe; if neither parent nor child declares
@@ -670,6 +671,7 @@ function normalizeToResolved(p: Profile, chain: string[]): ResolvedProfile {
     model: p.model,
     contextWindow: p.contextWindow,
     mcpPrune: p.mcpPrune,
+    userSkills: p.userSkills ? [...p.userSkills] : undefined,
     codex: p.codex ? { ...p.codex } : undefined,
     agents: p.agents && p.agents.length > 0 ? [...p.agents] : [],
     inherits: p.inherits,
@@ -789,6 +791,10 @@ function foldComposite(
     // a part that opts into pruning enables it. Safe — prune only drops unused,
     // non-pinned MCPs, so a higher mode can never starve a part's skill.
     mcpPrune: mostAggressivePrune(parts.map((p) => p.mcpPrune)),
+    // Union across parts; a part without a list takes every user skill, so the composite does too.
+    userSkills: parts.every((p) => p.userSkills)
+      ? [...new Set(parts.flatMap((p) => p.userSkills!))]
+      : undefined,
     // Codex overrides merge like `env` does across a composite: later parts win
     // per key, so stacking a stricter part on the right tightens the runtime.
     codex: head.codex ? { ...head.codex } : undefined,
@@ -837,6 +843,7 @@ function foldComposite(
       // Already the most-aggressive across all parts (computed in the initial
       // acc); preserve it rather than recomputing per fold step.
       mcpPrune: acc.mcpPrune,
+      userSkills: acc.userSkills,
       codex: mergeCodexConfig(acc.codex, next.codex),
       agents: dedupePrimitiveArray(
         acc.agents,

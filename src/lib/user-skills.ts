@@ -3,7 +3,7 @@
  *
  * Put a symlink (or a directory) per skill in `~/.config/cue/user-skills/<name>`; each entry whose target contains a
  * `SKILL.md` is linked flat into every runtime's `skills/` dir, so Claude Code and Codex sessions both get it. A
- * profile's own skill with the same slug wins. Machine-local by design: shipped profiles never carry these paths.
+ * profile's own skill with the same slug wins, and a profile can name the ones it takes with `userSkills:`. Machine-local by design: shipped profiles never carry these paths.
  */
 import { existsSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -22,8 +22,11 @@ export function userSkillsDir(): string {
   return join(configDir(), "user-skills");
 }
 
-/** Valid user skills, sorted by slug. Missing dir, broken links and entries without SKILL.md are skipped. */
-export function readUserSkills(dir: string = userSkillsDir()): UserSkill[] {
+/**
+ * Valid user skills, sorted by slug. Missing dir, broken links and entries without SKILL.md are skipped.
+ * `only` is the profile's `userSkills` list: undefined takes every skill, `[]` takes none.
+ */
+export function readUserSkills(only?: readonly string[], dir: string = userSkillsDir()): UserSkill[] {
   let names: string[];
   try {
     names = readdirSync(dir);
@@ -32,7 +35,7 @@ export function readUserSkills(dir: string = userSkillsDir()): UserSkill[] {
   }
   const out: UserSkill[] = [];
   for (const slug of names.sort()) {
-    if (!SLUG.test(slug)) continue;
+    if (!SLUG.test(slug) || (only && !only.includes(slug))) continue;
     try {
       const src = realpathSync(join(dir, slug));
       if (!statSync(src).isDirectory() || !existsSync(join(src, "SKILL.md"))) continue;

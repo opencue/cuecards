@@ -98,7 +98,7 @@ Press Ctrl+C to stop.
       await materializeRuntime({
         profile: freshProfile,
         agent: "claude-code",
-        userSkills: readUserSkills(),
+        userSkills: readUserSkills(freshProfile.userSkills),
         runtimeRoot,
         skillSourceLookup: async (id) => {
           return await resolveLocalSkill(id);

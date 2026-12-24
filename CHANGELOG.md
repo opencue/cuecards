@@ -6,6 +6,9 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- `cue sync` and `cue install` keep the skills a profile takes from remote repositories (`skills.npx`). Before, they dropped them until the next launch.
+- Add your own MCP servers in `~/.config/cue/mcps.json`. An update of cue does not touch the file.
+- A profile can name the user skills it takes with `userSkills:`; `userSkills: []` takes none.
 - A short launch no longer logs out the open Claude windows of the same account: a renewed login reaches every runtime at once, and a new runtime does not renew a login that has minutes left.
 - On Linux `cue launch` runs under the process name `cue-launch` instead of `node`, so an OOM guard such as earlyoom can be told to spare it.
 - The launch loader highlights the active stage and shows elapsed seconds on slower launches. It honors `NO_COLOR` and `CUE_REDUCED_MOTION=1`.

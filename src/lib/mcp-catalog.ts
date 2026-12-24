@@ -19,6 +19,7 @@ import { readFile, writeFile, access } from "node:fs/promises";
 import { resolve, join } from "node:path";
 
 import { profilesDir, repoRoot } from "./repo-root";
+import { readUserMcps } from "./user-mcps";
 
 function configsDir(): string {
   return join(repoRoot(), "resources", "mcps", "configs");
@@ -49,9 +50,9 @@ interface ServerConfig {
   type?: string;
 }
 
-/** Union of server ids across all sanitized config snapshots, sorted. */
+/** Union of server ids across all sanitized config snapshots and the user's own mcps.json, sorted. */
 export function loadAllMcpIds(): string[] {
-  const ids = new Set<string>();
+  const ids = new Set<string>(Object.keys(readUserMcps()));
   for (const file of CONFIG_FILES) {
     try {
       const raw = JSON.parse(readFileSync(join(configsDir(), file), "utf8"));
@@ -65,6 +66,8 @@ export function loadAllMcpIds(): string[] {
 
 /** First matching server config for `id` across the snapshots, or null. */
 function loadServerConfig(id: string): ServerConfig | null {
+  const own = readUserMcps()[id];
+  if (own) return own as ServerConfig;
   for (const file of CONFIG_FILES) {
     try {
       const raw = JSON.parse(readFileSync(join(configsDir(), file), "utf8"));

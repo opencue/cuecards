@@ -82,6 +82,8 @@ export interface Profile {
   iconImage?: string;
   /** Default non-interactive prune mode; `CUE_PRUNE_MCPS` overrides per launch. */
   mcpPrune?: McpPruneMode;
+  /** Names from `~/.config/cue/user-skills` this profile takes. Omit for all, `[]` for none. */
+  userSkills?: string[];
   /**
    * Target main-session model id (e.g. "claude-opus-4-8"). Advisory only — cue
    * can't pin the main session model (that's a per-launch `/model` choice) — but

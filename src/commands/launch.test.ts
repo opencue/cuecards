@@ -16,7 +16,6 @@ import {
   ownsPaneBadge,
   relativeTime,
   formatNpxDegraded,
-  resolveNpxSkillSources,
   catalogSkillsForLaunch,
   shouldAppendUserClaudeMd,
   userClaudeMdImport,
@@ -24,6 +23,7 @@ import {
   splitSkillBytes,
   tokenLevelEmoji,
 } from "./launch";
+import { resolveNpxSkillSources } from "../lib/npx-skill-sources";
 import { DIVIDER_PREFIX } from "../lib/picker";
 import type { PickerOption } from "../lib/picker";
 import { visibleWidth } from "../lib/picker/ui";
