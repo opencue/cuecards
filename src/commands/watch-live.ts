@@ -5,6 +5,7 @@
  * On change: re-runs materialization with 500ms debounce.
  */
 
+import { formatNpxDegraded } from "../lib/launch-format";
 import { resolveNpxSkillSources, withNpxSkills } from "../lib/npx-skill-sources";
 import { readUserSkills } from "../lib/user-skills";
 import { watch, existsSync, } from "node:fs";
@@ -91,7 +92,12 @@ Press Ctrl+C to stop.
       const { materializeRuntime } = await import("../lib/runtime-materializer");
       const { resolveLocalSkill } = await import("../lib/resolver-local");
       const loaded = await loadProfile(profileName!);
-      const npxSkills = await resolveNpxSkillSources(loaded, { agent: "claude-code" });
+      const npxSkills = await resolveNpxSkillSources(loaded, {
+        agent: "claude-code",
+        onDegraded: (failures) => {
+          for (const line of formatNpxDegraded(failures, { detailed: true })) process.stderr.write(`[watch] ${line}\n`);
+        },
+      });
       const freshProfile = withNpxSkills(loaded, npxSkills);
       const { homedir } = await import("node:os");
       const runtimeRoot = join(

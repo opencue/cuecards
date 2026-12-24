@@ -248,7 +248,7 @@ and Codex. Write secrets as `${VAR}`, never as plain text.
 
 Codex does not expand `${VAR}` itself. cue translates `Authorization: Bearer ${VAR}`, a header whose whole value is
 `${VAR}`, and an `env` entry named after its variable (`"API_KEY": "${API_KEY}"`). Other references, for example inside
-`url` or `args`, work in Claude Code only.
+`url` or `args`, work in Claude Code only. So does a server with `"type": "sse"`: Codex has no SSE transport.
 
 When `CUE_REAL_CODEX` wraps a materialized Codex launch in Oh My Codex, Cue
 declares that it owns this runtime. An OMX version that supports
