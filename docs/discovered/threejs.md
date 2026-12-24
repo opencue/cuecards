@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 

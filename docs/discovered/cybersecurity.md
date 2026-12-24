@@ -2,7 +2,7 @@
 title: "Claude Code Skills for cybersecurity"
 description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
@@ -12,6 +12,21 @@ tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="lachowkinman-bot-twitter-longform-dd"></a>
+## 💎 [lachowkinman-bot/twitter-longform-dd](https://github.com/lachowkinman-bot/twitter-longform-dd)
+
+**★ 0** · exceptional (score 12.5) · Python · tags: agent-skill, agent-skills, apache-2-0, claude-skill, due-diligence
+
+X/Twitter longform fact-check & reuse-oriented due diligence Agent Skill (twitter-longform-dd): evidence traceability, red/yellow/green flags, reuse cards, ontology graph, skill distillation, overall review, corpus/coverage inventory audit, backend fallback & re-freeze; Apache-2.0; English/中文 README
+
+✅ SKILL.md
+
+```bash
+cue skills add lachowkinman-bot/twitter-longform-dd --profile cybersecurity
+```
 
 ---
 
@@ -31,7 +46,7 @@ cue skills add sattyamjjain/agent-airlock --profile cybersecurity
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3328** · exceptional (score 10.5) · Python · tags: agentskills, claude, skills
+**★ 3334** · exceptional (score 10.5) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -50,19 +65,6 @@ Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph,
 
 ```bash
 cue skills add philpaz/recusal --profile cybersecurity
-```
-
----
-
-<a id="stillopen-stillopen"></a>
-## ✨ [stillopen/stillopen](https://github.com/stillopen/stillopen)
-
-**★ 0** · strong (score 5) · Python · tags: appsec, claude-skill, detection-engineering, express, fastapi
-
-Security audit for SaaS apps on Next.js, Express or FastAPI with Supabase, Stripe and Vercel: 57 code checks, 12 read-only live probes and 205 Sigma rules for log hunting. Runs as a Claude Code skill or a standalone Python tool.
-
-```bash
-cue skills add stillopen/stillopen --profile cybersecurity
 ```
 
 ---

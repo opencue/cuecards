@@ -2,13 +2,13 @@
 title: "kinlace/homework-sidekick — Claude Code skill discovered by cue"
 description: "Homework Sidekick: a ChatGPT plugin and Claude Skill that helps immigrant parents in Finland coach their kids through Finnish homework"
 layout: page
-updated: 2026-12-09
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [kinlace/homework-sidekick](https://github.com/kinlace/homework-sidekick)
 
-**★ 0** · strong (score 6) · JavaScript · chatgpt-plugin, claude-skill, education, finland, homework-help
+**★ 0** · strong (score 6) · HTML · chatgpt-plugin, claude-skill, education, finland, homework-help
 
 > Homework Sidekick: a ChatGPT plugin and Claude Skill that helps immigrant parents in Finland coach their kids through Finnish homework
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-09
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: chatgpt-plugin, claude-skill, education, finland, homework-help, immigrants, parenting
 
 ## Best fit cue profiles

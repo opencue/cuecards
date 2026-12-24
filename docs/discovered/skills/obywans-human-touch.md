@@ -1,8 +1,8 @@
 ---
 title: "obywans/human-touch — Claude Code skill discovered by cue"
-description: "HumanTouch (/human) v3.6.0: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, so"
+description: "HumanTouch (/human) v3.6.8: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, so"
 layout: page
-updated: 2026-12-16
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 6** · exceptional (score 10.1) · Python · agent-skills, ai-writing, chatgpt, claude, claude-code
 
-> HumanTouch (/human) v3.6.0: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated December 2026 by Obywans, S.O.F.I.A and Leonardo.
+> HumanTouch (/human) v3.6.8: writing-quality skill for Claude Code, Codex, Gemini CLI, ChatGPT and local models. Natural rewrite, code-safe edits, plain mode, source review, Unicode cleaning, metadata, watermark audit. Updated December 2026 by Obywans, S.O.F.I.A and Leonardo.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.1 based on:
 - ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-16
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: agent-skills, ai-writing, chatgpt, claude, claude-code, claude-skill, codex, gemini-cli, human-touch, llm, mcp, mcp-server, metadata, multilingual, natural-language, privacy, python, text-rewriting, unicode, watermark-detection
 
 ## Best fit cue profiles

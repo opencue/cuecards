@@ -2,20 +2,20 @@
 title: "scrolltide/ai-studio-skill — Claude Code skill discovered by cue"
 description: "Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds an"
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, skill, frontend]
 ---
 
 # 💎 [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill)
 
-**★ 1806** · exceptional (score 13.5) · JavaScript · agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin
+**★ 1847** · exceptional (score 13.4) · JavaScript · agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin
 
 > Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.5 based on:
-- ⭐ 1806 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.4 based on:
+- ⭐ 1847 stars
 - 🗓️ Last pushed: 2026-12-22
 - 🏷️ Tags: agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin, claude-skills, frame-sequence, frontend, landing-page, lenis, parallax, react, scroll-animation, scrollytelling, tailwindcss, vibe-coding, vite, web-design
 

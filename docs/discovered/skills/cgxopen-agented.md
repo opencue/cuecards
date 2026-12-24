@@ -2,21 +2,21 @@
 title: "cgxopen/AgentEd — Claude Code skill discovered by cue"
 description: "A visual Markdown editor for AI instructions and knowledge files, with YAML frontmatter, links between files, and live token estimates. Local files, no account."
 layout: page
-updated: 2026-12-01
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [cgxopen/AgentEd](https://github.com/cgxopen/AgentEd)
 
-**★ 17** · exceptional (score 11.2) · TypeScript · agent-skills, agents-md, ai-prompts, claude, claude-code
+**★ 22** · exceptional (score 11.4) · TypeScript · agent-skills, agents-md, ai-prompts, claude, claude-code
 
 > A visual Markdown editor for AI instructions and knowledge files, with YAML frontmatter, links between files, and live token estimates. Local files, no account.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.2 based on:
-- ⭐ 17 stars
-- 🗓️ Last pushed: 2026-12-01
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.4 based on:
+- ⭐ 22 stars
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: agent-skills, agents-md, ai-prompts, claude, claude-code, claude-md, claude-skill, claude-skills, knowledge-management, local-first, macos, markdown, markdown-editor, markdown-viewer, offline, tauri, windows, wysiwyg, yaml-frontmatter
 
 ## Best fit cue profiles

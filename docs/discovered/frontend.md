@@ -1,31 +1,31 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="kubai087-kubai-icons"></a>
-## 💎 [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons)
+<a id="pglejzer-kitvas"></a>
+## 💎 [pglejzer/kitvas](https://github.com/pglejzer/kitvas)
 
-**★ 2295** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
+**★ 6** · exceptional (score 15) · TypeScript · tags: accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins
 
-An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
+Claude Code plugin: build UI prototypes from your own design system, check them automatically, and edit them visually in a local studio.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add kubai087/kubai-icons --profile frontend
+cue skills add pglejzer/kitvas --profile frontend
 ```
 
 ---
@@ -33,7 +33,7 @@ cue skills add kubai087/kubai-icons --profile frontend
 <a id="scrolltide-ai-studio-skill"></a>
 ## 💎 [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill)
 
-**★ 1806** · exceptional (score 13.5) · JavaScript · tags: agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin
+**★ 1847** · exceptional (score 13.4) · JavaScript · tags: agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin
 
 Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.
 
@@ -52,6 +52,19 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
+```
+
+---
+
+<a id="wan-huiyan-cutify-this"></a>
+## 💎 [wan-huiyan/cutify-this](https://github.com/wan-huiyan/cutify-this)
+
+**★ 2** · exceptional (score 9) · JavaScript · tags: claude-code, claude-code-plugin, claude-code-skill, favicon, frontend
+
+Seven Claude Code skills that make the things you build cute, and check that the cute actually works: favicons, sparkle effects, little-world apps, explainer animations, slide ideas, terminal and README.
+
+```bash
+cue skills add wan-huiyan/cutify-this --profile frontend
 ```
 
 ---

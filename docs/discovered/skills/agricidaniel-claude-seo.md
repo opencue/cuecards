@@ -2,21 +2,21 @@
 title: "AgriciDaniel/claude-seo — Claude Code skill discovered by cue"
 description: "Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsin"
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, skill, marketing]
 ---
 
 # 💎 [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)
 
-**★ 36661** · exceptional (score 18) · Python · ai, ai-seo, claude-code, claude-code-skill, marketing-automation
+**★ 36740** · exceptional (score 18) · Python · ai, ai-seo, claude-code, claude-code-skill, marketing-automation
 
 > Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions for live SEO data.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18 based on:
-- ⭐ 36661 stars
-- 🗓️ Last pushed: 2026-12-23
+- ⭐ 36740 stars
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: ai, ai-seo, claude-code, claude-code-skill, marketing-automation, open-source, seo
 
 ## Best fit cue profiles

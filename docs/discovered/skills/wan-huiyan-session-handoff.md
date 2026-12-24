@@ -1,22 +1,22 @@
 ---
 title: "wan-huiyan/session-handoff — Claude Code skill discovered by cue"
-description: "End-of-session handoff that captures all knowledge, updates documentation, and prepares next-session prompts"
+description: "End a Claude Code work session: write the handoff and the next prompt, then check that every file path in them exists and that the work you merged is still on m"
 layout: page
-updated: 2026-07-04
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [wan-huiyan/session-handoff](https://github.com/wan-huiyan/session-handoff)
 
-**★ 1** · exceptional (score 9.8) · JavaScript · claude-code, claude-code-skill, developer-tools, handoff, knowledge-capture
+**★ 2** · exceptional (score 10) · JavaScript · claude-code, claude-code-skill, developer-tools, handoff, knowledge-capture
 
-> End-of-session handoff that captures all knowledge, updates documentation, and prepares next-session prompts
+> End a Claude Code work session: write the handoff and the next prompt, then check that every file path in them exists and that the work you merged is still on main.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.8 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-07-04
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-23
 - 🏷️ Tags: claude-code, claude-code-skill, developer-tools, handoff, knowledge-capture, productivity, session-management
 
 ## Best fit cue profiles

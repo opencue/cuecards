@@ -2,7 +2,7 @@
 title: "iamkorun/poe2-agent-skill — Claude Code skill discovered by cue"
 description: "Path of Exile 2 assistant skill for Claude Code (Thai/English): prices, trade links, PoB headless, Thai names, farming notes"
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 

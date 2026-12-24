@@ -2,7 +2,7 @@
 title: "sattyamjjain/agent-airlock — Claude Code skill discovered by cue"
 description: "Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, skill, python, cybersecurity]
 ---
 

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for fleet-control"
 description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-22
+updated: 2026-12-24
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 
 ---
 
-<a id="iakacer-agent-hub"></a>
-## ✨ [iakacer/agent-hub](https://github.com/iakacer/agent-hub)
+<a id="vikashjeyaraman-opencouncil-contract-inspector"></a>
+## 💎 [vikashjeyaraman/opencouncil-contract-inspector](https://github.com/vikashjeyaraman/opencouncil-contract-inspector)
 
-**★ 1** · strong (score 5.3) · JavaScript · tags: agent-coordination, agent-memory, agents-md, ai-agents, claude-code
+**★ 125** · exceptional (score 15) · HTML · tags: agent-orchestration, ai-agents, ai-hallucination, ai-quality, anthropic
 
-Shared memory and coordination for parallel AI coding sessions on one project: claims, a change log, the owner's rules, path notes, build locks and guards. A Claude Code plugin, with AGENTS.md for other tools. | 让同一个项目里并行的多个 AI 编程 session 共用一套记忆和协作规则。
+Proven 2026 Multi-Agent AI Review System – Verdict-Driven Quality Control
 
 ```bash
-cue skills add iakacer/agent-hub --profile fleet-control
+cue skills add vikashjeyaraman/opencouncil-contract-inspector --profile fleet-control
 ```
 
 ---

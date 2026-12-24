@@ -2,22 +2,22 @@
 title: "jobspipe/jobspipe-cli — Claude Code skill discovered by cue"
 description: "CLI and agent skill for the JobsPipe API: search live job postings and scan a company's tech stack. npx skills add jobspipe/jobspipe-cli"
 layout: page
-updated: 2026-07-13
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [jobspipe/jobspipe-cli](https://github.com/jobspipe/jobspipe-cli)
 
-**★ 0** · exceptional (score 13.5) · JavaScript · agent-skill, agent-skills, ai-agents, claude-skill, cli
+**★ 1** · exceptional (score 15.3) · JavaScript · agent-skill, agent-skills, ai-agents, claude-skill, cli
 
 > CLI and agent skill for the JobsPipe API: search live job postings and scan a company's tech stack. npx skills add jobspipe/jobspipe-cli
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.3 based on:
 - ✅ Contains SKILL.md
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-07-13
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: agent-skill, agent-skills, ai-agents, claude-skill, cli, jobs-api, jobspipe, mcp, skills, technographics
 
 ## Best fit cue profiles

@@ -2,22 +2,22 @@
 title: "pglejzer/kitvas — Claude Code skill discovered by cue"
 description: "Claude Code plugin: build UI prototypes from your own design system, check them automatically, and edit them visually in a local studio."
 layout: page
-updated: 2026-12-07
+updated: 2026-12-24
 tags: [claude-code, skill, creative-media, frontend]
 ---
 
 # 💎 [pglejzer/kitvas](https://github.com/pglejzer/kitvas)
 
-**★ 2** · exceptional (score 13.5) · TypeScript · accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins
+**★ 6** · exceptional (score 15) · TypeScript · accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins
 
 > Claude Code plugin: build UI prototypes from your own design system, check them automatically, and edit them visually in a local studio.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15 based on:
 - ✅ Contains SKILL.md
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-07
+- ⭐ 6 stars
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins, claude-code-skill, claude-code-skills, design-system, design-tokens, figma, prototyping, prototyping-tool, react, typescript, ui, ui-design, visual-editor
 
 ## Best fit cue profiles

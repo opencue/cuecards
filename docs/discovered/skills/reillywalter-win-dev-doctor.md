@@ -2,7 +2,7 @@
 title: "reillywalter/win-dev-doctor — Claude Code skill discovered by cue"
 description: "Fast, modular CLI & MCP doctor for Windows developers — audit PATH, kill stuck ports, check dev config, and connect to Claude Code / Cursor."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 

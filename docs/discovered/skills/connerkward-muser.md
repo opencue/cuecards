@@ -2,21 +2,21 @@
 title: "connerkward/Muser — Claude Code skill discovered by cue"
 description: "Index, vectorize, and search a folder of images by natural language with on-device CLIP. CLI + MCP UI app."
 layout: page
-updated: 2026-06-19
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [connerkward/Muser](https://github.com/connerkward/Muser)
 
-**★ 0** · exceptional (score 10.5) · Python · agent-skills, anthropic, claude-code, claude-code-skill, claude-skill
+**★ 0** · exceptional (score 12) · Python · agent-skills, anthropic, claude-code, claude-code-skill, claude-skill
 
 > Index, vectorize, and search a folder of images by natural language with on-device CLIP. CLI + MCP UI app.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-06-19
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: agent-skills, anthropic, claude-code, claude-code-skill, claude-skill, clip, image-search, lancedb, mcp, mcp-server, model-context-protocol, offline, on-device, semantic-search, siglip
 
 ## Best fit cue profiles

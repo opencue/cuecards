@@ -2,21 +2,21 @@
 title: "exmergo/dex — Claude Code skill discovered by cue"
 description: "Dex lets your agent build your analytics."
 layout: page
-updated: 2026-12-16
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [exmergo/dex](https://github.com/exmergo/dex)
 
-**★ 166** · exceptional (score 17.7) · Python · agent, agent-skills, analytics, analytics-engineering, bigquery
+**★ 169** · exceptional (score 17.7) · Python · agent, agent-skills, analytics, analytics-engineering, bigquery
 
 > Dex lets your agent build your analytics.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 17.7 based on:
-- ⭐ 166 stars
-- 🗓️ Last pushed: 2026-12-15
+- ⭐ 169 stars
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: agent, agent-skills, analytics, analytics-engineering, bigquery, claude-code, claude-code-plugin, claude-code-skill, clickhouse, data-engineering, databricks, dbt, duckdb, python, redshift, schema-drift, semantic-layer, skills, snowflake, sql
 
 ## Best fit cue profiles

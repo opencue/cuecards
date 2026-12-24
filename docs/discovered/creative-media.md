@@ -2,7 +2,7 @@
 title: "Claude Code Skills for creative-media"
 description: "5 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
@@ -15,32 +15,32 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 
 ---
 
-<a id="haiderfarooq3-physics-reel"></a>
-## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
+<a id="pglejzer-kitvas"></a>
+## 💎 [pglejzer/kitvas](https://github.com/pglejzer/kitvas)
 
-**★ 1** · exceptional (score 13.3) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
+**★ 6** · exceptional (score 15) · TypeScript · tags: accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins
 
-Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
+Claude Code plugin: build UI prototypes from your own design system, check them automatically, and edit them visually in a local studio.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add haiderfarooq3/physics-reel --profile creative-media
+cue skills add pglejzer/kitvas --profile creative-media
 ```
 
 ---
 
-<a id="haiderfarooq3-collage-reel"></a>
-## 💎 [haiderfarooq3/collage-reel](https://github.com/haiderfarooq3/collage-reel)
+<a id="jianghuading-ugokie"></a>
+## 💎 [jianghuading/ugokie](https://github.com/jianghuading/ugokie)
 
-**★ 0** · exceptional (score 12) · JavaScript · tags: agent-skills, ai-video, animation, claude-code, claude-code-skill
+**★ 0** · exceptional (score 11) · Python · tags: 2d-animation, anime, character-animation, claude-code-skill, game-development
 
-Free Claude Code skill: true stories as paper collage films. Old photos, torn paper and ransom letters on one wall with a real 3D camera, plus voice, sound, subtitles and checks. Runs on your own computer, no API keys.
+Turn one character illustration into a Live2D-style character that moves by itself, for websites and games. Claude Code skill + WebGL2 engine. 動き絵
 
 ✅ SKILL.md
 
 ```bash
-cue skills add haiderfarooq3/collage-reel --profile creative-media
+cue skills add jianghuading/ugokie --profile creative-media
 ```
 
 ---

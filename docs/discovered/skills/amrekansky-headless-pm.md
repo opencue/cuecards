@@ -2,7 +2,7 @@
 title: "amrekansky/headless-pm — Claude Code skill discovered by cue"
 description: "Free PM assistant for Claude Code, Codex & Antigravity: 110+ playbooks for product and project management — PRDs, roadmaps, sprints, project charters, WBS, budg"
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 

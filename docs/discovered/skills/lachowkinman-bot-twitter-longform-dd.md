@@ -1,28 +1,28 @@
 ---
 title: "lachowkinman-bot/twitter-longform-dd — Claude Code skill discovered by cue"
-description: "推特长文尽调技能（twitter-longform-dd）| X/Twitter longform fact-check & reuse-oriented due diligence Agent Skill: source traceability, evidence URL verification, red/yel"
+description: "X/Twitter longform fact-check & reuse-oriented due diligence Agent Skill (twitter-longform-dd): evidence traceability, red/yellow/green flags, reuse cards, onto"
 layout: page
-updated: 2026-12-23
-tags: [claude-code, skill, core]
+updated: 2026-12-24
+tags: [claude-code, skill, cybersecurity]
 ---
 
 # 💎 [lachowkinman-bot/twitter-longform-dd](https://github.com/lachowkinman-bot/twitter-longform-dd)
 
-**★ 0** · exceptional (score 12.5) · Python · agent-skill, apache-2-0, claude-skill, due-diligence, fact-check
+**★ 0** · exceptional (score 12.5) · Python · agent-skill, agent-skills, apache-2-0, claude-skill, due-diligence
 
-> 推特长文尽调技能（twitter-longform-dd）| X/Twitter longform fact-check & reuse-oriented due diligence Agent Skill: source traceability, evidence URL verification, red/yellow/green flags, reuse cards, ontology graph, skill distillation, overall review | Apache-2.0
+> X/Twitter longform fact-check & reuse-oriented due diligence Agent Skill (twitter-longform-dd): evidence traceability, red/yellow/green flags, reuse cards, ontology graph, skill distillation, overall review, corpus/coverage inventory audit, backend fallback & re-freeze; Apache-2.0; English/中文 README
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-23
-- 🏷️ Tags: agent-skill, apache-2-0, claude-skill, due-diligence, fact-check, knowledge-graph, osint, reuse, twitter, x-twitter
+- 🗓️ Last pushed: 2026-12-24
+- 🏷️ Tags: agent-skill, agent-skills, apache-2-0, claude-skill, due-diligence, evidence-traceability, fact-check, fact-checking, knowledge-graph, llm-evaluation, osint, reuse, source-verification, twitter, x-twitter
 
 ## Best fit cue profiles
 
-[core](../core.md)
+[cybersecurity](../cybersecurity.md)
 
 
 
@@ -30,7 +30,7 @@ cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-
 
 ```bash
 npm install -g cue-ai
-cue skills add lachowkinman-bot/twitter-longform-dd --profile core
+cue skills add lachowkinman-bot/twitter-longform-dd --profile cybersecurity
 ```
 
 ## About

@@ -2,21 +2,21 @@
 title: "AgriciDaniel/claude-obsidian — Claude Code skill discovered by cue"
 description: "Self-organizing AI second brain for Obsidian + Claude Code. Drop any source and Claude reads, links, and files it into one connected knowledge graph of plain Ma"
 layout: page
-updated: 2026-12-17
+updated: 2026-12-24
 tags: [claude-code, skill, docs-writer]
 ---
 
 # 💎 [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian)
 
-**★ 17188** · exceptional (score 17) · Python · agent-skills, ai-note-taking, ai-second-brain, claude-code, claude-code-skill
+**★ 17301** · exceptional (score 17) · Python · agent-skills, ai-note-taking, ai-second-brain, claude-code, claude-code-skill
 
 > Self-organizing AI second brain for Obsidian + Claude Code. Drop any source and Claude reads, links, and files it into one connected knowledge graph of plain Markdown you own. AI note-taking, personal knowledge management (PKM), and an open-source Notion alternative. Based on Karpathy's LLM Wiki pattern.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 17 based on:
-- ⭐ 17188 stars
-- 🗓️ Last pushed: 2026-12-17
+- ⭐ 17301 stars
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: agent-skills, ai-note-taking, ai-second-brain, claude-code, claude-code-skill, claude-memory, claude-plugin, karpathy-llm-wiki, knowledge-graph, knowledge-management, note-taking, notion-alternative, obsidian, obsidian-ai, obsidian-plugin, obsidian-second-brain, open-source, personal-knowledge-management, pkm, second-brain
 
 ## Best fit cue profiles

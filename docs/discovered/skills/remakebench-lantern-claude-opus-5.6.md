@@ -2,7 +2,7 @@
 title: "RemakeBench/lantern-claude-opus-5.6 — Claude Code skill discovered by cue"
 description: "RemakeBench C++ film → game: LANTERN (space) by Claude Opus 5.6, xhigh, Claude Code. C++ path-traced film + Three.js WebGPU game built with Higgsfield."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, skill, core]
 ---
 

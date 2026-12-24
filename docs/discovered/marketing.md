@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for marketing"
-description: "2 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `marketing`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,25 +18,12 @@ tags: [claude-code, marketing, skills, mcp, ai-agents]
 <a id="agricidaniel-claude-seo"></a>
 ## 💎 [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)
 
-**★ 36661** · exceptional (score 18) · Python · tags: ai, ai-seo, claude-code, claude-code-skill, marketing-automation
+**★ 36740** · exceptional (score 18) · Python · tags: ai, ai-seo, claude-code, claude-code-skill, marketing-automation
 
 Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions for live SEO data.
 
 ```bash
 cue skills add AgriciDaniel/claude-seo --profile marketing
-```
-
----
-
-<a id="sakshibhatiaaa-creator-cmo-plusplus-ad-intel"></a>
-## 💎 [sakshibhatiaaa-creator/cmo-plusplus-ad-intel](https://github.com/sakshibhatiaaa-creator/cmo-plusplus-ad-intel)
-
-**★ 0** · exceptional (score 8) · HTML · tags: ad-intelligence, apify, claude, claude-code, claude-code-plugin
-
-Free Claude skill and Claude Code plugin for competitor ad analysis: Meta Ad Library, Google Ads Transparency Center and LinkedIn ads, scored, with the gap.
-
-```bash
-cue skills add sakshibhatiaaa-creator/cmo-plusplus-ad-intel --profile marketing
 ```
 
 ---

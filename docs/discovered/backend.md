@@ -1,70 +1,29 @@
 ---
 title: "Claude Code Skills for backend"
-description: "5 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="aisenseapi-aisense-free-public-rest-apis"></a>
-## 💎 [aisenseapi/aisense-free-public-rest-apis](https://github.com/aisenseapi/aisense-free-public-rest-apis)
+<a id="zune2004-diagramsmith"></a>
+## 💎 [Zune2004/diagramsmith](https://github.com/Zune2004/diagramsmith)
 
-**★ 1** · exceptional (score 14.3) · HTML · tags: ai-agents, claude-skill, claude-skills, free-api, free-apis
+**★ 8** · exceptional (score 10.6) · JavaScript · tags: agent-skills, architecture, claude-code, claude-code-plugin, claude-code-skill
 
-Free public REST APIs from AI SENSE AS, with no account or API key: encoding, hashing, time, QR codes and barcodes, images, PDF, audio and music, and agent workflows, plus a free MCP server, skills for Claude and OpenClaw, and clients for Python, JavaScript and OpenAI function calling.
-
-✅ SKILL.md
+Diagrams from any AI agent, drawn locally: Mermaid, hand-drawn whiteboard style and interactive HTML explorers. Agent skill, Claude plugin, MCP server and CLI. No account, no API key.
 
 ```bash
-cue skills add aisenseapi/aisense-free-public-rest-apis --profile backend
-```
-
----
-
-<a id="kochetkov-ma-brewpage-openapi"></a>
-## 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
-
-**★ 6** · exceptional (score 14.2) · TypeScript · tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting
-
-Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
-
-```bash
-cue skills add kochetkov-ma/brewpage-openapi --profile backend
-```
-
----
-
-<a id="hyperextendedreality-terser"></a>
-## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
-
-**★ 4** · exceptional (score 9.2) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
-
-Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
-
-```bash
-cue skills add HyperExtendedReality/terser --profile backend
-```
-
----
-
-<a id="stillopen-stillopen"></a>
-## ✨ [stillopen/stillopen](https://github.com/stillopen/stillopen)
-
-**★ 0** · strong (score 5) · Python · tags: appsec, claude-skill, detection-engineering, express, fastapi
-
-Security audit for SaaS apps on Next.js, Express or FastAPI with Supabase, Stripe and Vercel: 57 code checks, 12 read-only live probes and 205 Sigma rules for log hunting. Runs as a Claude Code skill or a standalone Python tool.
-
-```bash
-cue skills add stillopen/stillopen --profile backend
+cue skills add Zune2004/diagramsmith --profile backend
 ```
 
 ---
