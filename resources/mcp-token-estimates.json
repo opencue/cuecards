@@ -9,6 +9,7 @@
   "dataforseo": { "tools": 22, "source": "estimate" },
   "gbrain": { "tools": 57, "source": "estimate" },
   "openviking": { "tools": 27, "source": "estimate" },
+  "haszno": { "tools": 286, "source": "estimate", "note": "http transport — count from a live tools/list" },
   "cue-tty-watch": { "tools": 10, "source": "estimate" },
   "higgsfield": { "tools": 70, "source": "estimate", "note": "http transport — --probe-mcp cannot measure without live auth; count is session-observed" }
 }
