@@ -237,7 +237,8 @@ export function lastingClaudeSource(
   const lasting = account
     ? join(homeDir, ".claude-accounts", account)
     : join(homeDir, ".claude");
-  return existsSync(join(lasting, ".credentials.json")) ? lasting : undefined;
+  // Not its .credentials.json: macOS keeps the login in the Keychain.
+  return existsSync(lasting) ? lasting : undefined;
 }
 
 export interface PickClaudeCredentialsSourceOptions {

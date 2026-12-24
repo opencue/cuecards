@@ -9,8 +9,8 @@ function runCue({
 }: {
   answer?: string; args?: string[]; isTTY?: boolean; latest?: string;
   fetchStatus?: number; installFails?: boolean; local?: boolean; recent?: boolean; busy?: boolean;
-  /** Which npm manages this copy: the one on PATH, only the one next to it, or none. */
-  npm?: "path" | "own" | "none"; env?: Record<string, string>;
+  /** Which npm manages this copy: the one on PATH, only the one next to it, or none; or it does not run. */
+  npm?: "path" | "own" | "none" | "broken"; env?: Record<string, string>;
 } = {}) {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), "cue-npm-update-")));
   const globalRoot = process.platform === "win32"
@@ -61,6 +61,7 @@ require("node:child_process").spawnSync = (cmd, args, options) => {
   if (cmd === "cmd.exe") args = args.slice(3);
   record(args);
   const managed = npm === "path" || (npm === "own" && options.env?.PATH.startsWith(ownBin + ":"));
+  if (npm === "broken") return { status: null, stdout: "" };
   if (args[0] === "root") return { status: 0, stdout: (managed ? globalRoot : path.dirname(pkg) + "-other") + "\\n" };
   if (!managed) throw Error("installed with the npm of another Node");
   if (args[0] !== "install" || installFails) return { status: 1 };
@@ -131,6 +132,13 @@ test.skipIf(process.platform === "win32")("says so when no npm manages this copy
   expect(result.stderr).not.toContain("[y/N]");
   expect(result.events.map(([command]) => command)).toEqual(["root", "fetch"]);
   expect(result.stdout).toBe("old bundle");
+});
+
+test("retries at the next launch when npm itself does not run", () => {
+  const result = runCue({ npm: "broken" });
+  expect(result.stderr).not.toContain("cannot update itself");
+  expect(result.events).toEqual([["root", "-g"]]);
+  expect(result.stampUnchanged).toBe(true);
 });
 
 test("does not offer or run a second update while this installation is locked", () => {

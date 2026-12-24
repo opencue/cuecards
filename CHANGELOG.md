@@ -8,6 +8,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 - cue updates itself also when another Node is first on `PATH`: it uses the npm next to its own copy. When no npm manages the copy, it says so.
 - `cue sync` and `cue install` run inside a session link runtimes to the account folder, not to the session's temporary one, so the links no longer break when the session ends.
+- `cue doctor` no longer reports Codex hooks as stale (D11) when the user's context-mode installation added them.
 - Bundled profiles: three renamed remote skills work again (`postiz`, `higgsfield`, `referrals`); three that their repositories do not contain are gone (`skillspec`, `ghost-token-hunter`, `account-performance-diagnostics`).
 - `cue sync` and `cue install` keep the skills a profile takes from remote repositories (`skills.npx`). Before, they dropped them until the next launch.
 - Add your own MCP servers in `~/.config/cue/mcps.json`. An update of cue does not touch the file.

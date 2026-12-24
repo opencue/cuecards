@@ -20,6 +20,7 @@ import { readFile, writeFile, rm } from "node:fs/promises";
 import { resolve, dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 
+import type { ResolvedProfile } from "../../profiles/_types";
 import { listProfiles, loadProfile } from "../lib/profile-loader";
 import { listAllSkillIds } from "../lib/resolver-local";
 import { findIncompleteSkills, fetchCompanionFiles, readSourceFile, type IncompleteSkill } from "../lib/companion-fetch";
@@ -31,6 +32,7 @@ import { repoRoot, localSkillsRoot } from "../lib/repo-root";
 import { cacheKey, suppressionRemainingMs, uncachedSkills } from "../lib/resolver-npx";
 import { clearFetchFailure, readFetchFailure } from "../lib/cache";
 import { reconcileCodexHooks } from "../lib/codex-hooks";
+import { withContextMode } from "../lib/context-mode";
 import { parseBaseCodexConfig } from "../lib/codex-config";
 import { runtimePathKey } from "../lib/runtime-materializer";
 import { configDir } from "../lib/config-paths";
@@ -81,6 +83,15 @@ function loadAllMcpIds(): Set<string> {
     } catch { /* skip */ }
   }
   return ids;
+}
+
+/** The hooks a rebuild would register: the profile's own plus the user's context-mode installation. */
+export async function desiredCodexHooks(profile: ResolvedProfile, contextModePath?: string): Promise<unknown> {
+  const input = await withContextMode({
+    profile, agent: "codex", runtimeRoot: RUNTIME_ROOT, mcpRegistry: {}, userClaudeMd: "",
+    skillSourceLookup: async (id) => id,
+  }, contextModePath);
+  return input.profile.codex?.hooks ?? input.profile.codexConfig?.hooks;
 }
 
 /** Read-only: diagnosing registrations never grants or rewrites hook approvals. */
@@ -296,11 +307,15 @@ async function checkProfile(
     } catch { /* runtime dir unreadable */ }
   }
 
-  issues.push(...checkCodexHooks(
-    profileName,
-    join(RUNTIME_ROOT, runtimePathKey(profileName), "codex"),
-    profile.codex?.hooks ?? (profile as { codexConfig?: { hooks?: unknown } }).codexConfig?.hooks,
-  ));
+  const codexDir = join(RUNTIME_ROOT, runtimePathKey(profileName), "codex");
+  try {
+    if (existsSync(codexDir)) issues.push(...checkCodexHooks(profileName, codexDir, await desiredCodexHooks(profile)));
+  } catch (error) {
+    issues.push({
+      code: "D11", severity: "error", profile: profileName, runtimeDir: codexDir,
+      message: `Cannot read the context-mode hooks: ${error instanceof Error ? error.message : String(error)}`,
+    });
+  }
 
   // D7: Incomplete skill installs (SKILL.md declares companions but they're missing)
   // incompleteSkills is pre-computed once in run() and passed in to avoid O(N×disk scan).

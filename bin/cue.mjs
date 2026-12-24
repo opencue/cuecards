@@ -53,6 +53,7 @@ async function findGlobalNpm() {
   return globalNpm(`${ownBin}:${process.env.PATH ?? ""}`);
 }
 
+// Undefined: this npm manages another folder. Null: npm is missing, failed or timed out.
 async function globalNpm(path) {
   const { spawnSync } = await import("node:child_process");
   function npm(args, timeout) {
@@ -64,8 +65,8 @@ async function globalNpm(path) {
       : spawnSync("npm", args, options);
   }
   const globalRoot = npm(["root", "-g"], 2_000);
-  if (globalRoot.status !== 0 || !globalRoot.stdout.trim() ||
-      join(realpathSync(globalRoot.stdout.trim()), "cue-ai") !== pkgRoot) return;
+  if (globalRoot.status !== 0 || !globalRoot.stdout.trim()) return null;
+  if (join(realpathSync(globalRoot.stdout.trim()), "cue-ai") !== pkgRoot) return;
   return npm;
 }
 
@@ -187,7 +188,7 @@ async function maybeUpdate() {
   if (checkedRecently()) return;
   if (!isGlobalLayout()) return;
   const npm = await findGlobalNpm();
-  if (!npm && process.platform === "win32") return;
+  if (npm === null || (!npm && process.platform === "win32")) return;
   const installed = readVersion();
   if (!isStableVersion(installed)) return;
   await withUpdateLock(installed, async () => {
