@@ -149,6 +149,7 @@ export async function run(args: string[]): Promise<number> {
               // cue session must not overlay that runtime onto itself.
               ? await resolveClaudeCredentialsSource({
                 healFromRuntime: false,
+                lasting: true,
                 runtimeDir: runtimeDirFor(key, agent),
               })
               : undefined,

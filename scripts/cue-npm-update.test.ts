@@ -5,10 +5,12 @@ import { join } from "node:path";
 
 function runCue({
   answer = "y", args = ["launch", "codex", "two words"], isTTY = true,
-  latest = "0.12.0", fetchStatus = 200, installFails = false, local = false, recent = false, busy = false, env = {},
+  latest = "0.12.0", fetchStatus = 200, installFails = false, local = false, recent = false, busy = false, npm = "path", env = {},
 }: {
   answer?: string; args?: string[]; isTTY?: boolean; latest?: string;
-  fetchStatus?: number; installFails?: boolean; local?: boolean; recent?: boolean; busy?: boolean; env?: Record<string, string>;
+  fetchStatus?: number; installFails?: boolean; local?: boolean; recent?: boolean; busy?: boolean;
+  /** Which npm manages this copy: the one on PATH, only the one next to it, or none. */
+  npm?: "path" | "own" | "none"; env?: Record<string, string>;
 } = {}) {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), "cue-npm-update-")));
   const globalRoot = process.platform === "win32"
@@ -29,6 +31,11 @@ function runCue({
     writeFileSync(join(pkg, "package.json"), JSON.stringify({ type: "module", version: "0.11.7" }));
     writeFileSync(join(pkg, "dist", "cue.js"), "console.log('old bundle')");
     writeFileSync(events, "");
+    const ownBin = join(dir, "global", "bin");
+    if (npm === "own") {
+      mkdirSync(ownBin);
+      writeFileSync(join(ownBin, "npm"), "");
+    }
     if (busy) mkdirSync(join(globalRoot, ".cue-ai-0.11.7.update-lock"));
     if (recent) {
       mkdirSync(join(config, "cue"), { recursive: true });
@@ -37,8 +44,8 @@ function runCue({
     writeFileSync(preload, `
 const fs = require("node:fs");
 const path = require("node:path");
-const { pkg, globalRoot, events, latest, fetchStatus, installFails, isTTY } = ${JSON.stringify({
-      pkg, globalRoot, events, latest, fetchStatus, installFails, isTTY,
+const { pkg, globalRoot, events, latest, fetchStatus, installFails, isTTY, npm, ownBin } = ${JSON.stringify({
+      pkg, globalRoot, events, latest, fetchStatus, installFails, isTTY, npm, ownBin,
     })};
 if (isTTY) {
   for (const stream of [process.stdin, process.stdout, process.stderr]) {
@@ -53,7 +60,9 @@ globalThis.fetch = async (url) => {
 require("node:child_process").spawnSync = (cmd, args, options) => {
   if (cmd === "cmd.exe") args = args.slice(3);
   record(args);
-  if (args[0] === "root") return { status: 0, stdout: globalRoot + "\\n" };
+  const managed = npm === "path" || (npm === "own" && options.env?.PATH.startsWith(ownBin + ":"));
+  if (args[0] === "root") return { status: 0, stdout: (managed ? globalRoot : path.dirname(pkg) + "-other") + "\\n" };
+  if (!managed) throw Error("installed with the npm of another Node");
   if (args[0] !== "install" || installFails) return { status: 1 };
   if (options.timeout !== undefined) throw Error("do not forcibly terminate npm during install");
   fs.writeFileSync(path.join(pkg, "package.json"), JSON.stringify({ type: "module", version: latest }));
@@ -107,6 +116,21 @@ test("failed npm install continues with the old bundle", () => {
   expect(result.stderr).toContain("Cue update failed");
   expect(result.stdout).toBe("old bundle");
   expect(result.code).toBe(0);
+});
+
+test.skipIf(process.platform === "win32")("updates with its own npm when another Node is first on PATH", () => {
+  const result = runCue({ npm: "own" });
+  expect(result.events.map(([command]) => command)).toEqual(["root", "root", "fetch", "install"]);
+  expect(result.code).toBe(7);
+  expect(runCue({ npm: "own", installFails: true }).stderr).toContain('/global/bin:$PATH" npm install -g cue-ai');
+});
+
+test.skipIf(process.platform === "win32")("says so when no npm manages this copy, and continues", () => {
+  const result = runCue({ npm: "none" });
+  expect(result.stderr).toContain("cue cannot update itself");
+  expect(result.stderr).not.toContain("[y/N]");
+  expect(result.events.map(([command]) => command)).toEqual(["root", "fetch"]);
+  expect(result.stdout).toBe("old bundle");
 });
 
 test("does not offer or run a second update while this installation is locked", () => {

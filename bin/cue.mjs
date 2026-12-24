@@ -36,13 +36,28 @@ function isNpmPackage() {
   return basename(pkgRoot) === "cue-ai" && basename(scope) === "node_modules" && !existsSync(join(pkgRoot, ".git"));
 }
 
+// POSIX global npm installs use <prefix>/lib/node_modules, with that Node's own
+// npm in <prefix>/bin. Local and npx copies have no "lib" and never start npm.
+const isGlobalLayout = () => isNpmPackage() && (process.platform === "win32" || basename(dirname(scope)) === "lib");
+const ownBin = join(dirname(dirname(scope)), "bin");
+const manualUpdate = () => process.platform !== "win32" && isGlobalLayout() && existsSync(join(ownBin, "npm"))
+  ? `PATH="${ownBin}:$PATH" npm install -g cue-ai`
+  : "npm install -g cue-ai";
+
 async function findGlobalNpm() {
-  // POSIX global npm installs use <prefix>/lib/node_modules. Avoid starting
-  // npm at all for the usual local and npx paths.
-  if (!isNpmPackage() || (process.platform !== "win32" && basename(dirname(scope)) !== "lib")) return;
+  if (!isGlobalLayout()) return;
+  const npm = await globalNpm();
+  if (npm || process.platform === "win32" || !existsSync(join(ownBin, "npm"))) return npm;
+  // Another Node is first on PATH (nvm, a project's own Node), so its npm
+  // manages a different folder. Use the npm of the Node that holds this copy.
+  return globalNpm(`${ownBin}:${process.env.PATH ?? ""}`);
+}
+
+async function globalNpm(path) {
   const { spawnSync } = await import("node:child_process");
   function npm(args, timeout) {
     const options = { cwd: dirname(process.execPath), encoding: "utf8", timeout, windowsHide: true };
+    if (path) options.env = { ...process.env, PATH: path };
     // Windows npm is a .cmd file. Only fixed arguments and a validated version enter cmd.exe.
     return process.platform === "win32"
       ? spawnSync("cmd.exe", ["/d", "/c", "npm.cmd", ...args], options)
@@ -127,7 +142,7 @@ async function offerNpmUpdate({ installed, latest }, npm, explicit = false) {
     process.stderr.write(`Cue updated to ${latest}.${explicit ? "" : " Continuing…"}\n`);
     return true;
   } else {
-    const message = "Cue update failed. To retry manually: npm install -g cue-ai";
+    const message = `Cue update failed. To retry manually: ${manualUpdate()}`;
     if (explicit) throw new Error(message);
     process.stderr.write(`${message}\n`);
     return false;
@@ -170,8 +185,9 @@ async function maybeUpdate() {
   const stamp = join(cueConfig, ".last-update-check");
   const checkedRecently = () => existsSync(stamp) && Date.now() - Number(readFileSync(stamp, "utf8")) < 86_400_000;
   if (checkedRecently()) return;
+  if (!isGlobalLayout()) return;
   const npm = await findGlobalNpm();
-  if (!npm) return;
+  if (!npm && process.platform === "win32") return;
   const installed = readVersion();
   if (!isStableVersion(installed)) return;
   await withUpdateLock(installed, async () => {
@@ -180,7 +196,9 @@ async function maybeUpdate() {
     mkdirSync(cueConfig, { recursive: true });
     writeFileSync(stamp, String(Date.now()));
     const update = await checkNpmUpdate(installed);
-    if (update.updateAvailable) await offerNpmUpdate(update, npm);
+    if (!update.updateAvailable) return;
+    if (npm) return offerNpmUpdate(update, npm);
+    process.stderr.write(`Cue update available: ${update.installed} → ${update.latest}. The npm on your PATH does not manage this copy (${pkgRoot}), so cue cannot update itself.\n`);
   });
 }
 
