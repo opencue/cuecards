@@ -107,7 +107,7 @@ test("opt-in survives actual Codex materialization and a second rebuild", async 
 });
 
 test("doctor accepts the Codex hooks that context-mode added to a runtime", async () => {
-  const contextModePath = await config();
+  const { path: contextModePath } = await config();
   const { profile } = input();
   const wanted = await desiredCodexHooks(profile, contextModePath);
   expect(JSON.stringify(wanted)).toContain("context-mode hook codex sessionstart");
