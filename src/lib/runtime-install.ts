@@ -20,7 +20,7 @@ import {
   filterUnavailableMcpServers,
   type CommandAvailabilityOptions,
 } from "./mcp-availability";
-import { formatNpxDegraded } from "./launch-format";
+import { authmuxAccountTag, formatNpxDegraded } from "./launch-format";
 import { resolveNpxSkillSources, withNpxSkills } from "./npx-skill-sources";
 import { listAllSkillIds, createLocalSkillResolver } from "./resolver-local";
 import {
@@ -209,6 +209,38 @@ export function isSelfOverlaySource(
   return resolve(dir) === resolve(runtimeDir);
 }
 
+/**
+ * The lasting account folder behind a session-scoped Claude config folder, or
+ * undefined when `dir` is not session-scoped.
+ *
+ * `cue sync` and `cue install` build runtimes that outlive the session they are
+ * run from. Inside a session CLAUDE_CONFIG_DIR is a cue runtime
+ * (`runtime/<profile>[@<account>]/claude`) or an authmux session copy
+ * (`~/.claude-accounts-sessions/<account>/<id>`), which authmux deletes when the
+ * session ends. Linking a runtime to either leaves broken links behind.
+ */
+export function lastingClaudeSource(
+  dir: string,
+  homeDir: string = homedir(),
+  runtimeRoot: string = join(configDir(), "runtime"),
+): string | undefined {
+  const resolved = resolve(dir);
+  let account: string | undefined;
+  if (resolved.startsWith(join(homeDir, ".claude-accounts-sessions") + sep)) {
+    account = authmuxAccountTag(resolved, homeDir);
+  } else if (resolved.startsWith(resolve(runtimeRoot) + sep)) {
+    const key = resolved.slice(resolve(runtimeRoot).length + 1).split(sep)[0]!;
+    account = key.includes("@") ? key.slice(key.lastIndexOf("@") + 1) : undefined;
+  } else {
+    return undefined;
+  }
+  const lasting = account
+    ? join(homeDir, ".claude-accounts", account)
+    : join(homeDir, ".claude");
+  // Not its .credentials.json: macOS keeps the login in the Keychain.
+  return existsSync(lasting) ? lasting : undefined;
+}
+
 export interface PickClaudeCredentialsSourceOptions {
   /**
    * The runtime dir this launch will write, when the caller knows it. Guards
@@ -273,11 +305,20 @@ export async function pickClaudeCredentialsSource(
 }
 
 export async function resolveClaudeCredentialsSource(
-  options: { healFromRuntime?: boolean; runtimeDir?: string } = {},
+  options: {
+    healFromRuntime?: boolean;
+    runtimeDir?: string;
+    /** For runtimes that outlive this session: see {@link lastingClaudeSource}. */
+    lasting?: boolean;
+    /** Injectable for tests. */
+    homeDir?: string;
+  } = {},
 ): Promise<string> {
-  const picked = await pickClaudeCredentialsSource({
-    runtimeDir: options.runtimeDir,
-  });
+  // Before the pick: its self-overlay fallback would lose the session's account.
+  const sessionDir = options.lasting ? process.env.CLAUDE_CONFIG_DIR : undefined;
+  const picked =
+    (sessionDir && lastingClaudeSource(sessionDir, options.homeDir)) ||
+    (await pickClaudeCredentialsSource({ runtimeDir: options.runtimeDir }));
   if (!options.healFromRuntime) return picked;
 
   try {

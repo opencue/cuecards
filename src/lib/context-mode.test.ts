@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { checkCodexHooks, desiredCodexHooks } from "../commands/doctor";
 import { withContextMode } from "./context-mode";
 import { materializeRuntime, type MaterializeInput } from "./runtime-materializer";
 
@@ -103,4 +104,17 @@ test("opt-in survives actual Codex materialization and a second rebuild", async 
   expect(await readFile(join(second.runtimeDir, "config.toml"), "utf8")).toContain("[mcp_servers.context-mode]");
   const hooks = JSON.parse(await readFile(join(second.runtimeDir, "hooks.json"), "utf8"));
   expect(hooks.hooks.SessionStart).toHaveLength(1);
+});
+
+test("doctor accepts the Codex hooks that context-mode added to a runtime", async () => {
+  const { path: contextModePath } = await config();
+  const { profile } = input();
+  const wanted = await desiredCodexHooks(profile, contextModePath);
+  expect(JSON.stringify(wanted)).toContain("context-mode hook codex sessionstart");
+  await writeFile(join(root, "hooks.json"), JSON.stringify({ hooks: wanted }));
+  await writeFile(join(root, ".cue-hooks.json"), JSON.stringify({ version: 1, hooks: wanted }));
+  expect(checkCodexHooks("example", root, wanted)).toEqual([]);
+  // Without the installation the same entries are left over.
+  const without = await desiredCodexHooks(profile, join(root, "missing.json"));
+  expect(checkCodexHooks("example", root, without)[0]?.message).toContain("stale");
 });

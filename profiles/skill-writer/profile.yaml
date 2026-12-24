@@ -95,12 +95,6 @@ skills:
     - meta/upgrade-stack             # upgrade cue stack
     - meta/cue-dashboard             # query/drive the live cue studio dashboard (cue dash CLI + cue-dashboard MCP)
   npx:
-    # Discovered 2026-06-08: typed/contracts/tests layer for productionizing skills.
-    - repo: e01n0/skillspec
-      skills: [skillspec]
-    # Discovered 2026-06-08: context-budget and compaction hygiene.
-    - repo: gerrict/ghost-token-hunter
-      skills: [ghost-token-hunter]
     # Discovered 2026-06-08: maintainability pressure for agent-authored code.
     - repo: ScienceIsNeato/slop-mop
       pin: git@0c4594c9b633764ac469a39c30c7dae64870f10a

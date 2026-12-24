@@ -6,8 +6,10 @@ import {
   isCueManagedClaudeRuntimeDir,
   isRuntimeAgent,
   isSelfOverlaySource,
+  lastingClaudeSource,
   loadMcpRegistry,
   pickClaudeCredentialsSource,
+  resolveClaudeCredentialsSource,
   runtimeAgentSubdir,
   runtimeDirFor,
   RUNTIME_AGENTS,
@@ -208,6 +210,38 @@ describe("loadMcpRegistry", () => {
       expect(Object.keys(registry)).toEqual([]);
     } finally {
       await rm(root, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("lastingClaudeSource", () => {
+  test("maps session-scoped folders to the account that outlives them", async () => {
+    const home = await mkdtemp(join(tmpdir(), "cue-lasting-source-"));
+    const previous = process.env.CLAUDE_CONFIG_DIR;
+    try {
+      const runtime = join(home, ".config", "cue", "runtime");
+      const work = join(home, ".claude-accounts", "work");
+      const plain = join(home, ".claude");
+      for (const dir of [work, plain]) await mkdir(dir, { recursive: true });
+      const lasting = (dir: string) => lastingClaudeSource(dir, home, runtime);
+
+      expect(lasting(join(home, ".claude-accounts-sessions", "work", "20261221T1-42"))).toBe(work);
+      expect(lasting(join(runtime, "core+vite@work", "claude"))).toBe(work);
+      expect(lasting(join(runtime, "core", "claude"))).toBe(plain);
+      // Already lasting, or an account that is gone: the caller keeps its own answer.
+      expect(lasting(work)).toBeUndefined();
+      expect(lasting(join(home, "custom"))).toBeUndefined();
+      expect(lasting(join(runtime, "core@gone", "claude"))).toBeUndefined();
+
+      process.env.CLAUDE_CONFIG_DIR = join(home, ".claude-accounts-sessions", "work", "20261221T1-42");
+      expect(await resolveClaudeCredentialsSource({ lasting: true, homeDir: home })).toBe(work);
+      expect(await resolveClaudeCredentialsSource()).toBe(process.env.CLAUDE_CONFIG_DIR);
+      process.env.CLAUDE_CONFIG_DIR = join(home, "custom");
+      expect(await resolveClaudeCredentialsSource({ lasting: true, homeDir: home })).toBe(join(home, "custom"));
+    } finally {
+      if (previous === undefined) delete process.env.CLAUDE_CONFIG_DIR;
+      else process.env.CLAUDE_CONFIG_DIR = previous;
+      await rm(home, { recursive: true, force: true });
     }
   });
 });

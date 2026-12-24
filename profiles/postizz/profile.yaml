@@ -26,7 +26,7 @@ skills:
     - higgsfield/higgsfield-soul-id
   npx:
     - repo: gitroomhq/postiz-agent
-      skills: [postiz-agent]
+      skills: [postiz]
     # Native Hermes Agent X/Twitter plugin guidance for read-first social
     # monitoring and approval-gated account actions beside Postiz scheduling.
     - repo: Xquik-dev/hermes-tweet

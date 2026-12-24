@@ -46,7 +46,7 @@ skills:
     # ── OSideMedia: Higgsfield Cinema Studio 3.5 + Seedance + Kling (20 sub-skills) ──
     - repo: OSideMedia/higgsfield-ai-prompt-skill
       skills:
-        - higgsfield-ai-prompt-skill
+        - higgsfield
     # ── Seedance Product Video ──
     - repo: op7418/Seedance-Product-Video
       skills:

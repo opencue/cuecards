@@ -14,9 +14,6 @@ skills:
     # content/pdf removed: anthropics/skills:pdf (inherited from core via webshop) is sufficient; local copy caused W4 collision
   npx:
     # google/skills inherited via bundled google-ads + google-analytics
-    # --- Official Google Ads MCP skill ---
-    - repo: googleads/google-ads-mcp
-      skills: [account-performance-diagnostics]
     # --- AgriciDaniel/claude-ads: 22 sub-skills + orchestrator (v1.7.1) ---
     - repo: AgriciDaniel/claude-ads
       skills:

@@ -247,10 +247,6 @@ skills:
     - repo: sickn33/agentic-awesome-skills
       pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [ui-ux-designer]
-    - repo: e01n0/skillspec
-      skills: [skillspec]
-    - repo: gerrict/ghost-token-hunter
-      skills: [ghost-token-hunter]
     - repo: ScienceIsNeato/slop-mop
       pin: git@0c4594c9b633764ac469a39c30c7dae64870f10a
       skills: [slop-mop]
@@ -260,7 +256,7 @@ skills:
     - repo: AgriciDaniel/claude-ads
       skills: [claude-ads, ads-audit, ads-google, ads-meta, ads-youtube, ads-linkedin, ads-tiktok, ads-microsoft, ads-apple, ads-amazon, ads-attribution, ads-server-side-tracking, ads-creative, ads-landing, ads-budget, ads-plan, ads-competitor, ads-math, ads-test, ads-dna, ads-create, ads-generate, ads-photoshoot]
     - repo: coreyhaines31/marketingskills
-      skills: [referral-program]
+      skills: [referrals]
     - repo: bradautomates/head-of-content
       pin: git@d841dcff2e4d74a4c31cb3ed2de6c2184de3a970
       skills: [instagram-research]
@@ -284,12 +280,10 @@ skills:
     - repo: aahl/skills
       pin: git@d5bd42a7ee7fd37ff9358c705de5534b8de16e41
       skills: [crypto-report]
-    - repo: googleads/google-ads-mcp
-      skills: [account-performance-diagnostics]
     - repo: posthog/skills
       skills: [llm-analytics-setup]
     - repo: gitroomhq/postiz-agent
-      skills: [postiz-agent]
+      skills: [postiz]
     - repo: wshobson/agents
       pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
       skills: [python-design-patterns]
@@ -301,7 +295,7 @@ skills:
       skills: [pytest-coverage]
     # nextlevelbuilder/ui-ux-pro-max-skill:ui-ux-pro-max removed: design/ui-ux-pro-max (local, line 100) is the authoritative variant; npx duplicate caused W4 collision
     - repo: OSideMedia/higgsfield-ai-prompt-skill
-      skills: [higgsfield-ai-prompt-skill]
+      skills: [higgsfield]
     - repo: op7418/Seedance-Product-Video
       skills: [seedance-product-video]
     - repo: digitalsamba/agent-video-toolkit

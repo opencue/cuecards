@@ -248,6 +248,7 @@ async function materializeProfile(profileName: string, agent: AnyAgent, force: b
       credentialsSource: agent === "claude-code"
         ? await resolveClaudeCredentialsSource({
           healFromRuntime: false,
+          lasting: true,
           // The dir prepareRuntime() is about to write — it defaults
           // runtimeKey to profile.name. Passing it keeps a `cue install` run
           // from inside a cue session from overlaying that runtime onto itself.
