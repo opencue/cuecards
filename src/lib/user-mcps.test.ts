@@ -44,4 +44,6 @@ test("Codex headers become env var names where the value is only a reference", (
   expect(toCodexMcpServer({ url: "https://x", headers: { "X-Key": "${KEY}", "X-Team": "a", "X-Mixed": "Bearer ${B}" } }))
     .toEqual({ url: "https://x", env_http_headers: { "X-Key": "KEY" }, http_headers: { "X-Team": "a", "X-Mixed": "Bearer ${B}" } });
   expect(toCodexMcpServer({ command: "node", args: ["a"], type: "stdio" })).toEqual({ command: "node", args: ["a"] });
+  expect(toCodexMcpServer({ command: "node", env: { API_KEY: "${API_KEY}", MODE: "fast" } }))
+    .toEqual({ command: "node", env_vars: ["API_KEY"], env: { MODE: "fast" } });
 });

@@ -45,13 +45,22 @@ export function readUserMcps(path: string = userMcpsPath()): Record<string, User
   }
 }
 
-/** Codex spells HTTP auth differently: env var names instead of `${VAR}` inside header values. */
+/**
+ * Codex does not expand `${VAR}`; it takes env var names instead. A reference that is a whole header value, a bearer
+ * token, or an env entry named after its own variable is translated. Any other one has no Codex form and stays as is.
+ */
 export function toCodexMcpServer(server: UserMcpServer): UserMcpServer {
-  const { type: _type, headers, ...rest } = server;
-  if (!isObject(headers)) return rest;
+  const { type: _type, headers, env, ...rest } = server;
   const literal: Record<string, unknown> = {};
   const fromEnv: Record<string, string> = {};
   const out: UserMcpServer = { ...rest };
+  if (isObject(env)) {
+    const forwarded = Object.keys(env).filter((name) => env[name] === `\${${name}}`);
+    const fixed = Object.fromEntries(Object.entries(env).filter(([name]) => !forwarded.includes(name)));
+    if (forwarded.length > 0) out.env_vars = forwarded;
+    if (Object.keys(fixed).length > 0) out.env = fixed;
+  }
+  if (!isObject(headers)) return out;
   for (const [name, value] of Object.entries(headers)) {
     const ref = typeof value === "string" ? /^(Bearer\s+)?\$\{([A-Za-z_][A-Za-z0-9_]*)\}$/.exec(value) : null;
     if (ref?.[1] && name.toLowerCase() === "authorization") out.bearer_token_env_var = ref[2];

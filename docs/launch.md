@@ -246,6 +246,10 @@ userSkills: [pricing-strategist]   # only this one; [] takes none
 List the id under `mcps:` in a profile to load it. An entry replaces a shipped server with the same id, for Claude Code
 and Codex. Write secrets as `${VAR}`, never as plain text.
 
+Codex does not expand `${VAR}` itself. cue translates `Authorization: Bearer ${VAR}`, a header whose whole value is
+`${VAR}`, and an `env` entry named after its variable (`"API_KEY": "${API_KEY}"`). Other references, for example inside
+`url` or `args`, work in Claude Code only.
+
 When `CUE_REAL_CODEX` wraps a materialized Codex launch in Oh My Codex, Cue
 declares that it owns this runtime. An OMX version that supports
 `OMX_DEFERRED_UPDATE_SETUP=external` still updates after you accept and exit,

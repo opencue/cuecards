@@ -5,6 +5,7 @@
  * On change: re-runs materialization with 500ms debounce.
  */
 
+import { resolveNpxSkillSources, withNpxSkills } from "../lib/npx-skill-sources";
 import { readUserSkills } from "../lib/user-skills";
 import { watch, existsSync, } from "node:fs";
 import { join } from "node:path";
@@ -89,7 +90,9 @@ Press Ctrl+C to stop.
     try {
       const { materializeRuntime } = await import("../lib/runtime-materializer");
       const { resolveLocalSkill } = await import("../lib/resolver-local");
-      const freshProfile = await loadProfile(profileName!);
+      const loaded = await loadProfile(profileName!);
+      const npxSkills = await resolveNpxSkillSources(loaded, { agent: "claude-code" });
+      const freshProfile = withNpxSkills(loaded, npxSkills);
       const { homedir } = await import("node:os");
       const runtimeRoot = join(
         process.env.XDG_CONFIG_HOME ?? join(homedir(), ".config"),
@@ -101,7 +104,7 @@ Press Ctrl+C to stop.
         userSkills: readUserSkills(freshProfile.userSkills),
         runtimeRoot,
         skillSourceLookup: async (id) => {
-          return await resolveLocalSkill(id);
+          return npxSkills.get(id) ?? await resolveLocalSkill(id);
         },
         mcpRegistry: {},
         userClaudeMd: "",

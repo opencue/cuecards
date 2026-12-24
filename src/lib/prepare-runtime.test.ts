@@ -29,16 +29,16 @@ test.skipIf(process.platform === "win32")("a rebuild links the profile's npx ski
   const cached = join(root, "cache", "cue", "npx", cacheKey(repo, undefined), "remote-skill");
   mkdirSync(cached, { recursive: true });
   writeFileSync(join(cached, "SKILL.md"), "---\nname: remote-skill\ndescription: x\n---\n");
-  mkdirSync(join(root, "profiles", "p"), { recursive: true });
+  mkdirSync(join(root, "profiles", "remote"), { recursive: true });
   writeFileSync(
-    join(root, "profiles", "p", "profile.yaml"),
-    `name: p\ndescription: test\nskills:\n  npx:\n    - repo: ${repo}\n      skills: [remote-skill]\n`,
+    join(root, "profiles", "remote", "profile.yaml"),
+    `name: remote\ndescription: test\nskills:\n  npx:\n    - repo: ${repo}\n      skills: [remote-skill]\n`,
   );
   const credentialsSource = join(root, "claude");
   mkdirSync(credentialsSource);
 
   const out = await prepareRuntime({
-    profile: await loadProfile("p"), agent: "claude-code", userMemory: "", credentialsSource,
+    profile: await loadProfile("remote"), agent: "claude-code", userMemory: "", credentialsSource,
   });
   expect(readlinkSync(join(out.runtimeDir, "skills", "remote-skill"))).toBe(cached);
 });
