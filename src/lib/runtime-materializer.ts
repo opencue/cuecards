@@ -7,6 +7,7 @@
  * module can be tested without touching ~/.claude or ~/.codex.
  */
 
+import { constants } from "node:fs";
 import { lazyMcpServers } from "./lazy-mcp.ts";
 import { createHash, randomUUID } from "node:crypto";
 import type { UserSkill } from "./user-skills";
@@ -501,6 +502,37 @@ export async function linkUnlessPresent(src: string, dest: string): Promise<void
 }
 
 /**
+ * True for a directory that npm replaces on an update. For those seconds a link into it is dead, so an open session's
+ * hooks would fail with "No such file or directory" and its guards would not run.
+ */
+export const isNpmManaged = (dir: string) => /[\\/]node_modules[\\/]/.test(dir);
+
+/** Like linkUnlessPresent, but an own copy that does not depend on the source staying in place. */
+export async function copyUnlessPresent(src: string, dest: string): Promise<void> {
+  try {
+    await copyFile(src, dest, constants.COPYFILE_EXCL);
+  } catch (e: unknown) {
+    if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+    console.warn(`cue: skipped ${src}: ${basename(dest)} is already there from an earlier ref`);
+  }
+}
+
+const HOOK_SCRIPT_EXTS = [".sh", ".py", ".js", ".mjs", ".ts"] as const;
+
+/** Name and content of the hook files a runtime copies, so that a new version of one rebuilds the runtime. */
+export async function hookFilesText(refs: string[], dir: string): Promise<string> {
+  let text = "";
+  for (const ref of refs) {
+    const stem = basename(ref).replace(/\.[^.]+$/, "");
+    for (const name of [ref, ...HOOK_SCRIPT_EXTS.map((ext) => `${stem}${ext}`)]) {
+      const content = await readFile(resolveResourcePath(name, dir), "utf8").catch(() => null);
+      if (content !== null) text += `\n${name}\n${content}`;
+    }
+  }
+  return text;
+}
+
+/**
  * Symlink a list of resource refs into `targetDir`, appending `ext` when the
  * ref lacks it.  If `companionExts` is given, each ref's companion files
  * (e.g. `.sh` / `.py` next to a hook's `.json`) are symlinked too.
@@ -512,6 +544,7 @@ async function symlinkResources(
   resourceDir: string,
   ext: string,
   companionExts?: readonly string[],
+  place: (src: string, dest: string) => Promise<void> = linkUnlessPresent,
 ): Promise<void> {
   if (refs.length === 0) return;
   await mkdir(targetDir, { recursive: true });
@@ -526,7 +559,7 @@ async function symlinkResources(
       if ((e as NodeJS.ErrnoException).code === "ENOENT") continue;
       throw e;
     }
-    await linkUnlessPresent(src, join(targetDir, basename(src)));
+    await place(src, join(targetDir, basename(src)));
     if (companionExts) {
       const stem = basename(ref).replace(/\.[^.]+$/, "");
       for (const compExt of companionExts) {
@@ -537,7 +570,7 @@ async function symlinkResources(
           if ((e as NodeJS.ErrnoException).code === "ENOENT") continue;
           throw e;
         }
-        await linkUnlessPresent(companion, join(targetDir, `${stem}${compExt}`));
+        await place(companion, join(targetDir, `${stem}${compExt}`));
       }
     }
   }
@@ -1310,6 +1343,9 @@ async function materializeRuntimeUnlocked(
       (agent === "claude-code" &&
       effectiveInput.userClaudeMd.includes(USER_CLAUDE_MD_IMPORT)
         ? "\nuser-claude-md-import"
+        : "") +
+      (agent === "claude-code" && isNpmManaged(resourcesDir("hooks"))
+        ? await hookFilesText(effectiveHookList(profile, agent), resourcesDir("hooks"))
         : ""),
     effectiveInput.skillSourceFingerprint,
     conditionalSkills.length ? conditionalSkills : undefined,
@@ -1400,14 +1436,15 @@ async function materializeRuntimeUnlocked(
   // A hook ref points at a `.json` config; its referenced script (e.g. `<stem>.sh`)
   // lives next to it in resources/hooks/ and must be symlinked too, otherwise the
   // Stop/PreToolUse/etc. hook fires `bash $CLAUDE_CONFIG_DIR/hooks/<stem>.sh` and
-  // dies with "No such file or directory".
+  // dies with "No such file or directory". An npm install gets copies: see isNpmManaged.
   if (agent === "claude-code") {
     await symlinkResources(
       profileHooks,
       join(tmpDir, "hooks"),
       resourcesDir("hooks"),
       "",
-      [".sh", ".py", ".js", ".mjs", ".ts"],
+      HOOK_SCRIPT_EXTS,
+      isNpmManaged(resourcesDir("hooks")) ? copyUnlessPresent : linkUnlessPresent,
     );
   }
 
