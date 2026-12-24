@@ -310,12 +310,14 @@ export async function resolveClaudeCredentialsSource(
     runtimeDir?: string;
     /** For runtimes that outlive this session: see {@link lastingClaudeSource}. */
     lasting?: boolean;
+    /** Injectable for tests. */
+    homeDir?: string;
   } = {},
 ): Promise<string> {
   // Before the pick: its self-overlay fallback would lose the session's account.
   const sessionDir = options.lasting ? process.env.CLAUDE_CONFIG_DIR : undefined;
   const picked =
-    (sessionDir && lastingClaudeSource(sessionDir)) ||
+    (sessionDir && lastingClaudeSource(sessionDir, options.homeDir)) ||
     (await pickClaudeCredentialsSource({ runtimeDir: options.runtimeDir }));
   if (!options.healFromRuntime) return picked;
 

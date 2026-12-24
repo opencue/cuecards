@@ -218,7 +218,6 @@ describe("lastingClaudeSource", () => {
   test("maps session-scoped folders to the account that outlives them", async () => {
     const home = await mkdtemp(join(tmpdir(), "cue-lasting-source-"));
     const previous = process.env.CLAUDE_CONFIG_DIR;
-    const previousHome = process.env.HOME;
     try {
       const runtime = join(home, ".config", "cue", "runtime");
       const work = join(home, ".claude-accounts", "work");
@@ -234,15 +233,12 @@ describe("lastingClaudeSource", () => {
       expect(lasting(join(home, "custom"))).toBeUndefined();
       expect(lasting(join(runtime, "core@gone", "claude"))).toBeUndefined();
 
-      process.env.HOME = home;
       process.env.CLAUDE_CONFIG_DIR = join(home, ".claude-accounts-sessions", "work", "20261221T1-42");
-      expect(await resolveClaudeCredentialsSource({ lasting: true })).toBe(work);
+      expect(await resolveClaudeCredentialsSource({ lasting: true, homeDir: home })).toBe(work);
       expect(await resolveClaudeCredentialsSource()).toBe(process.env.CLAUDE_CONFIG_DIR);
       process.env.CLAUDE_CONFIG_DIR = join(home, "custom");
-      expect(await resolveClaudeCredentialsSource({ lasting: true })).toBe(join(home, "custom"));
+      expect(await resolveClaudeCredentialsSource({ lasting: true, homeDir: home })).toBe(join(home, "custom"));
     } finally {
-      if (previousHome === undefined) delete process.env.HOME;
-      else process.env.HOME = previousHome;
       if (previous === undefined) delete process.env.CLAUDE_CONFIG_DIR;
       else process.env.CLAUDE_CONFIG_DIR = previous;
       await rm(home, { recursive: true, force: true });
