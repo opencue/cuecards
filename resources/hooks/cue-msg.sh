@@ -128,8 +128,10 @@ fi
 
 while kill -0 "$agent" && read -r now <waiter && [[ "$now" == "$$" ]] && read -r now <"$seat" && [[ "$now" == "$me" ]]; do
   out=
-  # In this order: what came after the session moved is never taken here.
+  # In this order: what came after the session moved is never taken here. Claude Code writes that down some 20 ms after
+  # the key, hence the pause.
   set -- new/*
+  [[ "$seat" == moved || ! -f "$1" ]] || sleep 0.1
   here || exit 0
   for file; do
     [[ -f "$file" ]] || continue
