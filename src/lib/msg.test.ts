@@ -300,6 +300,38 @@ describe.skipIf(process.platform === "win32")("cue-msg.sh", () => {
       expect((await moved.ended).out).toContain("to the terminal's pid");
     }, 15_000);
 
+    test("without a record, a job tells that the session moved, and nothing else does", async () => {
+      const session = { CLAUDE_CODE_SESSION_ID: uuid(7) };
+      const job = join(process.env.CLAUDE_CONFIG_DIR!, "jobs", JOB);
+      const moves = (from: string) => writeFileSync(join(job, "state.json"), JSON.stringify({ movedFromSessionId: from }, null, 2));
+      mkdirSync(job, { recursive: true });
+      moves(uuid(8));
+      const here = start("start", session);
+      await until(() => waiter() === here.pid);
+      expect((await sendMessage({ to: id, text: "never used Left", wait: 4 })).state).toBe("delivered");
+      expect((await here.ended).code).toBe(2);
+      const old = start("start", session);
+      await until(() => waiter() === old.pid);
+      moves(uuid(7));
+      expect((await sendMessage({ to: id, text: "x", wait: 0.3 })).state).toBe("waiting");
+      expect(await old.ended).toEqual({ code: 0, out: "" });
+    });
+
+    test("a moved session that has its mailbox needs no record any more", async () => {
+      const seat = () => {
+        const { child, started } = JSON.parse(readFileSync(join(box.dir, "agent.json"), "utf8"));
+        return `${child} ${started}\n`;
+      };
+      writeFileSync(join(box.dir, "moved"), seat());
+      const window = spawn("sleep", ["30"]);
+      children.push(window);
+      box.started(window.pid!);
+      writeFileSync(join(box.dir, "owner"), seat());
+      writeFileSync(join(box.dir, "waiter"), "1");
+      await sendMessage({ to: id, text: "after a rebuild" });
+      expect((await hook("stop", { ...DAEMON, CUE_MSG_BOX: "" })).out).toContain("after a rebuild");
+    });
+
     test("a sender in a moved session gives its own mailbox for the answer, not that of the daemon", async () => {
       const mine = JSON.parse(readFileSync(join(box.dir, "agent.json"), "utf8"));
       const other = openMailbox("other", "/work")!;

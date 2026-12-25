@@ -34,7 +34,9 @@ The mailbox follows the session when Left on an empty prompt ("← for agents")
 moves it into the background. The session id and the pid stay those of the
 terminal, whatever that shows at the moment. While the moved session is stopped,
 messages stay `waiting`. When the terminal closes, or after `/bg`, the mailbox is
-gone (`MSG_NO_AGENT`), also when the session goes on in the background.
+gone (`MSG_NO_AGENT`), also when the session goes on in the background. A rebuild
+of the runtime (a changed profile, a new cue) changes nothing in this. When Claude
+Code says "couldn't start in the background", messages stay `waiting`.
 
 Turn it off with `CUE_MSG=0` in the environment of the launch.
 
@@ -80,6 +82,9 @@ oldest first, whole, up to about 9000 bytes at a time.
   ones stay `waiting` until then.
 - After a week without a turn, messages wait until the next one: that is how long
   the hook may listen.
+- A message sent in the same moment as Left goes to the moved session: the hook
+  waits 0.1 s before it takes one. On a very slow machine that may be too short,
+  and then the message is lost although it says `delivered`.
 - When a session ends, its mailbox goes with it: messages that still wait are
   lost, and `status` answers `MSG_NOT_FOUND`.
 

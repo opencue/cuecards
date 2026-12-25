@@ -19,6 +19,7 @@ beforeEach(() => {
   for (const agent of ["claude", "codex"]) {
     writeFileSync(join(bin, agent), `#!/bin/sh
 echo "\${CUE_MSG_BOX-unset}" > "$HOME/box.log"
+echo "\${CLAUDE_CODE_MESSAGING_SOCKET-unset} \${CLAUDE_CODE_MESSAGING_TOKEN-unset} \${CLAUDE_CODE_ENTRYPOINT-unset}" > "$HOME/inherited.log"
 [ -d "$CUE_MSG_BOX/new" ] && [ -d "$CUE_MSG_BOX/done" ] || exit 3
 i=0; while [ ! -f "$CUE_MSG_BOX/agent.json" ] && [ $i -lt 100 ]; do i=$((i+1)); /bin/sleep 0.02; done
 /bin/cp "$CUE_MSG_BOX/agent.json" "$HOME/agent.json"
@@ -55,11 +56,14 @@ function run(agent: string, args: string[] = [], opts: { stdin?: boolean; stdout
     env: {
       PATH: bin, HOME: home, XDG_CONFIG_HOME: home, XDG_CACHE_HOME: join(home, "cache"),
       CUE_REPO_ROOT: root, CUE_PROFILES_DIR: join(home, "profiles"), CUE_BRIEF: "0", CUE_OFFLINE: "1",
-      CUE_NO_STAR_PROMPT: "1", CUE_MSG_BOX: OUTER, ...opts.env,
+      CUE_NO_STAR_PROMPT: "1", CUE_MSG_BOX: OUTER, CLAUDE_CODE_MESSAGING_SOCKET: "/outer.sock", CLAUDE_CODE_MESSAGING_TOKEN: "outer", ...opts.env,
     },
   });
   if (!existsSync(join(home, "box.log"))) throw new Error(result.stderr || String(result.error));
-  return { status: result.status, box: readFileSync(join(home, "box.log"), "utf8").trim() };
+  // The marks of the Claude Code around this launch: an older one would take them for its own.
+  const inherited = readFileSync(join(home, "inherited.log"), "utf8").trim();
+  expect(inherited).toStartWith("unset unset ");
+  return { status: result.status, box: readFileSync(join(home, "box.log"), "utf8").trim(), entrypoint: inherited.split(" ")[2] };
 }
 
 describe.skipIf(process.platform === "win32")("cue launch and its mailbox", () => {
@@ -76,7 +80,7 @@ describe.skipIf(process.platform === "win32")("cue launch and its mailbox", () =
   }, 30_000);
 
   test("print mode, background, no terminal, codex and CUE_MSG=0 have none, not even the one around them", () => {
-    const none = { status: 3, box: "unset" };
+    const none = { status: 3, box: "unset", entrypoint: "unset" };
     for (const args of [["-p", "hi"], ["--print"], ["--output-format", "stream-json"], ["--bg", "hi"], ["--background"], ["--init-only"]]) {
       expect([args, run("claude", args)]).toEqual([args, none]);
     }
@@ -88,9 +92,16 @@ describe.skipIf(process.platform === "win32")("cue launch and its mailbox", () =
     expect(existsSync(join(home, "cue", "msg"))).toBe(false);
   }, 60_000);
 
+  test("a session started from a print mode is not taken for one", () => {
+    const entrypoint = (args: string[], value: string) => run("claude", args, { env: { CLAUDE_CODE_ENTRYPOINT: value } }).entrypoint;
+    expect(entrypoint([], "sdk-cli")).toBe("unset");
+    expect(entrypoint([], "cli")).toBe("cli");
+    expect(entrypoint(["-p", "hi"], "sdk-py")).toBe("sdk-py"); // the program that runs it names itself so
+  }, 30_000);
+
   test("a mailbox that cannot be made does not stop the launch", () => {
     mkdirSync(join(home, "cue"), { recursive: true });
     writeFileSync(join(home, "cue", "msg"), "a file where the folder should be");
-    expect(run("claude")).toEqual({ status: 3, box: "unset" });
+    expect(run("claude")).toEqual({ status: 3, box: "unset", entrypoint: "unset" });
   }, 30_000);
 });
