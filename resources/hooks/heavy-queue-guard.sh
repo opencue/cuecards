@@ -95,28 +95,52 @@ def heavy(seg):
 
 
 # A here-document's body is text handed to a program (a file written with `cat > f <<'E'`, a brief for a worker,
-# a script for a browser): it is not run by this shell, so it is not scanned. Kept when the program is a shell
-# (`bash <<EOF`, `ssh host sh <<EOF`): that body does run.
-HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
-SHELL_WORD = re.compile(r"(?:^|[\s;|&(/])(?:ba|z|da|k)?sh(?:\s|$)")
+# a script for a browser): this shell does not run it, so it is not scanned. Careful on purpose; the body stays when
+#   - a shell stands anywhere on its line (`bash <<EOF`, `cat <<EOF | ssh host sh`, sudo, source): it does run;
+#   - the closing line is not found, or `<<` stands in quotes or a comment, or is `<<<`: it is no here-document;
+#   - the delimiter is unquoted and a line holds $( or a backtick: bash runs that part.
+HEREDOC = re.compile(r"(?<!<)<<(?!<)(-?)[ \t]*(\\?)(['\"]?)([^\s;&|<>()'\"\\$`]+)\3")
+SHELL_WORD = re.compile(r"(?:^|[\s;|&(/])(?:(?:ba|z|da|k|fi)?sh|sudo|su|source|eval|\$\{?SHELL\}?|\.)(?=[\s;|&)<]|$)")
+
+
+def in_code(line, pos):
+    """False when `pos` is inside quotes or after a comment sign."""
+    quote = None
+    for k, c in enumerate(line[:pos]):
+        if quote:
+            if c == quote:
+                quote = None
+        elif c in "'\"":
+            quote = c
+        elif c == "#" and (k == 0 or line[k - 1].isspace()):
+            return False
+    return quote is None
 
 
 def without_heredoc_bodies(text):
     out, lines, i = [], text.split("\n"), 0
     while i < len(lines):
+        start = i
         line = lines[i]
-        out.append(line)
+        while line.endswith("\\") and i + 1 < len(lines):
+            i += 1
+            line = line[:-1] + " " + lines[i]
         i += 1
+        out.extend(lines[start:i])
         for m in HEREDOC.finditer(line):
-            runs = bool(SHELL_WORD.search(line[:m.start()]))
-            end = m.group(2)
-            while i < len(lines):
-                body = lines[i]
-                i += 1
-                if body.strip("\t") == end if "<<-" in m.group(0) else body == end:
-                    break
-                if runs:
-                    out.append(body)
+            if not in_code(line, m.start()):
+                continue
+            tabs, quoted, end = m.group(1), bool(m.group(2) or m.group(3)), m.group(4)
+            close = next((n for n in range(i, len(lines)) if (lines[n].lstrip("\t") if tabs else lines[n]) == end), None)
+            if close is None:
+                break
+            body = lines[i:close]
+            if SHELL_WORD.search(line):
+                out.extend(body)
+            elif not quoted:
+                out.extend(b for b in body if "$(" in b or "`" in b)
+            out.append(lines[close])
+            i = close + 1
     return "\n".join(out)
 
 

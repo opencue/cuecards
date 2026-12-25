@@ -75,6 +75,29 @@ describe("heavy-queue-guard", () => {
     expect(run("ssh host sh <<EOF\nnpx tsc --noEmit\nEOF").code).toBe(2);
   });
 
+  test("what only looks like a here-document hides nothing", () => {
+    const still = [
+      'grep y <<<"yes"\npnpm test',
+      "read x <<<hello\npnpm test",
+      'git commit -m "handle <<EOF bodies"\npnpm test',
+      "echo 'a << b'\npnpm test",
+      "# write it with <<EOF\npnpm test",
+      "echo $((1<<n))\npnpm test",
+      "cat > f <<END-OF\nhi\nEND-OF\npnpm test",
+      "cat > f <<EOF\nhi\npnpm test",
+      "cat <<'E' | bash\npnpm test\nE",
+      "cat <<'E' | ssh host bash -s\npnpm test\nE",
+      "bash -s \\\n  <<'E'\npnpm test\nE",
+      "cat > f <<EOF\n$(pnpm test)\nEOF",
+      "sudo -i <<'E'\npnpm test\nE",
+      "$SHELL <<'E'\npnpm test\nE",
+    ];
+    for (const cmd of still) expect([cmd, run(cmd).code]).toEqual([cmd, 2]);
+    expect(run("cat > f <<'END-OF'\npnpm test\nEND-OF\nls").code).toBe(0);
+    expect(run("cat > f <<\\EOF\npnpm test\nEOF").code).toBe(0);
+    expect(run("cat > f <<EOF\nplain text: pnpm test\nEOF").code).toBe(0);
+  });
+
   test("fail-open when the queue is disabled or already active", () => {
     expect(run("pnpm test", { GUARDEX_HEAVY_QUEUE: "0" }).code).toBe(0);
     expect(run("pnpm test", { GUARDEX_HEAVY_ACTIVE: "1" }).code).toBe(0);
