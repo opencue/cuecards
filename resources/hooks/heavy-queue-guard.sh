@@ -94,6 +94,34 @@ def heavy(seg):
     return heavy_binary(rest)
 
 
+# A here-document's body is text handed to a program (a file written with `cat > f <<'E'`, a brief for a worker,
+# a script for a browser): it is not run by this shell, so it is not scanned. Kept when the program is a shell
+# (`bash <<EOF`, `ssh host sh <<EOF`): that body does run.
+HEREDOC = re.compile(r"<<-?\s*(['\"]?)([A-Za-z_][A-Za-z0-9_]*)\1")
+SHELL_WORD = re.compile(r"(?:^|[\s;|&(/])(?:ba|z|da|k)?sh(?:\s|$)")
+
+
+def without_heredoc_bodies(text):
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        out.append(line)
+        i += 1
+        for m in HEREDOC.finditer(line):
+            runs = bool(SHELL_WORD.search(line[:m.start()]))
+            end = m.group(2)
+            while i < len(lines):
+                body = lines[i]
+                i += 1
+                if body.strip("\t") == end if "<<-" in m.group(0) else body == end:
+                    break
+                if runs:
+                    out.append(body)
+    return "\n".join(out)
+
+
+cmd = without_heredoc_bodies(cmd)
+
 # Split into simple commands on shell operators outside quotes.
 segments, buf, quote, i = [], "", None, 0
 while i < len(cmd):

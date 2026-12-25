@@ -64,6 +64,17 @@ describe("heavy-queue-guard", () => {
     });
   }
 
+  test("a here-document's body is text, not a command", () => {
+    expect(run("cat > /tmp/brief.md <<'E'\nRun `pnpm --filter api typecheck` on the server.\npnpm test\nE\nls /tmp").code).toBe(0);
+    expect(run("node tool.mjs <<EOF\nvitest run\nEOF").code).toBe(0);
+    // what follows the here-document still counts
+    expect(run("cat > /tmp/a <<'E'\nhello\nE\npnpm test").code).toBe(2);
+    expect(run("cat <<'E' > /tmp/a && pnpm build\nhello\nE").code).toBe(2);
+    // a shell runs its here-document
+    expect(run("bash <<'E'\npnpm test\nE").code).toBe(2);
+    expect(run("ssh host sh <<EOF\nnpx tsc --noEmit\nEOF").code).toBe(2);
+  });
+
   test("fail-open when the queue is disabled or already active", () => {
     expect(run("pnpm test", { GUARDEX_HEAVY_QUEUE: "0" }).code).toBe(0);
     expect(run("pnpm test", { GUARDEX_HEAVY_ACTIVE: "1" }).code).toBe(0);
