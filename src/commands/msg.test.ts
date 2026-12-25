@@ -78,7 +78,7 @@ describe.skipIf(process.platform === "win32")("cue msg", () => {
     // A file size limit stands in for the full disk: the file can be made, but not written.
     const { CUE_MSG_BOX: _box, ...env } = process.env;
     const limited = (...args: string[]) =>
-      spawnSync("bash", ["-c", 'trap "" XFSZ; ulimit -f 0; exec "$@"', "-", process.execPath, CUE, "msg", ...args], { encoding: "utf8", env });
+      spawnSync("bash", ["-c", 'trap "" XFSZ; ulimit -f 0; exec "$@"', "-", process.execPath, CUE, "msg", ...args], { cwd: home, encoding: "utf8", env });
     const sent = limited("send", "--to", to, "--id", MESSAGE, "--json", "hello");
     expect(JSON.parse(sent.stdout)).toEqual({ error: { code: "MSG_IO_ERROR", message: expect.stringContaining("EFBIG") } });
     expect(sent).toMatchObject({ status: 1, stderr: "" });
