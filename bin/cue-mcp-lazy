@@ -199,6 +199,11 @@ class Proxy:
         method, identity = message.get("method"), message.get("id")
         with self.lock:
             self.last_use = time.monotonic()
+            if method == "server/discover" and identity is not None:
+                # The newer protocol keeps a subscription request open for the whole session, so the server would never
+                # be idle. "Not found" makes the client greet with initialize, which we can answer from memory.
+                self.to_client(failure(identity, "Method not found", -32601))
+                return
             if method == "initialize":
                 self.hello = message.get("params") or {}
             if self.server is None:
@@ -272,8 +277,8 @@ def parse(line):
     return message
 
 
-def failure(identity, text):
-    return {"jsonrpc": "2.0", "id": identity, "error": {"code": -32000, "message": text}}
+def failure(identity, text, code=-32000):
+    return {"jsonrpc": "2.0", "id": identity, "error": {"code": code, "message": text}}
 
 
 def main(argv):

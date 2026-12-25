@@ -63,7 +63,7 @@ for line in sys.stdin:
     print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}), flush=True)
 `;
 
-type Message = { id?: number; method?: string; result?: any; error?: { message: string } };
+type Message = { id?: number; method?: string; result?: any; error?: { code: number; message: string } };
 
 function session(home: string, idle = "600", command = [PYTHON, join(home, "server.py"), home]) {
   const child = spawn(PYTHON, ["-IS", join(ROOT, "bin/cue-mcp-lazy"), "--", ...command], {
@@ -150,6 +150,18 @@ describe.skipIf(!existsSync(PYTHON) || process.platform !== "linux")("cue-mcp-la
     await until(() => !alive(pid));
     expect((await s.call("work")).result.pid).not.toBe(pid);
     await s.close();
+  });
+
+  test("a client of the newer protocol is sent back to initialize, so nothing starts and nothing stays open", async () => {
+    const { home, starts } = fixture();
+    const first = session(home);
+    await first.greet();
+    await first.close();
+    const second = session(home);
+    expect((await second.ask("server/discover")).error?.code).toBe(-32601);
+    await second.greet();
+    expect(starts()).toBe(1);
+    await second.close();
   });
 
   test("a crash or a missing program is an error answer, not a hang", async () => { // waits for two timeouts
