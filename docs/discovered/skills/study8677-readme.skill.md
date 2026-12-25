@@ -2,7 +2,7 @@
 title: "study8677/Readme.skill — Claude Code skill discovered by cue"
 description: "Turn your local Claude Code / Codex CLI history into a shareable, anonymized AI-Native developer profile + viral SVG poster. A skill, not a script — 100% local "
 layout: page
-updated: 2026-12-22
+updated: 2026-12-25
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.7 based on:
 - ⭐ 179 stars
-- 🗓️ Last pushed: 2026-12-22
+- 🗓️ Last pushed: 2026-12-25
 - 🏷️ Tags: agentic-ai, ai-developer-tools, ai-native, claude-code, claude-code-plugin, claude-plugin, claude-skill, cli-tool, codex-cli, coding-stats, developer-portfolio, developer-profile, developer-stats, github-readme, kiro, local-first, privacy-first, readme-generator, skills, trae
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "rashedInt32/glass — Claude Code skill discovered by cue"
 description: "A Claude Code mod that redraws the terminal transcript: turn headers with a dot per tool call, a tool tree with timings, code and diff cards, colored commands a"
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, skill, core]
 ---
 

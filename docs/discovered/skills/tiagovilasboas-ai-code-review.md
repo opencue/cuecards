@@ -2,21 +2,21 @@
 title: "tiagovilasboas/ai-code-review — Claude Code skill discovered by cue"
 description: "Code review in 7 layers, based on how the Claude Code team at Anthropic reviews code. Installs in Claude Code, Kiro, Codex, Cursor, Copilot and Gemini CLI: revi"
 layout: page
-updated: 2026-12-04
+updated: 2026-12-25
 tags: [claude-code, skill, cybersecurity]
 ---
 
 # ✨ [tiagovilasboas/ai-code-review](https://github.com/tiagovilasboas/ai-code-review)
 
-**★ 1** · strong (score 5.3) · Go · ai-agents, ai-code-review, appsec, asvs, claude-code
+**★ 1** · strong (score 6.8) · Go · ai-agents, ai-code-review, appsec, asvs, claude-code
 
 > Code review in 7 layers, based on how the Claude Code team at Anthropic reviews code. Installs in Claude Code, Kiro, Codex, Cursor, Copilot and Gemini CLI: reviewer roles, risk-tiered human approval, and a deterministic Go security engine that blocks the merge with path:line evidence.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-03
+- 🗓️ Last pushed: 2026-12-25
 - 🏷️ Tags: ai-agents, ai-code-review, appsec, asvs, claude-code, cloudflare, code-review, codex, cursor, devsecops, gemini-cli, github-copilot, golang, guardrails, kiro, owasp, pr-review, prompt-injection, sast, security
 
 ## Best fit cue profiles

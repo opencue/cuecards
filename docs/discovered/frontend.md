@@ -1,45 +1,17 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "5 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="pglejzer-kitvas"></a>
-## 💎 [pglejzer/kitvas](https://github.com/pglejzer/kitvas)
-
-**★ 6** · exceptional (score 15) · TypeScript · tags: accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins
-
-Claude Code plugin: build UI prototypes from your own design system, check them automatically, and edit them visually in a local studio.
-
-✅ SKILL.md
-
-```bash
-cue skills add pglejzer/kitvas --profile frontend
-```
-
----
-
-<a id="scrolltide-ai-studio-skill"></a>
-## 💎 [scrolltide/ai-studio-skill](https://github.com/scrolltide/ai-studio-skill)
-
-**★ 1847** · exceptional (score 13.4) · JavaScript · tags: agent-skills, ai-website-builder, anthropic, claude-code, claude-code-plugin
-
-Free Claude skill for websites that move when you scroll: scroll films, layered parallax, self-drawing paths. Built from the real source of Scrolltide builds and checked at scroll checkpoints on desktop and phone.
-
-```bash
-cue skills add scrolltide/ai-studio-skill --profile frontend
-```
 
 ---
 
@@ -56,19 +28,6 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
-<a id="wan-huiyan-cutify-this"></a>
-## 💎 [wan-huiyan/cutify-this](https://github.com/wan-huiyan/cutify-this)
-
-**★ 2** · exceptional (score 9) · JavaScript · tags: claude-code, claude-code-plugin, claude-code-skill, favicon, frontend
-
-Seven Claude Code skills that make the things you build cute, and check that the cute actually works: favicons, sparkle effects, little-world apps, explainer animations, slide ideas, terminal and README.
-
-```bash
-cue skills add wan-huiyan/cutify-this --profile frontend
-```
-
----
-
 <a id="gamemann-nightly"></a>
 ## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
 
@@ -78,6 +37,19 @@ A database and web panel that autonomous @claude Code runs work from: a queue of
 
 ```bash
 cue skills add gamemann/nightly --profile frontend
+```
+
+---
+
+<a id="effe-exe-ghost-studio"></a>
+## 💎 [effe-exe/ghost-studio](https://github.com/effe-exe/ghost-studio)
+
+**★ 2** · exceptional (score 8.5) · JavaScript · tags: agent-skills, claude-code, claude-skill, design, figma
+
+Ghost Studio (formerly app-studio): a Claude Code skill that runs a whole design studio unseen, from brief to shipped build, with credited references from ui-catalogue. The work ships under your name.
+
+```bash
+cue skills add effe-exe/ghost-studio --profile frontend
 ```
 
 ---

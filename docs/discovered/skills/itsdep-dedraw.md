@@ -2,7 +2,7 @@
 title: "itsdep/dedraw — Claude Code skill discovered by cue"
 description: "Claude animation skill: Claude Code draws cartoons and animated videos in code. Characters who act and talk, light, music, 12 styles. One sentence in, MP4 out. "
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-24
+- 🗓️ Last pushed: 2026-12-25
 - 🏷️ Tags: 2d-animation, agent-skills, ai-animation, animation, cartoon, cartoon-animation, claude, claude-animation, claude-code, claude-code-skills, claude-skill, claude-skills, explainer-video, motion-graphics, reels, rust, video-generation
 
 ## Best fit cue profiles

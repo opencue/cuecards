@@ -1,43 +1,17 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="agricidaniel-claude-obsidian"></a>
-## 💎 [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian)
-
-**★ 17301** · exceptional (score 17) · Python · tags: agent-skills, ai-note-taking, ai-second-brain, claude-code, claude-code-skill
-
-Self-organizing AI second brain for Obsidian + Claude Code. Drop any source and Claude reads, links, and files it into one connected knowledge graph of plain Markdown you own. AI note-taking, personal knowledge management (PKM), and an open-source Notion alternative. Based on Karpathy's LLM Wiki pattern.
-
-```bash
-cue skills add AgriciDaniel/claude-obsidian --profile docs-writer
-```
-
----
-
-<a id="isamu-lab"></a>
-## 💎 [isamu/lab](https://github.com/isamu/lab)
-
-**★ 2** · exceptional (score 9) · TypeScript · tags: agent-skills, ai-generated-text, ai-writing, claude-code, claude-skill
-
-chaff: a prose linter for English and Japanese that finds what makes writing hard to read and never rewrites it. Runs as a CLI or as a Claude Code skill. Also scoria, a code quality assay for TypeScript.
-
-```bash
-cue skills add isamu/lab --profile docs-writer
-```
 
 ---
 
@@ -59,7 +33,7 @@ cue skills add juanje/codebase-documenter --profile docs-writer
 <a id="basitalisandhu-repo-engineering-skills"></a>
 ## 🔹 [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
 
-**★ 1** · potential (score 4.6) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+**★ 1** · potential (score 4.5) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
 
 Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
 

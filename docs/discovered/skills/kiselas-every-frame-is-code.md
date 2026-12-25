@@ -2,22 +2,22 @@
 title: "kiselas/every-frame-is-code — Claude Code skill discovered by cue"
 description: "Every frame is code: an Agent Skill for Claude Code, Codex and ChatGPT that makes motion graphics, 3D scenes and games in HTML/JS and renders them to MP4 frame "
 layout: page
-updated: 2026-09-25
+updated: 2026-12-25
 tags: [claude-code, skill, threejs]
 ---
 
 # 💎 [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code)
 
-**★ 0** · exceptional (score 12) · JavaScript · agent-skills, ai-agents, animation, canvas, chatgpt
+**★ 178** · exceptional (score 20.6) · JavaScript · agent-skills, ai-agents, animation, canvas, chatgpt
 
 > Every frame is code: an Agent Skill for Claude Code, Codex and ChatGPT that makes motion graphics, 3D scenes and games in HTML/JS and renders them to MP4 frame by frame. Canvas 2D, WebGL, Three.js, GLSL, Web Audio.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 20.6 based on:
 - ✅ Contains SKILL.md
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-09-25
+- ⭐ 178 stars
+- 🗓️ Last pushed: 2026-12-25
 - 🏷️ Tags: agent-skills, ai-agents, animation, canvas, chatgpt, claude-code, claude-skill, codex, creative-coding, generative-art, glsl, kinetic-typography, motion-graphics, threejs, web-audio, webgl
 
 ## Best fit cue profiles

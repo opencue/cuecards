@@ -1,29 +1,44 @@
 ---
 title: "Claude Code Skills for backend"
-description: "2 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="zune2004-diagramsmith"></a>
-## 💎 [Zune2004/diagramsmith](https://github.com/Zune2004/diagramsmith)
+<a id="aisenseapi-aisense-free-public-rest-apis"></a>
+## 💎 [aisenseapi/aisense-free-public-rest-apis](https://github.com/aisenseapi/aisense-free-public-rest-apis)
 
-**★ 8** · exceptional (score 10.6) · JavaScript · tags: agent-skills, architecture, claude-code, claude-code-plugin, claude-code-skill
+**★ 1** · exceptional (score 14.3) · HTML · tags: ai-agents, claude-skill, claude-skills, free-api, free-apis
 
-Diagrams from any AI agent, drawn locally: Mermaid, hand-drawn whiteboard style and interactive HTML explorers. Agent skill, Claude plugin, MCP server and CLI. No account, no API key.
+Free public REST APIs from AI SENSE AS, with no account or API key: encoding, hashing, time, QR codes and barcodes, images, PDF, audio and music, and agent workflows, plus a free MCP server, skills for Claude and OpenClaw, and clients for Python, JavaScript and OpenAI function calling.
+
+✅ SKILL.md
 
 ```bash
-cue skills add Zune2004/diagramsmith --profile backend
+cue skills add aisenseapi/aisense-free-public-rest-apis --profile backend
+```
+
+---
+
+<a id="aiguanginc-suxiaoqiang-cli"></a>
+## 💎 [AiGuangInc/suxiaoqiang-cli](https://github.com/AiGuangInc/suxiaoqiang-cli)
+
+**★ 5** · exceptional (score 8.6) · TypeScript · tags: claude-code-skill, claude-skills, cli, deploy, edge-functions
+
+sxq is the official command-line tool for Superun, the vibe coding platform. It syncs your Superun project files to your local machine so you can edit them with your favorite editor or AI coding agent, then push changes back, trigger a preview build, and release to production.
+
+```bash
+cue skills add AiGuangInc/suxiaoqiang-cli --profile backend
 ```
 
 ---

@@ -2,7 +2,7 @@
 title: "MetamoL/verified-research — Claude Code skill discovered by cue"
 description: "Agent skill for Claude Code, Codex & more: web research where every claim carries a verbatim quote that a script checks against the source. 引用を原文と機械照合するWeb調査スキル"
 layout: page
-updated: 2026-11-02
+updated: 2026-12-25
 tags: [claude-code, skill, research]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, research]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-02
+- 🗓️ Last pushed: 2026-12-25
 - 🏷️ Tags: agent-skills, citations, claude-code, claude-code-skill, claude-skills, codex, codex-skills, fact-checking, research, web-research
 
 ## Best fit cue profiles

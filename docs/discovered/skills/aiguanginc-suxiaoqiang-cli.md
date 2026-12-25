@@ -2,21 +2,21 @@
 title: "AiGuangInc/suxiaoqiang-cli — Claude Code skill discovered by cue"
 description: "sxq is the official command-line tool for Superun, the vibe coding platform. It syncs your Superun project files to your local machine so you can edit them with"
 layout: page
-updated: 2026-08-25
+updated: 2026-12-25
 tags: [claude-code, skill, backend]
 ---
 
-# ✨ [AiGuangInc/suxiaoqiang-cli](https://github.com/AiGuangInc/suxiaoqiang-cli)
+# 💎 [AiGuangInc/suxiaoqiang-cli](https://github.com/AiGuangInc/suxiaoqiang-cli)
 
-**★ 5** · strong (score 5.9) · TypeScript · claude-code-skill, claude-skills, cli, deploy, edge-functions
+**★ 5** · exceptional (score 8.6) · TypeScript · claude-code-skill, claude-skills, cli, deploy, edge-functions
 
 > sxq is the official command-line tool for Superun, the vibe coding platform. It syncs your Superun project files to your local machine so you can edit them with your favorite editor or AI coding agent, then push changes back, trigger a preview build, and release to production.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.9 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.6 based on:
 - ⭐ 5 stars
-- 🗓️ Last pushed: 2026-08-25
+- 🗓️ Last pushed: 2026-12-25
 - 🏷️ Tags: claude-code-skill, claude-skills, cli, deploy, edge-functions, fullstack, skill-md, supabase, superun, suxiaoqiang
 
 ## Best fit cue profiles

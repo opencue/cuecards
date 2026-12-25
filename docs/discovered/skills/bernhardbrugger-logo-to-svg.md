@@ -2,7 +2,7 @@
 title: "bernhardbrugger/logo-to-svg — Claude Code skill discovered by cue"
 description: "Turn blurry raster logos into clean, scalable SVGs - CLI, Python library and Claude skill. Traces the graphic with potrace, re-sets text as paths. Free and open"
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13.3 based on:
 - ✅ Contains SKILL.md
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-23
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: claude-code, claude-skill, claude-skills, cli, logo, potrace, python, svg, vectorize
 
 ## Best fit cue profiles

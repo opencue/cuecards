@@ -2,7 +2,7 @@
 title: "Xzhisan/ThePathOfTokens — Claude Code skill discovered by cue"
 description: "The Path of Tokens (TPT) — Native macOS & iOS SwiftUI dashboard and widget for AI coding token usage and quotas across 21 tools and providers including Claude C"
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, skill, core]
 ---
 

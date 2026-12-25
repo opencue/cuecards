@@ -1,72 +1,29 @@
 ---
 title: "Claude Code Skills for video"
-description: "4 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-25
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="threerocks-article2media"></a>
-## 💎 [threerocks/article2media](https://github.com/threerocks/article2media)
+<a id="douglasjunior-video-maker-skill"></a>
+## 💎 [douglasjunior/video-maker-skill](https://github.com/douglasjunior/video-maker-skill)
 
-**★ 736** · exceptional (score 16.5) · JavaScript · tags: agent-skills, bilibili, chinese, claude-code, claude-code-plugin
+**★ 5** · exceptional (score 8.9) · TypeScript · tags: agent-skills, claude-code, claude-skill, remotion, video-editing
 
-把一篇文章或一条视频（抖音、B 站、YouTube，先转逐字稿）一键做成小红书图文、杂志长图、公众号排版和 AI 配音口播短视频的开源 Claude Code / Codex Skill。21 套主题，自动验收，零 npm 依赖。
-
-```bash
-cue skills add threerocks/article2media --profile video
-```
-
----
-
-<a id="haiderfarooq3-physics-reel"></a>
-## 💎 [haiderfarooq3/physics-reel](https://github.com/haiderfarooq3/physics-reel)
-
-**★ 1** · exceptional (score 13.3) · JavaScript · tags: agent-skills, ai-video, animation, canvas, claude-code
-
-Free Claude Code skill: oddly satisfying physics Shorts made in code. Deterministic sims, synthesized sound, public-domain tunes, JSON presets.
-
-✅ SKILL.md
+🎬 A Claude Code skill that edits your videos: raw phone clips in, a finished YouTube video and Shorts out. Built on Remotion.
 
 ```bash
-cue skills add haiderfarooq3/physics-reel --profile video
-```
-
----
-
-<a id="haiderfarooq3-collage-reel"></a>
-## 💎 [haiderfarooq3/collage-reel](https://github.com/haiderfarooq3/collage-reel)
-
-**★ 0** · exceptional (score 12) · JavaScript · tags: agent-skills, ai-video, animation, claude-code, claude-code-skill
-
-Free Claude Code skill: true stories as paper collage films. Old photos, torn paper and ransom letters on one wall with a real 3D camera, plus voice, sound, subtitles and checks. Runs on your own computer, no API keys.
-
-✅ SKILL.md
-
-```bash
-cue skills add haiderfarooq3/collage-reel --profile video
-```
-
----
-
-<a id="jstevoh-reelreader"></a>
-## ✨ [jstevoh/reelreader](https://github.com/jstevoh/reelreader)
-
-**★ 0** · strong (score 7) · JavaScript · tags: agent-skills, claude-code, claude-skill, cli, color-grading
-
-Watch any video link and report on it
-
-```bash
-cue skills add jstevoh/reelreader --profile video
+cue skills add douglasjunior/video-maker-skill --profile video
 ```
 
 ---

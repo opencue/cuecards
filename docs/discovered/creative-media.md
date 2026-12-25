@@ -1,59 +1,29 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "5 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="pglejzer-kitvas"></a>
-## 💎 [pglejzer/kitvas](https://github.com/pglejzer/kitvas)
+<a id="effe-exe-ghost-studio"></a>
+## 💎 [effe-exe/ghost-studio](https://github.com/effe-exe/ghost-studio)
 
-**★ 6** · exceptional (score 15) · TypeScript · tags: accessibility, ai, claude-code, claude-code-plugin, claude-code-plugins
+**★ 2** · exceptional (score 8.5) · JavaScript · tags: agent-skills, claude-code, claude-skill, design, figma
 
-Claude Code plugin: build UI prototypes from your own design system, check them automatically, and edit them visually in a local studio.
-
-✅ SKILL.md
+Ghost Studio (formerly app-studio): a Claude Code skill that runs a whole design studio unseen, from brief to shipped build, with credited references from ui-catalogue. The work ships under your name.
 
 ```bash
-cue skills add pglejzer/kitvas --profile creative-media
-```
-
----
-
-<a id="jianghuading-ugokie"></a>
-## 💎 [jianghuading/ugokie](https://github.com/jianghuading/ugokie)
-
-**★ 0** · exceptional (score 11) · Python · tags: 2d-animation, anime, character-animation, claude-code-skill, game-development
-
-Turn one character illustration into a Live2D-style character that moves by itself, for websites and games. Claude Code skill + WebGL2 engine. 動き絵
-
-✅ SKILL.md
-
-```bash
-cue skills add jianghuading/ugokie --profile creative-media
-```
-
----
-
-<a id="nezirer-homeplot"></a>
-## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
-
-**★ 3** · exceptional (score 8.2) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
-
-Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
-
-```bash
-cue skills add nezirer/homeplot --profile creative-media
+cue skills add effe-exe/ghost-studio --profile creative-media
 ```
 
 ---

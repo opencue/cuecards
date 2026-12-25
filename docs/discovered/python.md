@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for python"
-description: "2 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `python`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **python** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -24,6 +24,19 @@ Checks every AI agent tool call before it runs: strict argument validation, poli
 
 ```bash
 cue skills add sattyamjjain/agent-airlock --profile python
+```
+
+---
+
+<a id="hermeticormus-python-conventions-skills"></a>
+## 💎 [HermeticOrmus/python-conventions-skills](https://github.com/HermeticOrmus/python-conventions-skills)
+
+**★ 2** · exceptional (score 8) · tags: asyncio, claude, claude-code, cursor, modern-python
+
+A CLAUDE.md for modern Python (3.11+) conventions — type discipline, pathlib over os.path, async patterns, structlog, ruff + mypy strict + pytest defaults. Drop into any Python project.
+
+```bash
+cue skills add HermeticOrmus/python-conventions-skills --profile python
 ```
 
 ---

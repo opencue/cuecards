@@ -2,7 +2,7 @@
 title: "Claude Code Skills for niche"
 description: "1 community Claude Code skills curated by cue for the niche profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-25
 tags: [claude-code, niche, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,15 @@ tags: [claude-code, niche, skills, mcp, ai-agents]
 
 ---
 
-<a id="nana7mi0721-anima-prompt-naturalang"></a>
-## 💎 [Nana7mi0721/anima-prompt-naturalang](https://github.com/Nana7mi0721/anima-prompt-naturalang)
+<a id="seunggabi-self-lawsuit-kr"></a>
+## ✨ [seunggabi/self-lawsuit-kr](https://github.com/seunggabi/self-lawsuit-kr)
 
-**★ 8** · exceptional (score 12.8) · tags: agent-skill, anima, chinese-to-english, claude-skill, image-generation
+**★ 1** · strong (score 5.8) · Python · tags: ai-prompts, claude-code, claude-skill, korea, korean-law
 
-让LLM模型将描述转化为用于ANIMA模型的自然语言提示词
-
-✅ SKILL.md
+나홀로 고소·소송 안내: 형사 고소, 민사 소송 절차와 유형별 판례 사례집, 서식 예시 (한국)
 
 ```bash
-cue skills add Nana7mi0721/anima-prompt-naturalang --profile niche
+cue skills add seunggabi/self-lawsuit-kr --profile niche
 ```
 
 ---

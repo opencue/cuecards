@@ -2,21 +2,21 @@
 title: "FreeSynergy-Net/fs-module-planning — Claude Code skill discovered by cue"
 description: "FreeSynergy planning modules: dependencies (RFC 9253), critical path, hand order, checklists, progress states, claims and the to-do data module (JSCalendar Task"
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, skill, core]
 ---
 
 # 🔹 [FreeSynergy-Net/fs-module-planning](https://github.com/FreeSynergy-Net/fs-module-planning)
 
-**★ 3** · potential (score 3.6) · Rust
+**★ 3** · potential (score 3.7) · Rust
 
 > FreeSynergy planning modules: dependencies (RFC 9253), critical path, hand order, checklists, progress states, claims and the to-do data module (JSCalendar Task, RFC 8984; VTODO, RFC 5545). Built with help from Claude (AI). Licensed under MIT OR Apache-2.0.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.6 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.7 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-23
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

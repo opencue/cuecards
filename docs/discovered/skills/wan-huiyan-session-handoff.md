@@ -2,7 +2,7 @@
 title: "wan-huiyan/session-handoff — Claude Code skill discovered by cue"
 description: "End a Claude Code work session: write the handoff and the next prompt, then check that every file path in them exists and that the work you merged is still on m"
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-23
+- 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: claude-code, claude-code-skill, developer-tools, handoff, knowledge-capture, productivity, session-management
 
 ## Best fit cue profiles

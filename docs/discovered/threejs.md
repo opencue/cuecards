@@ -1,17 +1,32 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="kiselas-every-frame-is-code"></a>
+## 💎 [kiselas/every-frame-is-code](https://github.com/kiselas/every-frame-is-code)
+
+**★ 178** · exceptional (score 20.6) · JavaScript · tags: agent-skills, ai-agents, animation, canvas, chatgpt
+
+Every frame is code: an Agent Skill for Claude Code, Codex and ChatGPT that makes motion graphics, 3D scenes and games in HTML/JS and renders them to MP4 frame by frame. Canvas 2D, WebGL, Three.js, GLSL, Web Audio.
+
+✅ SKILL.md
+
+```bash
+cue skills add kiselas/every-frame-is-code --profile threejs
+```
 
 ---
 
@@ -30,15 +45,28 @@ cue skills add orcamedia/drafttour --profile threejs
 
 ---
 
-<a id="nezirer-homeplot"></a>
-## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
+<a id="hemanthunfetterworks-storyworld"></a>
+## 💎 [HemanthUnfetterworks/storyworld](https://github.com/HemanthUnfetterworks/storyworld)
 
-**★ 3** · exceptional (score 8.2) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+**★ 2** · exceptional (score 8.5) · JavaScript · tags: agent-skills, claude-code, claude-skill, scrollytelling, threejs
 
-Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
+A skill for AI coding tools that turns any project into a cinematic, scroll-driven 3D story website.
 
 ```bash
-cue skills add nezirer/homeplot --profile threejs
+cue skills add HemanthUnfetterworks/storyworld --profile threejs
+```
+
+---
+
+<a id="hemanthunfetterworks-scroll-driven-3d"></a>
+## 💎 [HemanthUnfetterworks/scroll-driven-3d](https://github.com/HemanthUnfetterworks/scroll-driven-3d)
+
+**★ 1** · exceptional (score 8.3) · JavaScript · tags: agent-skills, claude-code, claude-skill, scrollytelling, threejs
+
+A skill for AI coding tools: make a 3D model turn, fly or come apart as people scroll.
+
+```bash
+cue skills add HemanthUnfetterworks/scroll-driven-3d --profile threejs
 ```
 
 ---
