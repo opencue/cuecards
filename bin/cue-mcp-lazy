@@ -26,6 +26,9 @@ import time
 
 LISTS = ("tools/list", "prompts/list", "resources/list", "resources/templates/list")
 HELLO, TOOLS = "cue-lazy-hello", "cue-lazy-tools"  # ids of the requests we send ourselves
+# MCP 2026-07-28 has no greeting: every request carries the version, and one subscriptions/listen stays open for good.
+META = "io.modelcontextprotocol/"
+ACCEPTED = "notifications/subscriptions/acknowledged"
 IDLE_SECONDS = float(os.environ.get("CUE_LAZY_MCP_IDLE_SECONDS", "600"))
 START_SECONDS = float(os.environ.get("CUE_LAZY_MCP_START_SECONDS", "30"))  # then a silent server counts as failed
 MAX_AGE = 7 * 86400  # the server is asked again at least this often
@@ -53,11 +56,14 @@ def cache_path(command, scope, setting):
 class Server:
     """A running server. One thread writes to it and one reads, so a busy server never blocks the client's side."""
 
-    def __init__(self, proxy, introduce):
+    def __init__(self, proxy, introduce, opening=()):
         self.process = subprocess.Popen(proxy.command, stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         self.introduced = introduce  # the client was greeted from memory, so we greet the server on its behalf
         self.greeted = threading.Event()
+        self.resumed = set(proxy.listening)  # subscriptions the client already holds: it must not hear of them again
         self.outbox = queue.SimpleQueue()
+        for message in opening:
+            self.outbox.put(message)
         threading.Thread(target=self.write, args=(proxy.hello,), daemon=True).start()
         threading.Thread(target=proxy.read_server, args=(self,), daemon=True).start()
         threading.Thread(target=proxy.watch, args=(self,), daemon=True).start()
@@ -104,8 +110,8 @@ class Proxy:
         self.hello = None  # the client's initialize params, repeated to every server we start
         self.server = None
         self.waiting = {}  # client request id -> method to remember the answer for (or None), not answered yet
-        # Ids of subscriptions/listen (MCP 2026-07-28): open for the whole session by design, so they are not work.
-        self.listening = set()
+        self.meta = None  # what the client adds to each request of the newer protocol
+        self.listening = {}  # id -> the client's subscriptions/listen, repeated to every server; accepted ones are no work
         self.asked = set()  # ids of server requests the client has not answered yet
         self.last_use = time.monotonic()
 
@@ -121,10 +127,8 @@ class Proxy:
 
     def remember(self, method, result):
         # A list in several pages is not kept: the next page belongs to one running server.
-        if not isinstance(result, dict) or result.get("nextCursor"):
+        if not isinstance(result, dict) or result.get("nextCursor") or result.get("resultType", "complete") != "complete":
             return
-        if method == "initialize":
-            method += ":" + str(self.hello.get("protocolVersion"))
         self.cache[method] = result
         try:
             os.makedirs(os.path.dirname(self.path), mode=0o700, exist_ok=True)
@@ -134,6 +138,38 @@ class Proxy:
             os.replace(temporary, self.path)
         except OSError:
             pass  # without a cache the server simply starts at once
+
+    def key(self, method, params):
+        """Under what name the answer to this request is kept; None if it is not."""
+        version = params["_meta"].get(META + "protocolVersion") if isinstance(params.get("_meta"), dict) else None
+        if method == "initialize":
+            return f"initialize:{params.get('protocolVersion')}"
+        if params.get("cursor"):
+            return None
+        if version and method == "subscriptions/listen":
+            return f"{method}@{version}:{json.dumps(params.get('notifications'), sort_keys=True)}"
+        if version and (method in LISTS or method == "server/discover"):
+            return f"{method}@{version}"
+        return method if self.hello is not None and method in LISTS else None
+
+    def start(self, method):
+        """Start the server; one that speaks the newer protocol gets the open subscriptions back."""
+        opening = []
+        if self.hello is None and self.meta:
+            params = {"_meta": self.meta}
+            if self.key("tools/list", params) in self.cache:  # is what we told the client still true?
+                opening.append({"jsonrpc": "2.0", "id": TOOLS, "method": "tools/list", "params": params})
+            opening += self.listening.values()
+        self.server = Server(self, introduce=method != "initialize" and self.hello is not None, opening=opening)
+
+    def tools_changed(self):
+        note = {"jsonrpc": "2.0", "method": "notifications/tools/list_changed"}
+        if self.hello is not None:
+            self.to_client(note)
+            return
+        for identity, line in self.listening.items():
+            if (parse(line)["params"].get("notifications") or {}).get("toolsListChanged"):
+                self.to_client({**note, "params": {"_meta": {META + "subscriptionId": identity}}})
 
     def to_client(self, message):
         line = message if isinstance(message, bytes) else json.dumps(message).encode()
@@ -153,27 +189,37 @@ class Proxy:
                 if self.server is not server and self.server is not None:
                     continue  # last words of a server that was replaced
                 identity = message.get("id")
-                if "method" in message:
+                if message.get("method") == ACCEPTED:
+                    params = message.get("params") or {}
+                    subscription = (params.get("_meta") or {}).get(META + "subscriptionId")
+                    if subscription in server.resumed:
+                        server.resumed.discard(subscription)
+                        continue
+                    kept = self.waiting.pop(subscription, None)
+                    if kept:
+                        self.remember(kept, {"notifications": params.get("notifications")})
+                elif "method" in message:
                     if isinstance(identity, (str, int)):
                         self.asked.add(identity)
                 elif identity == HELLO:
                     if isinstance(message.get("result"), dict):
-                        self.remember("initialize", message["result"])
+                        self.remember(self.key("initialize", self.hello), message["result"])
                         server.greeted.set()
                     else:
                         server.process.kill()
                     continue
                 elif identity == TOOLS:
                     result = message.get("result")
-                    if isinstance(result, dict) and not result.get("nextCursor") and result != self.cache.get("tools/list"):
-                        self.remember("tools/list", result)
-                        self.to_client({"jsonrpc": "2.0", "method": "notifications/tools/list_changed"})
+                    kept = self.key("tools/list", {"_meta": self.meta} if self.hello is None else {})
+                    if isinstance(result, dict) and not result.get("nextCursor") and result != self.cache.get(kept):
+                        self.remember(kept, result)
+                        self.tools_changed()
                     continue
                 elif isinstance(identity, (str, int)):
                     if identity in self.listening:
                         if self.server is not server:
                             continue  # we stopped it: the client would subscribe again and so start it again
-                        self.listening.discard(identity)
+                        self.listening.pop(identity)
                     method = self.waiting.pop(identity, None)
                     if method and "result" in message:
                         self.remember(method, message["result"])
@@ -195,47 +241,50 @@ class Proxy:
         self.ended(server)
 
     def fail_open(self):
-        for identity in [*self.waiting, *self.listening]:
+        for identity in self.waiting:
+            self.listening.pop(identity, None)  # one that was accepted stays: the next server gets it
             self.to_client(failure(identity, f"{os.path.basename(self.command[0])} stopped before it answered"))
         self.waiting.clear()
-        self.listening.clear()
         self.asked.clear()
 
     def from_client(self, line):
         message = parse(line)
         method, identity = message.get("method"), message.get("id")
+        params = message.get("params") or {}
         with self.lock:
             self.last_use = time.monotonic()
             if method == "initialize":
-                self.hello = message.get("params") or {}
+                self.hello = params
+            elif isinstance(params.get("_meta"), dict) and params["_meta"].get(META + "protocolVersion"):
+                self.meta = {name: value for name, value in params["_meta"].items() if name.startswith(META)}
+            if method == "notifications/cancelled" and isinstance(params.get("requestId"), (str, int)):
+                self.waiting.pop(params["requestId"], None)
+                self.listening.pop(params["requestId"], None)
+            kept = self.key(method, params)
             if self.server is None:
                 if identity is None or method is None:
                     return  # a notification, or an answer to a server that is gone
-                known = self.cache.get(f"initialize:{self.hello.get('protocolVersion')}" if method == "initialize" else method) \
-                    if self.hello is not None and not (message.get("params") or {}).get("cursor") else None
-                if method == "ping":
-                    known = {}
+                known = {} if method == "ping" else self.cache.get(kept)
+                if known is not None and method == "subscriptions/listen":
+                    self.listening[identity] = line
+                    self.to_client({"jsonrpc": "2.0", "method": ACCEPTED,
+                                    "params": {**known, "_meta": {META + "subscriptionId": identity}}})
+                    return
                 if known is not None:
                     self.to_client({"jsonrpc": "2.0", "id": identity, "result": known})
                     return
                 try:
-                    self.server = Server(self, introduce=method != "initialize" and self.hello is not None)
+                    self.start(method)
                 except OSError as error:
                     self.to_client(failure(identity, f"{os.path.basename(self.command[0])} could not be started: {error.strerror}"))
                     return
             if method is None:
                 if isinstance(identity, (str, int)):
                     self.asked.discard(identity)
-            elif method == "subscriptions/listen" and isinstance(identity, (str, int)):
-                self.listening.add(identity)
             elif isinstance(identity, (str, int)):
-                whole = not (message.get("params") or {}).get("cursor")
-                self.waiting[identity] = method if whole and (method == "initialize" or method in LISTS) else None
-            elif method == "notifications/cancelled":
-                cancelled = (message.get("params") or {}).get("requestId")
-                if isinstance(cancelled, (str, int)):
-                    self.waiting.pop(cancelled, None)
-                    self.listening.discard(cancelled)
+                self.waiting[identity] = kept
+                if method == "subscriptions/listen":
+                    self.listening[identity] = line
             elif method == "notifications/initialized" and self.server.introduced:
                 return  # we already said so
             self.server.outbox.put(line)

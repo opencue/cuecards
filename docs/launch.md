@@ -460,6 +460,7 @@ In Claude Code runtimes, `codegraph`, `context7` and `ego-browser` are started b
 start-up questions (server info, tool list) from what the server said last time and starts the real server on the first
 call. After 10 idle minutes it stops the server; the next call starts it again. An unused server then takes about 8 MB
 instead of 50–100 MB. The first session with a new server, version or setting starts it right away to learn its tools.
+With MCP 2026-07-28 it also keeps the client's open subscription and hands it to every server it starts.
 
 `CUE_LAZY_MCP=0` at launch turns this off; `CUE_LAZY_MCP=context7,my-server` chooses other servers. Leave out servers
 that must run from the start, such as `context-mode`, whose hooks check for it. Needs Python 3; without it the servers

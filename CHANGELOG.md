@@ -6,7 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- An idle `ego-browser` server is stopped again. Newer Claude Code versions keep an MCP subscription open for the whole session, and cue took that for work in progress, so every window kept its own server running.
+- An idle `ego-browser` server is stopped again. Newer Claude Code versions keep an MCP subscription open for the whole session, and cue took that for work in progress, so every window kept its own server running. An unused window no longer starts it at all.
 - Hooks and quality gates of open Claude sessions keep working while npm updates cue: a runtime of an npm install, once built by this version, has its own copy of them. Before, they failed for a few seconds with "No such file or directory".
 - cue updates itself also when another Node is first on `PATH`: it uses the npm next to its own copy. When no npm manages the copy, it says so.
 - `cue sync` and `cue install` run inside a session link runtimes to the account folder, not to the session's temporary one, so the links no longer break when the session ends.
