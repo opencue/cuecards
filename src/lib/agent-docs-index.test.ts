@@ -10,6 +10,7 @@ const routes = [
   ["Launch", "launch.md"],
   ["Context budget", "agent-context-budget.md"],
   ["Collaboration", "agent-collaboration.md"],
+  ["Messages", "msg.md"],
   ["Core profile", "../profiles/core/README.md"],
   ["Bootstrap", "../setup/lean-cue.md"],
 ];

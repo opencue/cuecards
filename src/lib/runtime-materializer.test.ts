@@ -2724,7 +2724,48 @@ describe("materializeRuntime", () => {
     const settings = JSON.parse(
       await readFile(join(out.runtimeDir, "settings.json"), "utf8"),
     );
-    expect(settings.hooks).toBeUndefined();
+    expect(JSON.stringify(settings.hooks)).not.toContain("nope");
+  });
+
+  test.skipIf(process.platform === "win32")("hooks: every Claude Code runtime has cue-msg once, also after more launches", async () => {
+    const source = join(root, "account");
+    await mkdir(source);
+    await writeFile(join(source, "settings.json"), "{}");
+    const args = {
+      profile: { ...sampleProfile, name: "test-cue-msg", inheritanceChain: ["test-cue-msg"], rules: [], commands: [], hooks: ["session-summary.json"] },
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: {},
+      userClaudeMd: "",
+      credentialsSource: source,
+    };
+    const read = async (dir: string) => {
+      const { hooks } = JSON.parse(await readFile(join(dir, "settings.json"), "utf8"));
+      const commands = (event: string) => hooks[event].flatMap((entry: { hooks: { command: string }[] }) => entry.hooks)
+        .filter((hook: { command: string }) => hook.command.includes("cue-msg.sh"));
+      return Object.fromEntries(Object.keys(hooks).map((event) => [event, commands(event)]));
+    };
+    const hook = (event: string) => [{
+      type: "command",
+      command: `[ -z "$CUE_MSG_BOX" ] || exec bash "\${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh" ${event}`,
+      async: true,
+      asyncRewake: true,
+      timeout: 604800,
+    }];
+    const once = { SessionStart: hook("start"), UserPromptSubmit: hook("prompt"), Stop: hook("stop") };
+
+    const first = await materializeRuntime(args);
+    expect(await read(first.runtimeDir)).toEqual(once);
+    expect(await readlink(join(first.runtimeDir, "hooks", "cue-msg.sh"))).toEndWith("resources/hooks/cue-msg.sh");
+    const warm = await materializeRuntime(args);
+    expect(warm.rebuilt).toBe(false);
+    expect(await read(warm.runtimeDir)).toEqual(once);
+    // An account folder that got the settings of a runtime, and a profile that names the hook itself.
+    await writeFile(join(source, "settings.json"), await readFile(join(first.runtimeDir, "settings.json"), "utf8"));
+    const again = await materializeRuntime({ ...args, profile: { ...args.profile, hooks: ["cue-msg.json"] } });
+    expect(again.rebuilt).toBe(true);
+    expect(await read(again.runtimeDir)).toEqual(once);
   });
 });
 

@@ -516,10 +516,19 @@ describe("linkPluginCache — atomic swap", () => {
       "readFile live.lock/owner.json",
       "rm live.lock",
     ];
+    // Not in d554c2c2: the cue-msg hook, which every Claude Code runtime has since.
+    const msg = join(import.meta.dir, "../../resources/hooks/cue-msg");
+    const readMsgHook = `readFile ${msg}.json`;
+    const linkMsgHook = [
+      "mkdir stage/hooks",
+      ...["json", "sh"].flatMap((ext) => [`lstat ${msg}.${ext}`, `symlink ${msg}.${ext} stage/hooks/cue-msg.${ext}`]),
+      ...["py", "js", "mjs", "ts"].map((ext) => `lstat ${msg}.${ext}`),
+    ];
     expect(await run(input.profile.description)).toEqual([
       "readFile live/.cue-hash",
       "readFile source/settings.json",
       "readFile live/settings.json",
+      readMsgHook,
       "readFile source/cue/auto-mode.json",
       "readFile source/.claude/settings.json",
       "writeFile live/settings.json",
@@ -537,8 +546,10 @@ describe("linkPluginCache — atomic swap", () => {
       "mkdtemp live.tmp.",
       "mkdir stage/skills",
       "writeFile stage/.cue-skills",
+      ...linkMsgHook,
       "readFile source/settings.json",
       "readFile live/settings.json",
+      readMsgHook,
       "readFile source/cue/auto-mode.json",
       "readFile source/.claude/settings.json",
       "writeFile stage/settings.json",

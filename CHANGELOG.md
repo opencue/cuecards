@@ -6,6 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- `cue msg` hands a message to a Claude Code session that is already running, without typing into its terminal: `list`, `send`, `status` and `cancel`, for people, programs and other agents. Needs Claude Code 2.1.248 or newer on Linux or macOS; `CUE_MSG=0` turns it off. See [docs/msg.md](docs/msg.md).
 - An idle `ego-browser` server is stopped again. Newer Claude Code versions keep an MCP subscription open for the whole session, and cue took that for work in progress, so every window kept its own server running. An unused window no longer starts it at all.
 - Hooks and quality gates of open Claude sessions keep working while npm updates cue: a runtime of an npm install, once built by this version, has its own copy of them. Before, they failed for a few seconds with "No such file or directory".
 - cue updates itself also when another Node is first on `PATH`: it uses the npm next to its own copy. When no npm manages the copy, it says so.

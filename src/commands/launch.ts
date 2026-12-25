@@ -128,6 +128,7 @@ import {
 } from "../lib/launch-guards";
 import { shimDir, stripShimDirFromPath } from "../lib/shim-dir";
 import { needsWindowsCommandShell } from "../lib/claude-binary";
+import { openMailbox, wantsMailbox } from "../lib/msg";
 
 import {
   colorFns,
@@ -397,6 +398,7 @@ function execAgent(
   bin: string,
   args: string[],
   env: NodeJS.ProcessEnv,
+  onStart?: (pid: number) => void,
 ): Promise<number> {
   return new Promise((res) => {
     const child = spawn(bin, args, {
@@ -404,6 +406,7 @@ function execAgent(
       stdio: "inherit",
       shell: needsWindowsCommandShell(bin),
     });
+    if (child.pid !== undefined) onStart?.(child.pid);
     child.on("exit", (code) => res(code ?? 0));
     child.on("error", () => res(127));
   });
@@ -2277,6 +2280,9 @@ export async function run(args: string[]): Promise<number> {
     return 2;
   }
 
+  // The mailbox of the session this launch may run in (`cue msg`) is not the new agent's: no path below hands it on.
+  delete process.env.CUE_MSG_BOX;
+
   const parsed = parse(args);
   if (parsed.parseError) {
     process.stderr.write(`cue launch: ${parsed.parseError}\n`);
@@ -3385,15 +3391,25 @@ export async function run(args: string[]): Promise<number> {
   if (agentKind === "codex") {
     await syncCodexAuth(canonicalCodexAuth, runtimeCodexAuth);
   }
+  const mailbox = wantsMailbox({
+    agent: agentKind,
+    args: parsed.passthrough,
+    tty: isTTY && process.stdout.isTTY === true,
+  })
+    ? openMailbox(profileName, cwd)
+    : undefined;
+  if (mailbox) childEnv.CUE_MSG_BOX = mailbox.dir;
   let exitCode: number;
   try {
     exitCode = await execAgent(
       realBin.bin,
       [...briefArgs, ...parsed.passthrough],
       realBin.viaOverride ? wrapperEnv(childEnv, true) : childEnv,
+      mailbox?.started,
     );
   } finally {
     stopReconciler?.();
+    mailbox?.close();
   }
   // Persist any /login done inside the session to its account dir now —
   // don't leave the only live rotated token stranded in the per-account runtime.
