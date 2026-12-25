@@ -64,7 +64,7 @@ function run(agent: string, args: string[] = [], opts: { stdin?: boolean; stdout
 
 describe.skipIf(process.platform === "win32")("cue launch and its mailbox", () => {
   test("an interactive Claude Code has its own mailbox for as long as it runs", () => {
-    const { status, box } = run("claude", ["--model", "opus"]);
+    const { status, box } = run("claude", ["-cp", "--model", "opus"]); // -cp is no print mode in Claude Code
     expect(status).toBe(4);
     expect(dirname(box)).toBe(join(home, "cue", "msg"));
     const agent = JSON.parse(readFileSync(join(home, "agent.json"), "utf8"));
@@ -77,7 +77,7 @@ describe.skipIf(process.platform === "win32")("cue launch and its mailbox", () =
 
   test("print mode, background, no terminal, codex and CUE_MSG=0 have none, not even the one around them", () => {
     const none = { status: 3, box: "unset" };
-    for (const args of [["-p", "hi"], ["--print"], ["-cp"], ["--bg", "hi"], ["--background"], ["--init-only"]]) {
+    for (const args of [["-p", "hi"], ["--print"], ["--output-format", "stream-json"], ["--bg", "hi"], ["--background"], ["--init-only"]]) {
       expect([args, run("claude", args)]).toEqual([args, none]);
     }
     expect(run("claude", [], { stdin: false })).toEqual(none);

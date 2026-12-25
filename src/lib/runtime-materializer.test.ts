@@ -2748,7 +2748,7 @@ describe("materializeRuntime", () => {
     };
     const hook = (event: string) => [{
       type: "command",
-      command: `[ -z "$CUE_MSG_BOX" ] || exec bash "\${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh" ${event}`,
+      command: `[ -z "$CUE_MSG_BOX$CLAUDE_JOB_DIR" ] || exec bash "\${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh" ${event}`,
       async: true,
       asyncRewake: true,
       timeout: 604800,

@@ -5,6 +5,7 @@
  */
 import {
   cancelMessage,
+  clean,
   listAgents,
   messageStatus,
   MsgError,
@@ -43,7 +44,10 @@ export async function run(args: string[]): Promise<number> {
   try {
     await dispatch(args, json);
     return 0;
-  } catch (error) {
+  } catch (thrown) {
+    const error = thrown instanceof Error && "syscall" in thrown
+      ? new MsgError("MSG_IO_ERROR", `The mailbox cannot be written or read: ${thrown.message}`)
+      : thrown;
     if (!(error instanceof MsgError)) throw error;
     if (json) process.stdout.write(`${JSON.stringify({ error: { code: error.code, message: error.message } })}\n`);
     else process.stderr.write(`cue msg: ${error.message}\n`);
@@ -122,9 +126,12 @@ function printResult(result: MsgResult, json: boolean): void {
   process.stdout.write(json ? `${JSON.stringify(result)}\n` : `${result.id}  ${EXPLAINED[result.state]}\n`);
 }
 
+/** A folder name may hold anything, also what moves the cursor or starts a line of its own. */
+const shown = (text: string) => clean(text).replace(/[\n\t]/g, " ");
+
 function printAgents(json: boolean): void {
   const agents = listAgents();
   if (json) process.stdout.write(`${JSON.stringify({ agents })}\n`);
   else if (agents.length === 0) process.stdout.write("No running sessions. `cue launch claude` starts one.\n");
-  else for (const a of agents) process.stdout.write(`${a.id}  ${a.pid}  ${a.profile}  ${a.cwd}\n`);
+  else for (const a of agents) process.stdout.write(`${a.id}  ${a.pid}  ${shown(a.profile)}  ${shown(a.cwd)}\n`);
 }

@@ -4,10 +4,11 @@
 # An asyncRewake hook: it waits in the background, and what it writes to stderr before it exits with 2 reaches the model.
 # SessionStart, UserPromptSubmit and Stop start it, and one waiter at a time is enough. Runs on bash 3.2 (macOS).
 # Never logs a message.
-[[ -n "${CUE_MSG_BOX:-}" ]] || exit 0
+[[ -n "${CUE_MSG_BOX:-}${CLAUDE_JOB_DIR:-}" ]] || exit 0
 # Claude Code sets it since about 2.1.248. An older one may not know asyncRewake and would wait for this script.
 [[ -n "${CLAUDE_CODE_MESSAGING_SOCKET:-}" ]] || exit 0
-cd "$CUE_MSG_BOX/new" 2>/dev/null && cd .. || exit 0
+# Print mode in any form, also `claude hi | cat`: it would not end while this waits.
+[[ "${CLAUDE_CODE_ENTRYPOINT:-}" != sdk* ]] || exit 0
 
 exec 4>&2 2>/dev/null # only messages may reach the model, never an error of a command below
 umask 077
@@ -38,10 +39,38 @@ while read -r up tty name < <(ps -ww -o ppid= -o tty= -o comm= -p "$agent"); do
 done
 me="$agent $(started "$agent")" || exit 0
 
+# A field of the record that a running Claude Code keeps about itself: record <pid> <field>.
+record() {
+  local json want="\"$2\":\"([^\"]*)\"" try
+  for try in 1 2 3 4 5; do
+    json=$(<"$CLAUDE_CONFIG_DIR/sessions/$1.json") || return 1
+    [[ "$json" == *"}" ]] && break # else it is being written at this moment
+    sleep 0.02
+  done
+  [[ "$json" =~ $want ]] && echo "${BASH_REMATCH[1]}"
+}
+
+# "Left" on an empty prompt moves the session into a process of Claude Code's daemon, for good. The process that `cue
+# launch` started stays as its window: its record names the job that has the session now (parkedJobId), and the record of
+# the process that runs this job has it as jobId. The environment tells nothing there: the daemon and all it runs have
+# the CUE_MSG_BOX of whichever session started the daemon.
+seat=owner box=${CUE_MSG_BOX:-} job=
+[[ -z "${CLAUDE_JOB_DIR:-}" ]] || job=$(record "$agent" jobId)
+if [[ -n "$job" ]]; then
+  seat=moved box=
+  for file in "${CLAUDE_CONFIG_DIR%/runtime/*}"/msg/*/owner; do
+    read -r owner <"$file" && [[ "$(record "${owner%% *}" parkedJobId)" == "$job" ]] && box=${file%/owner}
+  done
+fi
+[[ -n "$box" ]] && cd "$box/new" && cd .. || exit 0
+
+# Is the session still in this process? What a mere window gets, no model sees.
+here() { [[ "$seat" == moved || -z "$(record "$agent" parkedJobId)" ]]; }
+
 # May this process be the one the mailbox belongs to? Only the Claude Code that `cue launch` started. One that an agent
 # starts inherits the variable, and a waiter would keep a `claude -p` from ending.
 may_own() {
-  local json child up=$agent print=' (-[a-zA-Z]*p|--print|--init-only) '
+  local json child up=$agent print=' (-p|--(print|init-only|sdk-url|input-format|output-format)(=[^ ]*)?) '
   read -r json <agent.json || [[ -n "$json" ]] || return 1
   [[ "$json" == '{"child":'* ]] || return 1
   child=${json#'{"child":'}
@@ -55,21 +84,23 @@ may_own() {
   done
 }
 
-owner=
-read -r owner <owner
-if [[ "$owner" != "$me" ]]; then
-  # The first live one stays the owner.
-  [[ -n "$owner" && "$(started "${owner%% *}")" == "${owner#* }" ]] && exit 0
-  may_own || exit 0
-  rm -f owner
-  echo "$me" >"owner.$$"
-  ln "owner.$$" owner
-  rm -f "owner.$$"
+event=${1:-} holder=
+read -r holder <"$seat"
+if [[ "$holder" != "$me" ]]; then
+  # The first live one stays.
+  [[ -n "$holder" && "$(started "${holder%% *}")" == "${holder#* }" ]] && exit 0
+  [[ "$seat" == moved ]] || may_own || exit 0
+  rm -f "$seat"
+  echo "$me" >"$seat.$$"
+  ln "$seat.$$" "$seat"
+  rm -f "$seat.$$"
+  event=start # one that waits already belongs to the process before
 fi
+here || exit 0
 
 old=
 read -r old <waiter
-if [[ "${1:-}" != start && -n "$old" && "$(ps -ww -o args= -p "$old")" == *cue-msg.sh* ]]; then exit 0; fi
+if [[ "$event" != start && -n "$old" && "$(ps -ww -o args= -p "$old")" == *cue-msg.sh* ]]; then exit 0; fi
 
 # The bell is open before the first look at the messages, so a sender that comes in between is not missed.
 bell="bell-$$"
@@ -82,7 +113,7 @@ if [[ -n "$old" && "$old" != "$$" && -p "bell-$old" ]]; then
   rm -f "bell-$old"
 fi
 
-while kill -0 "$agent" && read -r now <waiter && [[ "$now" == "$$" ]] && read -r now <owner && [[ "$now" == "$me" ]]; do
+while kill -0 "$agent" && read -r now <waiter && [[ "$now" == "$$" ]] && read -r now <"$seat" && [[ "$now" == "$me" ]] && here; do
   out=
   for file in new/*; do
     [[ -f "$file" ]] || continue

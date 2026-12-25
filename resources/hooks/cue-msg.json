@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -z \"$CUE_MSG_BOX\" ] || exec bash \"${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh\" start",
+            "command": "[ -z \"$CUE_MSG_BOX$CLAUDE_JOB_DIR\" ] || exec bash \"${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh\" start",
             "async": true,
             "asyncRewake": true,
             "timeout": 604800
@@ -18,7 +18,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -z \"$CUE_MSG_BOX\" ] || exec bash \"${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh\" prompt",
+            "command": "[ -z \"$CUE_MSG_BOX$CLAUDE_JOB_DIR\" ] || exec bash \"${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh\" prompt",
             "async": true,
             "asyncRewake": true,
             "timeout": 604800
@@ -31,7 +31,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -z \"$CUE_MSG_BOX\" ] || exec bash \"${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh\" stop",
+            "command": "[ -z \"$CUE_MSG_BOX$CLAUDE_JOB_DIR\" ] || exec bash \"${CLAUDE_CONFIG_DIR}/hooks/cue-msg.sh\" stop",
             "async": true,
             "asyncRewake": true,
             "timeout": 604800

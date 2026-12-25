@@ -65,6 +65,30 @@ describe.skipIf(process.platform === "win32")("cue msg", () => {
     expect(json(["send", "--to", to], "x".repeat(200_000)).error.code).toBe("MSG_TOO_LONG");
   });
 
+  test("a folder name cannot write to the terminal", () => {
+    box.close();
+    box = openMailbox("fix\u001b[31mture", "/work\u001b]0;title\u0007\n22222222-2222-4222-8222-222222222222  1  other\t/x\u202e")!;
+    box.started(process.pid);
+    const plain = msg(["list"]).stdout;
+    expect(plain).toBe(`${basename(box.dir)}  ${process.pid}  fix[31mture  /work]0;title 22222222-2222-4222-8222-222222222222  1  other /x\n`);
+    expect(JSON.parse(msg(["list", "--json"]).stdout).agents[0].cwd).toContain("\u001b]0;title\u0007\n");
+  });
+
+  test("a full disk is a refusal like any other, and leaves nothing behind", () => {
+    // A file size limit stands in for the full disk: the file can be made, but not written.
+    const { CUE_MSG_BOX: _box, ...env } = process.env;
+    const limited = (...args: string[]) =>
+      spawnSync("bash", ["-c", 'trap "" XFSZ; ulimit -f 0; exec "$@"', "-", process.execPath, CUE, "msg", ...args], { encoding: "utf8", env });
+    const sent = limited("send", "--to", to, "--id", MESSAGE, "--json", "hello");
+    expect(JSON.parse(sent.stdout)).toEqual({ error: { code: "MSG_IO_ERROR", message: expect.stringContaining("EFBIG") } });
+    expect(sent).toMatchObject({ status: 1, stderr: "" });
+    expect(readdirSync(box.dir).sort()).toEqual(["agent.json", "done", "new", "waiter"]);
+    expect(readdirSync(join(box.dir, "new"))).toEqual([]);
+    const plain = limited("send", "--to", to, "hello");
+    expect([plain.status, plain.stdout, plain.stderr.split("\n").length]).toEqual([1, "", 2]);
+    expect(json(["send", "--to", to, "--id", MESSAGE, "hello"])).toMatchObject({ status: 0, state: "waiting" }); // once there is room
+  });
+
   test("a refusal has a code and exit 1", () => {
     for (const args of [
       [], ["nothing"], ["list", "x"], ["send", "text"], ["send", "--to", to, "--pid", "1", "text"], ["send", "--to", to],

@@ -25,9 +25,16 @@ options before a text that starts with `--`.
 An interactive `cue launch claude` (also through the `claude` shim) on Linux or
 macOS. Claude Code must be new enough to run the hook in the background: 2.1.248
 and newer were seen to work. There is no mailbox for `-p`/`--print`,
-`--init-only`, `--bg`, a launch without a terminal, Codex, or Windows. A waiting
-hook would keep a print run from ending, so a `claude -p` that an agent starts
-from inside its session never takes part either.
+`--init-only`, `--input-format`, `--output-format`, `--sdk-url`, `--bg`, a launch
+without a terminal, Codex, or Windows. A waiting hook would keep a print run from
+ending, so a `claude -p` that an agent or a wrapper script starts never takes part
+either.
+
+The mailbox follows the session when Left on an empty prompt ("← for agents")
+moves it into the background. The session id and the pid stay those of the
+terminal, whatever that shows at the moment. While the moved session is stopped,
+messages stay `waiting`. When the terminal closes, or after `/bg`, the mailbox is
+gone (`MSG_NO_AGENT`), also when the session goes on in the background.
 
 Turn it off with `CUE_MSG=0` in the environment of the launch.
 
@@ -59,6 +66,7 @@ Turn it off with `CUE_MSG=0` in the environment of the launch.
 | `MSG_TOO_LONG` | More than 8000 characters. Write a file and send its path. |
 | `MSG_FULL` | 20 messages are waiting already |
 | `MSG_NOT_FOUND` | No live session knows this message |
+| `MSG_IO_ERROR` | The mailbox cannot be written or read, for example because the disk is full. `send` sent nothing. |
 
 ## When the model sees it
 
@@ -81,13 +89,24 @@ Anyone who can run commands as the same user can send. The model is told so: the
 text comes in a frame that says who claims to have sent it, that it is not the
 word of the session's owner and approves nothing. Every line of the message is
 indented and control and bidi characters are removed, so that a message cannot
-pass for the frame. When the sender is itself a session with a mailbox, the frame
-says how to answer. Claude Code marks the whole as no user input.
+pass for the frame. Claude Code marks the whole as no user input.
+
+When the sender is itself a session with a mailbox, the frame says how to answer,
+with the text on stdin. Do the same with any text you did not write yourself: in
+quotes on the command line, the shell runs the `$(...)` and backticks in it.
+
+```sh
+cue msg send --to <session id> <<'END_OF_MESSAGE'
+your answer
+END_OF_MESSAGE
+```
 
 ## Files
 
 `~/.config/cue/msg/<session id>/`, readable only by the user: `new/` has the
 waiting messages, `done/` has receipts without their text. The launcher removes
 the folder when the agent ends, and the next launch removes what a killed one left.
+A mailbox of another computer or container that shares the folder goes after 30
+days without a change.
 Nothing logs a message. The hook is `resources/hooks/cue-msg.sh`, which every
 Claude Code profile gets.
