@@ -977,6 +977,12 @@ async function atomicSwapRuntime(
   //   - backups/          → Claude Code's own .claude.json backup chain
   //   - session-env/      → environment snapshots for sessions still running
   //   - tasks/            → in-flight task state for sessions still running
+  //   - sessions/         → what each running Claude Code records about itself; it
+  //                         does not write a lost record again, and cue-msg.sh
+  //                         reads there whether a session moved to the background
+  //   - jobs/, daemon*    → the background sessions and the daemon that runs them.
+  //                         Without its files a session cannot move to the
+  //                         background any more ("couldn't start in the background")
   //
   // We MOVE these from the old runtime over whatever the overlay step (5)
   // dropped into tmpDir — so a logged-in runtime stays logged in even when
@@ -1021,6 +1027,9 @@ async function atomicSwapRuntime(
   // sessions / ~130 MB of history with it). Transcripts are neither
   // identity-bound nor regenerable, so a real directory is carried across even
   // when the account changed — there is no identity to mispair.
+  //
+  // `sessions` too: it names only processes that run, and those still do. Not
+  // `jobs` and the daemon: they would list the other account's sessions.
   const preserveFiles = sameAccount
     ? [
         ".claude.json",
@@ -1030,9 +1039,15 @@ async function atomicSwapRuntime(
         "backups",
         "session-env",
         "tasks",
+        "sessions",
+        "jobs",
+        "daemon",
+        "daemon.lock",
+        "daemon.log",
+        "daemon.status.json",
         "projects",
       ]
-    : ["projects"];
+    : ["projects", "sessions"];
   for (const name of preserveFiles) {
     const oldPath = join(runtimeDir, name);
     const newPath = join(tmpDir, name);

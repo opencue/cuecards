@@ -574,6 +574,8 @@ describe("linkPluginCache — atomic swap", () => {
       "lstat live/backups",
       "lstat live/session-env",
       "lstat live/tasks",
+      // Not in d554c2c2 either: what open sessions and their daemon need.
+      ...["sessions", "jobs", "daemon", "daemon.lock", "daemon.log", "daemon.status.json"].map((name) => `lstat live/${name}`),
       "lstat live/projects",
       "rename live old",
       "rename stage live",

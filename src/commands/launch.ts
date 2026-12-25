@@ -2281,7 +2281,9 @@ export async function run(args: string[]): Promise<number> {
   }
 
   // The mailbox of the session this launch may run in (`cue msg`) is not the new agent's: no path below hands it on.
-  delete process.env.CUE_MSG_BOX;
+  // Nor the socket of that Claude Code. A new one sets its own, and to the hook of `cue msg` it is the mark of a version
+  // that runs hooks in the background: an old one would wait for the hook, or drop what it gets.
+  for (const name of ["CUE_MSG_BOX", "CLAUDE_CODE_MESSAGING_SOCKET", "CLAUDE_CODE_MESSAGING_TOKEN"]) delete process.env[name];
 
   const parsed = parse(args);
   if (parsed.parseError) {
@@ -3398,7 +3400,11 @@ export async function run(args: string[]): Promise<number> {
   })
     ? openMailbox(profileName, cwd)
     : undefined;
-  if (mailbox) childEnv.CUE_MSG_BOX = mailbox.dir;
+  if (mailbox) {
+    childEnv.CUE_MSG_BOX = mailbox.dir;
+    // Left by a print mode around this launch, it would tell the hook that this is one too. Claude Code sets it anew.
+    if (childEnv.CLAUDE_CODE_ENTRYPOINT?.startsWith("sdk")) delete childEnv.CLAUDE_CODE_ENTRYPOINT;
+  }
   let exitCode: number;
   try {
     exitCode = await execAgent(

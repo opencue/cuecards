@@ -1370,6 +1370,47 @@ describe("materializeRuntime", () => {
     ).toBe('{"type":"user"}\n');
   });
 
+  test.each([
+    ["the same account", "uuid-A", ["daemon", "daemon.lock", "daemon.log", "daemon.status.json", "jobs", "sessions"]],
+    // Nothing that would list the sessions of the other account.
+    ["another account", "uuid-B", ["sessions"]],
+  ])("claude rebuild for %s keeps what open sessions and their daemon need", async (_name, uuid, kept) => {
+    const account = async (id: string) => {
+      const source = join(root, `creds-${id}`);
+      await mkdir(join(source, "sessions"), { recursive: true }); // the overlay would link this one over the real one
+      await writeFile(join(source, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: id } }));
+      return source;
+    };
+    const opts = {
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime-sessions"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: {},
+      userClaudeMd: "",
+    };
+    const { runtimeDir } = await materializeRuntime({ ...opts, profile: sampleProfile, credentialsSource: await account("uuid-A") });
+    const state = {
+      sessions: "7.json", jobs: "baa05ede/state.json", daemon: "control.key",
+      "daemon.lock": "", "daemon.log": "", "daemon.status.json": "",
+    };
+    for (const [name, file] of Object.entries(state)) {
+      await rm(join(runtimeDir, name), { recursive: true, force: true });
+      await mkdir(dirname(join(runtimeDir, name, file)), { recursive: true });
+      await writeFile(join(runtimeDir, name, file), "live");
+    }
+
+    const rebuilt = await materializeRuntime({
+      ...opts, profile: { ...sampleProfile, description: "force rebuild" }, credentialsSource: await account(uuid),
+    });
+
+    expect(rebuilt.rebuilt).toBe(true);
+    const found = [];
+    for (const [name, file] of Object.entries(state)) {
+      if ((await readFile(join(runtimeDir, name, file), "utf8").catch(() => "")) === "live") found.push(name);
+    }
+    expect(found.sort()).toEqual(kept);
+  });
+
   test("claude rebuild keeps the fresh projects symlink when the source owns it", async () => {
     // The common case. Preserving must not resurrect the OLD link: on an account
     // switch that would leave the runtime pointing at the previous account's

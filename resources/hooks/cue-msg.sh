@@ -53,19 +53,32 @@ record() {
 # "Left" on an empty prompt moves the session into a process of Claude Code's daemon, for good. The process that `cue
 # launch` started stays as its window: its record names the job that has the session now (parkedJobId), and the record of
 # the process that runs this job has it as jobId. The environment tells nothing there: the daemon and all it runs have
-# the CUE_MSG_BOX of whichever session started the daemon.
-seat=owner box=${CUE_MSG_BOX:-} job=
-[[ -z "${CLAUDE_JOB_DIR:-}" ]] || job=$(record "$agent" jobId)
-if [[ -n "$job" ]]; then
-  seat=moved box=
+# the CUE_MSG_BOX of whichever session started the daemon. Once in its seat, a process needs no record any more.
+seat=owner box=${CUE_MSG_BOX:-}
+if [[ -n "${CLAUDE_JOB_DIR:-}" ]]; then
+  job=$(record "$agent" jobId)
+  [[ -z "$job" ]] || seat=moved box=
   for file in "${CLAUDE_CONFIG_DIR%/runtime/*}"/msg/*/owner; do
-    read -r owner <"$file" && [[ "$(record "${owner%% *}" parkedJobId)" == "$job" ]] && box=${file%/owner}
+    holder=
+    read -r holder <"${file%owner}moved"
+    if [[ "$holder" == "$me" ]] ||
+      { [[ -n "$job" ]] && read -r owner <"$file" && [[ "$(record "${owner%% *}" parkedJobId)" == "$job" ]]; }; then
+      seat=moved box=${file%/owner}
+    fi
   done
 fi
 [[ -n "$box" ]] && cd "$box/new" && cd .. || exit 0
 
-# Is the session still in this process? What a mere window gets, no model sees.
-here() { [[ "$seat" == moved || -z "$(record "$agent" parkedJobId)" ]]; }
+# Is the session still in this process? What a mere window gets, no model sees. Without a record, a job that names this
+# session tells (not in older versions). When nothing tells, it is here: most sessions never move.
+here() {
+  [[ "$seat" == owner ]] || return 0
+  if [[ -f "$CLAUDE_CONFIG_DIR/sessions/$agent.json" ]]; then
+    [[ -z "$(record "$agent" parkedJobId)" ]]
+  else
+    ! grep -qs "\"movedFromSessionId\": *\"${CLAUDE_CODE_SESSION_ID:-none}\"" "$CLAUDE_CONFIG_DIR"/jobs/*/state.json
+  fi
+}
 
 # May this process be the one the mailbox belongs to? Only the Claude Code that `cue launch` started. One that an agent
 # starts inherits the variable, and a waiter would keep a `claude -p` from ending.
@@ -113,9 +126,12 @@ if [[ -n "$old" && "$old" != "$$" && -p "bell-$old" ]]; then
   rm -f "bell-$old"
 fi
 
-while kill -0 "$agent" && read -r now <waiter && [[ "$now" == "$$" ]] && read -r now <"$seat" && [[ "$now" == "$me" ]] && here; do
+while kill -0 "$agent" && read -r now <waiter && [[ "$now" == "$$" ]] && read -r now <"$seat" && [[ "$now" == "$me" ]]; do
   out=
-  for file in new/*; do
+  # In this order: what came after the session moved is never taken here.
+  set -- new/*
+  here || exit 0
+  for file; do
     [[ -f "$file" ]] || continue
     text="$(<"$file")"
     [[ -z "$out" ]] || ((${#out} + ${#text} <= 9000)) || break
