@@ -104,6 +104,8 @@ class Proxy:
         self.hello = None  # the client's initialize params, repeated to every server we start
         self.server = None
         self.waiting = {}  # client request id -> method to remember the answer for (or None), not answered yet
+        # Ids of subscriptions/listen (MCP 2026-07-28): open for the whole session by design, so they are not work.
+        self.listening = set()
         self.asked = set()  # ids of server requests the client has not answered yet
         self.last_use = time.monotonic()
 
@@ -168,6 +170,10 @@ class Proxy:
                         self.to_client({"jsonrpc": "2.0", "method": "notifications/tools/list_changed"})
                     continue
                 elif isinstance(identity, (str, int)):
+                    if identity in self.listening:
+                        if self.server is not server:
+                            continue  # we stopped it: the client would subscribe again and so start it again
+                        self.listening.discard(identity)
                     method = self.waiting.pop(identity, None)
                     if method and "result" in message:
                         self.remember(method, message["result"])
@@ -189,9 +195,10 @@ class Proxy:
         self.ended(server)
 
     def fail_open(self):
-        for identity in self.waiting:
+        for identity in [*self.waiting, *self.listening]:
             self.to_client(failure(identity, f"{os.path.basename(self.command[0])} stopped before it answered"))
         self.waiting.clear()
+        self.listening.clear()
         self.asked.clear()
 
     def from_client(self, line):
@@ -199,11 +206,6 @@ class Proxy:
         method, identity = message.get("method"), message.get("id")
         with self.lock:
             self.last_use = time.monotonic()
-            if method == "server/discover" and identity is not None:
-                # The newer protocol keeps a subscription request open for the whole session, so the server would never
-                # be idle. "Not found" makes the client greet with initialize, which we can answer from memory.
-                self.to_client(failure(identity, "Method not found", -32601))
-                return
             if method == "initialize":
                 self.hello = message.get("params") or {}
             if self.server is None:
@@ -224,6 +226,8 @@ class Proxy:
             if method is None:
                 if isinstance(identity, (str, int)):
                     self.asked.discard(identity)
+            elif method == "subscriptions/listen" and isinstance(identity, (str, int)):
+                self.listening.add(identity)
             elif isinstance(identity, (str, int)):
                 whole = not (message.get("params") or {}).get("cursor")
                 self.waiting[identity] = method if whole and (method == "initialize" or method in LISTS) else None
@@ -231,6 +235,7 @@ class Proxy:
                 cancelled = (message.get("params") or {}).get("requestId")
                 if isinstance(cancelled, (str, int)):
                     self.waiting.pop(cancelled, None)
+                    self.listening.discard(cancelled)
             elif method == "notifications/initialized" and self.server.introduced:
                 return  # we already said so
             self.server.outbox.put(line)
@@ -239,7 +244,8 @@ class Proxy:
         with self.lock:
             if self.server is None or self.waiting or self.asked or time.monotonic() - self.last_use < IDLE_SECONDS:
                 return
-            if not any(key.startswith("initialize:") for key in self.cache):
+            # A client that greeted with initialize needs us to greet the next server; the newer protocol has no greeting.
+            if self.hello is not None and not any(key.startswith("initialize:") for key in self.cache):
                 return
             server, self.server = self.server, None
         server.end()
@@ -277,8 +283,8 @@ def parse(line):
     return message
 
 
-def failure(identity, text, code=-32000):
-    return {"jsonrpc": "2.0", "id": identity, "error": {"code": code, "message": text}}
+def failure(identity, text):
+    return {"jsonrpc": "2.0", "id": identity, "error": {"code": -32000, "message": text}}
 
 
 def main(argv):

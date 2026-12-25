@@ -54,6 +54,7 @@ for line in sys.stdin:
     m = json.loads(line)
     if "id" not in m: continue
     if m["method"] == "initialize" and os.path.exists(d + "/mute"): continue
+    if m["method"] == "subscriptions/listen": listen = m["id"]; continue
     if m["method"] == "initialize": r = {"protocolVersion": m["params"]["protocolVersion"], "capabilities": {"tools": {}}, "serverInfo": {"name": "fake"}}
     elif m["method"] == "tools/list": r = {"tools": [{"name": open(d + "/tools").read()}]}
     elif m["params"]["name"] == "crash": sys.exit(1)
@@ -61,9 +62,10 @@ for line in sys.stdin:
         import subprocess; subprocess.Popen(["sleep", "4"]); sys.exit(1)
     else: r = {"pid": os.getpid()}
     print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}), flush=True)
+if "listen" in globals(): print(json.dumps({"jsonrpc": "2.0", "id": listen, "result": {}}), flush=True)
 `;
 
-type Message = { id?: number; method?: string; result?: any; error?: { code: number; message: string } };
+type Message = { id?: number; method?: string; result?: any; error?: { message: string } };
 
 function session(home: string, idle = "600", command = [PYTHON, join(home, "server.py"), home]) {
   const child = spawn(PYTHON, ["-IS", join(ROOT, "bin/cue-mcp-lazy"), "--", ...command], {
@@ -152,16 +154,17 @@ describe.skipIf(!existsSync(PYTHON) || process.platform !== "linux")("cue-mcp-la
     await s.close();
   });
 
-  test("a client of the newer protocol is sent back to initialize, so nothing starts and nothing stays open", async () => {
+  test("an open subscription does not keep the server running, and its end is not passed on", async () => {
     const { home, starts } = fixture();
-    const first = session(home);
-    await first.greet();
-    await first.close();
-    const second = session(home);
-    expect((await second.ask("server/discover")).error?.code).toBe(-32601);
-    await second.greet();
-    expect(starts()).toBe(1);
-    await second.close();
+    const s = session(home, "0.2");
+    let ended = false;
+    const { pid } = (await s.call("work")).result; // the newer protocol: no initialize
+    void s.ask("subscriptions/listen").then(() => { ended = true; });
+    await until(() => !alive(pid));
+    expect((await s.call("work")).result.pid).not.toBe(pid);
+    expect(ended).toBe(false);
+    expect(starts()).toBe(2);
+    await s.close();
   });
 
   test("a crash or a missing program is an error answer, not a hang", async () => { // waits for two timeouts
