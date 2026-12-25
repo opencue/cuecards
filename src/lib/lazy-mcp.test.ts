@@ -54,13 +54,19 @@ for line in sys.stdin:
     m = json.loads(line)
     if "id" not in m: continue
     if m["method"] == "initialize" and os.path.exists(d + "/mute"): continue
+    if m["method"] == "subscriptions/listen":
+        listen = m["id"]; open(d + "/listens", "a").write("x")
+        print(json.dumps({"jsonrpc": "2.0", "method": "notifications/subscriptions/acknowledged", "params": {"notifications": m["params"]["notifications"], "_meta": {"io.modelcontextprotocol/subscriptionId": listen}}}), flush=True)
+        continue
     if m["method"] == "initialize": r = {"protocolVersion": m["params"]["protocolVersion"], "capabilities": {"tools": {}}, "serverInfo": {"name": "fake"}}
+    elif m["method"] == "server/discover": r = {"supportedVersions": ["2026-07-28"], "resultType": "complete"}
     elif m["method"] == "tools/list": r = {"tools": [{"name": open(d + "/tools").read()}]}
     elif m["params"]["name"] == "crash": sys.exit(1)
     elif m["params"]["name"] == "leave-child":
         import subprocess; subprocess.Popen(["sleep", "4"]); sys.exit(1)
     else: r = {"pid": os.getpid()}
     print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": r}), flush=True)
+if "listen" in globals(): print(json.dumps({"jsonrpc": "2.0", "id": listen, "result": {}}), flush=True)
 `;
 
 type Message = { id?: number; method?: string; result?: any; error?: { message: string } };
@@ -149,6 +155,38 @@ describe.skipIf(!existsSync(PYTHON) || process.platform !== "linux")("cue-mcp-la
     const { pid } = (await s.call("work")).result;
     await until(() => !alive(pid));
     expect((await s.call("work")).result.pid).not.toBe(pid);
+    await s.close();
+  });
+
+  test("the newer protocol: a subscription keeps no server running, and every server gets it back", async () => {
+    const { home, starts } = fixture();
+    const _meta = { "io.modelcontextprotocol/protocolVersion": "2026-07-28" };
+    const accepted = "notifications/subscriptions/acknowledged";
+    const ended: string[] = [];
+    const open = async (s: ReturnType<typeof session>) => {
+      expect((await s.ask("server/discover", { _meta })).result.supportedVersions).toEqual(["2026-07-28"]);
+      expect((await s.ask("tools/list", { _meta })).result.tools[0].name).toBe("one");
+      void s.ask("subscriptions/listen", { _meta, notifications: { toolsListChanged: true } }).then(() => ended.push("x"));
+      await until(() => s.notes.length > 0);
+      expect(s.notes).toEqual([accepted]);
+    };
+    const first = session(home);
+    await open(first);
+    await first.close(); // its end is told to a client that is leaving
+    ended.length = 0;
+
+    const s = session(home, "0.2");
+    await open(s);
+    expect(starts()).toBe(1); // all from memory
+    const work = async () => (await s.ask("tools/call", { _meta, name: "work" })).result.pid as number;
+    const pid = await work();
+    await until(() => !alive(pid));
+    writeFileSync(join(home, "tools"), "two");
+    expect(await work()).not.toBe(pid);
+    await until(() => s.notes.length > 1);
+    expect(s.notes).toEqual([accepted, "notifications/tools/list_changed"]);
+    expect(readFileSync(join(home, "listens"), "utf8")).toBe("xxx");
+    expect(ended).toEqual([]);
     await s.close();
   });
 
