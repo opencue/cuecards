@@ -69,6 +69,7 @@ task-owned jobs that are no longer needed; never kill unrelated user processes.
 ## Handoff template
 
 For an explicit, repository-scoped CLI transfer, see [Agent handoffs](handoff.md).
+To tell something to a Claude Code session that is already running, see [Messages](msg.md).
 
 Use the coordinator's existing task state or a short message; do not create a
 second tracker or copy full agent transcripts. Fill unknown fields explicitly.

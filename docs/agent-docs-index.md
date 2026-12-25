@@ -9,6 +9,7 @@ whole table's targets; these are starting points, not a complete docs catalog.
 | Launch | [Launch flow](launch.md) | Cue profile resolution, runtime materialization, and agent execution. | Changing or debugging launch, profile resolution, or runtime isolation. |
 | Context budget | [Context budget](agent-context-budget.md) | On-demand reading, startup context budgets, and portable core defaults. | Changing prompt footprint, context limits, or onboarding defaults. |
 | Collaboration | [Agent collaboration](agent-collaboration.md) | Repository task routing, ownership, observable jobs, and evidence-backed handoffs. | Delegating, resuming, integrating, or handing off repository work. |
+| Messages | [Messages to a running session](msg.md) | Hand a message to a running Claude Code session without typing into its terminal. | Sending to, or debugging messages for, a session that cue launch started. |
 | Core profile | [Core profile](../profiles/core/README.md) | Core profile purpose, bundled capabilities, and sample tasks. | Inspecting or changing the core profile baseline. |
 | Bootstrap | [Lean setup](../setup/lean-cue.md) | Lean installation steps, optional tools, and setup verification. | Planning a first installation or checking a lean setup step. |
 

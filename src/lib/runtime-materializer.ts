@@ -273,7 +273,8 @@ function sortedJson(value: unknown): string {
 //   v6: Retain runtime approvals, track hook ownership, deduplicate instructions.
 //   v7: npm installs link commands, hooks, playbooks, subagents and personas
 //       (they were looked up outside the package and skipped).
-const MATERIALIZER_VERSION = 7;
+//   v8: every Claude Code runtime has the cue-msg hook.
+const MATERIALIZER_VERSION = 8;
 
 /** The line cue writes into a Claude runtime's CLAUDE.md to load the user's
  *  global ~/.claude/CLAUDE.md, which Claude Code skips once CLAUDE_CONFIG_DIR
@@ -474,8 +475,10 @@ async function withMaterializeLock<T>(
 /**
  * Return `profile.hooks` with the cue-quality-gates Stop hook auto-injected
  * when the profile declares qualityGates but hasn't explicitly listed the
- * hook. Centralises the invariant so both the symlink phase and
- * buildClaudeSettings stay consistent without duplicating the guard.
+ * hook, and with the cue-msg hook, which takes the messages of `cue msg` in a
+ * session that has a mailbox (there are none on Windows). Centralises the
+ * invariant so both the symlink phase and buildClaudeSettings stay consistent
+ * without duplicating the guard.
  */
 function effectiveHookList(profile: ResolvedProfile, agent: AgentKind): string[] {
   const hooks = [...(profile.hooks ?? [])];
@@ -485,6 +488,9 @@ function effectiveHookList(profile: ResolvedProfile, agent: AgentKind): string[]
     !hooks.includes("cue-quality-gates.json")
   ) {
     hooks.push("cue-quality-gates.json");
+  }
+  if (agent === "claude-code" && process.platform !== "win32" && !hooks.includes("cue-msg.json")) {
+    hooks.push("cue-msg.json");
   }
   return hooks;
 }
@@ -1407,8 +1413,8 @@ async function materializeRuntimeUnlocked(
   const profileRules = profile.rules ?? [];
   const profileCommands = profile.commands ?? [];
   const profileSubagents = profile.subagents ?? [];
-  // Effective hook list: profile-declared hooks PLUS the cue-quality-gates
-  // Stop hook when the profile declares any qualityGates. Shared helper
+  // Effective hook list: profile-declared hooks PLUS cue-msg and, when the
+  // profile declares any qualityGates, the cue-quality-gates Stop hook. Shared helper
   // effectiveHookList() enforces the same invariant in buildClaudeSettings
   // so the symlinked files and settings.json wiring stay consistent.
   const profileHooks = effectiveHookList(profile, agent);
@@ -2775,8 +2781,7 @@ async function buildClaudeSettings(
   for (const [k, v] of Object.entries(baseHooks)) {
     mergedHooks[k] = Array.isArray(v) ? [...v] : [];
   }
-  // Auto-inject the cue-quality-gates Stop hook when the profile declares
-  // any qualityGates. effectiveHookList() centralises this logic so both the
+  // Auto-inject cue's own hooks. effectiveHookList() centralises this logic so both the
   // symlink phase and settings.json wiring stay consistent.
   const declaredHooks = effectiveHookList(profile, agent);
   for (const ref of declaredHooks) {

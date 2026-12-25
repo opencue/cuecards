@@ -280,6 +280,10 @@ export const COMMANDS = {
     summary: "Multi-agent handoff protocol — pass skill context between agents",
     load: () => import("./handoff"),
   },
+  msg: {
+    summary: "Hand a message to a running Claude Code session (list/send/status/cancel)",
+    load: () => import("./msg"),
+  },
   cost: {
     summary: "Estimate token budget for a profile",
     load: () => import("./cost"),
