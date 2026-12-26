@@ -12,7 +12,7 @@ skills:
     - repo: ChromeDevTools/chrome-devtools-mcp
       skills: [chrome-devtools-mcp]
     - repo: jeffallan/claude-skills
-      pin: git@423e1cf8ef44014d91bcb562fa8743d20bcf891a
+      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
       skills: [playwright-expert]
 
 mcps:

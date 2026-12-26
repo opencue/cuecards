@@ -7,7 +7,7 @@ agents: [codex, claude-code]
 skills:
   npx:
     - repo: aklofas/kicad-happy
-      pin: git@6b9767e19979cdef91631573753b1547efdbeab9
+      pin: git@84dd153ff6bb4f9489d8d2d1876bdc94b338bda1
       skills: [kicad, emc, spice, datasheets, bom, digikey, mouser, lcsc, element14, jlcpcb, pcbway]
 persona: |
   Review KiCad schematics and PCBs using project files, applicable ERC/DRC results, and manufacturer datasheets.
