@@ -1,22 +1,22 @@
 ---
 title: "pathmodeio/claude-plugin — Claude Code skill discovered by cue"
-description: "Pathmode plugin for Claude Code — MCP server + intent-engineering skill pack. Install: /plugin marketplace add pathmodeio/claude-plugin"
+description: "Pathmode plugin for Claude Code, Grok Build and Antigravity: settle the product questions before your coding agent writes code. Install: /plugin marketplace add"
 layout: page
-updated: 2026-10-11
+updated: 2026-12-26
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [pathmodeio/claude-plugin](https://github.com/pathmodeio/claude-plugin)
 
-**★ 3** · exceptional (score 8.7) · JavaScript · agent-skills, claude-agent-skill, claude-code-plugins, claude-code-skill, claude-code-skills
+**★ 3** · exceptional (score 10.2) · JavaScript · agent-skills, claude-agent-skill, claude-code-plugins, claude-code-skill, claude-code-skills
 
-> Pathmode plugin for Claude Code — MCP server + intent-engineering skill pack. Install: /plugin marketplace add pathmodeio/claude-plugin
+> Pathmode plugin for Claude Code, Grok Build and Antigravity: settle the product questions before your coding agent writes code. Install: /plugin marketplace add pathmodeio/claude-plugin
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.2 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-10-11
+- 🗓️ Last pushed: 2026-12-26
 - 🏷️ Tags: agent-skills, claude-agent-skill, claude-code-plugins, claude-code-skill, claude-code-skills, claude-skill, intent-engineering, mcp
 
 ## Best fit cue profiles

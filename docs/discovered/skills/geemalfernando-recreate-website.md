@@ -1,23 +1,23 @@
 ---
 title: "geemalfernando/recreate-website — Claude Code skill discovered by cue"
-description: "A Claude skill that rebuilds the design of a website as clean, editable code"
+description: "Agent skill that turns a website or screenshot into clean HTML, React or Tailwind. It measures the real design and compares both pages. For Codex, Cursor, Copil"
 layout: page
-updated: 2026-12-22
+updated: 2026-12-26
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [geemalfernando/recreate-website](https://github.com/geemalfernando/recreate-website)
 
-**★ 1** · exceptional (score 8.3) · Python · claude-code, claude-code-skills, claude-skill, claude-skills, screenshot-to-code
+**★ 2** · exceptional (score 8.5) · Python · agent-skills, claude-code, claude-code-skills, claude-skill, claude-skills
 
-> A Claude skill that rebuilds the design of a website as clean, editable code
+> Agent skill that turns a website or screenshot into clean HTML, React or Tailwind. It measures the real design and compares both pages. For Codex, Cursor, Copilot, Gemini and Claude.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-22
-- 🏷️ Tags: claude-code, claude-code-skills, claude-skill, claude-skills, screenshot-to-code, web-design, website-cloner
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-26
+- 🏷️ Tags: agent-skills, claude-code, claude-code-skills, claude-skill, claude-skills, codex, cursor, screenshot-to-code, web-design, website-cloner
 
 ## Best fit cue profiles
 

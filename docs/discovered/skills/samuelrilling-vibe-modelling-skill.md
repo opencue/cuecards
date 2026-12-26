@@ -2,7 +2,7 @@
 title: "SamuelRilling/vibe-modelling-skill — Claude Code skill discovered by cue"
 description: "Prompt validator and conditioner skill for SolidWorks / parametric CAD modeling"
 layout: page
-updated: 2026-11-02
+updated: 2026-12-26
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-02
+- 🗓️ Last pushed: 2026-12-26
 - 🏷️ Tags: agent-skills, cad, claude-code-plugin, claude-skill, solidworks
 
 ## Best fit cue profiles

@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "5 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -31,25 +31,12 @@ cue skills add sattyamjjain/agent-airlock --profile cybersecurity
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3337** · exceptional (score 10.5) · Python · tags: agentskills, claude, skills
+**★ 3338** · exceptional (score 10.5) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
 ```bash
 cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
-```
-
----
-
-<a id="philpaz-recusal"></a>
-## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
-
-**★ 8** · exceptional (score 9.8) · Python · tags: agent-governance, agent-security, agentic-ai, ai-agents, ai-governance
-
-Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph, or any agent loop. Pin approved capabilities, detect drift, and refuse unsafe or unapproved actions before execution. No model in the decision path. On PyPI: https://pypi.org/project/recusal/
-
-```bash
-cue skills add philpaz/recusal --profile cybersecurity
 ```
 
 ---
@@ -63,19 +50,6 @@ Code review in 7 layers, based on how the Claude Code team at Anthropic reviews 
 
 ```bash
 cue skills add tiagovilasboas/ai-code-review --profile cybersecurity
-```
-
----
-
-<a id="chernyakai-repo-revizor"></a>
-## ✨ [ChernyakAI/repo-revizor](https://github.com/ChernyakAI/repo-revizor)
-
-**★ 0** · strong (score 6) · HTML · tags: agent-skills, claude-skill, code-audit, codex-skill, dsh-skill
-
-An AI agent skill that studies a repository by its link and builds an interactive HTML report: what it is for, how it works, security, strengths and weaknesses, alternatives.
-
-```bash
-cue skills add ChernyakAI/repo-revizor --profile cybersecurity
 ```
 
 ---

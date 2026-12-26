@@ -1,17 +1,43 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "2 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="lufox-digital-german-technical-writing-skill"></a>
+## 💎 [lufox-digital/german-technical-writing-skill](https://github.com/lufox-digital/german-technical-writing-skill)
+
+**★ 11** · exceptional (score 10.6) · tags: agent-skills, ai-agent, claude-code-skill, deutsch, german
+
+Agent Skill for natural German technical register in Jira tickets, internal German docs, and team chat to German-speaking colleagues — catches English→German anglicisms, enforces canonical technical lexicon | Claude Code compatible
+
+```bash
+cue skills add lufox-digital/german-technical-writing-skill --profile docs-writer
+```
+
+---
+
+<a id="siinnnaaa-virasta"></a>
+## 💎 [siinnnaaa/virasta](https://github.com/siinnnaaa/virasta)
+
+**★ 0** · exceptional (score 8.5) · Python · tags: academic-writing, agent-skill, ai-agents, claude-skill, docx
+
+Virasta (ویراستا) — Persian/RTL Word (.docx) & PDF toolkit for AI agents: Markdown in, DOCX/PDF out, in-place editing, browser-free PDF engine, bundled Persian fonts.
+
+```bash
+cue skills add siinnnaaa/virasta --profile docs-writer
+```
 
 ---
 

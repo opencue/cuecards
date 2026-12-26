@@ -1,58 +1,17 @@
 ---
 title: "Claude Code Skills for research"
-description: "5 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `research`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **research** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **research** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="metamol-verified-research"></a>
-## 💎 [MetamoL/verified-research](https://github.com/MetamoL/verified-research)
-
-**★ 0** · exceptional (score 13) · Python · tags: agent-skills, citations, claude-code, claude-code-skill, claude-skills
-
-Agent skill for Claude Code, Codex & more: web research where every claim carries a verbatim quote that a script checks against the source. 引用を原文と機械照合するWeb調査スキル
-
-✅ SKILL.md
-
-```bash
-cue skills add MetamoL/verified-research --profile research
-```
-
----
-
-<a id="sunrich-ht-voiceledger"></a>
-## 💎 [Sunrich-HT/VoiceLedger](https://github.com/Sunrich-HT/VoiceLedger)
-
-**★ 3** · exceptional (score 11.7) · Python · tags: academic-writing, agent-skill, agent-skills, ai-writing, antigravity
-
-Scientific paper voice preservation & LaTeX fact-ledger guard for AI agents (Claude Code, Codex, Cursor, Gemini CLI, MCP): eliminate LLM-report slop, match your arXiv stylometry, and lock every citation, number & symbol.
-
-```bash
-cue skills add Sunrich-HT/VoiceLedger --profile research
-```
-
----
-
-<a id="sunrich-ht-cruxgate"></a>
-## 💎 [Sunrich-HT/CruxGate](https://github.com/Sunrich-HT/CruxGate)
-
-**★ 3** · exceptional (score 11.7) · Python · tags: agent-skill, agent-skills, ai-agents, anti-sycophancy, antigravity
-
-Anti-sycophancy & Socratic cognitive guardrail for AI agents (Claude Code, Codex, Cursor, Gemini CLI, MCP): stop derivation spoilers, enforce evidence over flattery, and rank research/decision cruxes via Bayesian VOI.
-
-```bash
-cue skills add Sunrich-HT/CruxGate --profile research
-```
 
 ---
 

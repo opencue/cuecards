@@ -2,7 +2,7 @@
 title: "kdkrkwhr/specforge — Claude Code skill discovered by cue"
 description: "AI agent skill for Claude Code, Codex CLI and Cursor. Turn feature requests into verified task specifications with real file paths, acceptance criteria and exec"
 layout: page
-updated: 2026-12-14
+updated: 2026-12-26
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-14
+- 🗓️ Last pushed: 2026-12-25
 - 🏷️ Tags: agent-skills, ai-agents, ai-coding, claude-code, claude-code-skills, codex, codex-cli, codex-skills, coding-agents, cursor, developer-tools, spec-driven, spec-driven-development, task-generation, unity, zero-dependencies
 
 ## Best fit cue profiles

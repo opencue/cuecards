@@ -1,29 +1,85 @@
 ---
 title: "Claude Code Skills for video"
-description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="douglasjunior-video-maker-skill"></a>
-## 💎 [douglasjunior/video-maker-skill](https://github.com/douglasjunior/video-maker-skill)
+<a id="xixihhhh-hotclip"></a>
+## 💎 [xixihhhh/hotclip](https://github.com/xixihhhh/hotclip)
 
-**★ 5** · exceptional (score 8.9) · TypeScript · tags: agent-skills, claude-code, claude-skill, remotion, video-editing
+**★ 623** · exceptional (score 15.4) · TypeScript · tags: ai, ai-clip-generator, auto-subtitles, bilibili, claude-skill
 
-🎬 A Claude Code skill that edits your videos: raw phone clips in, a finished YouTube video and Shorts out. Built on Remotion.
+免费开源的 AI 剪辑 / 直播切片工具:长视频、直播回放、播客一键切成爆款竖屏短视频,直发抖音/快手/B站/小红书/视频号——AI 找高光金句、弹幕热度进爆点判断、自动加字幕、横屏转竖屏,本地运行无水印不上传 | Free open-source Opus Clip alternative, 100% local: AI clips long videos & livestream VODs into viral 9:16 shorts for TikTok & YouTube Shorts. No credits, no watermark, no uploads. Win/macOS/Linux.
 
 ```bash
-cue skills add douglasjunior/video-maker-skill --profile video
+cue skills add xixihhhh/hotclip --profile video
+```
+
+---
+
+<a id="tonyprots-motion-film-skill"></a>
+## 💎 [tonyprots/motion-film-skill](https://github.com/tonyprots/motion-film-skill)
+
+**★ 10** · exceptional (score 14.4) · JavaScript · tags: agent-skills, ai-video, captions, claude-code, claude-skill
+
+Turn a report, a deck or a product into a voice-led motion film, written in code by your AI agent. Skill for Claude Code, Codex and any agent: AI voiceover, beat-synced animation, captions, critic rounds, 60 fps 16:9 + 9:16.
+
+✅ SKILL.md
+
+```bash
+cue skills add tonyprots/motion-film-skill --profile video
+```
+
+---
+
+<a id="khalidstark-khalid-editing-creatives"></a>
+## 💎 [khalidstark/khalid-editing-creatives](https://github.com/khalidstark/khalid-editing-creatives)
+
+**★ 0** · exceptional (score 13) · Python · tags: arabic, claude-code, claude-skill, ffmpeg, motion-graphics
+
+Arabic 9:16 video editing skill for Claude Code — captions, paper-cut & motion graphics, speaker cutout, internet assets, SFX
+
+✅ SKILL.md
+
+```bash
+cue skills add khalidstark/khalid-editing-creatives --profile video
+```
+
+---
+
+<a id="usmanmahfooz-claude-3d-animator"></a>
+## 💎 [usmanmahfooz/claude-3d-animator](https://github.com/usmanmahfooz/claude-3d-animator)
+
+**★ 24** · exceptional (score 11.6) · C++ · tags: 3d-animation, 3d-rendering, agent-skills, ai-animation, ai-video
+
+Claude skill for AI 3D animation: Claude writes, renders and scores 3D videos in plain C++. No Blender. 30 styles incl. cel shading, claymation, pixel art, low-poly. Shorts, Reels, music in code.
+
+```bash
+cue skills add usmanmahfooz/claude-3d-animator --profile video
+```
+
+---
+
+<a id="malenaaza-video-editor-skill"></a>
+## 💎 [malenaaza/video-editor-skill](https://github.com/malenaaza/video-editor-skill)
+
+**★ 6** · exceptional (score 11) · Python · tags: captions, claude-code, claude-code-plugin, claude-skill, claude-skills
+
+Claude Code plugin that edits talking-head Reels, TikToks, Shorts and YouTube videos on your own computer: cuts, captions, graphics, voice cleanup, retouch, ready-to-post pack
+
+```bash
+cue skills add malenaaza/video-editor-skill --profile video
 ```
 
 ---

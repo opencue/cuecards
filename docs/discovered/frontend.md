@@ -1,17 +1,32 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="kubai087-kubai-icons"></a>
+## 💎 [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons)
+
+**★ 2365** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
+
+An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
+
+✅ SKILL.md
+
+```bash
+cue skills add kubai087/kubai-icons --profile frontend
+```
 
 ---
 
@@ -44,7 +59,7 @@ cue skills add gamemann/nightly --profile frontend
 <a id="effe-exe-ghost-studio"></a>
 ## 💎 [effe-exe/ghost-studio](https://github.com/effe-exe/ghost-studio)
 
-**★ 2** · exceptional (score 8.5) · JavaScript · tags: agent-skills, claude-code, claude-skill, design, figma
+**★ 3** · exceptional (score 8.7) · JavaScript · tags: agent-skills, claude-code, claude-skill, design, figma
 
 Ghost Studio (formerly app-studio): a Claude Code skill that runs a whole design studio unseen, from brief to shipped build, with credited references from ui-catalogue. The work ships under your name.
 

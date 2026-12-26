@@ -2,7 +2,7 @@
 title: "wan-huiyan/session-handoff — Claude Code skill discovered by cue"
 description: "End a Claude Code work session: write the handoff and the next prompt, then check that every file path in them exists and that the work you merged is still on m"
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, skill, core]
 ---
 

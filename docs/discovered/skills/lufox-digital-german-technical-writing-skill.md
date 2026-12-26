@@ -2,7 +2,7 @@
 title: "lufox-digital/german-technical-writing-skill — Claude Code skill discovered by cue"
 description: "Agent Skill for natural German technical register in Jira tickets, internal German docs, and team chat to German-speaking colleagues — catches English→German an"
 layout: page
-updated: 2026-12-16
+updated: 2026-12-26
 tags: [claude-code, skill, docs-writer]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, docs-writer]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.6 based on:
 - ⭐ 11 stars
-- 🗓️ Last pushed: 2026-12-16
+- 🗓️ Last pushed: 2026-12-26
 - 🏷️ Tags: agent-skills, ai-agent, claude-code-skill, deutsch, german, localization, open-standard, skill, style-guide, technical-writing
 
 ## Best fit cue profiles

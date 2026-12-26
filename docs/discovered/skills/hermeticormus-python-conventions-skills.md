@@ -2,7 +2,7 @@
 title: "HermeticOrmus/python-conventions-skills — Claude Code skill discovered by cue"
 description: "A CLAUDE.md for modern Python (3.11+) conventions — type discipline, pathlib over os.path, async patterns, structlog, ruff + mypy strict + pytest defaults. Drop"
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, skill, python]
 ---
 

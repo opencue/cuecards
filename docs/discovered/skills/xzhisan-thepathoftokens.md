@@ -2,19 +2,19 @@
 title: "Xzhisan/ThePathOfTokens — Claude Code skill discovered by cue"
 description: "The Path of Tokens (TPT) — Native macOS & iOS SwiftUI dashboard and widget for AI coding token usage and quotas across 21 tools and providers including Claude C"
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [Xzhisan/ThePathOfTokens](https://github.com/Xzhisan/ThePathOfTokens)
 
-**★ 4** · strong (score 5.8) · Swift · ai-coding, antigravity, claude-code, cline, codex
+**★ 4** · strong (score 5.7) · Swift · ai-coding, antigravity, claude-code, cline, codex
 
 > The Path of Tokens (TPT) — Native macOS & iOS SwiftUI dashboard and widget for AI coding token usage and quotas across 21 tools and providers including Claude Code, Codex, Antigravity, Cursor, Gemini CLI and Cline. Local log parsing, no API keys.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.7 based on:
 - ⭐ 4 stars
 - 🗓️ Last pushed: 2026-12-24
 - 🏷️ Tags: ai-coding, antigravity, claude-code, cline, codex, cursor, dashboard, deepseek, developer-tools, gemini-cli, github-copilot, icloud, ios, llm-usage, macos, swiftui, token-tracker, token-usage, widgetkit, windsurf

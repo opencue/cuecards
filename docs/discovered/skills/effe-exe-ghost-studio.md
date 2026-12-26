@@ -2,21 +2,21 @@
 title: "effe-exe/ghost-studio — Claude Code skill discovered by cue"
 description: "Ghost Studio (formerly app-studio): a Claude Code skill that runs a whole design studio unseen, from brief to shipped build, with credited references from ui-ca"
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, skill, creative-media, frontend]
 ---
 
 # 💎 [effe-exe/ghost-studio](https://github.com/effe-exe/ghost-studio)
 
-**★ 2** · exceptional (score 8.5) · JavaScript · agent-skills, claude-code, claude-skill, design, figma
+**★ 3** · exceptional (score 8.7) · JavaScript · agent-skills, claude-code, claude-skill, design, figma
 
 > Ghost Studio (formerly app-studio): a Claude Code skill that runs a whole design studio unseen, from brief to shipped build, with credited references from ui-catalogue. The work ships under your name.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-25
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.7 based on:
+- ⭐ 3 stars
+- 🗓️ Last pushed: 2026-12-26
 - 🏷️ Tags: agent-skills, claude-code, claude-skill, design, figma, prototyping, ux
 
 ## Best fit cue profiles

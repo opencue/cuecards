@@ -2,7 +2,7 @@
 title: "tiagovilasboas/ai-code-review — Claude Code skill discovered by cue"
 description: "Code review in 7 layers, based on how the Claude Code team at Anthropic reviews code. Installs in Claude Code, Kiro, Codex, Cursor, Copilot and Gemini CLI: revi"
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, skill, cybersecurity]
 ---
 

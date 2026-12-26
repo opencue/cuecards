@@ -2,21 +2,21 @@
 title: "usmanmahfooz/claude-3d-animator — Claude Code skill discovered by cue"
 description: "Claude skill for AI 3D animation: Claude writes, renders and scores 3D videos in plain C++. No Blender. 30 styles incl. cel shading, claymation, pixel art, low-"
 layout: page
-updated: 2026-12-16
+updated: 2026-12-26
 tags: [claude-code, skill, video]
 ---
 
 # 💎 [usmanmahfooz/claude-3d-animator](https://github.com/usmanmahfooz/claude-3d-animator)
 
-**★ 0** · exceptional (score 8) · C++ · 3d-animation, 3d-rendering, agent-skills, ai-animation, ai-video
+**★ 24** · exceptional (score 11.6) · C++ · 3d-animation, 3d-rendering, agent-skills, ai-animation, ai-video
 
 > Claude skill for AI 3D animation: Claude writes, renders and scores 3D videos in plain C++. No Blender. 30 styles incl. cel shading, claymation, pixel art, low-poly. Shorts, Reels, music in code.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-16
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.6 based on:
+- ⭐ 24 stars
+- 🗓️ Last pushed: 2026-12-26
 - 🏷️ Tags: 3d-animation, 3d-rendering, agent-skills, ai-animation, ai-video, anthropic, blender-alternative, claude, claude-code, claude-code-skill, claude-skills, cpp, ffmpeg, generative-art, motion-graphics, procedural-animation, software-renderer, text-to-video
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for python"
 description: "3 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 
@@ -44,7 +44,7 @@ cue skills add HermeticOrmus/python-conventions-skills --profile python
 <a id="bakkarjutt07-max-debloat-skill"></a>
 ## ✨ [bakkarjutt07-max/debloat-skill](https://github.com/bakkarjutt07-max/debloat-skill)
 
-**★ 2** · strong (score 7.6) · Python
+**★ 2** · strong (score 7.5) · Python
 
 skill-pipeline is an offline AI agent skill & rules management pipeline (Python CLI + native SKILL.md). Built for Claude Code, Cursor, Roo Code & Gemini CLI to scan prompt injections, catch dead paths & rule conflicts, deduplicate skills, and sync rule files.
 

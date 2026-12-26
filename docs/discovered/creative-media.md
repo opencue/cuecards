@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "3 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,12 +18,25 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 <a id="effe-exe-ghost-studio"></a>
 ## 💎 [effe-exe/ghost-studio](https://github.com/effe-exe/ghost-studio)
 
-**★ 2** · exceptional (score 8.5) · JavaScript · tags: agent-skills, claude-code, claude-skill, design, figma
+**★ 3** · exceptional (score 8.7) · JavaScript · tags: agent-skills, claude-code, claude-skill, design, figma
 
 Ghost Studio (formerly app-studio): a Claude Code skill that runs a whole design studio unseen, from brief to shipped build, with credited references from ui-catalogue. The work ships under your name.
 
 ```bash
 cue skills add effe-exe/ghost-studio --profile creative-media
+```
+
+---
+
+<a id="tanvieer-egs-brand-kit"></a>
+## ✨ [tanvieer/egs-brand-kit](https://github.com/tanvieer/egs-brand-kit)
+
+**★ 0** · strong (score 6) · JavaScript · tags: agent-skills, chatgpt, claude-skill, codex, poster-generator
+
+Agent Skill for Eso German Shikhi: announcements, quizzes and posters on one fixed brand theme (ChatGPT, Claude, Codex and more)
+
+```bash
+cue skills add tanvieer/egs-brand-kit --profile creative-media
 ```
 
 ---

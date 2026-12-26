@@ -2,21 +2,21 @@
 title: "malenaaza/video-editor-skill — Claude Code skill discovered by cue"
 description: "Claude Code plugin that edits talking-head Reels, TikToks, Shorts and YouTube videos on your own computer: cuts, captions, graphics, voice cleanup, retouch, rea"
 layout: page
-updated: 2026-12-14
+updated: 2026-12-26
 tags: [claude-code, skill, video]
 ---
 
 # 💎 [malenaaza/video-editor-skill](https://github.com/malenaaza/video-editor-skill)
 
-**★ 5** · exceptional (score 9.9) · Python · captions, claude-code, claude-code-plugin, claude-skill, claude-skills
+**★ 6** · exceptional (score 11) · Python · captions, claude-code, claude-code-plugin, claude-skill, claude-skills
 
 > Claude Code plugin that edits talking-head Reels, TikToks, Shorts and YouTube videos on your own computer: cuts, captions, graphics, voice cleanup, retouch, ready-to-post pack
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.9 based on:
-- ⭐ 5 stars
-- 🗓️ Last pushed: 2026-12-14
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11 based on:
+- ⭐ 6 stars
+- 🗓️ Last pushed: 2026-12-26
 - 🏷️ Tags: captions, claude-code, claude-code-plugin, claude-skill, claude-skills, content-creator, ffmpeg, reels, subtitles, tiktok, video-editing, video-editor, whisper, youtube-shorts
 
 ## Best fit cue profiles

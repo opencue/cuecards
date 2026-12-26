@@ -2,22 +2,22 @@
 title: "tonyprots/motion-film-skill — Claude Code skill discovered by cue"
 description: "Turn a report, a deck or a product into a voice-led motion film, written in code by your AI agent. Skill for Claude Code, Codex and any agent: AI voiceover, bea"
 layout: page
-updated: 2026-11-22
+updated: 2026-12-26
 tags: [claude-code, skill, video]
 ---
 
 # 💎 [tonyprots/motion-film-skill](https://github.com/tonyprots/motion-film-skill)
 
-**★ 7** · exceptional (score 14) · JavaScript · agent-skills, ai-video, captions, claude-code, claude-skill
+**★ 10** · exceptional (score 14.4) · JavaScript · agent-skills, ai-video, captions, claude-code, claude-skill
 
 > Turn a report, a deck or a product into a voice-led motion film, written in code by your AI agent. Skill for Claude Code, Codex and any agent: AI voiceover, beat-synced animation, captions, critic rounds, 60 fps 16:9 + 9:16.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.4 based on:
 - ✅ Contains SKILL.md
-- ⭐ 7 stars
-- 🗓️ Last pushed: 2026-11-22
+- ⭐ 10 stars
+- 🗓️ Last pushed: 2026-12-26
 - 🏷️ Tags: agent-skills, ai-video, captions, claude-code, claude-skill, codex, elevenlabs, explainer-video, ffmpeg, motion-graphics, openrouter, playwright, text-to-video, vertical-video, voiceover
 
 ## Best fit cue profiles

@@ -2,22 +2,22 @@
 title: "dspv/skills — Claude Code skill discovered by cue"
 description: "Agent skills for Claude Code, Codex, OpenCode and Cursor: plan, review, loops, worktrees, cost and session handoff. Free, Apache-2.0."
 layout: page
-updated: 2026-12-13
+updated: 2026-12-26
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [dspv/skills](https://github.com/dspv/skills)
 
-**★ 0** · exceptional (score 10.5) · Python · agent-skill, agent-skills, ai-agents, ai-coding, claude
+**★ 0** · exceptional (score 8) · Python · agent-skills, ai-agents, ai-coding, claude, claude-code
 
 > Agent skills for Claude Code, Codex, OpenCode and Cursor: plan, review, loops, worktrees, cost and session handoff. Free, Apache-2.0.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-13
-- 🏷️ Tags: agent-skill, agent-skills, ai-agents, ai-coding, claude, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-plugin, claude-skills, codex, codex-skills, coding-agents, cursor, developer-tools, openai-codex, opencode, skill-md, skills
+- 🗓️ Last pushed: 2026-12-26
+- 🏷️ Tags: agent-skills, ai-agents, ai-coding, claude, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-plugin, claude-skills, codex, codex-skills, coding-agents, cursor, developer-tools, gemini-cli-extension, openai-codex, opencode, skill-md, skills
 
 ## Best fit cue profiles
 
