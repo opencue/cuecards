@@ -2,22 +2,22 @@
 title: "Maxxis20/tia-portal-skill — Claude Code skill discovered by cue"
 description: "Claude skill for Siemens TIA Portal V21: an AI agent writes SCL, ladder, FBD, STL and GRAPH from text, builds WinCC Unified screens by script, loads a simulated"
 layout: page
-updated: 2026-12-12
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [Maxxis20/tia-portal-skill](https://github.com/Maxxis20/tia-portal-skill)
 
-**★ 5** · exceptional (score 11.9) · PowerShell · claude-skill, industrial-automation, plc, s7-1500, siemens
+**★ 7** · exceptional (score 13) · Python · claude-skill, industrial-automation, plc, s7-1500, siemens
 
 > Claude skill for Siemens TIA Portal V21: an AI agent writes SCL, ladder, FBD, STL and GRAPH from text, builds WinCC Unified screens by script, loads a simulated S7-1500 (PLCSIM Advanced) and tests it
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.9 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
-- ⭐ 5 stars
-- 🗓️ Last pushed: 2026-12-12
+- ⭐ 7 stars
+- 🗓️ Last pushed: 2026-12-27
 - 🏷️ Tags: claude-skill, industrial-automation, plc, s7-1500, siemens, tia-portal, wincc-unified
 
 ## Best fit cue profiles

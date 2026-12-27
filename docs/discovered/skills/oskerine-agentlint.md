@@ -2,21 +2,21 @@
 title: "oskerine/agentlint — Claude Code skill discovered by cue"
 description: "Lint AGENTS.md, CLAUDE.md and SKILL.md for broken paths, commands, duplicates, conflicting rules and token waste"
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [oskerine/agentlint](https://github.com/oskerine/agentlint)
 
-**★ 2** · strong (score 6.5) · Python · agents-md, ai, claude-code, claude-md, codex
+**★ 1** · strong (score 6.3) · Python · agents-md, ai, claude-code, claude-md, codex
 
 > Lint AGENTS.md, CLAUDE.md and SKILL.md for broken paths, commands, duplicates, conflicting rules and token waste
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.5 based on:
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-25
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.3 based on:
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-26
 - 🏷️ Tags: agents-md, ai, claude-code, claude-md, codex, github-action, lint, skill-md
 
 ## Best fit cue profiles

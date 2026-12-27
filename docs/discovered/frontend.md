@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,7 +18,7 @@ tags: [claude-code, frontend, skills, mcp, ai-agents]
 <a id="kubai087-kubai-icons"></a>
 ## 💎 [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons)
 
-**★ 2365** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
+**★ 2392** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
 
 An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
 
@@ -26,6 +26,21 @@ An agent skill that draws animated icons in one consistent style, for Claude Cod
 
 ```bash
 cue skills add kubai087/kubai-icons --profile frontend
+```
+
+---
+
+<a id="lucassantana-dev-repaint"></a>
+## 💎 [LucasSantana-Dev/repaint](https://github.com/LucasSantana-Dev/repaint)
+
+**★ 2** · exceptional (score 13) · JavaScript · tags: agent-skills, ai-slop, claude-skill, design-system, frontend
+
+repaint — a self-contained npx-skills / Claude Code skill for frontend UI that doesn't look AI-made: research, tokens, a reference library, and a live browser slop-audit loop.
+
+✅ SKILL.md
+
+```bash
+cue skills add LucasSantana-Dev/repaint --profile frontend
 ```
 
 ---
@@ -43,6 +58,19 @@ cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
 
 ---
 
+<a id="pepinorancio1-sticky-switcher-funnel-playbook"></a>
+## 💎 [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook)
+
+**★ 0** · exceptional (score 9) · HTML · tags: agency-toolkit, ai-coding-agent, claude-code, claude-code-skill, conversion-optimization
+
+Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conversion Funnel
+
+```bash
+cue skills add PepinoRancio1/sticky-switcher-funnel-playbook --profile frontend
+```
+
+---
+
 <a id="gamemann-nightly"></a>
 ## 💎 [gamemann/nightly](https://github.com/gamemann/nightly)
 
@@ -52,19 +80,6 @@ A database and web panel that autonomous @claude Code runs work from: a queue of
 
 ```bash
 cue skills add gamemann/nightly --profile frontend
-```
-
----
-
-<a id="effe-exe-ghost-studio"></a>
-## 💎 [effe-exe/ghost-studio](https://github.com/effe-exe/ghost-studio)
-
-**★ 3** · exceptional (score 8.7) · JavaScript · tags: agent-skills, claude-code, claude-skill, design, figma
-
-Ghost Studio (formerly app-studio): a Claude Code skill that runs a whole design studio unseen, from brief to shipped build, with credited references from ui-catalogue. The work ships under your name.
-
-```bash
-cue skills add effe-exe/ghost-studio --profile frontend
 ```
 
 ---

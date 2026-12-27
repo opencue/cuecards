@@ -1,17 +1,58 @@
 ---
 title: "Claude Code Skills for backend"
-description: "1 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="7onez-cti-expert"></a>
+## 💎 [7onez/cti-expert](https://github.com/7onez/cti-expert)
+
+**★ 636** · exceptional (score 25.4) · Python · tags: claude-code, claude-code-skill, cti, cyber-threat-intelligence, digital-forensics
+
+CTI Expert — Cyber Threat Intelligence & OSINT analysis skill for Claude Code / Codex. 120+ commands, 57 techniques, 79 typed MCP tools, deterministic case pipeline + ICD-203 reports. No API keys required for core.
+
+✅ SKILL.md
+
+```bash
+cue skills add 7onez/cti-expert --profile backend
+```
+
+---
+
+<a id="flypod-dev-flypod-skill"></a>
+## 💎 [flypod-dev/flypod-skill](https://github.com/flypod-dev/flypod-skill)
+
+**★ 1** · exceptional (score 12.3) · tags: agent-skill, ai-agents, claude-code, claude-skill, cli
+
+The flypod agent skill and MCP server: teach your coding agent to publish a folder at a share link.
+
+```bash
+cue skills add flypod-dev/flypod-skill --profile backend
+```
+
+---
+
+<a id="hyperextendedreality-terser"></a>
+## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
+
+**★ 4** · exceptional (score 9.3) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
+
+Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
+
+```bash
+cue skills add HyperExtendedReality/terser --profile backend
+```
 
 ---
 

@@ -2,7 +2,7 @@
 title: "kdkrkwhr/specforge — Claude Code skill discovered by cue"
 description: "AI agent skill for Claude Code, Codex CLI and Cursor. Turn feature requests into verified task specifications with real file paths, acceptance criteria and exec"
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 

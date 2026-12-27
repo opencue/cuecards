@@ -2,7 +2,7 @@
 title: "Claude Code Skills for docs-writer"
 description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,30 @@ tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 
 ---
 
-<a id="lufox-digital-german-technical-writing-skill"></a>
-## 💎 [lufox-digital/german-technical-writing-skill](https://github.com/lufox-digital/german-technical-writing-skill)
+<a id="hasanimer-pdf-md-skill"></a>
+## 💎 [hasanimer/pdf-md-skill](https://github.com/hasanimer/pdf-md-skill)
 
-**★ 11** · exceptional (score 10.6) · tags: agent-skills, ai-agent, claude-code-skill, deutsch, german
+**★ 0** · exceptional (score 13) · Python · tags: agent-skills, claude, claude-code, claude-skill, legal-tech
 
-Agent Skill for natural German technical register in Jira tickets, internal German docs, and team chat to German-speaking colleagues — catches English→German anglicisms, enforces canonical technical lexicon | Claude Code compatible
+Doğrulanabilir PDF → Markdown dönüştürücü: PDFium ile çevirir, Poppler ile bağımsız doğrular, farkları sayfa sayfa gösterir. Verifiable PDF to Markdown converter with a page-by-page difference report.
+
+✅ SKILL.md
 
 ```bash
-cue skills add lufox-digital/german-technical-writing-skill --profile docs-writer
+cue skills add hasanimer/pdf-md-skill --profile docs-writer
 ```
 
 ---
 
-<a id="siinnnaaa-virasta"></a>
-## 💎 [siinnnaaa/virasta](https://github.com/siinnnaaa/virasta)
+<a id="paulrdrs-pro-skills"></a>
+## 💎 [paulrdrs/pro-skills](https://github.com/paulrdrs/pro-skills)
 
-**★ 0** · exceptional (score 8.5) · Python · tags: academic-writing, agent-skill, ai-agents, claude-skill, docx
+**★ 1** · exceptional (score 10.3) · TypeScript · tags: agent-skills, ai-agents, chatgpt, claude-code, claude-code-plugin
 
-Virasta (ویراستا) — Persian/RTL Word (.docx) & PDF toolkit for AI agents: Markdown in, DOCX/PDF out, in-place editing, browser-free PDF engine, bundled Persian fonts.
+Project skills for Claude Code, Codex and GitHub Copilot. Code review, Git history and technical writing.
 
 ```bash
-cue skills add siinnnaaa/virasta --profile docs-writer
+cue skills add paulrdrs/pro-skills --profile docs-writer
 ```
 
 ---

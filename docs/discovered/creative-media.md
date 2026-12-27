@@ -2,7 +2,7 @@
 title: "Claude Code Skills for creative-media"
 description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,32 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 
 ---
 
-<a id="effe-exe-ghost-studio"></a>
-## 💎 [effe-exe/ghost-studio](https://github.com/effe-exe/ghost-studio)
+<a id="arpityadav-bst-blueai-shorts-maker"></a>
+## 💎 [arpityadav-bst/blueai-shorts-maker](https://github.com/arpityadav-bst/blueai-shorts-maker)
 
-**★ 3** · exceptional (score 8.7) · JavaScript · tags: agent-skills, claude-code, claude-skill, design, figma
+**★ 0** · exceptional (score 13) · Python · tags: ai-agents, claude-code, claude-skill, shorts, threejs
 
-Ghost Studio (formerly app-studio): a Claude Code skill that runs a whole design studio unseen, from brief to shipped build, with credited references from ui-catalogue. The work ships under your name.
+A brand and a number in, finished Shorts and Reels out. A skill for Claude Code
+
+✅ SKILL.md
 
 ```bash
-cue skills add effe-exe/ghost-studio --profile creative-media
+cue skills add arpityadav-bst/blueai-shorts-maker --profile creative-media
 ```
 
 ---
 
-<a id="tanvieer-egs-brand-kit"></a>
-## ✨ [tanvieer/egs-brand-kit](https://github.com/tanvieer/egs-brand-kit)
+<a id="bufapinglun-indexed-frontend-design"></a>
+## 💎 [bufapinglun/indexed-frontend-design](https://github.com/bufapinglun/indexed-frontend-design)
 
-**★ 0** · strong (score 6) · JavaScript · tags: agent-skills, chatgpt, claude-skill, codex, poster-generator
+**★ 0** · exceptional (score 11) · JavaScript · tags: agent-skills, claude-code-skill, claude-skills, codex-skills, design-menu
 
-Agent Skill for Eso German Shikhi: announcements, quizzes and posters on one fixed brand theme (ChatGPT, Claude, Codex and more)
+Indexed Frontend Design — 78-card Design Menu Studio (live preview + component dishes) + indexed frontend design Agent Skill (named atlas, closed tokens, Playwright QA). 中文简介与精选参考来源见 README.
+
+✅ SKILL.md
 
 ```bash
-cue skills add tanvieer/egs-brand-kit --profile creative-media
+cue skills add bufapinglun/indexed-frontend-design --profile creative-media
 ```
 
 ---

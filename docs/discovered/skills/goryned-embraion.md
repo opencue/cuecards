@@ -2,7 +2,7 @@
 title: "GORYNED/EmbrAIon — Claude Code skill discovered by cue"
 description: "Keep the rules for AI coding agents in your repository: project knowledge, protected paths, validation and review. For Claude Code, Codex and GitHub Copilot."
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 

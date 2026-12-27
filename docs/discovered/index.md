@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "86 community Claude Code skills curated by cue across 10 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "87 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,23 +10,24 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **86 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **10 profiles**.
-> Last updated: 2026-12-26 · refreshed nightly via GitHub Code Search.
+> **87 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
+> Last updated: 2026-12-27 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 63 | `strategic-advisor-orchestrator`, `sky-machine-lite`, `memory-health` |
-| [**video**](./video.md) | 5 | `hotclip`, `motion-film-skill`, `khalid-editing-creatives` |
-| [**frontend**](./frontend.md) | 4 | `kubai-icons`, `awesome-claude-ui-armory`, `nightly` |
-| [**docs-writer**](./docs-writer.md) | 4 | `german-technical-writing-skill`, `virasta`, `codebase-documenter` |
-| [**creative-media**](./creative-media.md) | 4 | `ghost-studio`, `egs-brand-kit`, `cosmosambassador` |
-| [**python**](./python.md) | 3 | `agent-airlock`, `python-conventions-skills`, `debloat-skill` |
-| [**cybersecurity**](./cybersecurity.md) | 3 | `agent-airlock`, `Claude-OSINT`, `ai-code-review` |
-| [**research**](./research.md) | 2 | `cosmosambassador`, `skillassay` |
-| [**threejs**](./threejs.md) | 1 | `drafttour` |
-| [**backend**](./backend.md) | 1 | `redesigned-pancake` |
+| [**core**](./core.md) | 59 | `trace-mcp`, `sansheng-write`, `humanizer-indonesia` |
+| [**frontend**](./frontend.md) | 5 | `kubai-icons`, `repaint`, `awesome-claude-ui-armory` |
+| [**cybersecurity**](./cybersecurity.md) | 4 | `cti-expert`, `agent-airlock`, `Claude-OSINT` |
+| [**backend**](./backend.md) | 4 | `cti-expert`, `flypod-skill`, `terser` |
+| [**creative-media**](./creative-media.md) | 4 | `blueai-shorts-maker`, `indexed-frontend-design`, `cosmosambassador` |
+| [**docs-writer**](./docs-writer.md) | 4 | `pdf-md-skill`, `pro-skills`, `codebase-documenter` |
+| [**marketing**](./marketing.md) | 4 | `google-ads-agents`, `meta-ads-agents`, `google-analytics-agent` |
+| [**research**](./research.md) | 3 | `google-ads-agents`, `cosmosambassador`, `skillassay` |
+| [**threejs**](./threejs.md) | 3 | `drafttour`, `video-oficial-publica`, `wildvolt` |
+| [**python**](./python.md) | 2 | `agent-airlock`, `debloat-skill` |
+| [**video**](./video.md) | 1 | `hotclip` |
 
 ## How scoring works
 

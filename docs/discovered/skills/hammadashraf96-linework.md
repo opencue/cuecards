@@ -2,7 +2,7 @@
 title: "hammadashraf96/linework — Claude Code skill discovered by cue"
 description: "Original isometric line drawings for web pages that move when you point at them. With a Claude Code skill."
 layout: page
-updated: 2026-12-23
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-23
+- 🗓️ Last pushed: 2026-12-27
 - 🏷️ Tags: claude-code, claude-skill, illustration, isometric, svg
 
 ## Best fit cue profiles

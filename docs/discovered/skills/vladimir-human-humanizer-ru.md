@@ -2,21 +2,21 @@
 title: "Vladimir-Human/humanizer-ru — Claude Code skill discovered by cue"
 description: "Делает русский текст после нейросети живым, сверяет числа, даты и цитаты, убирает скрытые символы и снижает риск «Антиплагиата» и ИИ-детекторов. Работает в брау"
 layout: page
-updated: 2026-12-10
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [Vladimir-Human/humanizer-ru](https://github.com/Vladimir-Human/humanizer-ru)
 
-**★ 179** · exceptional (score 14.8) · Python · agent-skills, ai-detection, ai-detector, ai-humanizer, ai-writing
+**★ 192** · exceptional (score 14.8) · Python · agent-skills, ai-detection, ai-detector, ai-humanizer, ai-writing
 
 > Делает русский текст после нейросети живым, сверяет числа, даты и цитаты, убирает скрытые символы и снижает риск «Антиплагиата» и ИИ-детекторов. Работает в браузере, обычном чате и Claude Code, Codex, Cursor, Gemini CLI.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.8 based on:
-- ⭐ 179 stars
-- 🗓️ Last pushed: 2026-12-10
+- ⭐ 192 stars
+- 🗓️ Last pushed: 2026-12-27
 - 🏷️ Tags: agent-skills, ai-detection, ai-detector, ai-humanizer, ai-writing, antiplagiat, claude-code, claude-skill, codex, cursor, editing, fact-checking, gemini-cli, humanizer, russian, russian-language, stylometry
 
 ## Best fit cue profiles

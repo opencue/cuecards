@@ -2,7 +2,7 @@
 title: "kengrary/web_mat_project — Claude Code skill discovered by cue"
 description: "Java heap dump (hprof) analysis on the Eclipse MAT engine: upload → parse → MAT-style web queries (histogram, dominator, paths-to-GC, OQL) → OOM and connection-"
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 

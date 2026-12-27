@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -26,6 +26,32 @@ Turn floor plans into immersive 3D experiences.
 
 ```bash
 cue skills add orcamedia/drafttour --profile threejs
+```
+
+---
+
+<a id="dmanske-video-oficial-publica"></a>
+## 💎 [dmanske/video-oficial-publica](https://github.com/dmanske/video-oficial-publica)
+
+**★ 0** · exceptional (score 8) · Python · tags: claude-code, claude-skill, ia, threejs, video
+
+Skill do Claude Code para fazer vídeo com IA, da ideia ao arquivo pronto: roteiro, referências, ensaio em 3D sem gastar crédito, cenas, som e montagem
+
+```bash
+cue skills add dmanske/video-oficial-publica --profile threejs
+```
+
+---
+
+<a id="gameguyy-wildvolt"></a>
+## ✨ [GameGuyy/wildvolt](https://github.com/GameGuyy/wildvolt)
+
+**★ 0** · strong (score 6) · JavaScript · tags: ai-agents, claude-skill, game-engine, mobile-games, racing-game
+
+Ask an AI for a game in a normal chat, on your phone, and get a real 3D game file back.
+
+```bash
+cue skills add GameGuyy/wildvolt --profile threejs
 ```
 
 ---

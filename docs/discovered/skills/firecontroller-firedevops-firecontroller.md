@@ -2,7 +2,7 @@
 title: "FireController-FireDevOps/FireController — Claude Code skill discovered by cue"
 description: "A clear view of your AI agents, their jobs, and your review queue. Self-hosted and open source."
 layout: page
-updated: 2026-12-24
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-24
+- 🗓️ Last pushed: 2026-12-27
 - 🏷️ Tags: agent-orchestration, ai-agents, ai-agents-platform, claude-code, claude-code-plugin, claude-code-skill, code-review, code-review-automation, codex, codex-plugin, codex-skill, coding-agents, coding-agents-plugins, mcp, mcp-server, self-hosted
 
 ## Best fit cue profiles

@@ -2,21 +2,21 @@
 title: "arcbaslow/google-ads-agents — Claude Code skill discovered by cue"
 description: "Google Ads audit toolkit: campaign analysis, conversion and tag checks, budget pacing, per-MCC profiles, reviewed changes, and Markdown reports."
 layout: page
-updated: 2026-11-12
+updated: 2026-12-27
 tags: [claude-code, skill, marketing, research]
 ---
 
 # 💎 [arcbaslow/google-ads-agents](https://github.com/arcbaslow/google-ads-agents)
 
-**★ 2** · exceptional (score 12.5) · Python · advertising, adwords, ai-agent, auction-insights, campaign-management
+**★ 3** · exceptional (score 12.7) · Python · advertising, adwords, ai-agent, auction-insights, campaign-management
 
 > Google Ads audit toolkit: campaign analysis, conversion and tag checks, budget pacing, per-MCC profiles, reviewed changes, and Markdown reports.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.5 based on:
-- ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-12
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.7 based on:
+- ⭐ 3 stars
+- 🗓️ Last pushed: 2026-12-27
 - 🏷️ Tags: advertising, adwords, ai-agent, auction-insights, campaign-management, claude-code, claude-skill, conversion-tracking, google-ads, google-ads-api, keyword-research, marketing-automation, multi-agent, performance-max, placement-safety, ppc, search-campaign
 
 ## Best fit cue profiles

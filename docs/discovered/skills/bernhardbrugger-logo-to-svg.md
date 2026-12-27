@@ -2,7 +2,7 @@
 title: "bernhardbrugger/logo-to-svg — Claude Code skill discovered by cue"
 description: "Turn blurry raster logos into clean, scalable SVGs - CLI, Python library and Claude skill. Traces the graphic with potrace, re-sets text as paths. Free and open"
 layout: page
-updated: 2026-12-26
+updated: 2026-12-27
 tags: [claude-code, skill, core]
 ---
 

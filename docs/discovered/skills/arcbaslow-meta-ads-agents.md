@@ -2,7 +2,7 @@
 title: "arcbaslow/meta-ads-agents — Claude Code skill discovered by cue"
 description: "Read-only Meta Ads toolkit: campaign performance, creative fatigue, audience breakdowns, Pixel/CAPI event health, and reports."
 layout: page
-updated: 2026-11-05
+updated: 2026-12-27
 tags: [claude-code, skill, marketing]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, marketing]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-05
+- 🗓️ Last pushed: 2026-12-27
 - 🏷️ Tags: ai-agent, attribution, audience-insights, campaign-analysis, capi, claude-code, claude-skill, conversion-tracking, creative-fatigue, facebook-ads, facebook-pixel, instagram-ads, marketing-api, meta-ads, multi-agent, paid-social, roas
 
 ## Best fit cue profiles
