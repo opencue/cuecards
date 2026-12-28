@@ -2,7 +2,7 @@
 title: "Claude Code Skills for creative-media"
 description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
@@ -15,32 +15,28 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 
 ---
 
-<a id="arpityadav-bst-blueai-shorts-maker"></a>
-## 💎 [arpityadav-bst/blueai-shorts-maker](https://github.com/arpityadav-bst/blueai-shorts-maker)
+<a id="posts-design-skills"></a>
+## 💎 [posts-design/skills](https://github.com/posts-design/skills)
 
-**★ 0** · exceptional (score 13) · Python · tags: ai-agents, claude-code, claude-skill, shorts, threejs
+**★ 10** · exceptional (score 8.2) · JavaScript · tags: agent-skills, claude-code, claude-skill, claude-skills, codex
 
-A brand and a number in, finished Shorts and Reels out. A skill for Claude Code
-
-✅ SKILL.md
+Claude skills for social media post design and product launch videos: make posts, link previews and mockups, film your website on a laptop, or turn your own video into editable code. Built to avoid AI slop. Free, no account. Works in Claude Code, Codex and other agents.
 
 ```bash
-cue skills add arpityadav-bst/blueai-shorts-maker --profile creative-media
+cue skills add posts-design/skills --profile creative-media
 ```
 
 ---
 
-<a id="bufapinglun-indexed-frontend-design"></a>
-## 💎 [bufapinglun/indexed-frontend-design](https://github.com/bufapinglun/indexed-frontend-design)
+<a id="atommhere-betterhook"></a>
+## 💎 [AtommHere/betterhook](https://github.com/AtommHere/betterhook)
 
-**★ 0** · exceptional (score 11) · JavaScript · tags: agent-skills, claude-code-skill, claude-skills, codex-skills, design-menu
+**★ 0** · exceptional (score 8) · Python · tags: agent-skills, claude-code, claude-skill, launch-video, remotion
 
-Indexed Frontend Design — 78-card Design Menu Studio (live preview + component dishes) + indexed frontend design Agent Skill (named atlas, closed tokens, Playwright QA). 中文简介与精选参考来源见 README.
-
-✅ SKILL.md
+An agent skill that turns a website link, or just a description, into a finished video with real sound.
 
 ```bash
-cue skills add bufapinglun/indexed-frontend-design --profile creative-media
+cue skills add AtommHere/betterhook --profile creative-media
 ```
 
 ---

@@ -2,22 +2,22 @@
 title: "git-voitenko/anti-ai-slop-writing — Claude Code skill discovered by cue"
 description: "Claude skill that writes human-sounding English, Russian and Ukrainian, plus a zero-dependency detector for AI writing patterns"
 layout: page
-updated: 2026-11-03
+updated: 2026-12-28
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [git-voitenko/anti-ai-slop-writing](https://github.com/git-voitenko/anti-ai-slop-writing)
 
-**★ 0** · exceptional (score 13) · JavaScript · ai-writing, claude, claude-code, claude-skill, linter
+**★ 0** · exceptional (score 14.5) · JavaScript · ai-writing, claude, claude-code, claude-skill, linter
 
 > Claude skill that writes human-sounding English, Russian and Ukrainian, plus a zero-dependency detector for AI writing patterns
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-03
+- 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: ai-writing, claude, claude-code, claude-skill, linter, llm, prompt-engineering, russian, ukrainian, writing
 
 ## Best fit cue profiles

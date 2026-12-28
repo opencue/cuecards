@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "87 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "89 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,24 +10,24 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **87 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
-> Last updated: 2026-12-27 · refreshed nightly via GitHub Code Search.
+> **89 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
+> Last updated: 2026-12-28 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 59 | `trace-mcp`, `sansheng-write`, `humanizer-indonesia` |
-| [**frontend**](./frontend.md) | 5 | `kubai-icons`, `repaint`, `awesome-claude-ui-armory` |
-| [**cybersecurity**](./cybersecurity.md) | 4 | `cti-expert`, `agent-airlock`, `Claude-OSINT` |
-| [**backend**](./backend.md) | 4 | `cti-expert`, `flypod-skill`, `terser` |
-| [**creative-media**](./creative-media.md) | 4 | `blueai-shorts-maker`, `indexed-frontend-design`, `cosmosambassador` |
-| [**docs-writer**](./docs-writer.md) | 4 | `pdf-md-skill`, `pro-skills`, `codebase-documenter` |
-| [**marketing**](./marketing.md) | 4 | `google-ads-agents`, `meta-ads-agents`, `google-analytics-agent` |
-| [**research**](./research.md) | 3 | `google-ads-agents`, `cosmosambassador`, `skillassay` |
-| [**threejs**](./threejs.md) | 3 | `drafttour`, `video-oficial-publica`, `wildvolt` |
+| [**core**](./core.md) | 67 | `qiuxiaoce-football-data`, `godot-4-development`, `deep-research-loop` |
+| [**cybersecurity**](./cybersecurity.md) | 6 | `api-authz-pentest`, `rakvor-tool-forge`, `agent-airlock` |
+| [**backend**](./backend.md) | 5 | `api-authz-pentest`, `terser`, `DevShop` |
+| [**frontend**](./frontend.md) | 4 | `kubai-icons`, `awesome-claude-ui-armory`, `nightly` |
+| [**creative-media**](./creative-media.md) | 4 | `skills`, `betterhook`, `cosmosambassador` |
 | [**python**](./python.md) | 2 | `agent-airlock`, `debloat-skill` |
-| [**video**](./video.md) | 1 | `hotclip` |
+| [**docs-writer**](./docs-writer.md) | 2 | `codebase-documenter`, `repo-engineering-skills` |
+| [**research**](./research.md) | 2 | `cosmosambassador`, `skillassay` |
+| [**threejs**](./threejs.md) | 1 | `no-camera-reels` |
+| [**video**](./video.md) | 1 | `no-camera-reels` |
+| [**niche**](./niche.md) | 1 | `book-traces` |
 
 ## How scoring works
 

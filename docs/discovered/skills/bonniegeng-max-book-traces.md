@@ -2,7 +2,7 @@
 title: "bonniegeng-max/book-traces — Claude Code skill discovered by cue"
 description: "读书全流程工作流，把「读完就完了」变成「读完留三层痕」，编排读/挖/成文/查/发各环节。让每本书沉淀成可复用的内容、方法、工具三层资产。"
 layout: page
-updated: 2026-12-06
+updated: 2026-12-28
 tags: [claude-code, skill, niche]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, niche]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.3 based on:
 - ✅ Contains SKILL.md
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-06
+- 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: agent-skill, book-notes, book-review, claude-skill, knowledge-management, reading, workflow
 
 ## Best fit cue profiles

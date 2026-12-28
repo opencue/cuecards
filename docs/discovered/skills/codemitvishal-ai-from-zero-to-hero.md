@@ -2,7 +2,7 @@
 title: "CodeMitVishal/ai-from-zero-to-hero — Claude Code skill discovered by cue"
 description: "Learn AI visually: 137 free animated lessons, from your first line of Python to AI agents and AI security. 12 learning paths: Python, AI Engineer, ML Engineer, "
 layout: page
-updated: 2026-12-12
+updated: 2026-12-28
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-11
+- 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: ai, ai-agents, ai-course, ai-engineer, ai-security, animated-explanations, animation, data-science, deep-learning, education, forward-deployed-engineer, free-course, learn-ai, llm, machine-learning, mlops, prompt-engineering, python, rag, transformers
 
 ## Best fit cue profiles

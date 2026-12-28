@@ -2,7 +2,7 @@
 title: "selan-ai/selan-skills — Claude Code skill discovered by cue"
 description: "Skills for Claude Code from Selan: charts in Selan's style as PNG, SVG and CSV."
 layout: page
-updated: 2026-11-10
+updated: 2026-12-28
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-10
+- 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: agent-skills, charts, claude-code, claude-code-plugin, claude-code-skill, data-visualization, selan, svg
 
 ## Best fit cue profiles

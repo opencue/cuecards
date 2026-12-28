@@ -1,31 +1,46 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-27
+updated: 2026-12-28
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="7onez-cti-expert"></a>
-## 💎 [7onez/cti-expert](https://github.com/7onez/cti-expert)
+<a id="egym-playground-api-authz-pentest"></a>
+## 💎 [egym-playground/api-authz-pentest](https://github.com/egym-playground/api-authz-pentest)
 
-**★ 636** · exceptional (score 25.4) · Python · tags: claude-code, claude-code-skill, cti, cyber-threat-intelligence, digital-forensics
+**★ 0** · exceptional (score 13.5) · Python · tags: ai-agent, api-security, appsec, authorization, bfla
 
-CTI Expert — Cyber Threat Intelligence & OSINT analysis skill for Claude Code / Codex. 120+ commands, 57 techniques, 79 typed MCP tools, deterministic case pipeline + ICD-203 reports. No API keys required for core.
+Repository-first API authorization pentest skill: runtime-confirmed OWASP API Top 10 (BOLA/BFLA/IDOR) testing with a built-in safety harness. AI-agent / Claude Skill ready.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add 7onez/cti-expert --profile cybersecurity
+cue skills add egym-playground/api-authz-pentest --profile cybersecurity
+```
+
+---
+
+<a id="panacota96-rakvor-tool-forge"></a>
+## 💎 [Panacota96/rakvor-tool-forge](https://github.com/Panacota96/rakvor-tool-forge)
+
+**★ 0** · exceptional (score 11) · Rust · tags: claude-skill, dfir, digital-forensics, python, rakvor
+
+Skill that turns "we need a tool that does X" into a Rakvor DFIR tool that builds, passes its tests and meets the forensic contract from the first commit.
+
+✅ SKILL.md
+
+```bash
+cue skills add Panacota96/rakvor-tool-forge --profile cybersecurity
 ```
 
 ---
@@ -46,7 +61,7 @@ cue skills add sattyamjjain/agent-airlock --profile cybersecurity
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3343** · exceptional (score 10.5) · Python · tags: agentskills, claude, skills
+**★ 3346** · exceptional (score 10.5) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -56,15 +71,28 @@ cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
 
 ---
 
-<a id="ibrahimabdallatif-appsec-review"></a>
-## ✨ [ibrahimabdallatif/appsec-review](https://github.com/ibrahimabdallatif/appsec-review)
+<a id="philpaz-recusal"></a>
+## 💎 [philpaz/recusal](https://github.com/philpaz/recusal)
 
-**★ 3** · strong (score 5.7) · Python · tags: agent-skills, ai-agents, application-security, appsec, asvs
+**★ 9** · exceptional (score 9.9) · Python · tags: agent-governance, agent-security, agentic-ai, ai-agents, ai-governance
 
-AI skill for Claude Code, Cursor and Codex that finds real security bugs in your code (IDOR, auth bypass, injection, payment flaws) and tries to disprove each one before reporting it, with the exploit path, a fix, CVSS 4.0 and SARIF.
+Deterministic governance for AI agent tool calls in Claude Code, MCP, LangGraph, or any agent loop. Pin approved capabilities, detect drift, and refuse unsafe or unapproved actions before execution. No model in the decision path. On PyPI: https://pypi.org/project/recusal/
 
 ```bash
-cue skills add ibrahimabdallatif/appsec-review --profile cybersecurity
+cue skills add philpaz/recusal --profile cybersecurity
+```
+
+---
+
+<a id="dataspoof-website-security-shield"></a>
+## 💎 [DataSpoof/website-security-shield](https://github.com/DataSpoof/website-security-shield)
+
+**★ 3** · exceptional (score 9.7) · Python · tags: api-security, appsec, bug-bounty, claude-code, claude-skill
+
+Claude skill: protect any website from getting hacked. External health check, code security review, owner checklists, incident response, cloud & AI/LLM security (OWASP Top 10:2025, MITRE ATT&CK).
+
+```bash
+cue skills add DataSpoof/website-security-shield --profile cybersecurity
 ```
 
 ---

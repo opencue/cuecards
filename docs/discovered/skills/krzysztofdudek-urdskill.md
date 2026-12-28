@@ -1,8 +1,8 @@
 ---
 title: "krzysztofdudek/UrdSkill — Claude Code skill discovered by cue"
-description: "Your agent hits a gap in the spec and guesses. Urd makes it stop and ask instead."
+description: "No longer developed. When the plan runs out, the agent looks up the source of truth or asks, instead of guessing."
 layout: page
-updated: 2026-09-29
+updated: 2026-12-28
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 2** · exceptional (score 10) · agentic-guardrails, ai-agents, ai-coding, anthropic, architecture-as-code
 
-> Your agent hits a gap in the spec and guesses. Urd makes it stop and ask instead.
+> No longer developed. When the plan runs out, the agent looks up the source of truth or asks, instead of guessing.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-09-29
+- 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: agentic-guardrails, ai-agents, ai-coding, anthropic, architecture-as-code, ask-dont-guess, claude-code, claude-code-plugin, claude-skill, implementation-discipline, spec-driven-development, urd, yggdrasil-family
 
 ## Best fit cue profiles

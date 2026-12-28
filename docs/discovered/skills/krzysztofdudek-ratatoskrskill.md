@@ -1,8 +1,8 @@
 ---
 title: "krzysztofdudek/RatatoskrSkill — Claude Code skill discovered by cue"
-description: "A communication layer between you and your codebase: it keeps your AI coding agent talking in plain language — no jargon, no invented timelines — with one clear"
+description: "Plain words from the agent: one sharp question at a time, and a clear yes before anything that cannot be undone."
 layout: page
-updated: 2026-10-13
+updated: 2026-12-28
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 2** · exceptional (score 10) · Shell · agentic-guardrails, ai-agents, ai-coding, anthropic, architecture-as-code
 
-> A communication layer between you and your codebase: it keeps your AI coding agent talking in plain language — no jargon, no invented timelines — with one clear yes before anything irreversible.
+> Plain words from the agent: one sharp question at a time, and a clear yes before anything that cannot be undone.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-10-13
+- 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: agentic-guardrails, ai-agents, ai-coding, anthropic, architecture-as-code, claude-code, claude-code-plugin, claude-skill, communication-layer, human-in-the-loop, never-speak-in-code, no-estimates, non-technical-users, plain-language, ratatoskr, yggdrasil-family
 
 ## Best fit cue profiles

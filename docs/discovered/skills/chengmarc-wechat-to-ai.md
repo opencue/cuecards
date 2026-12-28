@@ -2,21 +2,21 @@
 title: "chengmarc/wechat-to-ai — Claude Code skill discovered by cue"
 description: "微信.skill: 让 AI 读懂你的微信"
 layout: page
-updated: 2026-11-25
+updated: 2026-12-28
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [chengmarc/wechat-to-ai](https://github.com/chengmarc/wechat-to-ai)
 
-**★ 42** · exceptional (score 10.2) · HTML · chat-backup, chat-export, chat-history, chat-summary, chinese
+**★ 46** · exceptional (score 11.8) · HTML · chat-backup, chat-export, chat-history, chat-summary, chinese
 
 > 微信.skill: 让 AI 读懂你的微信
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.2 based on:
-- ⭐ 42 stars
-- 🗓️ Last pushed: 2026-11-25
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.8 based on:
+- ⭐ 46 stars
+- 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: chat-backup, chat-export, chat-history, chat-summary, chinese, claude-code, claude-code-plugin, claude-skill, local-first, offline, privacy, wechat, wechat-export, weixin, windows
 
 ## Best fit cue profiles

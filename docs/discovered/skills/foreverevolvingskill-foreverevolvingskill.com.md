@@ -2,21 +2,21 @@
 title: "foreverevolvingskill/foreverevolvingskill.com — Claude Code skill discovered by cue"
 description: "Website of Forever Evolving Skill. Launch countdown to 7 January 2027."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-28
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [foreverevolvingskill/foreverevolvingskill.com](https://github.com/foreverevolvingskill/foreverevolvingskill.com)
 
-**★ 1** · exceptional (score 8.3) · JavaScript · claude-code, claude-skill, landing-page, reels, short-form-video
+**★ 2** · exceptional (score 8.5) · JavaScript · claude-code, claude-skill, landing-page, reels, short-form-video
 
 > Website of Forever Evolving Skill. Launch countdown to 7 January 2027.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-25
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: claude-code, claude-skill, landing-page, reels, short-form-video, video-generation
 
 ## Best fit cue profiles
