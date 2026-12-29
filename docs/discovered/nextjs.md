@@ -1,42 +1,29 @@
 ---
 title: "Claude Code Skills for nextjs"
-description: "2 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-21
+updated: 2026-12-29
 tags: [claude-code, nextjs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `nextjs`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **nextjs** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **nextjs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="harshavarma02-domo-motion-choreography"></a>
-## ✨ [harshavarma02/DOMO-Motion-Choreography](https://github.com/harshavarma02/DOMO-Motion-Choreography)
+<a id="iprime2-fde-journey"></a>
+## ✨ [iprime2/fde-journey](https://github.com/iprime2/fde-journey)
 
-**★ 1** · strong (score 7.3) · TypeScript · tags: accessibility, agent-skills, claude-code, claude-code-plugin, claude-code-skill
+**★ 0** · strong (score 7) · TypeScript · tags: ai-engineering, ai-mentor, claude-code, claude-code-skill, forward-deployed-engineering
 
-Framer-style fluid scroll choreography for React & Next.js — an AI agent skill for Lenis + GSAP ScrollTrigger with native mobile touch, reversible parallax, sticky storytelling, and reduced-motion fallbacks.
-
-```bash
-cue skills add harshavarma02/DOMO-Motion-Choreography --profile nextjs
-```
-
----
-
-<a id="ramezhany-payload-cms-skills"></a>
-## ✨ [RamezHany/payload-cms-skills](https://github.com/RamezHany/payload-cms-skills)
-
-**★ 0** · strong (score 6) · JavaScript · tags: agent-skills, antigravity, claude, claude-skill, claude-skills
-
-Agent Skills that make coding agents build Payload CMS 3 and Next.js websites the same way every time.
+An AI mentor and learning tracker for Forward Deployed Engineering (FDE) and AI engineering. Claude Code skills answer doubts, coach assignments without solving them, review projects and run mock interviews. A Next.js app tracks the roadmap, readings, certifications and weekly goals.
 
 ```bash
-cue skills add RamezHany/payload-cms-skills --profile nextjs
+cue skills add iprime2/fde-journey --profile nextjs
 ```
 
 ---

@@ -2,22 +2,22 @@
 title: "sliday/genealogy-research — Claude Code skill discovered by cue"
 description: "Claude Code skill for systematic genealogy research using GPS methodology. Obsidian vault management, 80+ databases across 15+ countries, handwritten document a"
 layout: page
-updated: 2026-12-23
+updated: 2026-12-29
 tags: [claude-code, skill, research]
 ---
 
 # 💎 [sliday/genealogy-research](https://github.com/sliday/genealogy-research)
 
-**★ 193** · exceptional (score 20.7) · Python · ancestry, claude-code, claude-code-skill, family-history, genealogy
+**★ 393** · exceptional (score 20.9) · Python · ancestry, claude-code, claude-code-skill, family-history, genealogy
 
 > Claude Code skill for systematic genealogy research using GPS methodology. Obsidian vault management, 80+ databases across 15+ countries, handwritten document analysis.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 20.7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 20.9 based on:
 - ✅ Contains SKILL.md
-- ⭐ 193 stars
-- 🗓️ Last pushed: 2026-12-23
+- ⭐ 393 stars
+- 🗓️ Last pushed: 2026-12-29
 - 🏷️ Tags: ancestry, claude-code, claude-code-skill, family-history, genealogy, gps-methodology, obsidian
 
 ## Best fit cue profiles

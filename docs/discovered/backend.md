@@ -1,57 +1,72 @@
 ---
 title: "Claude Code Skills for backend"
-description: "5 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="egym-playground-api-authz-pentest"></a>
-## 💎 [egym-playground/api-authz-pentest](https://github.com/egym-playground/api-authz-pentest)
+<a id="7onez-cti-expert"></a>
+## 💎 [7onez/cti-expert](https://github.com/7onez/cti-expert)
 
-**★ 0** · exceptional (score 13.5) · Python · tags: ai-agent, api-security, appsec, authorization, bfla
+**★ 637** · exceptional (score 25.4) · Python · tags: claude-code, claude-code-skill, cti, cyber-threat-intelligence, digital-forensics
 
-Repository-first API authorization pentest skill: runtime-confirmed OWASP API Top 10 (BOLA/BFLA/IDOR) testing with a built-in safety harness. AI-agent / Claude Skill ready.
+CTI Expert — Cyber Threat Intelligence & OSINT analysis skill for Claude Code / Codex. 120+ commands, 57 techniques, 79 typed MCP tools, deterministic case pipeline + ICD-203 reports. No API keys required for core.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add egym-playground/api-authz-pentest --profile backend
+cue skills add 7onez/cti-expert --profile backend
 ```
 
 ---
 
-<a id="hyperextendedreality-terser"></a>
-## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
+<a id="jmshinhwa-career-site-jobs-mcp"></a>
+## 💎 [jmshinhwa/career-site-jobs-mcp](https://github.com/jmshinhwa/career-site-jobs-mcp)
 
-**★ 4** · exceptional (score 9.2) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
+**★ 0** · exceptional (score 13.5) · tags: agent-skills, apify, ats-jobs-api, claude, claude-skill
 
-Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
+Job Postings API & MCP server (by Rulestamp): live open jobs from 13,062 company career sites for Claude, Cursor, n8n and Python, with currency-normalized pay and UK/NL/CA visa register checks.
+
+✅ SKILL.md
 
 ```bash
-cue skills add HyperExtendedReality/terser --profile backend
+cue skills add jmshinhwa/career-site-jobs-mcp --profile backend
 ```
 
 ---
 
-<a id="jrnoorbaloch-devshop"></a>
-## ✨ [jrnoorbaloch/DevShop](https://github.com/jrnoorbaloch/DevShop)
+<a id="flypod-dev-flypod-skill"></a>
+## 💎 [flypod-dev/flypod-skill](https://github.com/flypod-dev/flypod-skill)
 
-**★ 0** · strong (score 6) · Python · tags: awesome-list, claude-code-plugin, claude-skill, developer-tools, devops
+**★ 1** · exceptional (score 12.3) · tags: agent-skill, ai-agents, claude-code, claude-skill, cli
 
-🛒 DevShop — searchable directory of 1,300+ free developer tiers: hosting, databases, CI/CD, auth, email, monitoring & AI APIs. Fast static site, JSON API, PWA, auto-synced weekly.
+The flypod agent skill and MCP server: teach your coding agent to publish a folder at a share link.
 
 ```bash
-cue skills add jrnoorbaloch/DevShop --profile backend
+cue skills add flypod-dev/flypod-skill --profile backend
+```
+
+---
+
+<a id="iprime2-fde-journey"></a>
+## ✨ [iprime2/fde-journey](https://github.com/iprime2/fde-journey)
+
+**★ 0** · strong (score 7) · TypeScript · tags: ai-engineering, ai-mentor, claude-code, claude-code-skill, forward-deployed-engineering
+
+An AI mentor and learning tracker for Forward Deployed Engineering (FDE) and AI engineering. Claude Code skills answer doubts, coach assignments without solving them, review projects and run mock interviews. A Next.js app tracks the roadmap, readings, certifications and weekly goals.
+
+```bash
+cue skills add iprime2/fde-journey --profile backend
 ```
 
 ---

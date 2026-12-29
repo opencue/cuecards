@@ -1,44 +1,29 @@
 ---
 title: "Claude Code Skills for fleet-control"
-description: "2 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the fleet-control profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-25
+updated: 2026-12-29
 tags: [claude-code, fleet-control, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `fleet-control`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **fleet-control** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **fleet-control** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="gupilleveldesigner-set-orchestration"></a>
-## 💎 [gupilleveldesigner/set-orchestration](https://github.com/gupilleveldesigner/set-orchestration)
+<a id="getcurrentthread-orchestration-kit"></a>
+## 💎 [getCurrentThread/orchestration-kit](https://github.com/getCurrentThread/orchestration-kit)
 
-**★ 7** · exceptional (score 14) · HTML · tags: agent-skills, ai-agents, anthropic, claude, claude-code
+**★ 0** · exceptional (score 8) · Python · tags: claude-code, claude-code-plugin, claude-skill, multi-agent, orca
 
-Claude Code skill that turns one session into an orchestrator: it hands tasks to parallel sub-sessions and tracks them on a live kanban board (EN/KO/ZH/JA).
-
-✅ SKILL.md
+Claude Code 플러그인: Orca CLI 기반의 디스패치 게이트와 장부, 마스터 승계, 리뷰 워크플로 (Claude Code plugin: dispatch gate and ledger, master succession and a review workflow on top of the Orca CLI)
 
 ```bash
-cue skills add gupilleveldesigner/set-orchestration --profile fleet-control
-```
-
----
-
-<a id="lovechef-swarm-it"></a>
-## 💎 [LoveChef/swarm-it](https://github.com/LoveChef/swarm-it)
-
-**★ 1** · exceptional (score 8.3) · JavaScript · tags: agent-skills, agent-swarm, agentic-coding, ai-agents, ai-coding
-
-Multi-agent swarm skill for Claude Code: run parallel AI agents on bug hunts, code audits, builds and decisions, with independent verification. Full send.
-
-```bash
-cue skills add LoveChef/swarm-it --profile fleet-control
+cue skills add getCurrentThread/orchestration-kit --profile fleet-control
 ```
 
 ---

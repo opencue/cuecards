@@ -2,7 +2,7 @@
 title: "Claude Code Skills for creative-media"
 description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,30 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 
 ---
 
-<a id="posts-design-skills"></a>
-## 💎 [posts-design/skills](https://github.com/posts-design/skills)
+<a id="jackywxsz-motioncool"></a>
+## 💎 [Jackywxsz/motioncool](https://github.com/Jackywxsz/motioncool)
 
-**★ 10** · exceptional (score 8.2) · JavaScript · tags: agent-skills, claude-code, claude-skill, claude-skills, codex
+**★ 260** · exceptional (score 24.3) · JavaScript · tags: agent-skill, ai-video, animation, chinese, claude-code
 
-Claude skills for social media post design and product launch videos: make posts, link previews and mockups, film your website on a laptop, or turn your own video into editable code. Built to avoid AI slop. Free, no account. Works in Claude Code, Codex and other agents.
+Art-driven, IP-ready motion graphics Agent Skill — 13 art styles (6 free open-source), local watermark-free MP4s. Works with DeepSeek, Claude, Gemini & ChatGPT.
+
+✅ SKILL.md
 
 ```bash
-cue skills add posts-design/skills --profile creative-media
+cue skills add Jackywxsz/motioncool --profile creative-media
 ```
 
 ---
 
-<a id="atommhere-betterhook"></a>
-## 💎 [AtommHere/betterhook](https://github.com/AtommHere/betterhook)
+<a id="ashdoorstudio-film-kit"></a>
+## 💎 [ashdoorstudio/film-kit](https://github.com/ashdoorstudio/film-kit)
 
-**★ 0** · exceptional (score 8) · Python · tags: agent-skills, claude-code, claude-skill, launch-video, remotion
+**★ 0** · exceptional (score 8) · Python · tags: ai-video, claude-code, claude-skill, filmmaking, seedance
 
-An agent skill that turns a website link, or just a description, into a finished video with real sound.
+Free Claude plugin: one line or a script → photoreal AI film shots. Answers in your language. (한국어 지원)
 
 ```bash
-cue skills add AtommHere/betterhook --profile creative-media
+cue skills add ashdoorstudio/film-kit --profile creative-media
 ```
 
 ---

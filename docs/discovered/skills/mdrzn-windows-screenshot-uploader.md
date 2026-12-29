@@ -2,7 +2,7 @@
 title: "mdrzn/windows-screenshot-uploader — Claude Code skill discovered by cue"
 description: "📸 Upload Windows screenshots over SSH and paste remote paths into Claude Code, Codex or any terminal. Search, hover previews, annotations and collections. Wind"
 layout: page
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [claude-code, skill, core]
 ---
 

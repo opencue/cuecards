@@ -2,7 +2,7 @@
 title: "4misbah3/trimly — Claude Code skill discovered by cue"
 description: "A Claude Code plugin that shortens prompts before Claude reads them. It removes greetings, filler and repetition, and keeps every requirement, path, number, cod"
 layout: page
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [claude-code, skill, core]
 ---
 

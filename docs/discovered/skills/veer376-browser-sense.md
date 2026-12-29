@@ -1,22 +1,22 @@
 ---
 title: "Veer376/browser-sense — Claude Code skill discovered by cue"
-description: "Browser skill for Claude Code, Codex and Antigravity. Give your agent ears: it uses a real Chrome, waits until a page changes, and carries on. Browser automatio"
+description: "Browser skill for Claude Code, Codex and Antigravity. Give your agent ears: it uses a real Chrome, waits until a page changes, and asks you with its own buttons"
 layout: page
-updated: 2026-12-25
+updated: 2026-12-29
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [Veer376/browser-sense](https://github.com/Veer376/browser-sense)
 
-**★ 6** · exceptional (score 12.5) · Python · agent-skill, agent-skills, ai-agents, antigravity, browser-agent
+**★ 6** · exceptional (score 11.5) · Python · agent-skill, agent-skills, ai-agents, antigravity, browser-agent
 
-> Browser skill for Claude Code, Codex and Antigravity. Give your agent ears: it uses a real Chrome, waits until a page changes, and carries on. Browser automation on Playwright CLI.
+> Browser skill for Claude Code, Codex and Antigravity. Give your agent ears: it uses a real Chrome, waits until a page changes, and asks you with its own buttons in the page. Browser automation on Playwright CLI.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.5 based on:
 - ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-25
+- 🗓️ Last pushed: 2026-12-29
 - 🏷️ Tags: agent-skill, agent-skills, ai-agents, antigravity, browser-agent, browser-automation, claude-code, claude-code-plugin, claude-code-skill, claude-skill, claude-skills, codex, codex-skill, human-in-the-loop, playwright, playwright-cli
 
 ## Best fit cue profiles

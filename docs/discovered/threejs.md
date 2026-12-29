@@ -1,31 +1,46 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "1 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="komilovsg-no-camera-reels"></a>
-## 💎 [komilovsg/no-camera-reels](https://github.com/komilovsg/no-camera-reels)
+<a id="99phx-destrincha-3d"></a>
+## 💎 [99phx/destrincha-3d](https://github.com/99phx/destrincha-3d)
 
-**★ 0** · exceptional (score 13) · Python · tags: claude-code, claude-skill, reels, threejs, video
+**★ 0** · exceptional (score 13) · Python · tags: 3d-animation, claude-code, claude-skill, motion-graphics, threejs
 
-Vertical reels without a camera: a topic and a voice recording in, a finished 3D reel with a cover out
+Skill do Claude Code: vídeos verticais que mostram por dentro como as coisas funcionam, em 3D só com código, com a sua marca.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add komilovsg/no-camera-reels --profile threejs
+cue skills add 99phx/destrincha-3d --profile threejs
+```
+
+---
+
+<a id="orcamedia-drafttour"></a>
+## 💎 [orcamedia/drafttour](https://github.com/orcamedia/drafttour)
+
+**★ 0** · exceptional (score 11) · Python · tags: claude-skill, dxf, floor-plan, threejs, virtual-tour
+
+Turn floor plans into immersive 3D experiences.
+
+✅ SKILL.md
+
+```bash
+cue skills add orcamedia/drafttour --profile threejs
 ```
 
 ---

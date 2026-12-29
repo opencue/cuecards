@@ -2,7 +2,7 @@
 title: "flypod-dev/flypod-skill — Claude Code skill discovered by cue"
 description: "The flypod agent skill and MCP server: teach your coding agent to publish a folder at a share link."
 layout: page
-updated: 2026-12-27
+updated: 2026-12-29
 tags: [claude-code, skill, backend]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, backend]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-27
+- 🗓️ Last pushed: 2026-12-29
 - 🏷️ Tags: agent-skill, ai-agents, claude-code, claude-skill, cli, codex, cursor, deploy, free-hosting, gemini-cli-extension, hosting, html-hosting, markdown, mcp, mcp-server, no-signup, share-link, static-hosting, static-site
 
 ## Best fit cue profiles

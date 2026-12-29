@@ -2,7 +2,7 @@
 title: "Claude Code Skills for niche"
 description: "1 community Claude Code skills curated by cue for the niche profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [claude-code, niche, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,15 @@ tags: [claude-code, niche, skills, mcp, ai-agents]
 
 ---
 
-<a id="bonniegeng-max-book-traces"></a>
-## 💎 [bonniegeng-max/book-traces](https://github.com/bonniegeng-max/book-traces)
+<a id="seunggabi-self-lawsuit-kr"></a>
+## ✨ [seunggabi/self-lawsuit-kr](https://github.com/seunggabi/self-lawsuit-kr)
 
-**★ 1** · exceptional (score 11.3) · Python · tags: agent-skill, book-notes, book-review, claude-skill, knowledge-management
+**★ 2** · strong (score 6) · Python · tags: ai-prompts, claude-code, claude-skill, korea, korean-law
 
-读书全流程工作流，把「读完就完了」变成「读完留三层痕」，编排读/挖/成文/查/发各环节。让每本书沉淀成可复用的内容、方法、工具三层资产。
-
-✅ SKILL.md
+나홀로 고소·소송 안내: 고소장, 소장, 지급명령, 답변서, 면허 행정심판, 개인회생·파산까지 절차와 기한, 유형별 판례 사례, 서식 예시, AI 프롬프트
 
 ```bash
-cue skills add bonniegeng-max/book-traces --profile niche
+cue skills add seunggabi/self-lawsuit-kr --profile niche
 ```
 
 ---

@@ -2,7 +2,7 @@
 title: "zydo/skills — Claude Code skill discovered by cue"
 description: "AI Agent Skills"
 layout: page
-updated: 2026-12-12
+updated: 2026-12-29
 tags: [claude-code, skill, core]
 ---
 
@@ -16,8 +16,8 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-12
-- 🏷️ Tags: agent-skill, agent-skills, ai-agents, ai-skill, ai-skills, claude-code-skill, claude-code-skills, claude-skills, codex-skill, codex-skills, skill, skills, vibe-coding
+- 🗓️ Last pushed: 2026-12-29
+- 🏷️ Tags: agent-skill, agent-skills, ai-agents, ai-skill, ai-skills, claude-code-skill, claude-code-skills, claude-skills, codex-skill, codex-skills, declaude, mitnc, skill, skills, vibe-coding
 
 ## Best fit cue profiles
 

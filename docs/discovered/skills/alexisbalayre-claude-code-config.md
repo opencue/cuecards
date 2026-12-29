@@ -2,7 +2,7 @@
 title: "AlexisBalayre/claude-code-config — Claude Code skill discovered by cue"
 description: "Claude Code plugins and config for agents you can trust: deterministic hooks, path-scoped conventions, parallel worker sessions and a multi-agent PR review. Any"
 layout: page
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.2 based on:
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-28
+- 🗓️ Last pushed: 2026-12-29
 - 🏷️ Tags: agent-skills, agentic-coding, agentic-engineering, ai, ai-agents, anthropic, claude, claude-code, claude-code-agents, claude-code-config, claude-code-hooks, claude-code-skills, coding-agent, context-engineering, developer-tools, hooks, llm, mcp, subagents, template
 
 ## Best fit cue profiles

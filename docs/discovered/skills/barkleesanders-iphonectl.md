@@ -2,7 +2,7 @@
 title: "barkleesanders/iphonectl — Claude Code skill discovered by cue"
 description: "Control a real iPhone from your Mac over USB — TapKit-inspired, open source. Launch apps + read device info (no tunnel), tap/type/screenshot via WebDriverAgent "
 layout: page
-updated: 2026-12-28
+updated: 2026-12-29
 tags: [claude-code, skill, core]
 ---
 

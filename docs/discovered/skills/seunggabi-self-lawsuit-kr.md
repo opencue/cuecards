@@ -1,22 +1,22 @@
 ---
 title: "seunggabi/self-lawsuit-kr — Claude Code skill discovered by cue"
-description: "나홀로 고소·소송 안내: 형사 고소, 민사 소송 절차와 유형별 판례 사례집, 서식 예시 (한국)"
+description: "나홀로 고소·소송 안내: 고소장, 소장, 지급명령, 답변서, 면허 행정심판, 개인회생·파산까지 절차와 기한, 유형별 판례 사례, 서식 예시, AI 프롬프트"
 layout: page
-updated: 2026-12-25
+updated: 2026-12-29
 tags: [claude-code, skill, niche]
 ---
 
 # ✨ [seunggabi/self-lawsuit-kr](https://github.com/seunggabi/self-lawsuit-kr)
 
-**★ 1** · strong (score 5.8) · Python · ai-prompts, claude-code, claude-skill, korea, korean-law
+**★ 2** · strong (score 6) · Python · ai-prompts, claude-code, claude-skill, korea, korean-law
 
-> 나홀로 고소·소송 안내: 형사 고소, 민사 소송 절차와 유형별 판례 사례집, 서식 예시 (한국)
+> 나홀로 고소·소송 안내: 고소장, 소장, 지급명령, 답변서, 면허 행정심판, 개인회생·파산까지 절차와 기한, 유형별 판례 사례, 서식 예시, AI 프롬프트
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.8 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-25
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-29
 - 🏷️ Tags: ai-prompts, claude-code, claude-skill, korea, korean-law, lawsuit, legal-information, legal-templates, pro-se, self-representation
 
 ## Best fit cue profiles
