@@ -310,6 +310,25 @@ describe("writeBackOnExit", () => {
     expect(await token(source)).toBe("new");
   });
 
+  test("a nameless login that arrives meanwhile stays, also when the runtime lost its name", async () => {
+    const [runtime, source] = await pair(undefined, undefined);
+    const swap = () => {
+      for (const [dir, refreshToken, expiresAt] of [[source, "whose", 1000], [runtime, "new", 5000]] as const) {
+        writeFileSync(join(dir, ".credentials.json"), JSON.stringify({ claudeAiOauth: { refreshToken, expiresAt } }));
+      }
+      writeFileSync(join(runtime, ".claude.json"), "{}");
+    };
+    expect(writeBackOnExit(runtime, source, swap)).toBe(false);
+    expect(await token(source)).toBe("whose");
+  });
+
+  test("an expiry that is no number proves nothing", async () => {
+    const [runtime, source] = await pair(UUID_A, { refreshToken: "old", expiresAt: 1000 });
+    await writeAccountDir(runtime, UUID_A, { refreshToken: "odd", expiresAt: "9999999999999" as unknown as number });
+    expect(writeBackOnExit(runtime, source)).toBe(false);
+    expect(await token(source)).toBe("old");
+  });
+
   for (const [what, uuid, expiresAt] of [["another account", UUID_B, 1000], ["a later login", UUID_A, 9000]] as const) {
     test(`${what} signed in to the source while the login was staged stays`, async () => {
       const [runtime, source] = await pair(undefined, undefined);

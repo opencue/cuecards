@@ -2529,8 +2529,12 @@ describe("materializeRuntime", () => {
     test(`credentialsSource: the same hinted login keeps the name that only the runtime's copy has (${mode})`, async () => {
       const project = await source(join(root, "hintedCopy"), { ".claude.json": named("uuid-A") });
       const src = await source(join(project, ".claude"), { ".credentials.json": login("source", 5_000) });
-      await setup(src, { ".credentials.json": login("source", 5_000, "uuid-A") });
-      expect(resolveAccount(join(root, "runtime", "cred-pairing", "claude"))).toEqual({ uuid: "uuid-A", doubt: [] });
+      await setup(src, { ".credentials.json": login("source", 4_000, "uuid-A") });
+      const runtimeDir = join(root, "runtime", "cred-pairing", "claude");
+      expect(resolveAccount(runtimeDir)).toEqual({ uuid: "uuid-A", doubt: [] });
+      // Only the name is kept: the expiry is the source's again.
+      const copy = JSON.parse(await readFile(join(runtimeDir, ".credentials.json"), "utf8"));
+      expect(copy.claudeAiOauth.expiresAt).toBe(5_000);
     });
 
     test(`credentialsSource: a login a minute older than the hinted one does not count as later (${mode})`, async () => {

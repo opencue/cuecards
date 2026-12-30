@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonFile, hasLogin, identityAt, isOutdatedCopy, loginDoubt, loginOwner, resolveAccount, sameLogin } from "./credentials-sync";
+import { claudeJsonFile, hasLogin, identityAt, isOutdatedCopy, loginDoubt, loginOwner, namedLogin, resolveAccount, sameLogin } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1113,8 +1113,7 @@ async function atomicSwapRuntime(
         const oldExp = await credentialsExpiresAt(oldPath);
         const newExp = await credentialsExpiresAt(newPath);
         // In doubt the source's login may be another account's: keep the old pair.
-        const keepOld = doubtful.length > 0 || ownSource || onlyNamedCopy(runtimeDir, tmpDir);
-        if (oldExp <= newExp && !keepOld) continue; // source as-fresh-or-fresher → keep it
+        if (oldExp <= newExp && doubtful.length === 0 && !ownSource) continue; // source as-fresh-or-fresher → keep it
       }
       // Remove whatever overlay put here (likely a symlink for .claude.json
       // or a copy for .credentials.json) so rename can replace it cleanly.
@@ -1710,11 +1709,6 @@ async function outlastsHintedLogin(dir: string, sourceDir: string): Promise<bool
   return hasLogin(dir) && (await own!) > (await source!);
 }
 
-/** True when `dir` holds the same login as `other` and only its copy says whose it is. */
-function onlyNamedCopy(dir: string, other: string): boolean {
-  return sameLogin(dir, other) && !!loginOwner(dir) && !loginOwner(other);
-}
-
 function collectProfileMcps(
   profile: ResolvedProfile,
   agent: AgentKind,
@@ -1966,6 +1960,8 @@ async function overlaySourceState(
   const srcAccount = srcNamed ?? (hasLogin(sourceDir) ? resolved : undefined);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
+  // Of the live runtime, also while a rebuild is staged; read before its login is replaced.
+  const known = namedLogin(staggerKey);
   // Unknown on either side → treat as the same account: the expiry comparison
   // below is a no-op when the files agree, and refusing to compare would put us
   // back on the unconditional stamp this guard exists to prevent.
@@ -2100,7 +2096,6 @@ async function overlaySourceState(
       const srcExpiresAt = await credentialsExpiresAt(sourcePath);
       const dstExpiresAt = await credentialsExpiresAt(targetPath);
       if (dstExpiresAt > srcExpiresAt) continue; // runtime holds the live token
-      if (!srcNamed && onlyNamedCopy(targetDir, sourceDir)) continue;
     }
 
     if (
@@ -2122,7 +2117,7 @@ async function overlaySourceState(
           // different minute than its siblings and they stop racing for one
           // rotation. See writeStaggeredCopy in credentials-sync.
           const { writeStaggeredCopy } = await import("./credentials-sync");
-          await writeStaggeredCopy(sourcePath, targetPath, staggerKey);
+          await writeStaggeredCopy(sourcePath, targetPath, staggerKey, Date.now(), undefined, known);
         } else if (doubtful.length > 0) {
           const { oauthAccount: _unknown, ...rest } = JSON.parse(await readFile(sourcePath, "utf8"));
           await writeFile(targetPath, JSON.stringify(rest, null, 2), { mode: 0o600 });
