@@ -1013,7 +1013,10 @@ async function atomicSwapRuntime(
     const oldConfig = await accountUuidAt(join(runtimeDir, ".config.json"));
     const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
     // Either file naming another account makes the runtime's tokens doubtful.
-    if (srcUuid && [oldConfig, oldLegacy].some((uuid) => uuid && uuid !== srcUuid)) sameAccount = false;
+    // The staged identity counts too: a login since the overlay may have changed the source.
+    const sources = [srcUuid, claudeJsonAccount(tmpDir)].filter(Boolean);
+    const olds = [oldConfig, oldLegacy].filter(Boolean);
+    if (olds.some((uuid) => sources.some((source) => source !== uuid))) sameAccount = false;
   }
   // `.config.json` is Claude Code 2.1.x's user config (session state, oauth
   // account, mcpServers). Dropping it on a rebuild would hand a migrated client
@@ -1884,10 +1887,9 @@ async function overlaySourceState(
   // `oauthAccount` in `~/.claude.json`, not in `~/.claude/.claude.json`.
   // Read from the very file that is copied below, so a login in between cannot
   // make the two differ.
-  const srcAccount =
-    (await accountUuidAt(join(sourceDir, ".config.json"))) ??
-    (await accountUuidAt(sourceClaudeJson)) ??
-    claudeJsonAccount(sourceDir);
+  const srcNamed =
+    (await accountUuidAt(join(sourceDir, ".config.json"))) ?? (await accountUuidAt(sourceClaudeJson));
+  const srcAccount = srcNamed ?? claudeJsonAccount(sourceDir);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison
@@ -1901,7 +1903,8 @@ async function overlaySourceState(
   if (!sameAccount) {
     await rm(join(targetDir, ".config.json"), { force: true });
     // What the source lacks is not replaced below, so the other account's file would stay.
-    for (const name of [".claude.json", ".credentials.json"]) {
+    // Only when the source names its account itself: a file beside it proves no switch.
+    for (const name of srcNamed ? [".claude.json", ".credentials.json"] : []) {
       if (!entries.includes(name)) await rm(join(targetDir, name), { force: true });
     }
   }

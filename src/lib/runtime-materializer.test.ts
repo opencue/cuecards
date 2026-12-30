@@ -2192,17 +2192,15 @@ describe("materializeRuntime", () => {
   });
 
   test("credentialsSource: the runtime gets the identity file its account was read from", async () => {
-    // `.claude/.claude.json` is an old leftover (A); the home-root file (B) is newer.
+    // `.claude/.claude.json` is an old leftover (A); the login names the home-root account (B).
     const home = join(root, "homeNewer");
     const credSrc = join(home, ".claude");
     await mkdir(credSrc, { recursive: true });
-    const leftover = join(credSrc, ".claude.json");
-    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
-    await utimes(leftover, new Date(1000), new Date(1000));
+    await writeFile(join(credSrc, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
     await writeFile(join(home, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-B" } }));
     await writeFile(
       join(credSrc, ".credentials.json"),
-      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "B" } }),
+      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "B", accountUuid: "uuid-B" } }),
     );
 
     const realHome = process.env.HOME;
@@ -2237,7 +2235,7 @@ describe("materializeRuntime", () => {
       join(credSrc, ".credentials.json"),
       JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "mine" } }),
     );
-    const out = await materializeRuntime({
+    const input = {
       profile: { ...sampleProfile, name: "cred-explicit-dot-claude" },
       agent: "claude-code" as const,
       runtimeRoot: join(root, "runtime"),
@@ -2245,11 +2243,20 @@ describe("materializeRuntime", () => {
       mcpRegistry: { "claude-mem": { command: "claude-mem" } },
       userClaudeMd: "",
       credentialsSource: credSrc,
-    });
+    };
+    const out = await materializeRuntime(input);
     const file = join(out.runtimeDir, ".claude.json");
     const text = existsSync(file) ? await readFile(file, "utf8") : "";
     expect(text).not.toContain("uuid-other");
     expect(text).not.toContain("foreign");
+
+    // Nor does it count as an account switch that would sign the runtime out.
+    await rm(join(credSrc, ".credentials.json"));
+    await rm(file, { force: true });
+    await writeFile(file, JSON.stringify({ oauthAccount: { accountUuid: "uuid-mine" } }));
+    const again = await materializeRuntime(input);
+    expect(existsSync(join(again.runtimeDir, ".credentials.json"))).toBe(true);
+    expect(await readFile(file, "utf8")).toContain("uuid-mine");
   });
 
   test("credentialsSource: switching to an account without tokens drops the other account's", async () => {
