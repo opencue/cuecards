@@ -52,6 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
+import { claudeJsonAccount } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1007,7 +1008,7 @@ async function atomicSwapRuntime(
   if (effectiveInput.credentialsSource) {
     const srcUuid =
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".config.json"))) ??
-      (await accountUuidAt(join(effectiveInput.credentialsSource, ".claude.json")));
+      claudeJsonAccount(effectiveInput.credentialsSource);
     // 2.1.x keeps the identity in .config.json; older clients in .claude.json.
     const oldConfig = await accountUuidAt(join(runtimeDir, ".config.json"));
     const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
@@ -1893,10 +1894,7 @@ async function overlaySourceState(
   // `oauthAccount` in `~/.claude.json`, not in `~/.claude/.claude.json`.
   const identityOf = async (dir: string): Promise<string | undefined> =>
     (await accountUuidAt(join(dir, ".config.json"))) ??
-    (await accountUuidAt(join(dir, ".claude.json"))) ??
-    (basename(dir) === ".claude"
-      ? await accountUuidAt(join(dirname(dir), ".claude.json"))
-      : undefined);
+    claudeJsonAccount(dir);
   const srcAccount = await identityOf(sourceDir);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));

@@ -1,11 +1,12 @@
 import { describe, expect, test, beforeEach, afterEach } from "bun:test";
-import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, rm, utimes } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
   findFreshestCredentials,
   listKnownAccountDirs,
+  namesOtherAccount,
   nextReconcileDelayMs,
   pullFreshestToRuntime,
   readExpiresAt,
@@ -143,6 +144,23 @@ describe("home-root .claude.json fallback", () => {
 
     const out = await findFreshestCredentials(dir, runtimeRoot);
     expect(out?.refreshToken).toBe("rt-live-a");
+  });
+
+  test("an old leftover in ~/.claude loses to a home-root file written later", async () => {
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-b-new", expiresAt: 9999 });
+    const leftover = join(dir, ".claude.json");
+    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await utimes(leftover, new Date(1000), new Date(1000));
+
+    const mine = join(root, "runtime", "b", "claude");
+    const foreign = join(root, "runtime", "a", "claude");
+    await writeAccountDir(mine, UUID_B, { refreshToken: "rt-b-old", expiresAt: 1000 });
+    await writeAccountDir(foreign, UUID_A, { refreshToken: "rt-a", expiresAt: 1000 });
+
+    expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
+    expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
+    expect(namesOtherAccount(foreign, dir)).toBe(true);
+    expect(namesOtherAccount(mine, dir)).toBe(false);
   });
 });
 

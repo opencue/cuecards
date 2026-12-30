@@ -27,6 +27,7 @@
  */
 
 import { chmod, copyFile, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { readFileSync, statSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 
 interface CredentialsBlob {
@@ -58,10 +59,48 @@ export interface FreshestCandidate {
  */
 const accountUuidCache = new Map<string, { version: string; uuid: string | undefined }>();
 
+/** Cached `oauthAccount.accountUuid` of one file, with its write time. Synchronous: exit handlers cannot await. */
+function identityAt(path: string): { uuid: string; mtimeMs: number } | undefined {
+  try {
+    const { ino, size, mtimeMs, ctimeMs } = statSync(path);
+    const version = `${ino}:${size}:${mtimeMs}:${ctimeMs}`;
+    let cached = accountUuidCache.get(path);
+    if (cached?.version !== version) {
+      const uuid = (JSON.parse(readFileSync(path, "utf8")) as ClaudeJsonBlob)?.oauthAccount?.accountUuid;
+      cached = { version, uuid };
+      accountUuidCache.set(path, cached);
+    }
+    return cached.uuid ? { uuid: cached.uuid, mtimeMs } : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
- * Read the `accountUuid` recorded in `<dir>/.claude.json`, falling back to the
- * home-root `.claude.json` one level up when `dir` is a `.claude` config dir
- * whose own file carries no identity.
+ * The account `<dir>/.claude.json` names. The default `~/.claude` has a second
+ * file, the home-root `~/.claude.json`, which Claude uses when CLAUDE_CONFIG_DIR
+ * is not set. When both name an account, the one written last is in use: an old
+ * leftover in `~/.claude` once made cue take one account's tokens for another's,
+ * so a rotation never reached the running sessions (2026-12-30).
+ */
+export function claudeJsonAccount(dir: string): string | undefined {
+  const inDir = identityAt(join(dir, ".claude.json"));
+  const homeRoot = basename(dir) === ".claude" ? identityAt(join(dirname(dir), ".claude.json")) : undefined;
+  if (inDir && homeRoot) return homeRoot.mtimeMs > inDir.mtimeMs ? homeRoot.uuid : inDir.uuid;
+  return (inDir ?? homeRoot)?.uuid;
+}
+
+/** True when both dirs name an account and not the same one: tokens must not be copied between them. */
+export function namesOtherAccount(a: string, b: string): boolean {
+  const accounts = (dir: string) => [identityAt(join(dir, ".config.json"))?.uuid, claudeJsonAccount(dir)].filter(Boolean);
+  const other = accounts(b);
+  return other.length > 0 && accounts(a).some((uuid) => other.some((o) => o !== uuid));
+}
+
+/**
+ * Read the account a config dir belongs to: `<dir>/.config.json` or
+ * {@link claudeJsonAccount}, which also looks at the home-root `.claude.json`
+ * one level up when `dir` is a `.claude` config dir.
  *
  * The fallback is load-bearing, not a nicety. With no CLAUDE_CONFIG_DIR set,
  * Claude Code keeps `oauthAccount` in `~/.claude.json` and leaves
@@ -75,37 +114,19 @@ const accountUuidCache = new Map<string, { version: string; uuid: string | undef
  * fix. authmux account dirs and runtime dirs all carry identity in-dir, so the
  * `basename` gate keeps the fallback off them.
  *
- * Mirrors the legacy home-root fallback in runtime-materializer's
- * `overlaySourceState`; keep the two in step.
+ * Shares {@link claudeJsonAccount} with runtime-materializer's
+ * `overlaySourceState`.
  *
  * Returns undefined when neither file exists or has the OAuth metadata.
  */
 async function readAccountUuid(dir: string): Promise<string | undefined> {
-  const uuidAt = async (path: string): Promise<string | undefined> => {
-    try {
-      const { ino, size, mtimeMs, ctimeMs } = await stat(path);
-      const version = `${ino}:${size}:${mtimeMs}:${ctimeMs}`;
-      const cached = accountUuidCache.get(path);
-      if (cached?.version === version) return cached.uuid;
-      const raw = await readFile(path, "utf8");
-      const uuid = (JSON.parse(raw) as ClaudeJsonBlob)?.oauthAccount?.accountUuid;
-      accountUuidCache.set(path, { version, uuid });
-      return uuid;
-    } catch {
-      return undefined;
-    }
-  };
-
   // Claude reads `.config.json` instead when it exists (see runtime-materializer).
   // Two files naming two accounts: nobody can tell whose tokens lie here, so
   // report "unknown", which keeps every sync direction from moving them.
-  const config = await uuidAt(join(dir, ".config.json"));
-  const legacy = await uuidAt(join(dir, ".claude.json"));
+  const config = identityAt(join(dir, ".config.json"))?.uuid;
+  const legacy = claudeJsonAccount(dir);
   if (config && legacy && config !== legacy) return undefined;
-  const inDir = config ?? legacy;
-  if (inDir) return inDir;
-  if (basename(dir) === ".claude") return await uuidAt(join(dirname(dir), ".claude.json"));
-  return undefined;
+  return config ?? legacy;
 }
 
 /**
