@@ -190,6 +190,11 @@ describe("home-root .claude.json fallback", () => {
     try {
       expect((await pullFreshestToRuntime(b, [dir])).pulled).toBe(false);
       expect(namesOtherAccount(b, dir)).toBe(true);
+
+      // Nor does the in-dir name: an older client may have rotated B's login here without naming it.
+      const a = join(root, "runtime", "a", "claude");
+      await writeAccountDir(a, UUID_A, { refreshToken: "rt-a", expiresAt: 1000 });
+      expect((await pullFreshestToRuntime(a, [dir])).pulled).toBe(false);
     } finally {
       if (realHome === undefined) delete process.env.HOME;
       else process.env.HOME = realHome;

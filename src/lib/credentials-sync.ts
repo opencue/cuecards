@@ -63,7 +63,7 @@ export interface FreshestCandidate {
 const accountUuidCache = new Map<string, { version: string; uuid: string | undefined }>();
 
 /** Cached `oauthAccount.accountUuid` of one file. Synchronous: exit handlers cannot await. */
-function identityAt(path: string): string | undefined {
+export function identityAt(path: string): string | undefined {
   try {
     const { ino, size, mtimeMs, ctimeMs } = statSync(path);
     const version = `${ino}:${size}:${mtimeMs}:${ctimeMs}`;
@@ -80,7 +80,7 @@ function identityAt(path: string): string | undefined {
 }
 
 /** The account the login in a dir names itself, whatever the files beside it say. */
-function loginOwner(dir: string): string | undefined {
+export function loginOwner(dir: string): string | undefined {
   try {
     const blob = JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob;
     return blob?.claudeAiOauth?.accountUuid || undefined;
@@ -89,59 +89,69 @@ function loginOwner(dir: string): string | undefined {
   }
 }
 
+/** The home-root `~/.claude.json` when `dir` is the default `~/.claude`; any other folder has none. */
+function homeRootFile(dir: string): string | undefined {
+  const home = process.env.HOME || homedir();
+  return resolve(dir) === resolve(home, ".claude") ? join(home, ".claude.json") : undefined;
+}
+
 /**
- * The `.claude.json` that belongs to a config dir. The default `~/.claude` has a
+ * The `.claude.json` to copy for a config dir. The default `~/.claude` has a
  * second one, the home-root `~/.claude.json`, which Claude uses when
- * CLAUDE_CONFIG_DIR is not set. The in-dir one wins, unless the login itself (or
- * a `.config.json`) names the home-root file's account: an old leftover in
- * `~/.claude` once made cue take one account's tokens for another's, so a
- * rotation never reached the running sessions (2026-12-30). Which file was
- * written last proves nothing, since any setting rewrites it. A `.config.json`
- * that names an account outranks both, so the home-root file then counts only
- * when it names the same one.
- *
- * Only for the default dir: another folder that happens to be called `.claude`
- * was chosen explicitly, and the file beside it is somebody else's.
- *
- * Whoever compares accounts and whoever copies the file must both ask here, or
- * one account's identity ends up next to another's tokens.
+ * CLAUDE_CONFIG_DIR is not set. The one that names the login's account belongs
+ * to the login; which was written last proves nothing, since any setting
+ * rewrites it. Without that evidence the in-dir one wins when it names an account.
  */
 export function claudeJsonFile(dir: string): string {
   const own = join(dir, ".claude.json");
-  const home = process.env.HOME || homedir();
-  if (resolve(dir) !== resolve(home, ".claude")) return own;
-  const root = join(home, ".claude.json");
+  const root = homeRootFile(dir);
+  if (!root) return own;
   const inDir = identityAt(own);
   const homeRoot = identityAt(root);
   const config = identityAt(join(dir, ".config.json"));
   if (config && homeRoot !== config) return own;
-  if (!inDir) return existsSync(root) ? root : own;
   const owner = loginOwner(dir) ?? config;
-  return owner && inDir !== owner && homeRoot === owner ? root : own;
+  if (owner && homeRoot && inDir !== owner) return homeRoot === owner ? root : own;
+  return inDir || !existsSync(root) ? own : root;
 }
 
 /**
- * The account {@link claudeJsonFile} names. A `.claude` dir that names none
- * itself takes the file one level up, for comparison only: it is never copied.
+ * Every account the files of a dir name. `~/.claude` can hold an old leftover
+ * beside the home-root file; both count, unless `.config.json` settles it. The
+ * file beside another `.claude` folder is the last resort: it may be somebody else's.
  */
-export function claudeJsonAccount(dir: string): string | undefined {
-  const uuid = identityAt(claudeJsonFile(dir));
-  if (uuid || basename(dir) !== ".claude" || identityAt(join(dir, ".config.json"))) return uuid;
-  return identityAt(join(dirname(dir), ".claude.json"));
+function namedAccounts(dir: string): string[] {
+  const config = identityAt(join(dir, ".config.json"));
+  const inDir = identityAt(join(dir, ".claude.json"));
+  const root = homeRootFile(dir);
+  const homeRoot = root && identityAt(root);
+  const names = config ? [config, homeRoot === config ? undefined : inDir] : [inDir, homeRoot];
+  const found = [...new Set(names.filter((uuid): uuid is string => !!uuid))];
+  if (found.length > 0 || basename(dir) !== ".claude") return found;
+  const beside = identityAt(join(dirname(dir), ".claude.json"));
+  return beside ? [beside] : [];
+}
+
+/** The accounts a login may belong to when the files disagree and it names none itself; empty when there is no doubt. */
+export function doubtfulAccounts(dir: string): string[] {
+  const names = loginOwner(dir) ? [] : namedAccounts(dir);
+  return names.length > 1 ? names : [];
 }
 
 /** True when both dirs name an account and not the same one: tokens must not be copied between them. */
 export function namesOtherAccount(a: string, b: string): boolean {
-  const accounts = (dir: string) =>
-    [identityAt(join(dir, ".config.json")), claudeJsonAccount(dir), loginOwner(dir)].filter(Boolean);
+  const accounts = (dir: string) => {
+    const owner = loginOwner(dir);
+    return owner ? [owner] : namedAccounts(dir);
+  };
   const other = accounts(b);
-  return other.length > 0 && accounts(a).some((uuid) => other.some((o) => o !== uuid));
+  return accounts(a).some((uuid) => other.some((o) => o !== uuid));
 }
 
 /**
- * Read the account a config dir belongs to: `<dir>/.config.json` or
- * {@link claudeJsonAccount}, which also looks at the home-root `.claude.json`
- * one level up when `dir` is a `.claude` config dir.
+ * Read the account a config dir belongs to, from {@link namedAccounts} and the
+ * login itself. That also looks at the home-root `.claude.json` one level up
+ * when `dir` is a `.claude` config dir.
  *
  * The fallback is load-bearing, not a nicety. With no CLAUDE_CONFIG_DIR set,
  * Claude Code keeps `oauthAccount` in `~/.claude.json` and leaves
@@ -155,21 +165,16 @@ export function namesOtherAccount(a: string, b: string): boolean {
  * fix. authmux account dirs and runtime dirs all carry identity in-dir, so the
  * `basename` gate keeps the fallback off them.
  *
- * Shares {@link claudeJsonAccount} with runtime-materializer's
- * `overlaySourceState`.
- *
- * Returns undefined when neither file exists or has the OAuth metadata.
+ * Returns undefined when nothing names an account, or when the names disagree.
  */
 async function readAccountUuid(dir: string): Promise<string | undefined> {
-  // Claude reads `.config.json` instead when it exists (see runtime-materializer).
-  // Two files naming two accounts, or a login that names a third: report
-  // "unknown", which keeps every sync direction from moving the tokens.
-  const config = identityAt(join(dir, ".config.json"));
-  const legacy = claudeJsonAccount(dir);
-  if (config && legacy && config !== legacy) return undefined;
-  const named = config ?? legacy;
+  // The login may settle which of several names is right, but not add another.
+  // Any other disagreement is "unknown", which keeps every sync direction from
+  // moving the tokens.
+  const names = namedAccounts(dir);
   const owner = loginOwner(dir);
-  return named && owner && named !== owner ? undefined : named;
+  if (owner) return names.length === 0 || names.includes(owner) ? owner : undefined;
+  return names.length === 1 ? names[0] : undefined;
 }
 
 /**

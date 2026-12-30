@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonAccount, claudeJsonFile } from "./credentials-sync";
+import { claudeJsonFile, doubtfulAccounts, identityAt, loginOwner } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1005,8 +1005,12 @@ async function atomicSwapRuntime(
   // comparison below is meaningless across accounts. Skip preservation
   // entirely and let the overlay's source state win.
   let sameAccount = true;
-  if (effectiveInput.credentialsSource) {
+  const doubtful = effectiveInput.credentialsSource ? doubtfulAccounts(effectiveInput.credentialsSource) : [];
+  if (doubtful.length > 0) {
+    sameAccount = keepsOwnLogin(runtimeDir, doubtful);
+  } else if (effectiveInput.credentialsSource) {
     const srcUuid =
+      loginOwner(effectiveInput.credentialsSource) ??
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".config.json"))) ??
       (await accountUuidAt(claudeJsonFile(effectiveInput.credentialsSource)));
     // 2.1.x keeps the identity in .config.json; older clients in .claude.json.
@@ -1014,7 +1018,7 @@ async function atomicSwapRuntime(
     const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
     // Either file naming another account makes the runtime's tokens doubtful.
     // The staged identity counts too: a login since the overlay may have changed the source.
-    const sources = [srcUuid, claudeJsonAccount(tmpDir)].filter(Boolean);
+    const sources = [srcUuid, loginOwner(tmpDir) ?? identityAt(join(tmpDir, ".claude.json"))].filter(Boolean);
     const olds = [oldConfig, oldLegacy].filter(Boolean);
     if (olds.some((uuid) => sources.some((source) => source !== uuid))) sameAccount = false;
   }
@@ -1071,7 +1075,8 @@ async function atomicSwapRuntime(
         // wins and stays logged in (the original intent of this preserve step).
         const oldExp = await credentialsExpiresAt(oldPath);
         const newExp = await credentialsExpiresAt(newPath);
-        if (oldExp <= newExp) continue; // source as-fresh-or-fresher → keep it
+        // In doubt the source's login may be another account's: keep the old pair.
+        if (oldExp <= newExp && doubtful.length === 0) continue; // source as-fresh-or-fresher → keep it
       }
       // Remove whatever overlay put here (likely a symlink for .claude.json
       // or a copy for .credentials.json) so rename can replace it cleanly.
@@ -1646,6 +1651,12 @@ async function accountUuidAt(path: string): Promise<string | undefined> {
   }
 }
 
+/** True when a runtime has a login of its own that names no account outside `accounts`. */
+function keepsOwnLogin(dir: string, accounts: string[]): boolean {
+  const named = [loginOwner(dir), identityAt(join(dir, ".config.json")), identityAt(join(dir, ".claude.json"))];
+  return existsSync(join(dir, ".credentials.json")) && named.every((uuid) => !uuid || accounts.includes(uuid));
+}
+
 function collectProfileMcps(
   profile: ResolvedProfile,
   agent: AgentKind,
@@ -1888,14 +1899,25 @@ async function overlaySourceState(
   // Read from the very file that is copied below, so a login in between cannot
   // make the two differ.
   const srcNamed =
-    (await accountUuidAt(join(sourceDir, ".config.json"))) ?? (await accountUuidAt(sourceClaudeJson));
-  const srcAccount = srcNamed ?? claudeJsonAccount(sourceDir);
+    loginOwner(sourceDir) ??
+    (await accountUuidAt(join(sourceDir, ".config.json"))) ??
+    (await accountUuidAt(sourceClaudeJson));
+  // A file beside another `.claude` folder is a hint only.
+  const srcAccount =
+    srcNamed ?? (basename(sourceDir) === ".claude" ? identityAt(join(dirname(sourceDir), ".claude.json")) : undefined);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison
   // below is a no-op when the files agree, and refusing to compare would put us
   // back on the unconditional stamp this guard exists to prevent.
-  const sameAccount = !srcAccount || [dstConfig, dstLegacy].every((uuid) => !uuid || uuid === srcAccount);
+  // In doubt whose login the source holds, a runtime keeps its own; one without
+  // gets the login with no account name, so sync cannot carry it to a wrong account.
+  const doubtful = doubtfulAccounts(sourceDir);
+  const keepOwn = doubtful.length > 0 && keepsOwnLogin(targetDir, doubtful);
+  const sameAccount =
+    doubtful.length > 0
+      ? keepOwn
+      : !srcAccount || [dstConfig, dstLegacy].every((uuid) => !uuid || uuid === srcAccount);
   // The tokens below follow the source, so the identity must too: a stale
   // `.config.json` would name the other account, and credentials-sync would then
   // write these tokens into that account's folder. Same trade-off as the
@@ -1922,12 +1944,15 @@ async function overlaySourceState(
 
   for (const name of entries) {
     if (CUE_MANAGED_ENTRIES.has(name)) continue;
+    // Written by this runtime's own client; the source's copy may name the other account.
+    if (doubtful.length > 0 && name === ".config.json") continue;
+    if (keepOwn && (name === ".claude.json" || name === ".credentials.json")) continue;
     const targetPath = join(targetDir, name);
     // The account's `.claude.json` may be the home-root one, not in sourceDir.
     const sourcePath = name === ".claude.json" ? sourceClaudeJson : join(sourceDir, name);
     const isLegacyClaudeJson =
       name === ".claude.json" &&
-      (sourceDir === join(homedir(), ".claude") || sourcePath !== join(sourceDir, name));
+      (doubtful.length > 0 || sourceDir === join(homedir(), ".claude") || sourcePath !== join(sourceDir, name));
 
     let existingType: "symlink" | "other" | "missing" = "missing";
     try {
@@ -2033,6 +2058,9 @@ async function overlaySourceState(
           // rotation. See writeStaggeredCopy in credentials-sync.
           const { writeStaggeredCopy } = await import("./credentials-sync");
           await writeStaggeredCopy(sourcePath, targetPath, staggerKey);
+        } else if (doubtful.length > 0) {
+          const { oauthAccount: _unknown, ...rest } = JSON.parse(await readFile(sourcePath, "utf8"));
+          await writeFile(targetPath, JSON.stringify(rest, null, 2), { mode: 0o600 });
         } else {
           await copyFile(sourcePath, targetPath);
         }

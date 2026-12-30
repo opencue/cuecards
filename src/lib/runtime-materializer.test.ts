@@ -2223,6 +2223,54 @@ describe("materializeRuntime", () => {
     }
   });
 
+  test("credentialsSource: a login of doubtful owner never gets an account name or replaces a runtime's own", async () => {
+    // The two identity files of `~/.claude` disagree and the login names no account.
+    const home = join(root, "homeDoubt");
+    const credSrc = join(home, ".claude");
+    await mkdir(credSrc, { recursive: true });
+    await writeFile(
+      join(credSrc, ".claude.json"),
+      JSON.stringify({ hasCompletedOnboarding: true, oauthAccount: { accountUuid: "uuid-A" } }),
+    );
+    await writeFile(join(home, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-B" } }));
+    const login = (refreshToken: string, expiresAt: number) =>
+      JSON.stringify({ claudeAiOauth: { refreshToken, expiresAt } });
+    await writeFile(join(credSrc, ".credentials.json"), login("unknown-1", 1_000));
+    const input = {
+      profile: { ...sampleProfile, name: "cred-doubtful" },
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+      userClaudeMd: "",
+      credentialsSource: credSrc,
+    };
+
+    const realHome = process.env.HOME;
+    process.env.HOME = home;
+    try {
+      const { runtimeDir } = await materializeRuntime(input);
+      const read = async (name: string) => JSON.parse(await readFile(join(runtimeDir, name), "utf8"));
+      expect((await read(".credentials.json")).claudeAiOauth.refreshToken).toBe("unknown-1");
+      expect((await read(".claude.json")).hasCompletedOnboarding).toBe(true);
+      expect((await read(".claude.json")).oauthAccount).toBeUndefined();
+
+      // The runtime signs in as A; the source then gets a later login of unknown owner.
+      await writeFile(join(runtimeDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
+      await writeFile(join(runtimeDir, ".credentials.json"), login("mine", 2_000));
+      await writeFile(join(credSrc, ".credentials.json"), login("unknown-2", 9_000));
+      for (const userClaudeMd of ["", "forces a rebuild"]) {
+        const again = await materializeRuntime({ ...input, userClaudeMd });
+        expect(again.rebuilt).toBe(userClaudeMd !== "");
+        expect((await read(".credentials.json")).claudeAiOauth.refreshToken).toBe("mine");
+        expect((await read(".claude.json")).oauthAccount.accountUuid).toBe("uuid-A");
+      }
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
+  });
+
   test("credentialsSource: a file beside an explicit .claude folder stays out of the runtime", async () => {
     const project = join(root, "project");
     const credSrc = join(project, ".claude");
