@@ -162,6 +162,16 @@ describe("home-root .claude.json fallback", () => {
     expect(namesOtherAccount(foreign, dir)).toBe(true);
     expect(namesOtherAccount(mine, dir)).toBe(false);
   });
+
+  test("a migrated .config.json is not put in doubt by a home-root file of another account", async () => {
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-a-new", expiresAt: 9999 });
+    await writeFile(join(dir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    const mine = join(root, "runtime", "a", "claude");
+    await writeAccountDir(mine, UUID_A, { refreshToken: "rt-a-old", expiresAt: 1000 });
+
+    expect(namesOtherAccount(mine, dir)).toBe(false);
+    expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
+  });
 });
 
 describe("nextReconcileDelayMs", () => {

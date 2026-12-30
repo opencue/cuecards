@@ -2190,6 +2190,33 @@ describe("materializeRuntime", () => {
     expect(creds.claudeAiOauth.refreshToken).toBe("B");
   });
 
+  test("credentialsSource: the runtime gets the identity file its account was read from", async () => {
+    // `.claude/.claude.json` is an old leftover (A); the home-root file (B) is newer.
+    const home = join(root, "homeNewer");
+    const credSrc = join(home, ".claude");
+    await mkdir(credSrc, { recursive: true });
+    const leftover = join(credSrc, ".claude.json");
+    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
+    await utimes(leftover, new Date(1000), new Date(1000));
+    await writeFile(join(home, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-B" } }));
+    await writeFile(
+      join(credSrc, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "B" } }),
+    );
+
+    const out = await materializeRuntime({
+      profile: { ...sampleProfile, name: "cred-newer-home-root" },
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+      userClaudeMd: "",
+      credentialsSource: credSrc,
+    });
+    const identity = JSON.parse(await readFile(join(out.runtimeDir, ".claude.json"), "utf8"));
+    expect(identity.oauthAccount.accountUuid).toBe("uuid-B");
+  });
+
   test("credentialsSource: rebuild does not resurrect another account's identity or tokens", async () => {
     // The preserve step's expiresAt comparison is meaningless across accounts:
     // the old runtime's token may expire later yet belong to the OTHER account.
