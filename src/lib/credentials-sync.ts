@@ -83,31 +83,36 @@ function identityAt(path: string): { uuid: string; mtimeMs: number } | undefined
  * CLAUDE_CONFIG_DIR is not set. When both name an account, the one written last
  * is in use: an old leftover in `~/.claude` once made cue take one account's
  * tokens for another's, so a rotation never reached the running sessions
- * (2026-12-30). Only there: another folder that happens to be called `.claude`
- * was chosen explicitly, so its own identity wins. A `.config.json` that names an account outranks the home-root
- * file, which then counts only when it names the same one.
+ * (2026-12-30). A `.config.json` that names an account outranks both, so the
+ * home-root file then counts only when it names the same one.
+ *
+ * Only for the default dir: another folder that happens to be called `.claude`
+ * was chosen explicitly, and the file beside it is somebody else's.
  *
  * Whoever compares accounts and whoever copies the file must both ask here, or
  * one account's identity ends up next to another's tokens.
  */
 export function claudeJsonFile(dir: string): string {
   const own = join(dir, ".claude.json");
-  if (basename(dir) !== ".claude") return own;
-  const root = join(dirname(dir), ".claude.json");
+  const home = process.env.HOME || homedir();
+  if (resolve(dir) !== resolve(home, ".claude")) return own;
+  const root = join(home, ".claude.json");
   const inDir = identityAt(own);
   const homeRoot = identityAt(root);
   const config = identityAt(join(dir, ".config.json"));
-  if (config) return !inDir && homeRoot?.uuid === config.uuid ? root : own;
-  if (inDir) {
-    const isDefault = resolve(dirname(dir)) === resolve(process.env.HOME || homedir());
-    return isDefault && homeRoot && homeRoot.mtimeMs > inDir.mtimeMs ? root : own;
-  }
+  if (config && homeRoot?.uuid !== config.uuid) return own;
+  if (inDir) return homeRoot && homeRoot.mtimeMs > inDir.mtimeMs ? root : own;
   return existsSync(root) ? root : own;
 }
 
-/** The account {@link claudeJsonFile} names. */
+/**
+ * The account {@link claudeJsonFile} names. A `.claude` dir that names none
+ * itself takes the file one level up, for comparison only: it is never copied.
+ */
 export function claudeJsonAccount(dir: string): string | undefined {
-  return identityAt(claudeJsonFile(dir))?.uuid;
+  const uuid = identityAt(claudeJsonFile(dir))?.uuid;
+  if (uuid || basename(dir) !== ".claude" || identityAt(join(dir, ".config.json"))) return uuid;
+  return identityAt(join(dirname(dir), ".claude.json"))?.uuid;
 }
 
 /** True when both dirs name an account and not the same one: tokens must not be copied between them. */

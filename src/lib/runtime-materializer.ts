@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonFile } from "./credentials-sync";
+import { claudeJsonAccount, claudeJsonFile } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1874,7 +1874,7 @@ async function overlaySourceState(
   // canonical inside-dir version is missing but the home-root one exists,
   // surface it so the runtime looks fully onboarded — otherwise claude
   // boots into the OAuth flow even with a valid .credentials.json present.
-  // Only kicks in for a `.claude` dir; claudeJsonFile picks between the two files.
+  // Only kicks in for the user's ~/.claude; claudeJsonFile picks between the two files.
   const sourceClaudeJson = claudeJsonFile(sourceDir);
   if (!entries.includes(".claude.json") && existsSync(sourceClaudeJson)) entries.push(".claude.json");
 
@@ -1885,7 +1885,9 @@ async function overlaySourceState(
   // Read from the very file that is copied below, so a login in between cannot
   // make the two differ.
   const srcAccount =
-    (await accountUuidAt(join(sourceDir, ".config.json"))) ?? (await accountUuidAt(sourceClaudeJson));
+    (await accountUuidAt(join(sourceDir, ".config.json"))) ??
+    (await accountUuidAt(sourceClaudeJson)) ??
+    claudeJsonAccount(sourceDir);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison

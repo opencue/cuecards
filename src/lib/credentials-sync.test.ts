@@ -173,6 +173,27 @@ describe("home-root .claude.json fallback", () => {
     }
   });
 
+  test("an old leftover does not put a migrated account in doubt", async () => {
+    // `.config.json` and the newer home-root file name B, the leftover names A.
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-b-new", expiresAt: 9999 });
+    await writeFile(join(dir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_B } }));
+    const leftover = join(dir, ".claude.json");
+    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await utimes(leftover, new Date(1000), new Date(1000));
+    const mine = join(root, "runtime", "b", "claude");
+    await writeAccountDir(mine, UUID_B, { refreshToken: "rt-b-old", expiresAt: 1000 });
+
+    const realHome = process.env.HOME;
+    process.env.HOME = join(root, "home");
+    try {
+      expect(namesOtherAccount(mine, dir)).toBe(false);
+      expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
+  });
+
   test("a migrated .config.json is not put in doubt by a home-root file of another account", async () => {
     const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-a-new", expiresAt: 9999 });
     await writeFile(join(dir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));

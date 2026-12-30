@@ -2225,6 +2225,33 @@ describe("materializeRuntime", () => {
     }
   });
 
+  test("credentialsSource: a file beside an explicit .claude folder stays out of the runtime", async () => {
+    const project = join(root, "project");
+    const credSrc = join(project, ".claude");
+    await mkdir(credSrc, { recursive: true });
+    await writeFile(
+      join(project, ".claude.json"),
+      JSON.stringify({ oauthAccount: { accountUuid: "uuid-other" }, mcpServers: { foreign: { command: "foreign" } } }),
+    );
+    await writeFile(
+      join(credSrc, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "mine" } }),
+    );
+    const out = await materializeRuntime({
+      profile: { ...sampleProfile, name: "cred-explicit-dot-claude" },
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+      userClaudeMd: "",
+      credentialsSource: credSrc,
+    });
+    const file = join(out.runtimeDir, ".claude.json");
+    const text = existsSync(file) ? await readFile(file, "utf8") : "";
+    expect(text).not.toContain("uuid-other");
+    expect(text).not.toContain("foreign");
+  });
+
   test("credentialsSource: switching to an account without tokens drops the other account's", async () => {
     const credSrcA = join(root, "tokA");
     const credSrcB = join(root, "tokB");
