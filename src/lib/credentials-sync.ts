@@ -164,6 +164,7 @@ function homeRootFile(dir: string): string | undefined {
  * CLAUDE_CONFIG_DIR is not set. The one that names the login's account belongs
  * to the login; which was written last proves nothing, since any setting
  * rewrites it. Without that evidence the in-dir one wins when it names an account.
+ * When both name the same account, the newer one has the current settings.
  */
 export function claudeJsonFile(dir: string): string {
   const own = join(dir, ".claude.json");
@@ -173,6 +174,7 @@ export function claudeJsonFile(dir: string): string {
   const homeRoot = identityAt(root);
   const config = identityAt(join(dir, ".config.json"));
   if (config && homeRoot !== config) return own;
+  if (inDir && inDir === homeRoot) return statSync(root).mtimeMs > statSync(own).mtimeMs ? root : own;
   const owner = loginOwner(dir) ?? config;
   if (owner && homeRoot && inDir !== owner) return homeRoot === owner ? root : own;
   return inDir || !existsSync(root) ? own : root;
@@ -354,7 +356,8 @@ export function staggerOffsetFor(runtimeKey: string): number {
  * reader never observes a partial file.
  *
  * `account` is the one the caller chose this login for: throws when the source
- * holds another account's by now, or one in doubt or known only by a hint.
+ * holds another account's by now, or one in doubt or known only by a hint, and
+ * when the target is not that account's.
  */
 export async function writeStaggeredCopy(
   sourcePath: string,
@@ -409,6 +412,11 @@ export async function writeStaggeredCopy(
 
     await writeFile(tmp, out, { mode: 0o600 });
     await chmod(tmp, 0o600);
+    // The target may have signed in to another account since the caller looked.
+    const target = resolveAccount(dirname(targetPath));
+    if (account && (target.hint || target.uuid !== account)) {
+      throw new Error("the target belongs to another account");
+    }
     await rename(tmp, targetPath);
   } catch (error) {
     try { await rm(tmp, { force: true }); } catch { /* best-effort cleanup */ }
@@ -872,13 +880,13 @@ export async function rescueRuntimeCredentials(
       // which a concurrent reader never sees.
       const tmp = `${dest}.cue-rescue.${process.pid}`;
       await writeFile(tmp, loginCopy(cand.path, cand.accountUuid), { mode: 0o600 });
-      // Re-check freshness right before the swap: the owning account may have
+      // Re-check freshness and account right before the swap: the owning account may have
       // a LIVE session rotating tokens concurrently. A fresher token landing
       // between the check above and this rename must win. (A write inside
       // this final window can still lose — Claude Code's own writes are
       // atomic renames too, so the loser is a whole consistent file, and the
       // next launch's heal repairs it.)
-      if (cand.expiresAt <= await readOwnerExpiresAt(dir)) {
+      if (cand.expiresAt <= await readOwnerExpiresAt(dir) || (await readAccountUuid(dir)) !== cand.accountUuid) {
         await rm(tmp, { force: true });
         continue;
       }

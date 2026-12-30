@@ -23,7 +23,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { readUserSkills } from "../lib/user-skills";
 import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, realpathSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
@@ -3286,9 +3286,11 @@ export async function run(args: string[]): Promise<number> {
           ) {
             const login = loginCopy(runtimeCreds, account);
             // Whole or not at all: a killed exit must not leave half a login.
-            const tmp = `${sourceCreds}.cue-exit.${process.pid}`;
+            // A linked login file stays a link: others may share the file behind it.
+            const dest = ex(sourceCreds) ? realpathSync(sourceCreds) : sourceCreds;
+            const tmp = `${dest}.cue-exit.${process.pid}`;
             writeFileSync(tmp, login, { mode: 0o600 });
-            renameSync(tmp, sourceCreds);
+            renameSync(tmp, dest);
           }
         } catch {
           /* best-effort */

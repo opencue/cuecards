@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
+  claudeJsonFile,
   findFreshestCredentials,
   listKnownAccountDirs,
   loginCopy,
@@ -358,7 +359,8 @@ describe("ownership after a copy", () => {
   test("a staggered copy refuses a source that changed accounts since it was chosen", async () => {
     const source = join(root, "switched");
     await writeAccountDir(source, UUID_B, { refreshToken: "rt-B", expiresAt: 1000 });
-    const copy = join(root, "copy.json");
+    await writeAccountDir(join(root, "mine"), UUID_A, undefined);
+    const copy = join(root, "mine", ".credentials.json");
     await writeFile(copy, "mine");
     const path = join(source, ".credentials.json");
     await expect(writeStaggeredCopy(path, copy, "/runtime/alpha/claude", Date.now(), UUID_A)).rejects.toThrow();
@@ -371,10 +373,37 @@ describe("ownership after a copy", () => {
     await writeFile(join(root, "project", ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
     const path = join(source, ".credentials.json");
     await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "unknown", expiresAt: 1000 } }));
-    const copy = join(root, "copy-hinted.json");
+    await writeAccountDir(join(root, "mine"), UUID_A, undefined);
+    const copy = join(root, "mine", ".credentials.json");
     await writeFile(copy, "mine");
     await expect(writeStaggeredCopy(path, copy, "/runtime/alpha/claude", Date.now(), UUID_A)).rejects.toThrow();
     expect(await readFile(copy, "utf8")).toBe("mine");
+  });
+
+  test("a staggered copy refuses a target that changed accounts since it was chosen", async () => {
+    const source = join(root, "source-a");
+    const target = join(root, "target");
+    await writeAccountDir(source, UUID_A, { refreshToken: "rt-A", expiresAt: 9999 });
+    await writeAccountDir(target, UUID_B, { refreshToken: "rt-B", expiresAt: 1000 });
+    const [from, to] = [source, target].map((dir) => join(dir, ".credentials.json")) as [string, string];
+    await expect(writeStaggeredCopy(from, to, target, Date.now(), UUID_A)).rejects.toThrow("target");
+    expect(await readFile(to, "utf8")).toContain("rt-B");
+
+    await writeAccountDir(target, UUID_A, undefined);
+    await writeStaggeredCopy(from, to, target, Date.now(), UUID_A);
+    expect(await readFile(to, "utf8")).toContain("rt-A");
+  });
+
+  test("the newer settings file counts when both in and beside ~/.claude name one account", async () => {
+    process.env.HOME = join(root, "home");
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_A, { refreshToken: "rt", expiresAt: 1000 });
+    const own = join(dir, ".claude.json");
+    const beside = join(root, "home", ".claude.json");
+    await writeFile(own, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await utimes(own, new Date(1000), new Date(1000));
+    expect(claudeJsonFile(dir)).toBe(beside);
+    await utimes(beside, new Date(500), new Date(500));
+    expect(claudeJsonFile(dir)).toBe(own);
   });
 
   test("an emptied login names nobody", async () => {
