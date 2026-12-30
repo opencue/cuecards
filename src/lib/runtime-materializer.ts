@@ -1042,7 +1042,10 @@ async function atomicSwapRuntime(
     anonymous = !!srcUuid && olds.length === 0;
     if (olds.some((uuid) => sources.some((source) => source !== uuid))) sameAccount = false;
     // Even when the hint agrees, the runtime's name must not pass to the login it hints at.
-    if (hint && !srcUuid && olds.length > 0 && !(await outlastsHintedLogin(runtimeDir, tmpDir))) sameAccount = false;
+    // Against the source itself: the staged copy's expiry is already pulled forward.
+    if (hint && !srcUuid && olds.length > 0 && !(await outlastsHintedLogin(runtimeDir, effectiveInput.credentialsSource))) {
+      sameAccount = false;
+    }
   }
   // `.config.json` is Claude Code 2.1.x's user config (session state, oauth
   // account, mcpServers). Dropping it on a rebuild would hand a migrated client

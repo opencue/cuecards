@@ -2515,6 +2515,15 @@ describe("materializeRuntime", () => {
       });
     }
 
+    test(`credentialsSource: a login a minute older than the hinted one does not count as later (${mode})`, async () => {
+      // The staged copy's expiry is pulled forward by minutes; that must not decide it.
+      const expiry = Date.now() + 8 * 3_600_000;
+      const project = await source(join(root, "hintedMinute"), { ".claude.json": named("uuid-A") });
+      const src = await source(join(project, ".claude"), { ".credentials.json": login("source", expiry) });
+      const out = await setup(src, { ".claude.json": named("uuid-A"), ".credentials.json": login("own", expiry - 60_000) });
+      expect(out).toEqual({ token: "source", names: [] });
+    });
+
     for (const stub of [false, true]) {
       test(`credentialsSource: another account's name does not stay beside a hinted login (${mode}, stub ${stub})`, async () => {
         const project = await source(join(root, "hinted"), { ".claude.json": named("uuid-B") });

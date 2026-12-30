@@ -278,7 +278,52 @@ describe("mayWriteBack", () => {
   });
 });
 
+describe("a source that only a file beside it names", () => {
+  async function hintedSource(login: object | undefined): Promise<string> {
+    const dir = join(root, "project", ".claude");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(root, "project", ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    if (login) await writeFile(join(dir, ".credentials.json"), JSON.stringify({ claudeAiOauth: login }));
+    return dir;
+  }
+
+  test("a login already in there is not overwritten, a first sign-in gets out", async () => {
+    const runtime = join(root, "runtime");
+    await writeAccountDir(runtime, UUID_A, { refreshToken: "of-A", expiresAt: 9000 });
+    // Nothing proves that the login in the source is A's.
+    expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "of-B", expiresAt: 1000 }))).toBe(false);
+    expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "", expiresAt: 0 }))).toBe(true);
+  });
+});
+
 describe("ownership after a copy", () => {
+  test("an emptied login is no longer in doubt", async () => {
+    const dir = join(root, "emptied");
+    await writeAccountDir(dir, UUID_A, undefined);
+    const path = join(dir, ".credentials.json");
+    const cueDoubt = [UUID_A, UUID_B];
+    await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "rt", expiresAt: 1000, cueDoubt } }));
+    expect(resolveAccount(dir).uuid).toBeUndefined();
+    await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "", expiresAt: 0, cueDoubt } }));
+    expect(resolveAccount(dir)).toEqual({ uuid: UUID_A, doubt: [] });
+  });
+
+  for (const [what, blob] of [
+    ["signed out", {}],
+    ["was emptied", { claudeAiOauth: { refreshToken: "", expiresAt: 0 } }],
+    ["got an older login", { claudeAiOauth: { refreshToken: "older", expiresAt: 500 } }],
+  ] as const) {
+    test(`a staggered copy refuses a source that ${what} since it was chosen`, async () => {
+      const [source, target] = [join(root, "source-a"), join(root, "target")];
+      await writeAccountDir(source, UUID_A, undefined);
+      await writeFile(join(source, ".credentials.json"), JSON.stringify(blob));
+      await writeAccountDir(target, UUID_A, { refreshToken: "live", expiresAt: 1000 });
+      const to = join(target, ".credentials.json");
+      await expect(writeStaggeredCopy(join(source, ".credentials.json"), to, target, Date.now(), UUID_A)).rejects.toThrow();
+      expect(await readFile(to, "utf8")).toContain("live");
+    });
+  }
+
   test("a login that contradicts .config.json is in doubt, whatever .claude.json says", async () => {
     const dir = join(root, "conflict");
     await writeAccountDir(dir, UUID_B, undefined);

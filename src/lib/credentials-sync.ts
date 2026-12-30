@@ -94,11 +94,11 @@ export function loginOwner(dir: string): string | undefined {
   }
 }
 
-/** The accounts a copied login may belong to, when it was in doubt; empty once it names its owner. */
+/** The accounts a copied login may belong to, when it was in doubt; empty once it names its owner or is emptied. */
 export function loginDoubt(dir: string): string[] {
   try {
     const login = (JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob)?.claudeAiOauth;
-    return !login?.accountUuid && Array.isArray(login?.cueDoubt) ? login.cueDoubt : [];
+    return hasLogin(dir) && !login?.accountUuid && Array.isArray(login?.cueDoubt) ? login.cueDoubt : [];
   } catch {
     return [];
   }
@@ -253,14 +253,16 @@ export function resolveAccount(dir: string): ResolvedAccount {
 /**
  * May a runtime's refreshed login be written back to its source? Not when either
  * side is in doubt, nor when a runtime that names no account would write to a
- * source that does: the source may have switched accounts since. A first sign-in
- * in the runtime of a source without an account is let through.
+ * source that does: the source may have switched accounts since. A name that only
+ * a file beside the source gives does not prove whose login is in there either. A
+ * first sign-in in the runtime of a source without an account is let through.
  */
 export function mayWriteBack(runtimeDir: string, sourceDir: string): boolean {
   const runtime = resolveAccount(runtimeDir);
   const source = resolveAccount(sourceDir);
   if (runtime.doubt.length > 0 || source.doubt.length > 0) return false;
   if (!runtime.uuid) return !source.uuid || source.hint === true;
+  if (source.hint && hasLogin(sourceDir)) return false;
   return !source.uuid || source.uuid === runtime.uuid;
 }
 
@@ -370,6 +372,17 @@ export function staggerOffsetFor(runtimeKey: string): number {
   return (hash % STAGGER_BUCKETS) * STAGGER_STEP_MS;
 }
 
+/** The login in these bytes when it can still be refreshed. */
+function usableLogin(raw: string): { refreshToken: string; expiresAt: number } | undefined {
+  try {
+    const login = (JSON.parse(raw) as CredentialsBlob)?.claudeAiOauth;
+    if (typeof login?.refreshToken !== "string" || !login.refreshToken.trim()) return undefined;
+    return { refreshToken: login.refreshToken, expiresAt: login.expiresAt ?? 0 };
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Copy a credentials blob into a runtime with its expiry staggered.
  *
@@ -382,8 +395,9 @@ export function staggerOffsetFor(runtimeKey: string): number {
  * reader never observes a partial file.
  *
  * `account` is the one the caller chose this login for: throws when the source
- * holds another account's by now, or one in doubt or known only by a hint, and
- * when the target is not that account's.
+ * holds another account's by now, or one in doubt or known only by a hint, when it
+ * has no login any more or one older than the target's, and when the target is not
+ * that account's.
  */
 export async function writeStaggeredCopy(
   sourcePath: string,
@@ -409,6 +423,8 @@ export async function writeStaggeredCopy(
     if (account && (!settled || source.hint || source.uuid !== account)) {
       throw new Error("the login belongs to another account");
     }
+    const chosen = account ? usableLogin(raw) : undefined;
+    if (account && !chosen) throw new Error("the source holds no login");
     let out = raw;
     try {
       const parsed = JSON.parse(raw) as CredentialsBlob;
@@ -442,6 +458,10 @@ export async function writeStaggeredCopy(
     const target = resolveAccount(dirname(targetPath));
     if (account && (target.hint || target.uuid !== account)) {
       throw new Error("the target belongs to another account");
+    }
+    const held = account ? await readCredentials(dirname(targetPath)) : undefined;
+    if (chosen && held?.refreshToken.trim() && held.refreshToken !== chosen.refreshToken && held.expiresAt >= chosen.expiresAt) {
+      throw new Error("the target holds a later login");
     }
     await rename(tmp, targetPath);
   } catch (error) {
