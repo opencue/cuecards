@@ -1113,7 +1113,8 @@ async function atomicSwapRuntime(
         const oldExp = await credentialsExpiresAt(oldPath);
         const newExp = await credentialsExpiresAt(newPath);
         // In doubt the source's login may be another account's: keep the old pair.
-        if (oldExp <= newExp && doubtful.length === 0 && !ownSource) continue; // source as-fresh-or-fresher → keep it
+        const keepOld = doubtful.length > 0 || ownSource || onlyNamedCopy(runtimeDir, tmpDir);
+        if (oldExp <= newExp && !keepOld) continue; // source as-fresh-or-fresher → keep it
       }
       // Remove whatever overlay put here (likely a symlink for .claude.json
       // or a copy for .credentials.json) so rename can replace it cleanly.
@@ -1709,6 +1710,11 @@ async function outlastsHintedLogin(dir: string, sourceDir: string): Promise<bool
   return hasLogin(dir) && (await own!) > (await source!);
 }
 
+/** True when `dir` holds the same login as `other` and only its copy says whose it is. */
+function onlyNamedCopy(dir: string, other: string): boolean {
+  return sameLogin(dir, other) && !!loginOwner(dir) && !loginOwner(other);
+}
+
 function collectProfileMcps(
   profile: ResolvedProfile,
   agent: AgentKind,
@@ -2094,6 +2100,7 @@ async function overlaySourceState(
       const srcExpiresAt = await credentialsExpiresAt(sourcePath);
       const dstExpiresAt = await credentialsExpiresAt(targetPath);
       if (dstExpiresAt > srcExpiresAt) continue; // runtime holds the live token
+      if (!srcNamed && onlyNamedCopy(targetDir, sourceDir)) continue;
     }
 
     if (

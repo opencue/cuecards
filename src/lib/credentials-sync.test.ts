@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test, beforeEach, afterEach } from "bun:test";
 import * as fs from "node:fs/promises";
 import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, utimes } from "node:fs/promises";
-import { writeFileSync } from "node:fs";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -23,6 +23,7 @@ import {
   staggerOffsetFor,
   syncFreshestToSource,
   syncSourceToRuntimes,
+  writeBackOnExit,
   writeStaggeredCopy,
   MAX_STAGGER_MS,
 } from "./credentials-sync";
@@ -276,6 +277,60 @@ describe("mayWriteBack", () => {
     expect(mayWriteBack(mixed, b)).toBe(false);
     expect(mayWriteBack(b, mixed)).toBe(false);
   });
+});
+
+describe("writeBackOnExit", () => {
+  const signIn = (dir: string, uuid: string, refreshToken: string, expiresAt: number) =>
+    writeFileSync(join(dir, ".credentials.json"), JSON.stringify({ claudeAiOauth: { refreshToken, expiresAt, accountUuid: uuid } }));
+  const token = async (dir: string) => JSON.parse(await readFile(join(dir, ".credentials.json"), "utf8")).claudeAiOauth.refreshToken;
+
+  async function pair(sourceUuid: string | undefined, held: Creds | undefined): Promise<[string, string]> {
+    const runtime = join(root, "runtime");
+    const source = join(root, "source");
+    await writeAccountDir(runtime, UUID_A, { refreshToken: "new", expiresAt: 5000 });
+    await writeAccountDir(source, sourceUuid, held);
+    return [runtime, source];
+  }
+
+  test("a later login of the same account goes back, an earlier one does not", async () => {
+    const [runtime, source] = await pair(UUID_A, { refreshToken: "old", expiresAt: 1000 });
+    expect(writeBackOnExit(runtime, source)).toBe(true);
+    expect(await token(source)).toBe("new");
+    signIn(source, UUID_A, "later", 9000);
+    expect(writeBackOnExit(runtime, source)).toBe(false);
+    expect(await token(source)).toBe("later");
+  });
+
+  test("a nameless login in the source is not overwritten, a first sign-in gets out", async () => {
+    const [runtime, source] = await pair(undefined, { refreshToken: "whose", expiresAt: 1000 });
+    expect(writeBackOnExit(runtime, source)).toBe(false);
+    expect(await token(source)).toBe("whose");
+    await rm(join(source, ".credentials.json"));
+    expect(writeBackOnExit(runtime, source)).toBe(true);
+    expect(await token(source)).toBe("new");
+  });
+
+  for (const [what, uuid, expiresAt] of [["another account", UUID_B, 1000], ["a later login", UUID_A, 9000]] as const) {
+    test(`${what} signed in to the source while the login was staged stays`, async () => {
+      const [runtime, source] = await pair(undefined, undefined);
+      expect(writeBackOnExit(runtime, source, () => signIn(source, uuid, "meanwhile", expiresAt))).toBe(false);
+      expect(await token(source)).toBe("meanwhile");
+      expect(readdirSync(source).filter((name) => name.includes("cue-exit"))).toEqual([]);
+    });
+  }
+});
+
+test("the only .claude.json is copied for its settings although the login contradicts its name", async () => {
+  const home = join(root, "home");
+  const dir = join(home, ".claude");
+  await writeAccountDir(dir, undefined, undefined);
+  await writeFile(join(home, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+  await writeFile(join(dir, ".credentials.json"), JSON.stringify({ claudeAiOauth: { refreshToken: "b", expiresAt: 1, accountUuid: UUID_B } }));
+  process.env.HOME = home;
+  expect(existsSync(join(dir, ".claude.json"))).toBe(false);
+  expect(claudeJsonFile(dir)).toBe(join(home, ".claude.json"));
+  // The doubt is what keeps the wrong name out of the copy.
+  expect(resolveAccount(dir).doubt).toEqual([UUID_B, UUID_A]);
 });
 
 describe("a source that only a file beside it names", () => {

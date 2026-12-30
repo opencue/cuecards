@@ -27,7 +27,7 @@
  */
 
 import { chmod, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { existsSync, readFileSync, readlinkSync, realpathSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readlinkSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
@@ -202,7 +202,8 @@ export function claudeJsonFile(dir: string): string {
   if (config && homeRoot !== config) return own;
   if (inDir && inDir === homeRoot) return statSync(root).mtimeMs > statSync(own).mtimeMs ? root : own;
   const owner = loginOwner(dir) ?? config;
-  if (owner && homeRoot && inDir !== owner) return homeRoot === owner ? root : own;
+  // Alone it is still the one with the settings; its name then contradicts the login, and doubt strips it.
+  if (owner && homeRoot && inDir !== owner) return homeRoot === owner || !existsSync(own) ? root : own;
   return inDir || !existsSync(root) ? own : root;
 }
 
@@ -254,16 +255,59 @@ export function resolveAccount(dir: string): ResolvedAccount {
  * May a runtime's refreshed login be written back to its source? Not when either
  * side is in doubt, nor when a runtime that names no account would write to a
  * source that does: the source may have switched accounts since. A name that only
- * a file beside the source gives does not prove whose login is in there either. A
- * first sign-in in the runtime of a source without an account is let through.
+ * a file beside the source gives does not prove whose login is in there either, nor
+ * does the lack of one: a named runtime leaves a nameless login alone. A first
+ * sign-in in the runtime of a source without a login is let through.
  */
 export function mayWriteBack(runtimeDir: string, sourceDir: string): boolean {
   const runtime = resolveAccount(runtimeDir);
   const source = resolveAccount(sourceDir);
   if (runtime.doubt.length > 0 || source.doubt.length > 0) return false;
-  if (source.hint && hasLogin(sourceDir)) return false;
+  if (hasLogin(sourceDir) && (source.hint || (runtime.uuid && !source.uuid))) return false;
   if (!runtime.uuid) return !source.uuid || source.hint === true;
   return !source.uuid || source.uuid === runtime.uuid;
+}
+
+/**
+ * Write a runtime's refreshed login back to its source when the session ends, only
+ * when it is the later one: Anthropic rotates the refresh token on every refresh, so
+ * a stale runtime would put a dead token over a live one. Synchronous: exit handlers
+ * cannot await. `staged` runs between staging and the last look, for tests.
+ */
+export function writeBackOnExit(runtimeDir: string, sourceDir: string, staged?: () => void): boolean {
+  const runtimeCreds = join(runtimeDir, ".credentials.json");
+  const sourceCreds = join(sourceDir, ".credentials.json");
+  // Taken before the check: a sign-in after it must not pass as the account checked.
+  const account = resolveAccount(runtimeDir).uuid;
+  // By the bytes that are written: the runtime may be signed out, or the source signed in, at any time.
+  const mayReplace = (expiresAt: number): boolean => {
+    let held = 0;
+    try {
+      const at = (JSON.parse(readFileSync(sourceCreds, "utf8")) as CredentialsBlob)?.claudeAiOauth?.expiresAt;
+      if (typeof at === "number") held = at;
+    } catch { /* no login there yet */ }
+    const source = resolveAccount(sourceDir);
+    const same = !source.uuid || source.hint || source.uuid === account;
+    return expiresAt > held && same && mayWriteBack(runtimeDir, sourceDir);
+  };
+  if (!existsSync(runtimeCreds) || !mayWriteBack(runtimeDir, sourceDir)) return false;
+  const login = loginCopy(runtimeCreds, account);
+  const expiresAt = loginExpiry(login);
+  if (!mayReplace(expiresAt)) return false;
+  // Whole or not at all: a killed exit must not leave half a login.
+  // A linked login file stays a link: others may share the file behind it.
+  const dest = linkTarget(sourceCreds);
+  const tmp = `${dest}.cue-exit.${process.pid}`;
+  try {
+    writeFileSync(tmp, login, { mode: 0o600 });
+    staged?.();
+    // Another session may have signed in to the source, or published a later login, meanwhile.
+    if (!mayReplace(expiresAt)) return false;
+    renameSync(tmp, dest);
+    return true;
+  } finally {
+    rmSync(tmp, { force: true });
+  }
 }
 
 /**
