@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonAccount, claudeJsonFile } from "./credentials-sync";
+import { claudeJsonFile } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1008,7 +1008,7 @@ async function atomicSwapRuntime(
   if (effectiveInput.credentialsSource) {
     const srcUuid =
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".config.json"))) ??
-      claudeJsonAccount(effectiveInput.credentialsSource);
+      (await accountUuidAt(claudeJsonFile(effectiveInput.credentialsSource)));
     // 2.1.x keeps the identity in .config.json; older clients in .claude.json.
     const oldConfig = await accountUuidAt(join(runtimeDir, ".config.json"));
     const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
