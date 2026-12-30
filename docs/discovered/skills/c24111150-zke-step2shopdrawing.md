@@ -2,7 +2,7 @@
 title: "c24111150-zke/step2shopdrawing — Claude Code skill discovered by cue"
 description: "STEP 檔自動出加工圖（PDF、DXF）並自動檢查。STEP to dimensioned manufacturing drawings with FreeCAD TechDraw."
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-29
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: cad, claude-code-skill, dxf, engineering-drawing, freecad, manufacturing, sheet-metal, step, techdraw
 
 ## Best fit cue profiles

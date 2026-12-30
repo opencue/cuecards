@@ -2,21 +2,21 @@
 title: "dmytriyvihrov-stack/godot-optimization — Claude Code skill discovered by cue"
 description: "A Claude skill that makes a Godot 4 game faster without changing how it looks or plays"
 layout: page
-updated: 2026-11-05
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [dmytriyvihrov-stack/godot-optimization](https://github.com/dmytriyvihrov-stack/godot-optimization)
 
-**★ 0** · exceptional (score 8) · GDScript · ai, ai-game-development, claude, claude-code, claude-code-plugin
+**★ 1** · exceptional (score 8.3) · GDScript · ai, ai-game-development, claude, claude-code, claude-code-plugin
 
 > A Claude skill that makes a Godot 4 game faster without changing how it looks or plays
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-05
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
+- ⭐ 1 stars
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: ai, ai-game-development, claude, claude-code, claude-code-plugin, claude-skill, draw-calls, fps, game-development, game-optimization, gamedev, gdscript, godot, godot-engine, godot4, optimization, performance
 
 ## Best fit cue profiles

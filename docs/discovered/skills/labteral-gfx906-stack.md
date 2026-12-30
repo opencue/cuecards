@@ -2,7 +2,7 @@
 title: "labteral/gfx906-stack — Claude Code skill discovered by cue"
 description: "Support, recipes and optimizations for AMD gfx906 GPUs (Radeon VII, Radeon Pro VII, Instinct MI50/MI60): Proxmox passthrough, ROCm, Strata and llama.cpp patches"
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.3 based on:
 - ⭐ 4 stars
-- 🗓️ Last pushed: 2026-12-29
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: agent-skill, amd, claude-code-skill, gfx906, hip, llama-cpp, llm-inference, mi50, moe, proxmox, radeon-vii, rocm, vfio, vulkan
 
 ## Best fit cue profiles

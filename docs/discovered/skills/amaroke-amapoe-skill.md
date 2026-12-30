@@ -2,7 +2,7 @@
 title: "Amaroke/amapoe-skill — Claude Code skill discovered by cue"
 description: "Claude Code skills for Path of Exile 2: build advice simulated with Path of Building, waystone searches and a loot filter fitted to your character"
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 

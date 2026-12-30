@@ -1,24 +1,24 @@
 ---
 title: "XiaoGuai23/cad-operations-skill — Claude Code skill discovered by cue"
-description: "Multi-discipline CAD Agent Skill, 28-Tool MCP Server & Web Studio for Mechanical, Civil Bridge, Environmental WWTP & Electrical SLD drafting, surgical DXF/DWG r"
+description: "Windows 一键整合包 / Download ↓ | 支持识别 AutoCAD 2021–2026、中望 ZWCAD、浩辰 GstarCAD、CAXA 电子图板，按需核验厂商签名，支持离线 DXF/DWG 转换。机械制图、齿轮剖视检查、SOLIDWORKS 工作树与夹具联动、桥梁施工图、水厂、电气、暖通和局部改图 "
 layout: page
-updated: 2026-11-30
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [XiaoGuai23/cad-operations-skill](https://github.com/XiaoGuai23/cad-operations-skill)
 
-**★ 12** · exceptional (score 17.8) · Python · agent-skill, autocad, bridge-engineering, cad, civil-engineering
+**★ 337** · exceptional (score 21) · Python · agent-skill, autocad, bridge-engineering, cad, civil-engineering
 
-> Multi-discipline CAD Agent Skill, 28-Tool MCP Server & Web Studio for Mechanical, Civil Bridge, Environmental WWTP & Electrical SLD drafting, surgical DXF/DWG revision, and tiered acceptance.
+> Windows 一键整合包 / Download ↓ | 支持识别 AutoCAD 2021–2026、中望 ZWCAD、浩辰 GstarCAD、CAXA 电子图板，按需核验厂商签名，支持离线 DXF/DWG 转换。机械制图、齿轮剖视检查、SOLIDWORKS 工作树与夹具联动、桥梁施工图、水厂、电气、暖通和局部改图 | 2D/3D CAD, fixture changes, civil bridges, WWTP, electrical SLD, HVAC & vector revision · 42 MCP tools + Studio
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 17.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 21 based on:
 - ✅ Contains SKILL.md
-- ⭐ 12 stars
-- 🗓️ Last pushed: 2026-11-30
-- 🏷️ Tags: agent-skill, autocad, bridge-engineering, cad, civil-engineering, claude-code-skill, dwg, dxf, electrical-engineering, mcp, mcp-server, mechanical-engineering, wastewater-treatment
+- ⭐ 337 stars
+- 🗓️ Last pushed: 2026-12-30
+- 🏷️ Tags: agent-skill, autocad, bridge-engineering, cad, civil-engineering, claude-code-skill, dwg, dxf, electrical-engineering, hvac, mcp, mcp-server, mechanical-engineering, wastewater-treatment
 
 ## Best fit cue profiles
 

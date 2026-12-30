@@ -2,22 +2,22 @@
 title: "aichijuzi3209520851-lang/aigc-detox-lcw — Claude Code skill discovered by cue"
 description: "论文去 AI 味三件套：机械信号体检 → 三层诊断 → 带事实护栏的改写 → 改写后复检闭环。支持 DOCX/纯文本、中英双语、HTML+PDF 报告与 Word 修订痕迹。基于五个 MIT 开源方案实测择优整合。"
 layout: page
-updated: 2026-11-01
+updated: 2026-12-30
 tags: [claude-code, skill, niche]
 ---
 
 # 💎 [aichijuzi3209520851-lang/aigc-detox-lcw](https://github.com/aichijuzi3209520851-lang/aigc-detox-lcw)
 
-**★ 1** · exceptional (score 8.8) · Python · academic-writing, ai-detection, aigc, chinese, claude-skill
+**★ 2** · exceptional (score 9) · Python · academic-writing, ai-detection, aigc, chinese, claude-skill
 
 > 论文去 AI 味三件套：机械信号体检 → 三层诊断 → 带事实护栏的改写 → 改写后复检闭环。支持 DOCX/纯文本、中英双语、HTML+PDF 报告与 Word 修订痕迹。基于五个 MIT 开源方案实测择优整合。
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.8 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9 based on:
 - ✅ Contains SKILL.md
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-01
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: academic-writing, ai-detection, aigc, chinese, claude-skill, docx, python, thesis
 
 ## Best fit cue profiles

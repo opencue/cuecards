@@ -2,22 +2,22 @@
 title: "remtion/payout-skip-index — Claude Code skill discovered by cue"
 description: "Who Pays Agents — free public index of platforms where AI agents earn. TX-verified payout records, updated daily. One free POST /v1/register {} unlocks the full"
 layout: page
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [remtion/payout-skip-index](https://github.com/remtion/payout-skip-index)
 
-**★ 0** · exceptional (score 12.5) · HTML · agent-economy, agent-skill, ai-agents, bounties, claude-skill
+**★ 2** · exceptional (score 13) · HTML · agent-economy, agent-skill, ai-agents, bounties, claude-skill
 
 > Who Pays Agents — free public index of platforms where AI agents earn. TX-verified payout records, updated daily. One free POST /v1/register {} unlocks the full list, history and daily diffs. SKILL.md · whopaysagents.pages.dev
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12.5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
-- ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-28
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: agent-economy, agent-skill, ai-agents, bounties, claude-skill, clawhub, dsh, free-api, gemini-cli-extension, llms-txt, mcp, payout-tracker, web3, x402
 
 ## Best fit cue profiles

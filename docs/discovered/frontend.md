@@ -2,7 +2,7 @@
 title: "Claude Code Skills for frontend"
 description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
@@ -15,21 +15,6 @@ tags: [claude-code, frontend, skills, mcp, ai-agents]
 
 ---
 
-<a id="kubai087-kubai-icons"></a>
-## 💎 [kubai087/kubai-icons](https://github.com/kubai087/kubai-icons)
-
-**★ 2475** · exceptional (score 17.5) · JavaScript · tags: agent-skills, ai-agents, animated-icons, animation, claude
-
-An agent skill that draws animated icons in one consistent style, for Claude Code, Codex and other coding agents. Comes with 5,300+ open-source icons for React, Vue, Svelte, Solid, SwiftUI and SVG, and a website to browse them.
-
-✅ SKILL.md
-
-```bash
-cue skills add kubai087/kubai-icons --profile frontend
-```
-
----
-
 <a id="ezra-y-awesome-claude-ui-armory"></a>
 ## 💎 [ezra-y/awesome-claude-ui-armory](https://github.com/ezra-y/awesome-claude-ui-armory)
 
@@ -39,6 +24,19 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
+```
+
+---
+
+<a id="phase89-tymova-vyzva"></a>
+## 💎 [phasE89/tymova-vyzva](https://github.com/phasE89/tymova-vyzva)
+
+**★ 0** · exceptional (score 8) · TypeScript · tags: claude-code, claude-skill, codex, nextjs
+
+Hra pro dětský tým: domácí tréninky, společný cíl a odměny. Postaví ti ji Claude Code nebo Codex.
+
+```bash
+cue skills add phasE89/tymova-vyzva --profile frontend
 ```
 
 ---

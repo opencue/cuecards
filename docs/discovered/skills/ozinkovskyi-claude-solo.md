@@ -1,8 +1,8 @@
 ---
 title: "ozinkovskyi/claude-solo — Claude Code skill discovered by cue"
-description: "Claude Code skill for solo founders: build a new product alone and keep cognitive ownership. One-page spec, vertical slices, role agents (architect, QA, cross-m"
+description: "Claude Code skill for solo founders: you design, Claude builds, you keep cognitive ownership. Dictation becomes a structured prompt; idea and plan on disk, a ta"
 layout: page
-updated: 2026-11-26
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
@@ -10,14 +10,14 @@ tags: [claude-code, skill, core]
 
 **★ 0** · exceptional (score 12) · Shell · agentic-coding, ai-agents, ai-coding, anthropic, asd-ste100
 
-> Claude Code skill for solo founders: build a new product alone and keep cognitive ownership. One-page spec, vertical slices, role agents (architect, QA, cross-model reviewer), SOLID at solo scale, a git quality gate. Writes in ASD-STE100.
+> Claude Code skill for solo founders: you design, Claude builds, you keep cognitive ownership. Dictation becomes a structured prompt; idea and plan on disk, a talk before each stage, then a loop with a code review gate and a security gate (Codex), a secret scan in git, settings for each stage, UX/UI designer, QA agents, SOLID. Writes in ASD-STE100.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-26
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: agentic-coding, ai-agents, ai-coding, anthropic, asd-ste100, claude, claude-code, claude-code-skill, claude-skills, code-review, codex-cli, cognitive-ownership, indie-hacker, simplified-technical-english, solid-principles, solo-developer, solo-founder, spec-driven-development, tdd, vibe-coding
 
 ## Best fit cue profiles

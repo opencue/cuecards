@@ -2,7 +2,7 @@
 title: "BatuhanUsluel/clear-signal-skill — Claude Code skill discovered by cue"
 description: "Monitor public changes in Claude Code, Codex, Gemini CLI or Antigravity. Use the web monitoring skill or MCP to track competitor pricing changes and API depreca"
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
@@ -16,8 +16,8 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-29
-- 🏷️ Tags: agent-skills, change-monitoring, claude-code-plugin, claude-code-skill, codex-skill, gemini-cli-extension, mcp, web-monitoring
+- 🗓️ Last pushed: 2026-12-30
+- 🏷️ Tags: agent-skills, change-monitoring, claude-code-plugin, claude-code-skill, codex-skill, gemini-cli-extension, mcp, monitor-public-changes, tryclearsignal, web-monitoring
 
 ## Best fit cue profiles
 

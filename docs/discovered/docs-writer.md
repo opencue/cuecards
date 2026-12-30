@@ -1,17 +1,47 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "2 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="hasanimer-pdfmotor-md"></a>
+## 💎 [hasanimer/pdfmotor-md](https://github.com/hasanimer/pdfmotor-md)
+
+**★ 0** · exceptional (score 13) · Python · tags: agent-skills, claude, claude-code, claude-skill, legal-tech
+
+PDFMotor-MD converts PDFs to Markdown locally and verifies the text page by page. PDF’i yerel olarak Markdown’a dönüştürür ve metni ikinci bir motorla sayfa sayfa denetler.
+
+✅ SKILL.md
+
+```bash
+cue skills add hasanimer/pdfmotor-md --profile docs-writer
+```
+
+---
+
+<a id="waazy-w-explain-like-im-5"></a>
+## 💎 [waazy-w/explain-like-im-5](https://github.com/waazy-w/explain-like-im-5)
+
+**★ 2** · exceptional (score 11.5) · Python · tags: agent-skills, ai, claude, claude-skill, developer-tools
+
+A Claude skill that turns jargon into plain technical English without dropping the facts.
+
+✅ SKILL.md
+
+```bash
+cue skills add waazy-w/explain-like-im-5 --profile docs-writer
+```
 
 ---
 

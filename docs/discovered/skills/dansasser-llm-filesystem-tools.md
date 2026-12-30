@@ -2,7 +2,7 @@
 title: "dansasser/llm-filesystem-tools — Claude Code skill discovered by cue"
 description: "Python filesystem tools for AI models and LLMs. Secure directory access, file reading, grep search for Ollama, OpenAI, Anthropic Claude. Built-in path validatio"
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 

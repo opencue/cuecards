@@ -2,7 +2,7 @@
 title: "7onez/cti-expert — Claude Code skill discovered by cue"
 description: "CTI Expert — Cyber Threat Intelligence & OSINT analysis skill for Claude Code / Codex. 120+ commands, 57 techniques, 79 typed MCP tools, deterministic case pipe"
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, cybersecurity, backend]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, cybersecurity, backend]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 25.4 based on:
 - ✅ Contains SKILL.md
 - ⭐ 637 stars
-- 🗓️ Last pushed: 2026-12-29
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: claude-code, claude-code-skill, cti, cyber-threat-intelligence, digital-forensics, investigation, mcp-server, osint, osint-tool, reconnaissance, security, threat-intelligence
 
 ## Best fit cue profiles

@@ -2,7 +2,7 @@
 title: "Markusdexter/Masterdexter — Claude Code skill discovered by cue"
 description: "# FLOW BROWSER v1 - MASTER INSTRUCTION # Version: 1.0.0 - December 17, 2026 # Owner: Private personal project. Local-first. No cloud by default. # Status: This "
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, frontend, backend]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, frontend, backend]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-29
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

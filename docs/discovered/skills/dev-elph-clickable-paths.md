@@ -2,21 +2,21 @@
 title: "dev-elph/clickable-paths — Claude Code skill discovered by cue"
 description: "Claude Code mod: file paths in replies become links. Click the folder part, the file name or the line number to open the folder, the file or your editor at that"
 layout: page
-updated: 2026-12-19
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [dev-elph/clickable-paths](https://github.com/dev-elph/clickable-paths)
 
-**★ 7** · exceptional (score 8) · TypeScript · claude-code, claude-code-mod, claude-code-plugin, file-paths, hyperlinks
+**★ 8** · exceptional (score 8.1) · TypeScript · claude-code, claude-code-mod, claude-code-plugin, file-paths, hyperlinks
 
 > Claude Code mod: file paths in replies become links. Click the folder part, the file name or the line number to open the folder, the file or your editor at that line. Windows, macOS, Linux.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
-- ⭐ 7 stars
-- 🗓️ Last pushed: 2026-12-17
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.1 based on:
+- ⭐ 8 stars
+- 🗓️ Last pushed: 2026-12-29
 - 🏷️ Tags: claude-code, claude-code-mod, claude-code-plugin, file-paths, hyperlinks, osc8, terminal, windows-terminal
 
 ## Best fit cue profiles

@@ -1,31 +1,44 @@
 ---
 title: "Claude Code Skills for video"
-description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-28
+updated: 2026-12-30
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="komilovsg-no-camera-reels"></a>
-## 💎 [komilovsg/no-camera-reels](https://github.com/komilovsg/no-camera-reels)
+<a id="mustafa-stonx-montage-skill"></a>
+## 💎 [mustafa-stonx/montage-skill](https://github.com/mustafa-stonx/montage-skill)
 
-**★ 0** · exceptional (score 13) · Python · tags: claude-code, claude-skill, reels, threejs, video
+**★ 0** · exceptional (score 13) · Python · tags: arabic, claude-code, claude-skill, ffmpeg, reels
 
-Vertical reels without a camera: a topic and a voice recording in, a finished 3D reel with a cover out
+مهارة مونتاج لـ Claude Code: ابعت الفيديو يطلع ريل جاهز. Claude Code skill that edits talking-head clips into finished Arabic reels
 
 ✅ SKILL.md
 
 ```bash
-cue skills add komilovsg/no-camera-reels --profile video
+cue skills add mustafa-stonx/montage-skill --profile video
+```
+
+---
+
+<a id="mikeryanks-product-guides-to-explainer-videos"></a>
+## 💎 [MikeRyanKS/product-guides-to-explainer-videos](https://github.com/MikeRyanKS/product-guides-to-explainer-videos)
+
+**★ 0** · exceptional (score 8) · TypeScript · tags: agent-skills, blog-to-video, claude-ai, claude-code, claude-skill
+
+Help articles, how-to guides, blogs or feature pages in. Narrated videos with your real product on screen out. No video editing skills needed. A Claude skill.
+
+```bash
+cue skills add MikeRyanKS/product-guides-to-explainer-videos --profile video
 ```
 
 ---

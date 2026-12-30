@@ -2,7 +2,7 @@
 title: "athm793/buggie-skill — Claude Code skill discovered by cue"
 description: "A Claude Code skill that reviews your app one feature at a time with a crew from 21 specialists: security, account takeover, break-in paths, server and domain, "
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 

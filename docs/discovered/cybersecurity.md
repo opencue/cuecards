@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "6 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -33,7 +33,7 @@ cue skills add 7onez/cti-expert --profile cybersecurity
 <a id="sattyamjjain-agent-airlock"></a>
 ## 💎 [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock)
 
-**★ 27** · exceptional (score 10.7) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
+**★ 27** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
 
 Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against. In-process for Python tools, and the same decision in front of Claude Code, Codex and other coding agents, MCP servers and gateways. Pydantic-only core.
 
@@ -46,7 +46,7 @@ cue skills add sattyamjjain/agent-airlock --profile cybersecurity
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3347** · exceptional (score 10.4) · Python · tags: agentskills, claude, skills
+**★ 3348** · exceptional (score 10.4) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -69,23 +69,10 @@ cue skills add philpaz/recusal --profile cybersecurity
 
 ---
 
-<a id="dataspoof-website-security-shield"></a>
-## 💎 [DataSpoof/website-security-shield](https://github.com/DataSpoof/website-security-shield)
-
-**★ 3** · exceptional (score 9.7) · Python · tags: api-security, appsec, bug-bounty, claude-code, claude-skill
-
-Claude skill: protect any website from getting hacked. External health check, code security review, owner checklists, incident response, cloud & AI/LLM security (OWASP Top 10:2025, MITRE ATT&CK).
-
-```bash
-cue skills add DataSpoof/website-security-shield --profile cybersecurity
-```
-
----
-
 <a id="shreemax-solutions-github"></a>
 ## 🔹 [shreemax-solutions/.github](https://github.com/shreemax-solutions/.github)
 
-**★ 1** · potential (score 3.3)
+**★ 2** · potential (score 3.5)
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 

@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -12,21 +12,6 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
-
----
-
-<a id="99phx-destrincha-3d"></a>
-## 💎 [99phx/destrincha-3d](https://github.com/99phx/destrincha-3d)
-
-**★ 0** · exceptional (score 13) · Python · tags: 3d-animation, claude-code, claude-skill, motion-graphics, threejs
-
-Skill do Claude Code: vídeos verticais que mostram por dentro como as coisas funcionam, em 3D só com código, com a sua marca.
-
-✅ SKILL.md
-
-```bash
-cue skills add 99phx/destrincha-3d --profile threejs
-```
 
 ---
 
@@ -41,6 +26,19 @@ Turn floor plans into immersive 3D experiences.
 
 ```bash
 cue skills add orcamedia/drafttour --profile threejs
+```
+
+---
+
+<a id="conceptmates-kiln-3d"></a>
+## 💎 [conceptmates/kiln-3d](https://github.com/conceptmates/kiln-3d)
+
+**★ 5** · exceptional (score 8.4) · Rust · tags: 3d, 3d-animation, agent-skills, ai-agents, animation
+
+Open-source 3D and video studio for AI agents. Claude Code, Codex and Cursor write a scene as text, check it and render pictures and films on your own graphics card. MCP server, skills, path tracing, physics, film editing. Rust, alpha.
+
+```bash
+cue skills add conceptmates/kiln-3d --profile threejs
 ```
 
 ---

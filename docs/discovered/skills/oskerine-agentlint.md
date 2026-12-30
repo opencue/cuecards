@@ -2,7 +2,7 @@
 title: "oskerine/agentlint — Claude Code skill discovered by cue"
 description: "Lint AGENTS.md, CLAUDE.md and SKILL.md for broken paths, commands, duplicates, conflicting rules and token waste"
 layout: page
-updated: 2026-12-29
+updated: 2026-12-30
 tags: [claude-code, skill, core]
 ---
 
