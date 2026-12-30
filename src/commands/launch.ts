@@ -23,7 +23,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { readUserSkills } from "../lib/user-skills";
 import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
@@ -39,7 +39,7 @@ import { formatLaunchTiming, timePhase } from "../lib/launch-timing";
 import { debug, debugEnabled } from "../lib/debug-log";
 import { fitLine } from "../lib/picker/ui";
 import { syncCodexAuth } from "../lib/codex-auth";
-import { linkTarget, loginCopy, loginExpiry, mayWriteBack, resolveAccount } from "../lib/credentials-sync";
+import { writeBackOnExit } from "../lib/credentials-sync";
 import {
   canonicalCodexAuthPath,
   canonicalCodexConfigPath,
@@ -3256,45 +3256,9 @@ export async function run(args: string[]): Promise<number> {
         /* best-effort */
       }
       // Sync refreshed credentials back to source so next launch has valid tokens.
-      // Freshness guard (mirrors the materializer's preserve step at
-      // runtime-materializer.ts:704): write back ONLY when the runtime token is
-      // strictly newer than source. Without it, a stale runtime — e.g. a sibling
-      // profile rotated the shared source mid-session — would drag a dead, rotated
-      // token over a live one and force a re-login. Anthropic rotates the refresh
-      // token on every refresh, so the highest expiresAt holds the live token.
-      // Must stay synchronous: process.on("exit") handlers cannot await.
       if (credentialsSource) {
         try {
-          const rf = readFileSync;
-          const ex = existsSync;
-          const runtimeCreds = join(runtime.runtimeDir, ".credentials.json");
-          const sourceCreds = join(credentialsSource, ".credentials.json");
-          const expiresAt = (p: string): number => {
-            try {
-              const v = JSON.parse(rf(p, "utf8"))?.claudeAiOauth?.expiresAt;
-              return typeof v === "number" ? v : 0;
-            } catch {
-              return 0;
-            }
-          };
-          // Taken before the check: a sign-in after it must not pass as the account checked.
-          const account = resolveAccount(runtime.runtimeDir).uuid;
-          if (
-            ex(runtimeCreds) &&
-            mayWriteBack(runtime.runtimeDir, credentialsSource) &&
-            expiresAt(runtimeCreds) > expiresAt(sourceCreds)
-          ) {
-            const login = loginCopy(runtimeCreds, account);
-            // Whole or not at all: a killed exit must not leave half a login.
-            // A linked login file stays a link: others may share the file behind it.
-            // Judged by the bytes that are written: the runtime may have been signed out since the look above.
-            if (loginExpiry(login) > expiresAt(sourceCreds)) {
-              const dest = linkTarget(sourceCreds);
-              const tmp = `${dest}.cue-exit.${process.pid}`;
-              writeFileSync(tmp, login, { mode: 0o600 });
-              renameSync(tmp, dest);
-            }
-          }
+          writeBackOnExit(runtime.runtimeDir, credentialsSource);
         } catch {
           /* best-effort */
         }

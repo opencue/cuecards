@@ -27,7 +27,7 @@
  */
 
 import { chmod, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { existsSync, readFileSync, readlinkSync, realpathSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readlinkSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
@@ -202,7 +202,8 @@ export function claudeJsonFile(dir: string): string {
   if (config && homeRoot !== config) return own;
   if (inDir && inDir === homeRoot) return statSync(root).mtimeMs > statSync(own).mtimeMs ? root : own;
   const owner = loginOwner(dir) ?? config;
-  if (owner && homeRoot && inDir !== owner) return homeRoot === owner ? root : own;
+  // Alone it is still the one with the settings; its name then contradicts the login, and doubt strips it.
+  if (owner && homeRoot && inDir !== owner) return homeRoot === owner || !existsSync(own) ? root : own;
   return inDir || !existsSync(root) ? own : root;
 }
 
@@ -254,16 +255,63 @@ export function resolveAccount(dir: string): ResolvedAccount {
  * May a runtime's refreshed login be written back to its source? Not when either
  * side is in doubt, nor when a runtime that names no account would write to a
  * source that does: the source may have switched accounts since. A name that only
- * a file beside the source gives does not prove whose login is in there either. A
- * first sign-in in the runtime of a source without an account is let through.
+ * a file beside the source gives does not prove whose login is in there either, nor
+ * does the lack of one: a named runtime leaves a nameless login alone. A first
+ * sign-in in the runtime of a source without a login is let through.
  */
 export function mayWriteBack(runtimeDir: string, sourceDir: string): boolean {
   const runtime = resolveAccount(runtimeDir);
+  return runtime.doubt.length === 0 && mayTake(sourceDir, runtime.uuid);
+}
+
+/** The source's side of {@link mayWriteBack}: may it take a login of `account`? */
+function mayTake(sourceDir: string, account: string | undefined): boolean {
   const source = resolveAccount(sourceDir);
-  if (runtime.doubt.length > 0 || source.doubt.length > 0) return false;
-  if (source.hint && hasLogin(sourceDir)) return false;
-  if (!runtime.uuid) return !source.uuid || source.hint === true;
-  return !source.uuid || source.uuid === runtime.uuid;
+  if (source.doubt.length > 0) return false;
+  if (hasLogin(sourceDir) && (source.hint || (account && !source.uuid))) return false;
+  if (!account) return !source.uuid || source.hint === true;
+  return !source.uuid || source.uuid === account;
+}
+
+/**
+ * Write a runtime's refreshed login back to its source when the session ends, only
+ * when it is the later one: Anthropic rotates the refresh token on every refresh, so
+ * a stale runtime would put a dead token over a live one. Synchronous: exit handlers
+ * cannot await. `staged` runs between staging and the last look, for tests.
+ */
+export function writeBackOnExit(runtimeDir: string, sourceDir: string, staged?: () => void): boolean {
+  const runtimeCreds = join(runtimeDir, ".credentials.json");
+  const sourceCreds = join(sourceDir, ".credentials.json");
+  // Taken before the check: a sign-in after it must not pass as the account checked.
+  const account = resolveAccount(runtimeDir).uuid;
+  // By the bytes that are written and their account, which `loginCopy` checks: the runtime may
+  // be signed out or switched, or the source signed in, at any time.
+  const mayReplace = (expiresAt: number): boolean => {
+    let held = 0;
+    try {
+      const at = (JSON.parse(readFileSync(sourceCreds, "utf8")) as CredentialsBlob)?.claudeAiOauth?.expiresAt;
+      if (typeof at === "number") held = at;
+    } catch { /* no login there yet */ }
+    return expiresAt > held && mayTake(sourceDir, account);
+  };
+  if (!existsSync(runtimeCreds) || !mayWriteBack(runtimeDir, sourceDir)) return false;
+  const login = loginCopy(runtimeCreds, account);
+  const expiresAt = loginExpiry(login);
+  if (!mayReplace(expiresAt)) return false;
+  // Whole or not at all: a killed exit must not leave half a login.
+  // A linked login file stays a link: others may share the file behind it.
+  const dest = linkTarget(sourceCreds);
+  const tmp = `${dest}.cue-exit.${process.pid}`;
+  try {
+    writeFileSync(tmp, login, { mode: 0o600 });
+    staged?.();
+    // Another session may have signed in to the source, or published a later login, meanwhile.
+    if (!mayReplace(expiresAt)) return false;
+    renameSync(tmp, dest);
+    return true;
+  } finally {
+    rmSync(tmp, { force: true });
+  }
 }
 
 /**
@@ -377,7 +425,21 @@ function usableLogin(raw: string): { refreshToken: string; expiresAt: number } |
   try {
     const login = (JSON.parse(raw) as CredentialsBlob)?.claudeAiOauth;
     if (typeof login?.refreshToken !== "string" || !login.refreshToken.trim()) return undefined;
-    return { refreshToken: login.refreshToken, expiresAt: login.expiresAt ?? 0 };
+    const { refreshToken, expiresAt } = login;
+    return { refreshToken, expiresAt: typeof expiresAt === "number" && Number.isFinite(expiresAt) ? expiresAt : 0 };
+  } catch {
+    return undefined;
+  }
+}
+
+/** The login in a dir and the account that it names itself, when nothing there disagrees. */
+export function namedLogin(dir: string): { refreshToken: string; uuid: string } | undefined {
+  try {
+    // Both from the same bytes: a sign-in in between must not pair one login with another's name.
+    const raw = readFileSync(join(dir, ".credentials.json"), "utf8");
+    const login = usableLogin(raw);
+    const uuid = (JSON.parse(raw) as CredentialsBlob)?.claudeAiOauth?.accountUuid;
+    return login && uuid && resolveAccount(dir).uuid === uuid ? { refreshToken: login.refreshToken, uuid } : undefined;
   } catch {
     return undefined;
   }
@@ -403,6 +465,9 @@ export function loginExpiry(raw: string): number {
  * holds another account's by now, or one in doubt or known only by a hint, when it
  * has no login any more or one older than the target's, and when the target is not
  * that account's.
+ *
+ * `known` is an earlier copy that names its account: when the source holds the very
+ * same login without a name, the new copy keeps that one.
  */
 export async function writeStaggeredCopy(
   sourcePath: string,
@@ -410,6 +475,7 @@ export async function writeStaggeredCopy(
   runtimeKey: string,
   now: number = Date.now(),
   account?: string,
+  known?: { refreshToken: string; uuid: string },
 ): Promise<void> {
   const tmp = `${targetPath}.cue-stagger.${process.pid}`;
   try {
@@ -445,9 +511,10 @@ export async function writeStaggeredCopy(
       // In doubt it names none: the runtime lacks the files that contradict the login,
       // so a name there would look certain and sync would carry the login on. The doubt
       // goes along instead, or the copy would pass for one that nobody questioned.
-      const name = settled && !source.hint ? source.uuid : undefined;
-      const doubt = settled ? source.doubt : [...source.doubt, "unsettled"];
       const login = parsed?.claudeAiOauth;
+      const doubt = settled ? source.doubt : [...source.doubt, "unsettled"];
+      const kept = doubt.length === 0 && known?.refreshToken === login?.refreshToken ? known?.uuid : undefined;
+      const name = (settled && !source.hint ? source.uuid : undefined) ?? kept;
       if (login && (login.accountUuid !== name || login.cueDoubt || doubt.length > 0)) {
         delete login.accountUuid;
         delete login.cueDoubt;

@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonFile, hasLogin, identityAt, isOutdatedCopy, loginDoubt, loginOwner, resolveAccount, sameLogin } from "./credentials-sync";
+import { claudeJsonFile, hasLogin, identityAt, isOutdatedCopy, loginDoubt, loginOwner, namedLogin, resolveAccount, sameLogin } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1960,6 +1960,8 @@ async function overlaySourceState(
   const srcAccount = srcNamed ?? (hasLogin(sourceDir) ? resolved : undefined);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
+  // Of the live runtime, also while a rebuild is staged; read before its login is replaced.
+  const known = namedLogin(staggerKey);
   // Unknown on either side → treat as the same account: the expiry comparison
   // below is a no-op when the files agree, and refusing to compare would put us
   // back on the unconditional stamp this guard exists to prevent.
@@ -2115,7 +2117,7 @@ async function overlaySourceState(
           // different minute than its siblings and they stop racing for one
           // rotation. See writeStaggeredCopy in credentials-sync.
           const { writeStaggeredCopy } = await import("./credentials-sync");
-          await writeStaggeredCopy(sourcePath, targetPath, staggerKey);
+          await writeStaggeredCopy(sourcePath, targetPath, staggerKey, Date.now(), undefined, known);
         } else if (doubtful.length > 0) {
           const { oauthAccount: _unknown, ...rest } = JSON.parse(await readFile(sourcePath, "utf8"));
           await writeFile(targetPath, JSON.stringify(rest, null, 2), { mode: 0o600 });
