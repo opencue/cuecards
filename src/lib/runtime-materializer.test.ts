@@ -2379,6 +2379,20 @@ describe("materializeRuntime", () => {
       expect(out).toEqual({ token: "source", names: ["uuid-C"] });
     });
 
+    for (const [state, sourceExpiry, token] of [["later", 9_000, "source"], ["earlier", 1_000, "copy"]] as const) {
+      test(`credentialsSource: a doubtful copy against ${state === "later" ? "a later" : "an earlier"} doubtful login (${mode})`, async () => {
+        const src = await source(join(root, "stillDoubtSrc"), {
+          ".claude.json": named("uuid-A"),
+          ".credentials.json": login("source", sourceExpiry, "uuid-B"),
+        });
+        const out = await setup(src, {
+          ".claude.json": {},
+          ".credentials.json": { claudeAiOauth: { refreshToken: "copy", expiresAt: 5_000, cueDoubt: ["uuid-A", "uuid-B"] } },
+        });
+        expect(out).toEqual({ token, names: [] });
+      });
+    }
+
     test(`credentialsSource: an emptied login does not keep out one of doubtful owner (${mode})`, async () => {
       const src = await source(join(root, "emptySrc"), {
         ".claude.json": named("uuid-A"),

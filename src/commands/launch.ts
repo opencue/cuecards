@@ -3277,12 +3277,14 @@ export async function run(args: string[]): Promise<number> {
               return 0;
             }
           };
+          // Taken before the check: a sign-in after it must not pass as the account checked.
+          const account = resolveAccount(runtime.runtimeDir).uuid;
           if (
             ex(runtimeCreds) &&
             mayWriteBack(runtime.runtimeDir, credentialsSource) &&
             expiresAt(runtimeCreds) > expiresAt(sourceCreds)
           ) {
-            const login = loginCopy(runtimeCreds, resolveAccount(runtime.runtimeDir).uuid);
+            const login = loginCopy(runtimeCreds, account);
             // Whole or not at all: a killed exit must not leave half a login.
             const tmp = `${sourceCreds}.cue-exit.${process.pid}`;
             writeFileSync(tmp, login, { mode: 0o600 });

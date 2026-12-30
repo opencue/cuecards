@@ -356,6 +356,16 @@ describe("ownership after a copy", () => {
     expect(await readFile(copy, "utf8")).toBe("mine");
   });
 
+  test("an emptied login names nobody", async () => {
+    const dir = join(root, "signed-out");
+    await writeAccountDir(dir, UUID_A, undefined);
+    await writeFile(
+      join(dir, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "", expiresAt: 0, accountUuid: UUID_B } }),
+    );
+    expect(resolveAccount(dir)).toEqual({ uuid: UUID_A, doubt: [] });
+  });
+
   test("loginCopy refuses a folder that changed accounts since it was chosen", async () => {
     const dir = join(root, "switched");
     await writeAccountDir(dir, UUID_B, { refreshToken: "rt", expiresAt: 1000 });
@@ -560,6 +570,16 @@ describe("syncFreshestToSource", () => {
     await mkdir(sourceDir, { recursive: true });
     const result = await syncFreshestToSource(sourceDir, join(root, "runtime"));
     expect(result.synced).toBe(false);
+  });
+
+  test("leaves a folder alone that only a file beside it names", async () => {
+    const project = join(root, "project");
+    const src = join(project, ".claude");
+    await writeAccountDir(src, undefined, { refreshToken: "somebody", expiresAt: 1000 });
+    await writeAccountDir(project, UUID_A, undefined);
+    await writeAccountDir(join(root, "rt", "p1", "claude"), UUID_A, { refreshToken: "of-A", expiresAt: 9999 });
+    expect(await syncFreshestToSource(src, join(root, "rt"))).toEqual({ synced: false });
+    expect(await readFile(join(src, ".credentials.json"), "utf8")).toContain("somebody");
   });
 
   test("does not cross-contaminate across accountUuids", async () => {

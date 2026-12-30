@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonFile, hasLogin, identityAt, loginDoubt, loginOwner, resolveAccount } from "./credentials-sync";
+import { claudeJsonFile, hasLogin, identityAt, isOutdatedCopy, loginDoubt, loginOwner, resolveAccount } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1009,8 +1009,8 @@ async function atomicSwapRuntime(
   let anonymous = false;
   const source = effectiveInput.credentialsSource ? resolveAccount(effectiveInput.credentialsSource) : undefined;
   const doubtful = source?.doubt ?? [];
-  if (doubtful.length > 0) {
-    sameAccount = keepsOwnLogin(runtimeDir, doubtful);
+  if (effectiveInput.credentialsSource && doubtful.length > 0) {
+    sameAccount = keepsOwnLogin(runtimeDir, doubtful, effectiveInput.credentialsSource);
   } else if (effectiveInput.credentialsSource) {
     const srcUuid =
       loginOwner(effectiveInput.credentialsSource) ??
@@ -1669,10 +1669,13 @@ async function accountUuidAt(path: string): Promise<string | undefined> {
   }
 }
 
-/** True when a runtime has a usable login of its own that names no account outside `accounts`. */
-function keepsOwnLogin(dir: string, accounts: string[]): boolean {
+/**
+ * True when a runtime has a usable login of its own that names no account outside `accounts`.
+ * An earlier copy of the doubtful source is not its own once the source has a later login.
+ */
+function keepsOwnLogin(dir: string, accounts: string[], sourceDir: string): boolean {
   const named = [loginOwner(dir), ...loginDoubt(dir), identityAt(join(dir, ".config.json")), identityAt(join(dir, ".claude.json"))];
-  return hasLogin(dir) && named.every((uuid) => !uuid || accounts.includes(uuid));
+  return hasLogin(dir) && !isOutdatedCopy(dir, sourceDir) && named.every((uuid) => !uuid || accounts.includes(uuid));
 }
 
 function collectProfileMcps(
@@ -1931,7 +1934,7 @@ async function overlaySourceState(
   // back on the unconditional stamp this guard exists to prevent.
   // In doubt whose login the source holds, a runtime keeps its own; one without
   // gets the login with no account name, so sync cannot carry it to a wrong account.
-  const keepOwn = doubtful.length > 0 && keepsOwnLogin(targetDir, doubtful);
+  const keepOwn = doubtful.length > 0 && keepsOwnLogin(targetDir, doubtful, sourceDir);
   const dstNames = [loginOwner(targetDir), ...loginDoubt(targetDir), dstConfig, dstLegacy].filter(Boolean);
   // A runtime that names no account would pair its login, or the one it gets now,
   // with the wrong name or with none: the source's pair wins.

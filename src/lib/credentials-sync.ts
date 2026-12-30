@@ -81,11 +81,14 @@ export function identityAt(path: string): string | undefined {
   }
 }
 
-/** The account the login in a dir names itself, whatever the files beside it say. */
+/**
+ * The account the login in a dir names itself, whatever the files beside it say.
+ * An emptied login names nobody: signing out proves no switch of accounts.
+ */
 export function loginOwner(dir: string): string | undefined {
   try {
     const blob = JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob;
-    return blob?.claudeAiOauth?.accountUuid || undefined;
+    return (hasLogin(dir) && blob?.claudeAiOauth?.accountUuid) || undefined;
   } catch {
     return undefined;
   }
@@ -107,6 +110,19 @@ export function hasLogin(dir: string): boolean {
     const blob = JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob;
     const token = blob?.claudeAiOauth?.refreshToken;
     return typeof token === "string" && token.trim().length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/** True when `dir` holds a copy of doubtful owner and `sourceDir` has got a later login since. */
+export function isOutdatedCopy(dir: string, sourceDir: string): boolean {
+  if (loginDoubt(dir).length === 0 || !hasLogin(sourceDir)) return false;
+  try {
+    const [copy, source] = [dir, sourceDir].map(
+      (d) => (JSON.parse(readFileSync(join(d, ".credentials.json"), "utf8")) as CredentialsBlob).claudeAiOauth,
+    );
+    return source?.refreshToken !== copy?.refreshToken && (source?.expiresAt ?? 0) > (copy?.expiresAt ?? 0);
   } catch {
     return false;
   }
@@ -235,8 +251,10 @@ export function mayWriteBack(runtimeDir: string, sourceDir: string): boolean {
  * Returns undefined when nothing names an account, or when the names disagree.
  */
 async function readAccountUuid(dir: string): Promise<string | undefined> {
-  // Doubt is "unknown", which keeps every sync direction from moving the tokens.
-  return resolveAccount(dir).uuid;
+  // Doubt is "unknown", which keeps every sync direction from moving the tokens. So is a
+  // hint: the file beside a `project/.claude` may be about somebody else's login.
+  const { uuid, hint } = resolveAccount(dir);
+  return hint ? undefined : uuid;
 }
 
 /**
