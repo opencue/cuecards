@@ -54,7 +54,7 @@ skills:
   npx:
     # schpet/linear-cli — top Linear skill on the registry (4.8K installs).
     - repo: schpet/linear-cli
-      pin: git@407c669d7fb405868f1b77d8effc7274d1f09c9d
+      pin: git@b9d37373f0b909bb062603955a1775d0034fb192
       skills: [linear-cli]
     # OpenAI's official Linear skill (2.6K installs) — patterns from the OpenAI team.
     - repo: openai/skills
@@ -62,7 +62,7 @@ skills:
       skills: [linear]
     # davila7 template (374 installs) — claude-code template wiring.
     - repo: davila7/claude-code-templates
-      pin: git@1700a93c87f85bd3a2902ef1d6e27a63bd8ac8d1
+      pin: git@eddb3e287e83e2bf26e9675e9cc7d918b1475003
       skills: [linear]
     # membranedev application skill (138 installs).
     - repo: membranedev/application-skills

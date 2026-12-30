@@ -18,5 +18,5 @@ skills:
     # Cherry-picked the two highest-signal, framework-agnostic skills; they
     # propagate to frontend/nextjs/vite/medusa storefronts via inheritance.
     - repo: addyosmani/agent-skills
-      pin: git@6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
+      pin: git@abeb209c43eb9fff62ab078d48c16d8d11d6257c
       skills: [frontend-ui-engineering, performance-optimization]

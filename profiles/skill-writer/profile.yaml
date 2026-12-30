@@ -97,10 +97,10 @@ skills:
   npx:
     # Discovered 2026-06-08: maintainability pressure for agent-authored code.
     - repo: ScienceIsNeato/slop-mop
-      pin: git@0c4594c9b633764ac469a39c30c7dae64870f10a
+      pin: git@d1dea09a1619788a7181b634188209a85d46a53d
       skills: [slop-mop]
     - repo: jeffallan/claude-skills
-      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
+      pin: git@2a775921812cc1621a104c29adc2a72d0d243b9d
       skills: [mcp-developer, prompt-engineer]
 
 playbooks:

@@ -64,7 +64,7 @@ skills:
       skills: [neon-postgres]
     # PlanetScale's database-skills pack (4.3K installs).
     - repo: planetscale/database-skills
-      pin: git@f6ed002d03084cb39c01d1d58904d47a36f5322a
+      pin: git@c8f8149737c2928c67c3888dc716d98acb129c14
       skills: [postgres]
     # Neon best-practices (404 installs) — pairs with the agent-skills above.
     - repo: neondatabase/postgres-skills
@@ -75,7 +75,7 @@ skills:
       pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [neon-postgres]
     - repo: jeffallan/claude-skills
-      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
+      pin: git@2a775921812cc1621a104c29adc2a72d0d243b9d
       skills: [database-optimizer, postgres-pro, sql-pro]
 mcps:
   - postgres      # @modelcontextprotocol/server-postgres — requires DATABASE_URL to start

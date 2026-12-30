@@ -32,7 +32,7 @@ skills:
     # --- end backend skill mirror ---
   npx:
     - repo: anthropics/skills
-      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
+      pin: git@719bc4d770751e89b8937629f83a2f87bcdef070
       skills: [pdf, docx, pptx]
     - repo: mukul975/Anthropic-Cybersecurity-Skills # cue: hold-upstream; mixed defensive and offensive workflows
       skills:
@@ -796,7 +796,7 @@ skills:
     - repo: elementalsouls/Claude-OSINT
       skills: [Claude-OSINT]
     - repo: ljagiello/ctf-skills
-      pin: git@2454bf231ce42316a78aa31d6f677519ffc8aad1
+      pin: git@0e29246660da8f9b804a26d32b29b8f63ceaf55f
       skills: [ctf-osint]
     - repo: davila7/claude-code-templates # cue: hold-upstream; red-team workflow
       skills: [red-team-tools-and-methodology]

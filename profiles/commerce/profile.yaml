@@ -78,16 +78,16 @@ skills:
     - hostinger/vps
   npx:
     - repo: anthropics/skills
-      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
+      pin: git@719bc4d770751e89b8937629f83a2f87bcdef070
       skills: [pdf, docx, pptx]
     - repo: mindrally/skills
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [docker]
     - repo: stripe/ai
-      pin: git@8d96446740143586ef7f4d88e65873669764ab8b
+      pin: git@335fe82ee80360ef58431ed621446dcc5ecad105
       skills: [stripe-projects]
     - repo: resend/resend-skills
-      pin: git@e37e4c923229999704626da79891910c1e28a9b8
+      pin: git@cf55671722e130d74afe5166d222095007eb02c8
       skills: [resend-cli]
     - repo: ajmcclary/coolify-manager
       pin: git@781a0365c110895ec6ed90691dd3964c492bdec6
@@ -98,7 +98,7 @@ skills:
       pin: git@0ee61459945ce5c1009850d5711e0e97550bed22
       skills: [neon-postgres]
     - repo: planetscale/database-skills
-      pin: git@f6ed002d03084cb39c01d1d58904d47a36f5322a
+      pin: git@c8f8149737c2928c67c3888dc716d98acb129c14
       skills: [postgres]
     - repo: neondatabase/postgres-skills
       pin: git@02cbe6d880f35ad2fbbbff3cec42fa12057e011c
@@ -107,7 +107,7 @@ skills:
       pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [neon-postgres]
     - repo: jeffallan/claude-skills
-      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
+      pin: git@2a775921812cc1621a104c29adc2a72d0d243b9d
       skills: [shopify-expert]
 plugins:
   - claude-mem@thedotmack

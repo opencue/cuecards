@@ -26,10 +26,10 @@ skills:
     - google-workspace/google-drive
   npx:
     - repo: anthropics/skills
-      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
+      pin: git@719bc4d770751e89b8937629f83a2f87bcdef070
       skills: [pdf, docx, pptx]
     - repo: aws/agent-toolkit-for-aws
-      pin: git@2811a318fb6df2d47f7c39f0126e1937d3ed64ec
+      pin: git@aab2ced90d3e14d020b6d8924112920268eceb08
       skills: [aws-iam]
     - repo: aj-geddes/useful-ai-prompts
       pin: git@3f5182cfd739fc113f4af5244a1cf342ad7f7911
@@ -59,16 +59,16 @@ skills:
     - repo: letta-ai/skills
       skills: [agent-slack]
     - repo: schpet/linear-cli
-      pin: git@407c669d7fb405868f1b77d8effc7274d1f09c9d
+      pin: git@b9d37373f0b909bb062603955a1775d0034fb192
       skills: [linear-cli]
     - repo: openai/skills
       pin: git@49f948faa9258a0c61caceaf225e179651397431
       skills: [linear]
     - repo: davila7/claude-code-templates
-      pin: git@1700a93c87f85bd3a2902ef1d6e27a63bd8ac8d1
+      pin: git@eddb3e287e83e2bf26e9675e9cc7d918b1475003
       skills: [linear]
     - repo: jeffallan/claude-skills
-      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
+      pin: git@2a775921812cc1621a104c29adc2a72d0d243b9d
       skills:
         - chaos-engineer
         - cloud-architect

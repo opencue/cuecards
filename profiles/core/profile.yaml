@@ -236,7 +236,7 @@ skills:
     # output. Marketing exports, career resumes, research deliverables, docs-writer
     # decks all gain doc-format capability without per-profile wiring.
     - repo: anthropics/skills
-      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
+      pin: git@719bc4d770751e89b8937629f83a2f87bcdef070
       skills: [pdf, docx, pptx]
     # ── Langfuse LLM observability (langfuse/skills) ──
     # Added to core: Langfuse tracing / prompt-management / eval guidance plus
@@ -257,7 +257,7 @@ skills:
     # /last30days: what people said about a topic in the last 30 days (Reddit, HN,
     # YouTube, GitHub, web). Works without API keys; keys only add more sources.
     - repo: mvanhorn/last30days-skill
-      pin: git@262391603f3c2807606bffa0170547273fc273e5
+      pin: git@9e8da8e096b8c15d1e93406d649b7ca80a78f94c
       skills: [last30days]
     # github-actions-docs dropped from core 2026-06-01 — CI-docs is not universal
     # baseline. Add it back per-profile (ops, the deploy-touching ones) if needed.
