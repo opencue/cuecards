@@ -27,7 +27,7 @@
  */
 
 import { chmod, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readlinkSync, realpathSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
@@ -113,6 +113,32 @@ export function hasLogin(dir: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** True when two dirs hold the same login: one is a copy of the other, whatever name either carries. */
+export function sameLogin(dir: string, other: string): boolean {
+  if (!hasLogin(dir) || !hasLogin(other)) return false;
+  try {
+    const [a, b] = [dir, other].map(
+      (d) => (JSON.parse(readFileSync(join(d, ".credentials.json"), "utf8")) as CredentialsBlob).claudeAiOauth?.refreshToken,
+    );
+    return a === b;
+  } catch {
+    return false;
+  }
+}
+
+/** The file a login path stands for: a link's target, also when nothing is there (yet). */
+export function linkTarget(path: string): string {
+  let target = path;
+  for (let hops = 0; hops < 40; hops++) {
+    try {
+      target = resolve(realpathSync(dirname(target)), readlinkSync(target));
+    } catch {
+      break; // no link
+    }
+  }
+  return target;
 }
 
 /**
@@ -524,14 +550,9 @@ export async function syncFreshestToSource(
 
   // Only copy if the freshest candidate is *strictly* newer than source.
   // Equal expiresAt → keep source untouched (no benefit, avoids needless writes).
-  let sourceExpiresAt = 0;
-  try {
-    const raw = await readFile(sourcePath, "utf8");
-    const parsed = JSON.parse(raw) as CredentialsBlob;
-    sourceExpiresAt = parsed?.claudeAiOauth?.expiresAt ?? 0;
-  } catch { /* missing — anything is better */ }
-
-  if (freshest.expiresAt <= sourceExpiresAt) return { synced: false };
+  const isNewer = async (): Promise<boolean> =>
+    freshest.expiresAt > ((await readCredentials(sourceDir))?.expiresAt ?? 0);
+  if (!(await isNewer())) return { synced: false };
 
   // Write atomically (tmp + rename, same dir → same filesystem) so a crash or a
   // concurrent reader never observes a half-written credentials file. Mirrors
@@ -539,6 +560,11 @@ export async function syncFreshestToSource(
   const tmp = `${sourcePath}.cue-sync.${process.pid}`;
   try {
     await writeFile(tmp, loginCopy(freshest.path, freshest.accountUuid), { mode: 0o600 });
+    // The source may have signed in to another account, or got a later login, since the look above.
+    if (!(await isNewer()) || (await readAccountUuid(sourceDir)) !== freshest.accountUuid) {
+      await rm(tmp, { force: true });
+      return { synced: false };
+    }
     await rename(tmp, sourcePath);
     return { synced: true, from: freshest.path, expiresAt: freshest.expiresAt };
   } catch {

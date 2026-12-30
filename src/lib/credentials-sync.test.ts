@@ -1,11 +1,13 @@
-import { describe, expect, test, beforeEach, afterEach } from "bun:test";
-import { mkdtemp, mkdir, writeFile, readFile, rm, utimes } from "node:fs/promises";
+import { describe, expect, spyOn, test, beforeEach, afterEach } from "bun:test";
+import fs, { mkdtemp, mkdir, writeFile, readFile, rm, symlink, utimes } from "node:fs/promises";
+import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
   claudeJsonFile,
   findFreshestCredentials,
+  linkTarget,
   listKnownAccountDirs,
   loginCopy,
   mayWriteBack,
@@ -632,6 +634,38 @@ describe("syncFreshestToSource", () => {
     expect(await readFile(join(src, ".credentials.json"), "utf8")).toContain("somebody");
   });
 
+  for (const [what, uuid, expiresAt] of [
+    ["another account", UUID_B, 2000],
+    ["a later login", UUID_A, 9000],
+  ] as const) {
+    test(`leaves the source alone when it got ${what} meanwhile`, async () => {
+      const sourceDir = join(root, "source");
+      await writeAccountDir(sourceDir, UUID_A, { refreshToken: "rt-stale", expiresAt: 1000 });
+      await writeAccountDir(join(root, "rt", "core", "claude"), UUID_A, { refreshToken: "rt-fresh", expiresAt: 5000 });
+      const original = fs.writeFile;
+      let switched = false;
+      // The sign-in lands while the copy is being staged.
+      const spy = spyOn(fs, "writeFile").mockImplementation((async (...args: Parameters<typeof fs.writeFile>) => {
+        await Reflect.apply(original, fs, args);
+        if (!switched && String(args[0]).includes(".cue-sync.")) {
+          switched = true;
+          writeFileSync(join(sourceDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: uuid } }));
+          writeFileSync(
+            join(sourceDir, ".credentials.json"),
+            JSON.stringify({ claudeAiOauth: { refreshToken: "signed-in", expiresAt } }),
+          );
+        }
+      }) as typeof fs.writeFile);
+      try {
+        expect(await syncFreshestToSource(sourceDir, join(root, "rt"))).toEqual({ synced: false });
+        expect(switched).toBe(true);
+      } finally {
+        spy.mockRestore();
+      }
+      expect(await readFile(join(sourceDir, ".credentials.json"), "utf8")).toContain("signed-in");
+    });
+  }
+
   test("does not cross-contaminate across accountUuids", async () => {
     const sourceDir = join(root, "source");
     await writeAccountDir(sourceDir, UUID_A, { refreshToken: "rt-A", expiresAt: 1000 });
@@ -647,6 +681,20 @@ describe("syncFreshestToSource", () => {
 
     const after = JSON.parse(await readFile(join(sourceDir, ".credentials.json"), "utf8"));
     expect(after.claudeAiOauth.refreshToken).toBe("rt-A");
+  });
+});
+
+describe("linkTarget", () => {
+  test("follows a link to the file it stands for, also when that is missing", async () => {
+    await mkdir(join(root, "shared"));
+    await mkdir(join(root, "account"));
+    const real = await fs.realpath(root);
+    const link = join(root, "account", ".credentials.json");
+    await symlink("../shared/login.json", link);
+    expect(linkTarget(link)).toBe(join(real, "shared", "login.json"));
+    await writeFile(join(root, "shared", "login.json"), "{}");
+    expect(linkTarget(link)).toBe(join(real, "shared", "login.json"));
+    expect(linkTarget(join(root, "plain.json"))).toBe(join(root, "plain.json"));
   });
 });
 

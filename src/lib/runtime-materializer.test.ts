@@ -2491,6 +2491,30 @@ describe("materializeRuntime", () => {
       expect(out).toEqual({ token: "of-A", names: ["uuid-A"] });
     });
 
+    test(`credentialsSource: a named copy of a login that is in doubt now loses its name (${mode})`, async () => {
+      const src = await source(join(root, "lateDoubt"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("shared", 5_000, "uuid-B"),
+      });
+      const out = await setup(src, { ".claude.json": named("uuid-A"), ".credentials.json": login("shared", 5_000, "uuid-A") });
+      expect(out).toEqual({ token: "shared", names: [] });
+      expect(resolveAccount(join(root, "runtime", "cred-pairing", "claude")).uuid).toBeUndefined();
+    });
+
+    for (const [what, files, token, names] of [
+      ["an older login", { ".credentials.json": login("own", 1_000) }, "source", []],
+      ["no login", {}, "source", []],
+      ["a later login", { ".credentials.json": login("own", 9_000) }, "own", ["uuid-A"]],
+      ["the same login", { ".credentials.json": login("source", 5_000) }, "source", ["uuid-A"]],
+    ] as const) {
+      test(`credentialsSource: a hint for the same account beside a runtime with ${what} (${mode})`, async () => {
+        const project = await source(join(root, "hintedSame"), { ".claude.json": named("uuid-A") });
+        const src = await source(join(project, ".claude"), { ".credentials.json": login("source", 5_000) });
+        const out = await setup(src, { ".claude.json": named("uuid-A"), ...files });
+        expect(out).toEqual({ token, names: [...names] });
+      });
+    }
+
     for (const stub of [false, true]) {
       test(`credentialsSource: another account's name does not stay beside a hinted login (${mode}, stub ${stub})`, async () => {
         const project = await source(join(root, "hinted"), { ".claude.json": named("uuid-B") });

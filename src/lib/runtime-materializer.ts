@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonFile, hasLogin, identityAt, isOutdatedCopy, loginDoubt, loginOwner, resolveAccount } from "./credentials-sync";
+import { claudeJsonFile, hasLogin, identityAt, isOutdatedCopy, loginDoubt, loginOwner, resolveAccount, sameLogin } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1041,6 +1041,8 @@ async function atomicSwapRuntime(
     const olds = [loginOwner(runtimeDir), ...loginDoubt(runtimeDir), oldConfig, oldLegacy].filter(Boolean);
     anonymous = !!srcUuid && olds.length === 0;
     if (olds.some((uuid) => sources.some((source) => source !== uuid))) sameAccount = false;
+    // Even when the hint agrees, the runtime's name must not pass to the login it hints at.
+    if (hint && !srcUuid && olds.length > 0 && !(await outlastsHintedLogin(runtimeDir, tmpDir))) sameAccount = false;
   }
   // `.config.json` is Claude Code 2.1.x's user config (session state, oauth
   // account, mcpServers). Dropping it on a rebuild would hand a migrated client
@@ -1680,11 +1682,23 @@ async function accountUuidAt(path: string): Promise<string | undefined> {
 
 /**
  * True when a runtime has a usable login of its own that names no account outside `accounts`.
- * An earlier copy of the doubtful source is not its own once the source has a later login.
+ * An earlier copy of the doubtful source is not its own once the source has a later login,
+ * nor is a copy that got a name before the doubt arose: it takes over the doubt.
  */
 function keepsOwnLogin(dir: string, accounts: string[], sourceDir: string): boolean {
+  if (loginDoubt(dir).length === 0 && sameLogin(dir, sourceDir)) return false;
   const named = [loginOwner(dir), ...loginDoubt(dir), identityAt(join(dir, ".config.json")), identityAt(join(dir, ".claude.json"))];
   return hasLogin(dir) && !isOutdatedCopy(dir, sourceDir) && named.every((uuid) => !uuid || accounts.includes(uuid));
+}
+
+/**
+ * True when the login in `dir` stays beside a source login that only a hint names: it is
+ * the later one, or the same. Any other would get a name that nobody has checked.
+ */
+async function outlastsHintedLogin(dir: string, sourceDir: string): Promise<boolean> {
+  if (sameLogin(dir, sourceDir)) return true;
+  const [own, source] = [dir, sourceDir].map((d) => credentialsExpiresAt(join(d, ".credentials.json")));
+  return hasLogin(dir) && (await own!) > (await source!);
 }
 
 function collectProfileMcps(
@@ -1948,8 +1962,13 @@ async function overlaySourceState(
   // A runtime that names no account would pair its login, or the one it gets now,
   // with the wrong name or with none: the source's pair wins.
   const anonymous = !!srcNamed && dstNames.length === 0;
+  // Even when the hint agrees, the runtime's name must not pass to the login it hints at.
+  const misnames =
+    !srcNamed && !!srcAccount && dstNames.length > 0 && !(await outlastsHintedLogin(targetDir, sourceDir));
   const sameAccount =
-    doubtful.length > 0 ? keepOwn : !srcAccount || (!anonymous && dstNames.every((uuid) => uuid === srcAccount));
+    doubtful.length > 0
+      ? keepOwn
+      : !srcAccount || (!anonymous && !misnames && dstNames.every((uuid) => uuid === srcAccount));
   // The tokens below follow the source, so the identity must too: a stale
   // `.config.json` would name the other account, and credentials-sync would then
   // write these tokens into that account's folder. Same trade-off as the
