@@ -261,8 +261,8 @@ export function mayWriteBack(runtimeDir: string, sourceDir: string): boolean {
   const runtime = resolveAccount(runtimeDir);
   const source = resolveAccount(sourceDir);
   if (runtime.doubt.length > 0 || source.doubt.length > 0) return false;
-  if (!runtime.uuid) return !source.uuid || source.hint === true;
   if (source.hint && hasLogin(sourceDir)) return false;
+  if (!runtime.uuid) return !source.uuid || source.hint === true;
   return !source.uuid || source.uuid === runtime.uuid;
 }
 
@@ -383,6 +383,11 @@ function usableLogin(raw: string): { refreshToken: string; expiresAt: number } |
   }
 }
 
+/** When the login in these bytes expires; 0 when it cannot be refreshed, so it is never the later one. */
+export function loginExpiry(raw: string): number {
+  return usableLogin(raw)?.expiresAt ?? 0;
+}
+
 /**
  * Copy a credentials blob into a runtime with its expiry staggered.
  *
@@ -454,12 +459,13 @@ export async function writeStaggeredCopy(
 
     await writeFile(tmp, out, { mode: 0o600 });
     await chmod(tmp, 0o600);
-    // The target may have signed in to another account since the caller looked.
+    const held = account ? await readCredentials(dirname(targetPath)) : undefined;
+    // The target may have signed in to another account since the caller looked. Last before
+    // the swap, with no wait in between: a sign-in during the read above counts too.
     const target = resolveAccount(dirname(targetPath));
     if (account && (target.hint || target.uuid !== account)) {
       throw new Error("the target belongs to another account");
     }
-    const held = account ? await readCredentials(dirname(targetPath)) : undefined;
     if (chosen && held?.refreshToken.trim() && held.refreshToken !== chosen.refreshToken && held.expiresAt >= chosen.expiresAt) {
       throw new Error("the target holds a later login");
     }
@@ -570,23 +576,26 @@ export async function syncFreshestToSource(
 
   // Only copy if the freshest candidate is *strictly* newer than source.
   // Equal expiresAt → keep source untouched (no benefit, avoids needless writes).
-  const isNewer = async (): Promise<boolean> =>
-    freshest.expiresAt > ((await readCredentials(sourceDir))?.expiresAt ?? 0);
-  if (!(await isNewer())) return { synced: false };
+  const isNewer = async (expiresAt: number): Promise<boolean> =>
+    expiresAt > ((await readCredentials(sourceDir))?.expiresAt ?? 0);
+  if (!(await isNewer(freshest.expiresAt))) return { synced: false };
 
   // Write atomically (tmp + rename, same dir → same filesystem) so a crash or a
   // concurrent reader never observes a half-written credentials file. Mirrors
   // the tmp+rename pattern used by rescueRuntimeCredentials.
   const tmp = `${sourcePath}.cue-sync.${process.pid}`;
   try {
-    await writeFile(tmp, loginCopy(freshest.path, freshest.accountUuid), { mode: 0o600 });
+    // Judged by these bytes: the candidate may have been emptied or replaced since it was chosen.
+    const login = loginCopy(freshest.path, freshest.accountUuid);
+    const expiresAt = loginExpiry(login);
+    await writeFile(tmp, login, { mode: 0o600 });
     // The source may have signed in to another account, or got a later login, since the look above.
-    if (!(await isNewer()) || (await readAccountUuid(sourceDir)) !== freshest.accountUuid) {
+    if (!(await isNewer(expiresAt)) || (await readAccountUuid(sourceDir)) !== freshest.accountUuid) {
       await rm(tmp, { force: true });
       return { synced: false };
     }
     await rename(tmp, sourcePath);
-    return { synced: true, from: freshest.path, expiresAt: freshest.expiresAt };
+    return { synced: true, from: freshest.path, expiresAt };
   } catch {
     try { await rm(tmp, { force: true }); } catch { /* best-effort cleanup */ }
     return { synced: false };
@@ -914,6 +923,7 @@ export async function rescueRuntimeCredentials(
   // and an authmux account dir can both hold the same account, and stopping
   // at the first would leave the other with a dead rotated token.
   const rescuedTo: string[] = [];
+  let rescuedExpiresAt = cand.expiresAt;
   for (const dir of accountDirs) {
     const ownerUuid = await readAccountUuid(dir);
     if (ownerUuid !== cand.accountUuid) continue;
@@ -925,22 +935,26 @@ export async function rescueRuntimeCredentials(
       // cross-device step (runtime → account dir) is the write into tmp,
       // which a concurrent reader never sees.
       const tmp = `${dest}.cue-rescue.${process.pid}`;
-      await writeFile(tmp, loginCopy(cand.path, cand.accountUuid), { mode: 0o600 });
+      // Judged by these bytes: the runtime may have been signed out or changed since the look above.
+      const login = loginCopy(cand.path, cand.accountUuid);
+      const expiresAt = loginExpiry(login);
+      await writeFile(tmp, login, { mode: 0o600 });
       // Re-check freshness and account right before the swap: the owning account may have
       // a LIVE session rotating tokens concurrently. A fresher token landing
       // between the check above and this rename must win. (A write inside
       // this final window can still lose — Claude Code's own writes are
       // atomic renames too, so the loser is a whole consistent file, and the
       // next launch's heal repairs it.)
-      if (cand.expiresAt <= await readOwnerExpiresAt(dir) || (await readAccountUuid(dir)) !== cand.accountUuid) {
+      if (expiresAt <= await readOwnerExpiresAt(dir) || (await readAccountUuid(dir)) !== cand.accountUuid) {
         await rm(tmp, { force: true });
         continue;
       }
       await rename(tmp, dest);
       rescuedTo.push(dest);
+      rescuedExpiresAt = expiresAt;
     } catch { /* best-effort per dir — keep trying the others */ }
   }
 
   if (rescuedTo.length === 0) return { rescued: false };
-  return { rescued: true, to: rescuedTo.join(", "), expiresAt: cand.expiresAt };
+  return { rescued: true, to: rescuedTo.join(", "), expiresAt: rescuedExpiresAt };
 }

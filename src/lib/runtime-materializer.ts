@@ -1009,7 +1009,12 @@ async function atomicSwapRuntime(
   let anonymous = false;
   const source = effectiveInput.credentialsSource ? resolveAccount(effectiveInput.credentialsSource) : undefined;
   const doubtful = source?.doubt ?? [];
-  if (effectiveInput.credentialsSource && doubtful.length > 0) {
+  // The runtime is its own source: nothing was staged, so its files are the only copy there is.
+  const ownSource =
+    !!effectiveInput.credentialsSource && sameResolvedPath(effectiveInput.credentialsSource, runtimeDir);
+  if (ownSource) {
+    sameAccount = true;
+  } else if (effectiveInput.credentialsSource && doubtful.length > 0) {
     // It may have been certain at the overlay: stage it again, or the staged login keeps
     // a name that nobody vouches for any more. Without the files, or they would be kept.
     for (const name of [".claude.json", ".config.json", ".credentials.json"]) {
@@ -1108,7 +1113,7 @@ async function atomicSwapRuntime(
         const oldExp = await credentialsExpiresAt(oldPath);
         const newExp = await credentialsExpiresAt(newPath);
         // In doubt the source's login may be another account's: keep the old pair.
-        if (oldExp <= newExp && doubtful.length === 0) continue; // source as-fresh-or-fresher → keep it
+        if (oldExp <= newExp && doubtful.length === 0 && !ownSource) continue; // source as-fresh-or-fresher → keep it
       }
       // Remove whatever overlay put here (likely a symlink for .claude.json
       // or a copy for .credentials.json) so rename can replace it cleanly.

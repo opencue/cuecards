@@ -2023,6 +2023,17 @@ describe("materializeRuntime", () => {
       await readFile(join(second.runtimeDir, ".credentials.json"), "utf8"),
     );
     expect(creds.claudeAiOauth.refreshToken).toBe("live");
+
+    // Also when its login names another account than its settings: it is the only copy.
+    await writeFile(
+      join(second.runtimeDir, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "only", expiresAt: 9_000_000_000_000, accountUuid: "uuid-other" } }),
+    );
+    await writeFile(join(second.runtimeDir, ".cue-hash"), "0".repeat(64));
+    const third = await materializeRuntime({ ...args, credentialsSource: second.runtimeDir });
+    expect(third.rebuilt).toBe(true);
+    expect(await readFile(join(third.runtimeDir, ".credentials.json"), "utf8")).toContain("only");
+    expect(await readFile(join(third.runtimeDir, ".claude.json"), "utf8")).toContain("uuid-live");
   });
 
   test("credentialsSource: cache hit keeps a FILE .claude.json when the account matches", async () => {

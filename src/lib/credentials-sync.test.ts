@@ -294,6 +294,13 @@ describe("a source that only a file beside it names", () => {
     expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "of-B", expiresAt: 1000 }))).toBe(false);
     expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "", expiresAt: 0 }))).toBe(true);
   });
+
+  test("a runtime that names no account does not overwrite it either", async () => {
+    const runtime = join(root, "nameless");
+    await writeAccountDir(runtime, undefined, { refreshToken: "unknown", expiresAt: 9000 });
+    expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "of-B", expiresAt: 1000 }))).toBe(false);
+    expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "", expiresAt: 0 }))).toBe(true);
+  });
 });
 
 describe("ownership after a copy", () => {
@@ -440,6 +447,63 @@ describe("ownership after a copy", () => {
     await writeAccountDir(target, UUID_A, undefined);
     await writeStaggeredCopy(from, to, target, Date.now(), UUID_A);
     expect(await readFile(to, "utf8")).toContain("rt-A");
+  });
+
+  test("a staggered copy refuses a target that signs in to another account while it is read", async () => {
+    const source = join(root, "source-a");
+    const target = join(root, "target");
+    await writeAccountDir(source, UUID_A, { refreshToken: "rt-A", expiresAt: 9999 });
+    await writeAccountDir(target, UUID_A, { refreshToken: "old-A", expiresAt: 1000 });
+    const [from, to] = [source, target].map((dir) => join(dir, ".credentials.json")) as [string, string];
+    const read = fs.readFile;
+    let signedIn = false;
+    const spy = spyOn(fs, "readFile").mockImplementation((async (...args: Parameters<typeof fs.readFile>) => {
+      const raw = await read(...args);
+      if (String(args[0]) === to && !signedIn) {
+        signedIn = true;
+        await writeAccountDir(target, UUID_B, { refreshToken: "rt-B", expiresAt: 500 });
+      }
+      return raw;
+    }) as typeof fs.readFile);
+    try {
+      await expect(writeStaggeredCopy(from, to, target, Date.now(), UUID_A)).rejects.toThrow("target");
+    } finally {
+      spy.mockRestore();
+    }
+    expect(signedIn).toBe(true);
+    expect(await readFile(to, "utf8")).toContain("rt-B");
+  });
+
+  test.each([
+    ["sync", "emptied", { refreshToken: "", expiresAt: 9000 }],
+    ["sync", "older", { refreshToken: "older", expiresAt: 500 }],
+    ["rescue", "emptied", { refreshToken: "", expiresAt: 9000 }],
+    ["rescue", "older", { refreshToken: "older", expiresAt: 500 }],
+  ] as const)("%s keeps the account's login when the runtime's was %s after it was chosen", async (way, _what, later) => {
+    const account = join(root, "account");
+    const runtime = join(root, "runtime", "p", "claude");
+    await writeAccountDir(account, UUID_A, { refreshToken: "kept", expiresAt: 1000 });
+    await writeAccountDir(runtime, UUID_A, { refreshToken: "chosen", expiresAt: 9000 });
+    const dest = join(account, ".credentials.json");
+    const read = fs.readFile;
+    let reads = 0;
+    const spy = spyOn(fs, "readFile").mockImplementation((async (...args: Parameters<typeof fs.readFile>) => {
+      const raw = await read(...args);
+      // Both ways compare with the account's login after choosing the runtime's; change it there.
+      const chosen = way === "sync" ? 2 : 1;
+      if (String(args[0]) === dest && ++reads === chosen) {
+        await writeAccountDir(runtime, UUID_A, later);
+      }
+      return raw;
+    }) as typeof fs.readFile);
+    try {
+      if (way === "sync") expect((await syncFreshestToSource(account, join(root, "runtime"))).synced).toBe(false);
+      else expect((await rescueRuntimeCredentials(runtime, [account])).rescued).toBe(false);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(await readFile(join(runtime, ".credentials.json"), "utf8")).not.toContain("chosen");
+    expect(await readFile(dest, "utf8")).toContain("kept");
   });
 
   test("the newer settings file counts when both in and beside ~/.claude name one account", async () => {

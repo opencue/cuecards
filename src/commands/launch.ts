@@ -39,7 +39,7 @@ import { formatLaunchTiming, timePhase } from "../lib/launch-timing";
 import { debug, debugEnabled } from "../lib/debug-log";
 import { fitLine } from "../lib/picker/ui";
 import { syncCodexAuth } from "../lib/codex-auth";
-import { linkTarget, loginCopy, mayWriteBack, resolveAccount } from "../lib/credentials-sync";
+import { linkTarget, loginCopy, loginExpiry, mayWriteBack, resolveAccount } from "../lib/credentials-sync";
 import {
   canonicalCodexAuthPath,
   canonicalCodexConfigPath,
@@ -3287,10 +3287,13 @@ export async function run(args: string[]): Promise<number> {
             const login = loginCopy(runtimeCreds, account);
             // Whole or not at all: a killed exit must not leave half a login.
             // A linked login file stays a link: others may share the file behind it.
-            const dest = linkTarget(sourceCreds);
-            const tmp = `${dest}.cue-exit.${process.pid}`;
-            writeFileSync(tmp, login, { mode: 0o600 });
-            renameSync(tmp, dest);
+            // Judged by the bytes that are written: the runtime may have been signed out since the look above.
+            if (loginExpiry(login) > expiresAt(sourceCreds)) {
+              const dest = linkTarget(sourceCreds);
+              const tmp = `${dest}.cue-exit.${process.pid}`;
+              writeFileSync(tmp, login, { mode: 0o600 });
+              renameSync(tmp, dest);
+            }
           }
         } catch {
           /* best-effort */
