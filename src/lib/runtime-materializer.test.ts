@@ -1,4 +1,5 @@
-import { describe, expect, test, beforeEach, afterEach } from "bun:test";
+import { describe, expect, test, beforeEach, afterEach, spyOn } from "bun:test";
+import * as fs from "node:fs/promises";
 import {
   mkdtemp,
   readdir,
@@ -11,7 +12,7 @@ import {
   readlink,
   symlink,
 } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, sep } from "node:path";
 
@@ -26,7 +27,7 @@ import {
   getSkillChains,
   linkUnlessPresent,
 } from "./runtime-materializer";
-import { MAX_STAGGER_MS } from "./credentials-sync";
+import { MAX_STAGGER_MS, resolveAccount } from "./credentials-sync";
 import { discoverCodexSkillFiles } from "./codex-config";
 import type { ResolvedProfile } from "../../profiles/_types";
 
@@ -2022,6 +2023,17 @@ describe("materializeRuntime", () => {
       await readFile(join(second.runtimeDir, ".credentials.json"), "utf8"),
     );
     expect(creds.claudeAiOauth.refreshToken).toBe("live");
+
+    // Also when its login names another account than its settings: it is the only copy.
+    await writeFile(
+      join(second.runtimeDir, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "only", expiresAt: 9_000_000_000_000, accountUuid: "uuid-other" } }),
+    );
+    await writeFile(join(second.runtimeDir, ".cue-hash"), "0".repeat(64));
+    const third = await materializeRuntime({ ...args, credentialsSource: second.runtimeDir });
+    expect(third.rebuilt).toBe(true);
+    expect(await readFile(join(third.runtimeDir, ".credentials.json"), "utf8")).toContain("only");
+    expect(await readFile(join(third.runtimeDir, ".claude.json"), "utf8")).toContain("uuid-live");
   });
 
   test("credentialsSource: cache hit keeps a FILE .claude.json when the account matches", async () => {
@@ -2192,17 +2204,15 @@ describe("materializeRuntime", () => {
   });
 
   test("credentialsSource: the runtime gets the identity file its account was read from", async () => {
-    // `.claude/.claude.json` is an old leftover (A); the home-root file (B) is newer.
+    // `.claude/.claude.json` is an old leftover (A); the login names the home-root account (B).
     const home = join(root, "homeNewer");
     const credSrc = join(home, ".claude");
     await mkdir(credSrc, { recursive: true });
-    const leftover = join(credSrc, ".claude.json");
-    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
-    await utimes(leftover, new Date(1000), new Date(1000));
+    await writeFile(join(credSrc, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
     await writeFile(join(home, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-B" } }));
     await writeFile(
       join(credSrc, ".credentials.json"),
-      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "B" } }),
+      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "B", accountUuid: "uuid-B" } }),
     );
 
     const realHome = process.env.HOME;
@@ -2225,6 +2235,54 @@ describe("materializeRuntime", () => {
     }
   });
 
+  test("credentialsSource: a login of doubtful owner never gets an account name or replaces a runtime's own", async () => {
+    // The two identity files of `~/.claude` disagree and the login names no account.
+    const home = join(root, "homeDoubt");
+    const credSrc = join(home, ".claude");
+    await mkdir(credSrc, { recursive: true });
+    await writeFile(
+      join(credSrc, ".claude.json"),
+      JSON.stringify({ hasCompletedOnboarding: true, oauthAccount: { accountUuid: "uuid-A" } }),
+    );
+    await writeFile(join(home, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-B" } }));
+    const login = (refreshToken: string, expiresAt: number) =>
+      JSON.stringify({ claudeAiOauth: { refreshToken, expiresAt } });
+    await writeFile(join(credSrc, ".credentials.json"), login("unknown-1", 1_000));
+    const input = {
+      profile: { ...sampleProfile, name: "cred-doubtful" },
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+      userClaudeMd: "",
+      credentialsSource: credSrc,
+    };
+
+    const realHome = process.env.HOME;
+    process.env.HOME = home;
+    try {
+      const { runtimeDir } = await materializeRuntime(input);
+      const read = async (name: string) => JSON.parse(await readFile(join(runtimeDir, name), "utf8"));
+      expect((await read(".credentials.json")).claudeAiOauth.refreshToken).toBe("unknown-1");
+      expect((await read(".claude.json")).hasCompletedOnboarding).toBe(true);
+      expect((await read(".claude.json")).oauthAccount).toBeUndefined();
+
+      // The runtime signs in as A; the source then gets a later login of unknown owner.
+      await writeFile(join(runtimeDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
+      await writeFile(join(runtimeDir, ".credentials.json"), login("mine", 2_000));
+      await writeFile(join(credSrc, ".credentials.json"), login("unknown-2", 9_000));
+      for (const description of [sampleProfile.description, "force rebuild"]) {
+        const again = await materializeRuntime({ ...input, profile: { ...input.profile, description } });
+        expect(again.rebuilt).toBe(description === "force rebuild");
+        expect((await read(".credentials.json")).claudeAiOauth.refreshToken).toBe("mine");
+        expect((await read(".claude.json")).oauthAccount.accountUuid).toBe("uuid-A");
+      }
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
+  });
+
   test("credentialsSource: a file beside an explicit .claude folder stays out of the runtime", async () => {
     const project = join(root, "project");
     const credSrc = join(project, ".claude");
@@ -2237,7 +2295,7 @@ describe("materializeRuntime", () => {
       join(credSrc, ".credentials.json"),
       JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "mine" } }),
     );
-    const out = await materializeRuntime({
+    const input = {
       profile: { ...sampleProfile, name: "cred-explicit-dot-claude" },
       agent: "claude-code" as const,
       runtimeRoot: join(root, "runtime"),
@@ -2245,12 +2303,253 @@ describe("materializeRuntime", () => {
       mcpRegistry: { "claude-mem": { command: "claude-mem" } },
       userClaudeMd: "",
       credentialsSource: credSrc,
-    });
+    };
+    const out = await materializeRuntime(input);
     const file = join(out.runtimeDir, ".claude.json");
     const text = existsSync(file) ? await readFile(file, "utf8") : "";
     expect(text).not.toContain("uuid-other");
     expect(text).not.toContain("foreign");
+
+    // Nor does it count as an account switch that would sign the runtime out.
+    await rm(join(credSrc, ".credentials.json"));
+    await rm(file, { force: true });
+    await writeFile(file, JSON.stringify({ oauthAccount: { accountUuid: "uuid-mine" } }));
+    const again = await materializeRuntime(input);
+    expect(existsSync(join(again.runtimeDir, ".credentials.json"))).toBe(true);
+    expect(await readFile(file, "utf8")).toContain("uuid-mine");
   });
+
+  // Each case runs as a cache hit and as a rebuild.
+  for (const mode of ["cache hit", "rebuild"]) {
+    const setup = async (credSrc: string, runtimeFiles: Record<string, unknown>) => {
+      const input = {
+        profile: { ...sampleProfile, name: "cred-pairing" },
+        agent: "claude-code" as const,
+        runtimeRoot: join(root, "runtime"),
+        skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+        mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+        userClaudeMd: "",
+        credentialsSource: credSrc,
+      };
+      const { runtimeDir } = await materializeRuntime(input);
+      for (const name of [".claude.json", ".config.json", ".credentials.json"]) {
+        await rm(join(runtimeDir, name), { force: true });
+      }
+      for (const [name, value] of Object.entries(runtimeFiles)) {
+        await writeFile(join(runtimeDir, name), JSON.stringify(value));
+      }
+      const profile = mode === "rebuild" ? { ...input.profile, description: "force rebuild" } : input.profile;
+      const again = await materializeRuntime({ ...input, profile });
+      expect(again.rebuilt).toBe(mode === "rebuild");
+      const read = async (name: string) =>
+        existsSync(join(runtimeDir, name)) ? JSON.parse(await readFile(join(runtimeDir, name), "utf8")) : undefined;
+      return {
+        token: (await read(".credentials.json"))?.claudeAiOauth.refreshToken,
+        names: [
+          (await read(".claude.json"))?.oauthAccount?.accountUuid,
+          (await read(".config.json"))?.oauthAccount?.accountUuid,
+        ].filter(Boolean),
+      };
+    };
+    const named = (accountUuid: string) => ({ oauthAccount: { accountUuid } });
+    const login = (refreshToken: string, expiresAt: number, accountUuid?: string) => ({
+      claudeAiOauth: { refreshToken, expiresAt, accountUuid },
+    });
+    const source = async (dir: string, files: Record<string, unknown>) => {
+      await mkdir(dir, { recursive: true });
+      for (const [name, value] of Object.entries(files)) await writeFile(join(dir, name), JSON.stringify(value));
+      return dir;
+    };
+
+    test(`credentialsSource: an unnamed runtime login never gets the source's name (${mode})`, async () => {
+      const src = await source(join(root, "anonSrc"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("source", 1_000),
+      });
+      const out = await setup(src, { ".claude.json": {}, ".credentials.json": login("unknown", 9_000) });
+      expect(out).toEqual({ token: "source", names: ["uuid-A"] });
+    });
+
+    test(`credentialsSource: a first login in a runtime with only settings brings its name (${mode})`, async () => {
+      const src = await source(join(root, "firstSrc"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("source", 1_000),
+      });
+      const out = await setup(src, { ".claude.json": { numStartups: 1 } });
+      expect(out).toEqual({ token: "source", names: ["uuid-A"] });
+    });
+
+    test(`credentialsSource: a known login replaces a newer copy of doubtful owner (${mode})`, async () => {
+      const src = await source(join(root, "knownSrc"), {
+        ".claude.json": named("uuid-C"),
+        ".credentials.json": login("source", 1_000),
+      });
+      const out = await setup(src, {
+        ".claude.json": {},
+        ".credentials.json": { claudeAiOauth: { refreshToken: "doubt", expiresAt: 9_000, cueDoubt: ["uuid-A", "uuid-B"] } },
+      });
+      expect(out).toEqual({ token: "source", names: ["uuid-C"] });
+    });
+
+    for (const [state, sourceExpiry, token] of [
+      ["a later", 5_001 + MAX_STAGGER_MS, "source"],
+      ["a possibly staggered", 5_000 + MAX_STAGGER_MS, "copy"],
+      ["an earlier", 1_000, "copy"],
+    ] as const) {
+      test(`credentialsSource: a doubtful copy against ${state} doubtful login (${mode})`, async () => {
+        const src = await source(join(root, "stillDoubtSrc"), {
+          ".claude.json": named("uuid-A"),
+          ".credentials.json": login("source", sourceExpiry, "uuid-B"),
+        });
+        const out = await setup(src, {
+          ".claude.json": {},
+          ".credentials.json": { claudeAiOauth: { refreshToken: "copy", expiresAt: 5_000, cueDoubt: ["uuid-A", "uuid-B"] } },
+        });
+        expect(out).toEqual({ token, names: [] });
+      });
+    }
+
+    test(`credentialsSource: an emptied login does not keep out one of doubtful owner (${mode})`, async () => {
+      const src = await source(join(root, "emptySrc"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("of-B", 1_000, "uuid-B"),
+      });
+      const out = await setup(src, { ".claude.json": named("uuid-A"), ".credentials.json": login("", 9_000) });
+      expect(out).toEqual({ token: "of-B", names: [] });
+    });
+
+    test(`credentialsSource: the runtime login's own account counts as a switch (${mode})`, async () => {
+      const src = await source(join(root, "ownerSrc"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("source", 1_000),
+      });
+      const out = await setup(src, {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("of-B", 9_000, "uuid-B"),
+      });
+      expect(out).toEqual({ token: "source", names: ["uuid-A"] });
+    });
+
+    test(`credentialsSource: a source login never gets the contradicting name beside it (${mode})`, async () => {
+      const src = await source(join(root, "mixedSrc"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("of-B", 1_000, "uuid-B"),
+      });
+      const out = await setup(src, {});
+      expect(out).toEqual({ token: "of-B", names: [] });
+      // Nor does the login look certain there, or sync would carry it into B's folder.
+      expect(resolveAccount(join(root, "runtime", "cred-pairing", "claude")).uuid).toBeUndefined();
+    });
+
+    if (mode === "rebuild") {
+      test("credentialsSource: a login that became doubtful after it was staged loses its name", async () => {
+        const src = await source(join(root, "lateDoubtSrc"), {
+          ".claude.json": named("uuid-A"),
+          ".credentials.json": login("source", 1_000),
+        });
+        const parent = join(root, "runtime", "cred-pairing");
+        const original = fs.lstat;
+        let switched = false;
+        // The plugins are looked at between the staging of the login and the swap.
+        const spy = spyOn(fs, "lstat").mockImplementation(((...args: Parameters<typeof fs.lstat>) => {
+          if (!switched && String(args[0]) === join(src, "plugins") && existsSync(join(parent, "claude", ".cue-hash"))) {
+            const staged = readdirSync(parent).some(
+              (name) => name.startsWith("claude.tmp.") && existsSync(join(parent, name, ".credentials.json")),
+            );
+            if (staged) {
+              writeFileSync(join(src, ".credentials.json"), JSON.stringify(login("of-B", 2_000, "uuid-B")));
+              switched = true;
+            }
+          }
+          return Reflect.apply(original, fs, args);
+        }) as typeof fs.lstat);
+        try {
+          const out = await setup(src, {});
+          expect(switched).toBe(true);
+          expect(out).toEqual({ token: "of-B", names: [] });
+        } finally {
+          spy.mockRestore();
+        }
+      });
+    }
+
+    test(`credentialsSource: a migrated config comes along without its doubtful name (${mode})`, async () => {
+      const src = await source(join(root, "migratedSrc"), {
+        ".config.json": { ...named("uuid-A"), hasCompletedOnboarding: true, mcpServers: { mine: { command: "mine" } } },
+        ".credentials.json": login("of-B", 1_000, "uuid-B"),
+      });
+      const out = await setup(src, {});
+      expect(out).toEqual({ token: "of-B", names: [] });
+      const config = JSON.parse(await readFile(join(root, "runtime", "cred-pairing", "claude", ".config.json"), "utf8"));
+      expect(config.hasCompletedOnboarding).toBe(true);
+      expect(config.mcpServers.mine).toEqual({ command: "mine" });
+      expect(JSON.parse(await readFile(join(src, ".config.json"), "utf8")).oauthAccount.accountUuid).toBe("uuid-A");
+    });
+
+    test(`credentialsSource: a kept login keeps its own name beside a doubtful migrated config (${mode})`, async () => {
+      const src = await source(join(root, "keptSrc"), {
+        ".config.json": named("uuid-A"),
+        ".credentials.json": login("of-B", 1_000, "uuid-B"),
+      });
+      const out = await setup(src, { ".claude.json": named("uuid-A"), ".credentials.json": login("own", 9_000, "uuid-A") });
+      expect(out).toEqual({ token: "own", names: ["uuid-A"] });
+    });
+
+    test(`credentialsSource: a hint beside an emptied login does not sign the runtime out (${mode})`, async () => {
+      const project = await source(join(root, "hintedEmpty"), { ".claude.json": named("uuid-B") });
+      const src = await source(join(project, ".claude"), { ".credentials.json": login("", 0) });
+      const out = await setup(src, { ".config.json": named("uuid-A"), ".credentials.json": login("of-A", 9_000) });
+      expect(out).toEqual({ token: "of-A", names: ["uuid-A"] });
+    });
+
+    test(`credentialsSource: a named copy of a login that is in doubt now loses its name (${mode})`, async () => {
+      const src = await source(join(root, "lateDoubt"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("shared", 5_000, "uuid-B"),
+      });
+      const out = await setup(src, { ".claude.json": named("uuid-A"), ".credentials.json": login("shared", 5_000, "uuid-A") });
+      expect(out).toEqual({ token: "shared", names: [] });
+      expect(resolveAccount(join(root, "runtime", "cred-pairing", "claude")).uuid).toBeUndefined();
+    });
+
+    for (const [what, files, token, names] of [
+      ["an older login", { ".credentials.json": login("own", 1_000) }, "source", []],
+      ["no login", {}, "source", []],
+      ["a later login", { ".credentials.json": login("own", 9_000) }, "own", ["uuid-A"]],
+      ["the same login", { ".credentials.json": login("source", 5_000) }, "source", ["uuid-A"]],
+    ] as const) {
+      test(`credentialsSource: a hint for the same account beside a runtime with ${what} (${mode})`, async () => {
+        const project = await source(join(root, "hintedSame"), { ".claude.json": named("uuid-A") });
+        const src = await source(join(project, ".claude"), { ".credentials.json": login("source", 5_000) });
+        const out = await setup(src, { ".claude.json": named("uuid-A"), ...files });
+        expect(out).toEqual({ token, names: [...names] });
+      });
+    }
+
+    test(`credentialsSource: a login a minute older than the hinted one does not count as later (${mode})`, async () => {
+      // The staged copy's expiry is pulled forward by minutes; that must not decide it.
+      const expiry = Date.now() + 8 * 3_600_000;
+      const project = await source(join(root, "hintedMinute"), { ".claude.json": named("uuid-A") });
+      const src = await source(join(project, ".claude"), { ".credentials.json": login("source", expiry) });
+      const out = await setup(src, { ".claude.json": named("uuid-A"), ".credentials.json": login("own", expiry - 60_000) });
+      expect(out).toEqual({ token: "source", names: [] });
+    });
+
+    for (const stub of [false, true]) {
+      test(`credentialsSource: another account's name does not stay beside a hinted login (${mode}, stub ${stub})`, async () => {
+        const project = await source(join(root, "hinted"), { ".claude.json": named("uuid-B") });
+        const src = await source(join(project, ".claude"), {
+          ".credentials.json": login("source", 1_000),
+          ...(stub ? { ".claude.json": { numStartups: 1 } } : {}),
+        });
+        const out = await setup(src, {
+          ".claude.json": named("uuid-A"),
+          ".credentials.json": login("of-A", 9_000),
+        });
+        expect(out).toEqual({ token: "source", names: [] });
+      });
+    }
+  }
 
   test("credentialsSource: switching to an account without tokens drops the other account's", async () => {
     const credSrcA = join(root, "tokA");

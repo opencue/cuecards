@@ -26,8 +26,8 @@
  * touching `~/`.
  */
 
-import { chmod, copyFile, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { existsSync, readFileSync, statSync } from "node:fs";
+import { chmod, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { existsSync, readFileSync, readlinkSync, realpathSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 
@@ -37,6 +37,10 @@ interface CredentialsBlob {
     refreshToken?: string;
     expiresAt?: number;
     scopes?: string[];
+    /** The account the login belongs to; older clients leave it out. */
+    accountUuid?: string;
+    /** Set by cue on a copy whose owner was in doubt: the accounts it may belong to. */
+    cueDoubt?: string[];
   };
 }
 
@@ -60,8 +64,8 @@ export interface FreshestCandidate {
  */
 const accountUuidCache = new Map<string, { version: string; uuid: string | undefined }>();
 
-/** Cached `oauthAccount.accountUuid` of one file, with its write time. Synchronous: exit handlers cannot await. */
-function identityAt(path: string): { uuid: string; mtimeMs: number } | undefined {
+/** Cached `oauthAccount.accountUuid` of one file. Synchronous: exit handlers cannot await. */
+export function identityAt(path: string): string | undefined {
   try {
     const { ino, size, mtimeMs, ctimeMs } = statSync(path);
     const version = `${ino}:${size}:${mtimeMs}:${ctimeMs}`;
@@ -71,61 +75,200 @@ function identityAt(path: string): { uuid: string; mtimeMs: number } | undefined
       cached = { version, uuid };
       accountUuidCache.set(path, cached);
     }
-    return cached.uuid ? { uuid: cached.uuid, mtimeMs } : undefined;
+    return cached.uuid || undefined;
   } catch {
     return undefined;
   }
 }
 
 /**
- * The `.claude.json` that belongs to a config dir. The default `~/.claude` has a
+ * The account the login in a dir names itself, whatever the files beside it say.
+ * An emptied login names nobody: signing out proves no switch of accounts.
+ */
+export function loginOwner(dir: string): string | undefined {
+  try {
+    const blob = JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob;
+    return (hasLogin(dir) && blob?.claudeAiOauth?.accountUuid) || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The accounts a copied login may belong to, when it was in doubt; empty once it names its owner or is emptied. */
+export function loginDoubt(dir: string): string[] {
+  try {
+    const login = (JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob)?.claudeAiOauth;
+    return hasLogin(dir) && !login?.accountUuid && Array.isArray(login?.cueDoubt) ? login.cueDoubt : [];
+  } catch {
+    return [];
+  }
+}
+
+/** True when a dir holds a login that can still be refreshed; `{}` or an emptied one is none. */
+export function hasLogin(dir: string): boolean {
+  try {
+    const blob = JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob;
+    const token = blob?.claudeAiOauth?.refreshToken;
+    return typeof token === "string" && token.trim().length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/** True when two dirs hold the same login: one is a copy of the other, whatever name either carries. */
+export function sameLogin(dir: string, other: string): boolean {
+  if (!hasLogin(dir) || !hasLogin(other)) return false;
+  try {
+    const [a, b] = [dir, other].map(
+      (d) => (JSON.parse(readFileSync(join(d, ".credentials.json"), "utf8")) as CredentialsBlob).claudeAiOauth?.refreshToken,
+    );
+    return a === b;
+  } catch {
+    return false;
+  }
+}
+
+/** The file a login path stands for: a link's target, also when nothing is there (yet). */
+export function linkTarget(path: string): string {
+  let target = path;
+  for (let hops = 0; hops < 40; hops++) {
+    try {
+      target = resolve(realpathSync(dirname(target)), readlinkSync(target));
+    } catch {
+      break; // no link
+    }
+  }
+  return target;
+}
+
+/**
+ * True when `dir` holds a copy of doubtful owner and `sourceDir` has got a later login since.
+ * The copy's expiry may be pulled forward by the stagger, so only a wider gap proves "later".
+ */
+export function isOutdatedCopy(dir: string, sourceDir: string): boolean {
+  if (loginDoubt(dir).length === 0 || !hasLogin(sourceDir)) return false;
+  try {
+    const [copy, source] = [dir, sourceDir].map(
+      (d) => (JSON.parse(readFileSync(join(d, ".credentials.json"), "utf8")) as CredentialsBlob).claudeAiOauth,
+    );
+    const later = (source?.expiresAt ?? 0) > (copy?.expiresAt ?? 0) + MAX_STAGGER_MS;
+    return later && source?.refreshToken !== copy?.refreshToken;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The text of the login file at `path`, to be written to another dir as `uuid`'s.
+ * A login that names no account gets the name: only the files beside it say whose
+ * it is, and those stay behind, so the target's files could claim it for another
+ * account. `uuid` was decided earlier, so it is checked again around the read:
+ * throws when the login is no longer that account's, e.g. after a new sign-in.
+ */
+export function loginCopy(path: string, uuid: string | undefined): string {
+  const raw = readFileSync(path, "utf8");
+  const now = resolveAccount(dirname(path));
+  if (now.uuid !== uuid || now.doubt.length > 0 || readFileSync(path, "utf8") !== raw) {
+    throw new Error("the login belongs to another account");
+  }
+  if (!uuid) return raw;
+  const blob = JSON.parse(raw) as CredentialsBlob;
+  if (!blob?.claudeAiOauth || blob.claudeAiOauth.accountUuid === uuid) return raw;
+  blob.claudeAiOauth.accountUuid = uuid;
+  return JSON.stringify(blob);
+}
+
+/** The home-root `~/.claude.json` when `dir` is the default `~/.claude`; any other folder has none. */
+function homeRootFile(dir: string): string | undefined {
+  const home = process.env.HOME || homedir();
+  return resolve(dir) === resolve(home, ".claude") ? join(home, ".claude.json") : undefined;
+}
+
+/**
+ * The `.claude.json` to copy for a config dir. The default `~/.claude` has a
  * second one, the home-root `~/.claude.json`, which Claude uses when
- * CLAUDE_CONFIG_DIR is not set. When both name an account, the one written last
- * is in use: an old leftover in `~/.claude` once made cue take one account's
- * tokens for another's, so a rotation never reached the running sessions
- * (2026-12-30). A `.config.json` that names an account outranks both, so the
- * home-root file then counts only when it names the same one.
- *
- * Only for the default dir: another folder that happens to be called `.claude`
- * was chosen explicitly, and the file beside it is somebody else's.
- *
- * Whoever compares accounts and whoever copies the file must both ask here, or
- * one account's identity ends up next to another's tokens.
+ * CLAUDE_CONFIG_DIR is not set. The one that names the login's account belongs
+ * to the login; which was written last proves nothing, since any setting
+ * rewrites it. Without that evidence the in-dir one wins when it names an account.
+ * When both name the same account, the newer one has the current settings.
  */
 export function claudeJsonFile(dir: string): string {
   const own = join(dir, ".claude.json");
-  const home = process.env.HOME || homedir();
-  if (resolve(dir) !== resolve(home, ".claude")) return own;
-  const root = join(home, ".claude.json");
+  const root = homeRootFile(dir);
+  if (!root) return own;
   const inDir = identityAt(own);
   const homeRoot = identityAt(root);
   const config = identityAt(join(dir, ".config.json"));
-  if (config && homeRoot?.uuid !== config.uuid) return own;
-  if (inDir) return homeRoot && homeRoot.mtimeMs > inDir.mtimeMs ? root : own;
-  return existsSync(root) ? root : own;
+  if (config && homeRoot !== config) return own;
+  if (inDir && inDir === homeRoot) return statSync(root).mtimeMs > statSync(own).mtimeMs ? root : own;
+  const owner = loginOwner(dir) ?? config;
+  if (owner && homeRoot && inDir !== owner) return homeRoot === owner ? root : own;
+  return inDir || !existsSync(root) ? own : root;
 }
 
 /**
- * The account {@link claudeJsonFile} names. A `.claude` dir that names none
- * itself takes the file one level up, for comparison only: it is never copied.
+ * Every account the files of a dir name. `~/.claude` can hold an old leftover
+ * beside the home-root file; both count, unless `.config.json` settles it.
  */
-export function claudeJsonAccount(dir: string): string | undefined {
-  const uuid = identityAt(claudeJsonFile(dir))?.uuid;
-  if (uuid || basename(dir) !== ".claude" || identityAt(join(dir, ".config.json"))) return uuid;
-  return identityAt(join(dirname(dir), ".claude.json"))?.uuid;
+function namedAccounts(dir: string): string[] {
+  const config = identityAt(join(dir, ".config.json"));
+  const inDir = identityAt(join(dir, ".claude.json"));
+  const root = homeRootFile(dir);
+  const homeRoot = root && identityAt(root);
+  const names = config ? [config, homeRoot === config ? undefined : inDir] : [inDir, homeRoot];
+  return [...new Set(names.filter((uuid): uuid is string => !!uuid))];
 }
 
-/** True when both dirs name an account and not the same one: tokens must not be copied between them. */
-export function namesOtherAccount(a: string, b: string): boolean {
-  const accounts = (dir: string) => [identityAt(join(dir, ".config.json"))?.uuid, claudeJsonAccount(dir)].filter(Boolean);
-  const other = accounts(b);
-  return other.length > 0 && accounts(a).some((uuid) => other.some((o) => o !== uuid));
+export interface ResolvedAccount {
+  /** The account, when it is known. */
+  uuid?: string;
+  /** Only the file beside another `.claude` folder names it: it may be somebody else's. */
+  hint?: boolean;
+  /** The accounts it may be when the files and the login disagree; empty when there is no doubt. */
+  doubt: string[];
 }
 
 /**
- * Read the account a config dir belongs to: `<dir>/.config.json` or
- * {@link claudeJsonAccount}, which also looks at the home-root `.claude.json`
- * one level up when `dir` is a `.claude` config dir.
+ * Whose login a config dir holds: known, unknown (no `uuid`) or in doubt. The
+ * login may settle which of several names is right, but not contradict them all,
+ * nor `.config.json`, which is the one Claude reads when it is there.
+ * Synchronous: exit handlers cannot await.
+ */
+export function resolveAccount(dir: string): ResolvedAccount {
+  const names = namedAccounts(dir);
+  const owner = loginOwner(dir);
+  if (owner) {
+    const config = identityAt(join(dir, ".config.json"));
+    const agrees = config ? owner === config : names.length === 0 || names.includes(owner);
+    return agrees ? { uuid: owner, doubt: [] } : { doubt: [...new Set([owner, ...names])] };
+  }
+  const unsure = loginDoubt(dir);
+  if (unsure.length > 0) return { doubt: [...new Set([...unsure, ...names])] };
+  if (names.length > 1) return { doubt: names };
+  if (names.length === 1) return { uuid: names[0], doubt: [] };
+  const beside = basename(dir) === ".claude" ? identityAt(join(dirname(dir), ".claude.json")) : undefined;
+  return beside ? { uuid: beside, hint: true, doubt: [] } : { doubt: [] };
+}
+
+/**
+ * May a runtime's refreshed login be written back to its source? Not when either
+ * side is in doubt, nor when a runtime that names no account would write to a
+ * source that does: the source may have switched accounts since. A name that only
+ * a file beside the source gives does not prove whose login is in there either. A
+ * first sign-in in the runtime of a source without an account is let through.
+ */
+export function mayWriteBack(runtimeDir: string, sourceDir: string): boolean {
+  const runtime = resolveAccount(runtimeDir);
+  const source = resolveAccount(sourceDir);
+  if (runtime.doubt.length > 0 || source.doubt.length > 0) return false;
+  if (source.hint && hasLogin(sourceDir)) return false;
+  if (!runtime.uuid) return !source.uuid || source.hint === true;
+  return !source.uuid || source.uuid === runtime.uuid;
+}
+
+/**
+ * The known account of a config dir, from {@link resolveAccount}. That also looks at the home-root `.claude.json` one level up
+ * when `dir` is a `.claude` config dir.
  *
  * The fallback is load-bearing, not a nicety. With no CLAUDE_CONFIG_DIR set,
  * Claude Code keeps `oauthAccount` in `~/.claude.json` and leaves
@@ -139,19 +282,13 @@ export function namesOtherAccount(a: string, b: string): boolean {
  * fix. authmux account dirs and runtime dirs all carry identity in-dir, so the
  * `basename` gate keeps the fallback off them.
  *
- * Shares {@link claudeJsonAccount} with runtime-materializer's
- * `overlaySourceState`.
- *
- * Returns undefined when neither file exists or has the OAuth metadata.
+ * Returns undefined when nothing names an account, or when the names disagree.
  */
 async function readAccountUuid(dir: string): Promise<string | undefined> {
-  // Claude reads `.config.json` instead when it exists (see runtime-materializer).
-  // Two files naming two accounts: nobody can tell whose tokens lie here, so
-  // report "unknown", which keeps every sync direction from moving them.
-  const config = identityAt(join(dir, ".config.json"))?.uuid;
-  const legacy = claudeJsonAccount(dir);
-  if (config && legacy && config !== legacy) return undefined;
-  return config ?? legacy;
+  // Doubt is "unknown", which keeps every sync direction from moving the tokens. So is a
+  // hint: the file beside a `project/.claude` may be about somebody else's login.
+  const { uuid, hint } = resolveAccount(dir);
+  return hint ? undefined : uuid;
 }
 
 /**
@@ -235,6 +372,22 @@ export function staggerOffsetFor(runtimeKey: string): number {
   return (hash % STAGGER_BUCKETS) * STAGGER_STEP_MS;
 }
 
+/** The login in these bytes when it can still be refreshed. */
+function usableLogin(raw: string): { refreshToken: string; expiresAt: number } | undefined {
+  try {
+    const login = (JSON.parse(raw) as CredentialsBlob)?.claudeAiOauth;
+    if (typeof login?.refreshToken !== "string" || !login.refreshToken.trim()) return undefined;
+    return { refreshToken: login.refreshToken, expiresAt: login.expiresAt ?? 0 };
+  } catch {
+    return undefined;
+  }
+}
+
+/** When the login in these bytes expires; 0 when it cannot be refreshed, so it is never the later one. */
+export function loginExpiry(raw: string): number {
+  return usableLogin(raw)?.expiresAt ?? 0;
+}
+
 /**
  * Copy a credentials blob into a runtime with its expiry staggered.
  *
@@ -245,16 +398,38 @@ export function staggerOffsetFor(runtimeKey: string): number {
  *
  * Writes tmp + atomic rename like every other writer here, so a concurrent
  * reader never observes a partial file.
+ *
+ * `account` is the one the caller chose this login for: throws when the source
+ * holds another account's by now, or one in doubt or known only by a hint, when it
+ * has no login any more or one older than the target's, and when the target is not
+ * that account's.
  */
 export async function writeStaggeredCopy(
   sourcePath: string,
   targetPath: string,
   runtimeKey: string,
   now: number = Date.now(),
+  account?: string,
 ): Promise<void> {
   const tmp = `${targetPath}.cue-stagger.${process.pid}`;
   try {
-    const raw = await readFile(sourcePath, "utf8");
+    let raw = await readFile(sourcePath, "utf8");
+    let source = resolveAccount(dirname(sourcePath));
+    // The name must be that of these very bytes: a sign-in in between changes both.
+    let settled = false;
+    for (let tries = 0; tries < 3 && !settled; tries++) {
+      const again = await readFile(sourcePath, "utf8");
+      settled = again === raw;
+      if (!settled) {
+        raw = again;
+        source = resolveAccount(dirname(sourcePath));
+      }
+    }
+    if (account && (!settled || source.hint || source.uuid !== account)) {
+      throw new Error("the login belongs to another account");
+    }
+    const chosen = account ? usableLogin(raw) : undefined;
+    if (account && !chosen) throw new Error("the source holds no login");
     let out = raw;
     try {
       const parsed = JSON.parse(raw) as CredentialsBlob;
@@ -266,10 +441,34 @@ export async function writeStaggeredCopy(
           out = JSON.stringify(parsed);
         }
       }
+      // The copy names its account, so it is not nameless without the files beside it.
+      // In doubt it names none: the runtime lacks the files that contradict the login,
+      // so a name there would look certain and sync would carry the login on. The doubt
+      // goes along instead, or the copy would pass for one that nobody questioned.
+      const name = settled && !source.hint ? source.uuid : undefined;
+      const doubt = settled ? source.doubt : [...source.doubt, "unsettled"];
+      const login = parsed?.claudeAiOauth;
+      if (login && (login.accountUuid !== name || login.cueDoubt || doubt.length > 0)) {
+        delete login.accountUuid;
+        delete login.cueDoubt;
+        if (name) login.accountUuid = name;
+        else if (doubt.length > 0) login.cueDoubt = doubt;
+        out = JSON.stringify(parsed);
+      }
     } catch { /* unparseable — ship the bytes through untouched */ }
 
     await writeFile(tmp, out, { mode: 0o600 });
     await chmod(tmp, 0o600);
+    const held = account ? await readCredentials(dirname(targetPath)) : undefined;
+    // The target may have signed in to another account since the caller looked. Last before
+    // the swap, with no wait in between: a sign-in during the read above counts too.
+    const target = resolveAccount(dirname(targetPath));
+    if (account && (target.hint || target.uuid !== account)) {
+      throw new Error("the target belongs to another account");
+    }
+    if (chosen && held?.refreshToken.trim() && held.refreshToken !== chosen.refreshToken && held.expiresAt >= chosen.expiresAt) {
+      throw new Error("the target holds a later login");
+    }
     await rename(tmp, targetPath);
   } catch (error) {
     try { await rm(tmp, { force: true }); } catch { /* best-effort cleanup */ }
@@ -377,23 +576,26 @@ export async function syncFreshestToSource(
 
   // Only copy if the freshest candidate is *strictly* newer than source.
   // Equal expiresAt → keep source untouched (no benefit, avoids needless writes).
-  let sourceExpiresAt = 0;
-  try {
-    const raw = await readFile(sourcePath, "utf8");
-    const parsed = JSON.parse(raw) as CredentialsBlob;
-    sourceExpiresAt = parsed?.claudeAiOauth?.expiresAt ?? 0;
-  } catch { /* missing — anything is better */ }
-
-  if (freshest.expiresAt <= sourceExpiresAt) return { synced: false };
+  const isNewer = async (expiresAt: number): Promise<boolean> =>
+    expiresAt > ((await readCredentials(sourceDir))?.expiresAt ?? 0);
+  if (!(await isNewer(freshest.expiresAt))) return { synced: false };
 
   // Write atomically (tmp + rename, same dir → same filesystem) so a crash or a
   // concurrent reader never observes a half-written credentials file. Mirrors
   // the tmp+rename pattern used by rescueRuntimeCredentials.
   const tmp = `${sourcePath}.cue-sync.${process.pid}`;
   try {
-    await copyFile(freshest.path, tmp);
+    // Judged by these bytes: the candidate may have been emptied or replaced since it was chosen.
+    const login = loginCopy(freshest.path, freshest.accountUuid);
+    const expiresAt = loginExpiry(login);
+    await writeFile(tmp, login, { mode: 0o600 });
+    // The source may have signed in to another account, or got a later login, since the look above.
+    if (!(await isNewer(expiresAt)) || (await readAccountUuid(sourceDir)) !== freshest.accountUuid) {
+      await rm(tmp, { force: true });
+      return { synced: false };
+    }
     await rename(tmp, sourcePath);
-    return { synced: true, from: freshest.path, expiresAt: freshest.expiresAt };
+    return { synced: true, from: freshest.path, expiresAt };
   } catch {
     try { await rm(tmp, { force: true }); } catch { /* best-effort cleanup */ }
     return { synced: false };
@@ -472,7 +674,7 @@ export async function syncSourceToRuntimes(
         // must never be clobbered by the older source blob.
         if (held(await readCredentials(claudeDir)) !== "stale") continue;
 
-        await writeStaggeredCopy(sourcePath, target, claudeDir);
+        await writeStaggeredCopy(sourcePath, target, claudeDir, Date.now(), source.accountUuid);
         updated.push(target);
       } catch {
         // writeStaggeredCopy cleans up its own tmp file.
@@ -536,7 +738,7 @@ export async function pullFreshestToRuntime(
 
   const target = join(runtimeClaudeDir, ".credentials.json");
   try {
-    await writeStaggeredCopy(best.path, target, runtimeClaudeDir);
+    await writeStaggeredCopy(best.path, target, runtimeClaudeDir, Date.now(), mine.accountUuid);
     return { pulled: true, from: best.path, expiresAt: best.expiresAt };
   } catch {
     return { pulled: false };
@@ -721,6 +923,7 @@ export async function rescueRuntimeCredentials(
   // and an authmux account dir can both hold the same account, and stopping
   // at the first would leave the other with a dead rotated token.
   const rescuedTo: string[] = [];
+  let rescuedExpiresAt = cand.expiresAt;
   for (const dir of accountDirs) {
     const ownerUuid = await readAccountUuid(dir);
     if (ownerUuid !== cand.accountUuid) continue;
@@ -729,25 +932,29 @@ export async function rescueRuntimeCredentials(
     const dest = join(dir, ".credentials.json");
     try {
       // tmp lives next to dest so the rename is same-device atomic; the
-      // cross-device step (runtime → account dir) is the copyFile into tmp,
+      // cross-device step (runtime → account dir) is the write into tmp,
       // which a concurrent reader never sees.
       const tmp = `${dest}.cue-rescue.${process.pid}`;
-      await copyFile(cand.path, tmp);
-      // Re-check freshness right before the swap: the owning account may have
+      // Judged by these bytes: the runtime may have been signed out or changed since the look above.
+      const login = loginCopy(cand.path, cand.accountUuid);
+      const expiresAt = loginExpiry(login);
+      await writeFile(tmp, login, { mode: 0o600 });
+      // Re-check freshness and account right before the swap: the owning account may have
       // a LIVE session rotating tokens concurrently. A fresher token landing
       // between the check above and this rename must win. (A write inside
       // this final window can still lose — Claude Code's own writes are
       // atomic renames too, so the loser is a whole consistent file, and the
       // next launch's heal repairs it.)
-      if (cand.expiresAt <= await readOwnerExpiresAt(dir)) {
+      if (expiresAt <= await readOwnerExpiresAt(dir) || (await readAccountUuid(dir)) !== cand.accountUuid) {
         await rm(tmp, { force: true });
         continue;
       }
       await rename(tmp, dest);
       rescuedTo.push(dest);
+      rescuedExpiresAt = expiresAt;
     } catch { /* best-effort per dir — keep trying the others */ }
   }
 
   if (rescuedTo.length === 0) return { rescued: false };
-  return { rescued: true, to: rescuedTo.join(", "), expiresAt: cand.expiresAt };
+  return { rescued: true, to: rescuedTo.join(", "), expiresAt: rescuedExpiresAt };
 }

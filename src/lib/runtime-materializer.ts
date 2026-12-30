@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonAccount, claudeJsonFile } from "./credentials-sync";
+import { claudeJsonFile, hasLogin, identityAt, isOutdatedCopy, loginDoubt, loginOwner, resolveAccount, sameLogin } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1005,15 +1005,52 @@ async function atomicSwapRuntime(
   // comparison below is meaningless across accounts. Skip preservation
   // entirely and let the overlay's source state win.
   let sameAccount = true;
-  if (effectiveInput.credentialsSource) {
+  // The old runtime names no account, and the source's is known.
+  let anonymous = false;
+  const source = effectiveInput.credentialsSource ? resolveAccount(effectiveInput.credentialsSource) : undefined;
+  const doubtful = source?.doubt ?? [];
+  // The runtime is its own source: nothing was staged, so its files are the only copy there is.
+  const ownSource =
+    !!effectiveInput.credentialsSource && sameResolvedPath(effectiveInput.credentialsSource, runtimeDir);
+  if (ownSource) {
+    sameAccount = true;
+  } else if (effectiveInput.credentialsSource && doubtful.length > 0) {
+    // It may have been certain at the overlay: stage it again, or the staged login keeps
+    // a name that nobody vouches for any more. Without the files, or they would be kept.
+    for (const name of [".claude.json", ".config.json", ".credentials.json"]) {
+      await rm(join(tmpDir, name), { force: true });
+    }
+    await overlaySourceState(tmpDir, effectiveInput.credentialsSource, runtimeDir);
+    sameAccount = keepsOwnLogin(runtimeDir, doubtful, effectiveInput.credentialsSource);
+  } else if (effectiveInput.credentialsSource) {
     const srcUuid =
+      loginOwner(effectiveInput.credentialsSource) ??
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".config.json"))) ??
       (await accountUuidAt(claudeJsonFile(effectiveInput.credentialsSource)));
+    const stagedUuid = () => loginOwner(tmpDir) ?? identityAt(join(tmpDir, ".claude.json"));
+    // The source switched accounts since the overlay: stage the new one, or the old one's
+    // login would replace a runtime login that is right. Also when it was in doubt then
+    // and is known now: the staged login names nobody.
+    const staged = stagedUuid();
+    if (srcUuid && staged !== srcUuid && (staged || hasLogin(tmpDir))) {
+      await overlaySourceState(tmpDir, effectiveInput.credentialsSource, runtimeDir);
+    }
     // 2.1.x keeps the identity in .config.json; older clients in .claude.json.
     const oldConfig = await accountUuidAt(join(runtimeDir, ".config.json"));
     const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
-    // Either file naming another account makes the runtime's tokens doubtful.
-    if (srcUuid && [oldConfig, oldLegacy].some((uuid) => uuid && uuid !== srcUuid)) sameAccount = false;
+    // The login or either file naming another account makes the runtime's tokens doubtful.
+    // The staged identity counts too: a login since the overlay may have changed the source.
+    // A file beside another `.claude` folder is a hint, and counts only when a login comes with it.
+    const hint = source?.hint && hasLogin(tmpDir) ? source.uuid : undefined;
+    const sources = [srcUuid ?? hint, stagedUuid(), ...loginDoubt(tmpDir)].filter(Boolean);
+    const olds = [loginOwner(runtimeDir), ...loginDoubt(runtimeDir), oldConfig, oldLegacy].filter(Boolean);
+    anonymous = !!srcUuid && olds.length === 0;
+    if (olds.some((uuid) => sources.some((source) => source !== uuid))) sameAccount = false;
+    // Even when the hint agrees, the runtime's name must not pass to the login it hints at.
+    // Against the source itself: the staged copy's expiry is already pulled forward.
+    if (hint && !srcUuid && olds.length > 0 && !(await outlastsHintedLogin(runtimeDir, effectiveInput.credentialsSource))) {
+      sameAccount = false;
+    }
   }
   // `.config.json` is Claude Code 2.1.x's user config (session state, oauth
   // account, mcpServers). Dropping it on a rebuild would hand a migrated client
@@ -1049,7 +1086,14 @@ async function atomicSwapRuntime(
         "projects",
       ]
     : ["projects", "sessions"];
+  // An unnamed login would get the source's name here, and unnamed settings the source's
+  // login: the source's pair wins.
+  const identityFiles = [".claude.json", ".claude.json.cue-unused", ".config.json", ".credentials.json"];
+  // Beside a kept login the doubtful source's nameless `.config.json` would hide the
+  // runtime's own `.claude.json`, and with it the account's name.
+  if (sameAccount && doubtful.length > 0) await rm(join(tmpDir, ".config.json"), { force: true });
   for (const name of preserveFiles) {
+    if (anonymous && identityFiles.includes(name)) continue;
     const oldPath = join(runtimeDir, name);
     const newPath = join(tmpDir, name);
     try {
@@ -1068,7 +1112,8 @@ async function atomicSwapRuntime(
         // wins and stays logged in (the original intent of this preserve step).
         const oldExp = await credentialsExpiresAt(oldPath);
         const newExp = await credentialsExpiresAt(newPath);
-        if (oldExp <= newExp) continue; // source as-fresh-or-fresher → keep it
+        // In doubt the source's login may be another account's: keep the old pair.
+        if (oldExp <= newExp && doubtful.length === 0 && !ownSource) continue; // source as-fresh-or-fresher → keep it
       }
       // Remove whatever overlay put here (likely a symlink for .claude.json
       // or a copy for .credentials.json) so rename can replace it cleanly.
@@ -1643,6 +1688,27 @@ async function accountUuidAt(path: string): Promise<string | undefined> {
   }
 }
 
+/**
+ * True when a runtime has a usable login of its own that names no account outside `accounts`.
+ * An earlier copy of the doubtful source is not its own once the source has a later login,
+ * nor is a copy that got a name before the doubt arose: it takes over the doubt.
+ */
+function keepsOwnLogin(dir: string, accounts: string[], sourceDir: string): boolean {
+  if (loginDoubt(dir).length === 0 && sameLogin(dir, sourceDir)) return false;
+  const named = [loginOwner(dir), ...loginDoubt(dir), identityAt(join(dir, ".config.json")), identityAt(join(dir, ".claude.json"))];
+  return hasLogin(dir) && !isOutdatedCopy(dir, sourceDir) && named.every((uuid) => !uuid || accounts.includes(uuid));
+}
+
+/**
+ * True when the login in `dir` stays beside a source login that only a hint names: it is
+ * the later one, or the same. Any other would get a name that nobody has checked.
+ */
+async function outlastsHintedLogin(dir: string, sourceDir: string): Promise<boolean> {
+  if (sameLogin(dir, sourceDir)) return true;
+  const [own, source] = [dir, sourceDir].map((d) => credentialsExpiresAt(join(d, ".credentials.json")));
+  return hasLogin(dir) && (await own!) > (await source!);
+}
+
 function collectProfileMcps(
   profile: ResolvedProfile,
   agent: AgentKind,
@@ -1884,16 +1950,33 @@ async function overlaySourceState(
   // `oauthAccount` in `~/.claude.json`, not in `~/.claude/.claude.json`.
   // Read from the very file that is copied below, so a login in between cannot
   // make the two differ.
-  const srcAccount =
+  const srcNamed =
+    loginOwner(sourceDir) ??
     (await accountUuidAt(join(sourceDir, ".config.json"))) ??
-    (await accountUuidAt(sourceClaudeJson)) ??
-    claudeJsonAccount(sourceDir);
+    (await accountUuidAt(sourceClaudeJson));
+  const { uuid: resolved, doubt: doubtful } = resolveAccount(sourceDir);
+  // A file beside another `.claude` folder is a hint only (`resolved` without `srcNamed`):
+  // alone it proves no switch; with a login beside it, that login replaces the runtime's.
+  const srcAccount = srcNamed ?? (hasLogin(sourceDir) ? resolved : undefined);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison
   // below is a no-op when the files agree, and refusing to compare would put us
   // back on the unconditional stamp this guard exists to prevent.
-  const sameAccount = !srcAccount || [dstConfig, dstLegacy].every((uuid) => !uuid || uuid === srcAccount);
+  // In doubt whose login the source holds, a runtime keeps its own; one without
+  // gets the login with no account name, so sync cannot carry it to a wrong account.
+  const keepOwn = doubtful.length > 0 && keepsOwnLogin(targetDir, doubtful, sourceDir);
+  const dstNames = [loginOwner(targetDir), ...loginDoubt(targetDir), dstConfig, dstLegacy].filter(Boolean);
+  // A runtime that names no account would pair its login, or the one it gets now,
+  // with the wrong name or with none: the source's pair wins.
+  const anonymous = !!srcNamed && dstNames.length === 0;
+  // Even when the hint agrees, the runtime's name must not pass to the login it hints at.
+  const misnames =
+    !srcNamed && !!srcAccount && dstNames.length > 0 && !(await outlastsHintedLogin(targetDir, sourceDir));
+  const sameAccount =
+    doubtful.length > 0
+      ? keepOwn
+      : !srcAccount || (!anonymous && !misnames && dstNames.every((uuid) => uuid === srcAccount));
   // The tokens below follow the source, so the identity must too: a stale
   // `.config.json` would name the other account, and credentials-sync would then
   // write these tokens into that account's folder. Same trade-off as the
@@ -1919,12 +2002,13 @@ async function overlaySourceState(
 
   for (const name of entries) {
     if (CUE_MANAGED_ENTRIES.has(name)) continue;
+    if (keepOwn && [".claude.json", ".config.json", ".credentials.json"].includes(name)) continue;
     const targetPath = join(targetDir, name);
     // The account's `.claude.json` may be the home-root one, not in sourceDir.
     const sourcePath = name === ".claude.json" ? sourceClaudeJson : join(sourceDir, name);
     const isLegacyClaudeJson =
       name === ".claude.json" &&
-      (sourceDir === join(homedir(), ".claude") || sourcePath !== join(sourceDir, name));
+      (doubtful.length > 0 || sourceDir === join(homedir(), ".claude") || sourcePath !== join(sourceDir, name));
 
     let existingType: "symlink" | "other" | "missing" = "missing";
     try {
@@ -1937,7 +2021,9 @@ async function overlaySourceState(
     // .claude.json gets the same copy-not-symlink treatment as .credentials.json:
     // claude rewrites it atomically and we want per-profile session state, not
     // a shared one that gets clobbered when 2 profiles run concurrently.
-    const isCopyFile = name === ".credentials.json" || isLegacyClaudeJson;
+    // In doubt `.config.json` too: the copy goes without its account name.
+    const isCopyFile =
+      name === ".credentials.json" || isLegacyClaudeJson || (doubtful.length > 0 && name === ".config.json");
 
     if (existingType === "other" && !isCopyFile) {
       // Account-identity guard: .claude.json starts life as a symlink into the
@@ -1955,7 +2041,7 @@ async function overlaySourceState(
       if (name === ".claude.json") {
         const srcUuid = await accountUuidAt(sourcePath);
         const dstUuid = await accountUuidAt(targetPath);
-        if (srcUuid && dstUuid && srcUuid !== dstUuid) {
+        if (!sameAccount && srcUuid !== dstUuid) {
           try {
             // Copy to a sibling tmp + atomic rename — never leaves a window
             // where .claude.json is missing/partial while a concurrent claude
@@ -2030,6 +2116,9 @@ async function overlaySourceState(
           // rotation. See writeStaggeredCopy in credentials-sync.
           const { writeStaggeredCopy } = await import("./credentials-sync");
           await writeStaggeredCopy(sourcePath, targetPath, staggerKey);
+        } else if (doubtful.length > 0) {
+          const { oauthAccount: _unknown, ...rest } = JSON.parse(await readFile(sourcePath, "utf8"));
+          await writeFile(targetPath, JSON.stringify(rest, null, 2), { mode: 0o600 });
         } else {
           await copyFile(sourcePath, targetPath);
         }

@@ -1,12 +1,17 @@
-import { describe, expect, test, beforeEach, afterEach } from "bun:test";
-import { mkdtemp, mkdir, writeFile, readFile, rm, utimes } from "node:fs/promises";
+import { describe, expect, spyOn, test, beforeEach, afterEach } from "bun:test";
+import * as fs from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, utimes } from "node:fs/promises";
+import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
+  claudeJsonFile,
   findFreshestCredentials,
+  linkTarget,
   listKnownAccountDirs,
-  namesOtherAccount,
+  loginCopy,
+  mayWriteBack,
   nextReconcileDelayMs,
   pullFreshestToRuntime,
   readExpiresAt,
@@ -14,6 +19,7 @@ import {
   RECONCILE_IDLE_MS,
   RECONCILE_ROTATION_MS,
   rescueRuntimeCredentials,
+  resolveAccount,
   staggerOffsetFor,
   syncFreshestToSource,
   syncSourceToRuntimes,
@@ -22,7 +28,12 @@ import {
 } from "./credentials-sync";
 
 let root: string;
+const REAL_HOME = process.env.HOME;
 beforeEach(async () => { root = await mkdtemp(join(tmpdir(), "cue-credsync-")); });
+afterEach(() => {
+  if (REAL_HOME === undefined) delete process.env.HOME;
+  else process.env.HOME = REAL_HOME;
+});
 afterEach(async () => { await rm(root, { recursive: true, force: true }); });
 
 const UUID_A = "aaaaaaaa-1111-2222-3333-444444444444";
@@ -54,6 +65,7 @@ async function writeAccountDir(dir: string, uuid: string | undefined, creds: Cre
  * Claude Code's real layout when no CLAUDE_CONFIG_DIR is set: `oauthAccount`
  * lives in the home-root `~/.claude.json`, while `~/.claude/.claude.json` is a
  * settings-only stub. Returns the `.claude` dir to pass as source/account dir.
+ * Only the real home's `~/.claude.json` counts, so a test that needs it points HOME at `home`.
  */
 async function writeDefaultAccountDir(home: string, uuid: string, creds: Creds): Promise<string> {
   const dir = join(home, ".claude");
@@ -69,6 +81,7 @@ async function writeDefaultAccountDir(home: string, uuid: string, creds: Creds):
 
 describe("home-root .claude.json fallback", () => {
   test("finds a fresher runtime for a default ~/.claude source", async () => {
+    process.env.HOME = join(root, "home");
     // Regression: reading identity only from `<dir>/.claude.json` reported the
     // DEFAULT account as unknown, so every heal here silently no-op'd for it and
     // the runtimes each drifted onto their own dead rotated token.
@@ -87,6 +100,7 @@ describe("home-root .claude.json fallback", () => {
   });
 
   test("adopts into a runtime from a default ~/.claude account dir", async () => {
+    process.env.HOME = join(root, "home");
     const accountDir = await writeDefaultAccountDir(join(root, "home"), UUID_A, {
       refreshToken: "rt-new",
       expiresAt: 9999,
@@ -100,6 +114,7 @@ describe("home-root .claude.json fallback", () => {
   });
 
   test("publishes a runtime's rotation back to a default ~/.claude account dir", async () => {
+    process.env.HOME = join(root, "home");
     const accountDir = await writeDefaultAccountDir(join(root, "home"), UUID_A, {
       refreshToken: "rt-old",
       expiresAt: 1000,
@@ -146,27 +161,55 @@ describe("home-root .claude.json fallback", () => {
     expect(out?.refreshToken).toBe("rt-live-a");
   });
 
-  test("an old leftover in ~/.claude loses to a home-root file written later", async () => {
+  test("an old leftover in ~/.claude loses when the login names the home-root account", async () => {
     const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-b-new", expiresAt: 9999 });
-    const leftover = join(dir, ".claude.json");
-    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
-    await utimes(leftover, new Date(1000), new Date(1000));
+    await writeFile(
+      join(dir, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "rt-b-new", expiresAt: 9999, accountUuid: UUID_B } }),
+    );
+    await writeFile(join(dir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
 
     const mine = join(root, "runtime", "b", "claude");
     const foreign = join(root, "runtime", "a", "claude");
     await writeAccountDir(mine, UUID_B, { refreshToken: "rt-b-old", expiresAt: 1000 });
     await writeAccountDir(foreign, UUID_A, { refreshToken: "rt-a", expiresAt: 1000 });
 
-    // A folder that is only called `.claude` was chosen explicitly: its own identity wins.
-    expect(namesOtherAccount(foreign, dir)).toBe(false);
+    // Only called `.claude`, so the file beside it does not count: identity and login disagree.
+    expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(false);
+    expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
 
     const realHome = process.env.HOME;
     process.env.HOME = join(root, "home");
     try {
       expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
       expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
-      expect(namesOtherAccount(foreign, dir)).toBe(true);
-      expect(namesOtherAccount(mine, dir)).toBe(false);
+      expect(mayWriteBack(foreign, dir)).toBe(false);
+      expect(mayWriteBack(mine, dir)).toBe(true);
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
+  });
+
+  test("a newer home-root file alone does not claim the login in ~/.claude", async () => {
+    // Editing any setting rewrites `~/.claude.json`; the login here is still A's.
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-a-new", expiresAt: 9999 });
+    const inDir = join(dir, ".claude.json");
+    await writeFile(inDir, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await utimes(inDir, new Date(1000), new Date(1000));
+    const b = join(root, "runtime", "b", "claude");
+    await writeAccountDir(b, UUID_B, { refreshToken: "rt-b", expiresAt: 1000 });
+
+    const realHome = process.env.HOME;
+    process.env.HOME = join(root, "home");
+    try {
+      expect((await pullFreshestToRuntime(b, [dir])).pulled).toBe(false);
+      expect(mayWriteBack(b, dir)).toBe(false);
+
+      // Nor does the in-dir name: an older client may have rotated B's login here without naming it.
+      const a = join(root, "runtime", "a", "claude");
+      await writeAccountDir(a, UUID_A, { refreshToken: "rt-a", expiresAt: 1000 });
+      expect((await pullFreshestToRuntime(a, [dir])).pulled).toBe(false);
     } finally {
       if (realHome === undefined) delete process.env.HOME;
       else process.env.HOME = realHome;
@@ -186,7 +229,7 @@ describe("home-root .claude.json fallback", () => {
     const realHome = process.env.HOME;
     process.env.HOME = join(root, "home");
     try {
-      expect(namesOtherAccount(mine, dir)).toBe(false);
+      expect(mayWriteBack(mine, dir)).toBe(true);
       expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
     } finally {
       if (realHome === undefined) delete process.env.HOME;
@@ -200,8 +243,302 @@ describe("home-root .claude.json fallback", () => {
     const mine = join(root, "runtime", "a", "claude");
     await writeAccountDir(mine, UUID_A, { refreshToken: "rt-a-old", expiresAt: 1000 });
 
-    expect(namesOtherAccount(mine, dir)).toBe(false);
+    expect(mayWriteBack(mine, dir)).toBe(true);
     expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
+  });
+});
+
+describe("mayWriteBack", () => {
+  const login = { refreshToken: "rt", expiresAt: 1000 };
+
+  test("an unnamed runtime login never reaches a source that names its account", async () => {
+    const runtime = join(root, "runtime");
+    const named = join(root, "named");
+    const unnamed = join(root, "unnamed");
+    await writeAccountDir(runtime, undefined, login);
+    await writeAccountDir(named, UUID_A, login);
+    await writeAccountDir(unnamed, undefined, undefined);
+    expect(mayWriteBack(runtime, named)).toBe(false);
+    // A first sign-in inside the runtime still has to get out.
+    expect(mayWriteBack(runtime, unnamed)).toBe(true);
+  });
+
+  test("a login that contradicts its identity file is in doubt on either side", async () => {
+    const mixed = join(root, "mixed");
+    const b = join(root, "b");
+    await writeAccountDir(mixed, UUID_A, undefined);
+    await writeFile(
+      join(mixed, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { ...login, accountUuid: UUID_B } }),
+    );
+    await writeAccountDir(b, UUID_B, login);
+    expect(resolveAccount(mixed)).toEqual({ doubt: [UUID_B, UUID_A] });
+    expect(mayWriteBack(mixed, b)).toBe(false);
+    expect(mayWriteBack(b, mixed)).toBe(false);
+  });
+});
+
+describe("a source that only a file beside it names", () => {
+  async function hintedSource(login: object | undefined): Promise<string> {
+    const dir = join(root, "project", ".claude");
+    await mkdir(dir, { recursive: true });
+    await writeFile(join(root, "project", ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    if (login) await writeFile(join(dir, ".credentials.json"), JSON.stringify({ claudeAiOauth: login }));
+    return dir;
+  }
+
+  test("a login already in there is not overwritten, a first sign-in gets out", async () => {
+    const runtime = join(root, "runtime");
+    await writeAccountDir(runtime, UUID_A, { refreshToken: "of-A", expiresAt: 9000 });
+    // Nothing proves that the login in the source is A's.
+    expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "of-B", expiresAt: 1000 }))).toBe(false);
+    expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "", expiresAt: 0 }))).toBe(true);
+  });
+
+  test("a runtime that names no account does not overwrite it either", async () => {
+    const runtime = join(root, "nameless");
+    await writeAccountDir(runtime, undefined, { refreshToken: "unknown", expiresAt: 9000 });
+    expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "of-B", expiresAt: 1000 }))).toBe(false);
+    expect(mayWriteBack(runtime, await hintedSource({ refreshToken: "", expiresAt: 0 }))).toBe(true);
+  });
+});
+
+describe("ownership after a copy", () => {
+  test("an emptied login is no longer in doubt", async () => {
+    const dir = join(root, "emptied");
+    await writeAccountDir(dir, UUID_A, undefined);
+    const path = join(dir, ".credentials.json");
+    const cueDoubt = [UUID_A, UUID_B];
+    await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "rt", expiresAt: 1000, cueDoubt } }));
+    expect(resolveAccount(dir).uuid).toBeUndefined();
+    await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "", expiresAt: 0, cueDoubt } }));
+    expect(resolveAccount(dir)).toEqual({ uuid: UUID_A, doubt: [] });
+  });
+
+  for (const [what, blob] of [
+    ["signed out", {}],
+    ["was emptied", { claudeAiOauth: { refreshToken: "", expiresAt: 0 } }],
+    ["got an older login", { claudeAiOauth: { refreshToken: "older", expiresAt: 500 } }],
+  ] as const) {
+    test(`a staggered copy refuses a source that ${what} since it was chosen`, async () => {
+      const [source, target] = [join(root, "source-a"), join(root, "target")];
+      await writeAccountDir(source, UUID_A, undefined);
+      await writeFile(join(source, ".credentials.json"), JSON.stringify(blob));
+      await writeAccountDir(target, UUID_A, { refreshToken: "live", expiresAt: 1000 });
+      const to = join(target, ".credentials.json");
+      await expect(writeStaggeredCopy(join(source, ".credentials.json"), to, target, Date.now(), UUID_A)).rejects.toThrow();
+      expect(await readFile(to, "utf8")).toContain("live");
+    });
+  }
+
+  test("a login that contradicts .config.json is in doubt, whatever .claude.json says", async () => {
+    const dir = join(root, "conflict");
+    await writeAccountDir(dir, UUID_B, undefined);
+    await writeFile(join(dir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await writeFile(
+      join(dir, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "rt", expiresAt: 1000, accountUuid: UUID_B } }),
+    );
+    expect(resolveAccount(dir).uuid).toBeUndefined();
+    expect(resolveAccount(dir).doubt.sort()).toEqual([UUID_A, UUID_B].sort());
+  });
+
+  for (const way of ["rescue", "sync"]) {
+    test(`an unnamed login keeps its account in a folder with another name beside it (${way})`, async () => {
+      // Only the login here says A; the file beside the folder says B.
+      const project = join(root, "project");
+      const dir = join(project, ".claude");
+      await mkdir(dir, { recursive: true });
+      await writeFile(join(project, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_B } }));
+      await writeFile(
+        join(dir, ".credentials.json"),
+        JSON.stringify({ claudeAiOauth: { refreshToken: "old", expiresAt: 1000, accountUuid: UUID_A } }),
+      );
+      const runtime = join(root, "runtime", "a", "claude");
+      await writeAccountDir(runtime, UUID_A, { refreshToken: "new", expiresAt: 9000 });
+
+      if (way === "rescue") expect((await rescueRuntimeCredentials(runtime, [dir])).rescued).toBe(true);
+      else expect((await syncFreshestToSource(dir, join(root, "runtime"))).synced).toBe(true);
+      const blob = JSON.parse(await readFile(join(dir, ".credentials.json"), "utf8"));
+      expect(blob.claudeAiOauth.refreshToken).toBe("new");
+      expect(resolveAccount(dir)).toEqual({ uuid: UUID_A, doubt: [] });
+    });
+  }
+
+  test("a runtime's copy names the source's account, but not one only guessed", async () => {
+    const source = join(root, "accounts", "a");
+    await writeAccountDir(source, UUID_A, { refreshToken: "rt", expiresAt: 1000 });
+    const copy = join(root, "copy.json");
+    await writeStaggeredCopy(join(source, ".credentials.json"), copy, "/runtime/alpha/claude");
+    expect(JSON.parse(await readFile(copy, "utf8")).claudeAiOauth.accountUuid).toBe(UUID_A);
+
+    const guessed = join(root, "home", ".claude");
+    await mkdir(guessed, { recursive: true });
+    await writeFile(join(root, "home", ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_B } }));
+    await writeFile(join(guessed, ".credentials.json"), JSON.stringify({ claudeAiOauth: { refreshToken: "rt", expiresAt: 1000 } }));
+    await writeStaggeredCopy(join(guessed, ".credentials.json"), copy, "/runtime/alpha/claude");
+    expect(JSON.parse(await readFile(copy, "utf8")).claudeAiOauth.accountUuid).toBeUndefined();
+  });
+
+  test("a runtime's copy names nobody when the source is in doubt", async () => {
+    const source = join(root, "accounts", "mixed");
+    await writeAccountDir(source, UUID_A, undefined);
+    await writeFile(
+      join(source, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "rt", expiresAt: 1000, accountUuid: UUID_B } }),
+    );
+    const copy = join(root, "copy.json");
+    await writeStaggeredCopy(join(source, ".credentials.json"), copy, "/runtime/alpha/claude");
+    const { claudeAiOauth } = JSON.parse(await readFile(copy, "utf8"));
+    expect(claudeAiOauth.refreshToken).toBe("rt");
+    expect(claudeAiOauth.accountUuid).toBeUndefined();
+    expect(claudeAiOauth.cueDoubt.sort()).toEqual([UUID_A, UUID_B].sort());
+  });
+
+  test("a copy of doubtful owner is not written back to a folder that only a file beside it names", async () => {
+    const source = join(root, "accounts", "mixed");
+    await writeAccountDir(source, UUID_A, undefined);
+    await writeFile(
+      join(source, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "rt", expiresAt: 1000, accountUuid: UUID_B } }),
+    );
+    const runtime = join(root, "doubtful-runtime");
+    const hinted = join(root, "hinted", ".claude");
+    await mkdir(runtime, { recursive: true });
+    await mkdir(hinted, { recursive: true });
+    await writeFile(join(root, "hinted", ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-C" } }));
+    await writeStaggeredCopy(join(source, ".credentials.json"), join(runtime, ".credentials.json"), runtime);
+    expect(mayWriteBack(runtime, hinted)).toBe(false);
+  });
+
+  test("a staggered copy refuses a source that changed accounts since it was chosen", async () => {
+    const source = join(root, "switched");
+    await writeAccountDir(source, UUID_B, { refreshToken: "rt-B", expiresAt: 1000 });
+    await writeAccountDir(join(root, "mine"), UUID_A, undefined);
+    const copy = join(root, "mine", ".credentials.json");
+    await writeFile(copy, "mine");
+    const path = join(source, ".credentials.json");
+    await expect(writeStaggeredCopy(path, copy, "/runtime/alpha/claude", Date.now(), UUID_A)).rejects.toThrow();
+    expect(await readFile(copy, "utf8")).toBe("mine");
+  });
+
+  test("a staggered copy refuses a source that only a file beside it names by now", async () => {
+    const source = join(root, "project", ".claude");
+    await mkdir(source, { recursive: true });
+    await writeFile(join(root, "project", ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    const path = join(source, ".credentials.json");
+    await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "unknown", expiresAt: 1000 } }));
+    await writeAccountDir(join(root, "mine"), UUID_A, undefined);
+    const copy = join(root, "mine", ".credentials.json");
+    await writeFile(copy, "mine");
+    await expect(writeStaggeredCopy(path, copy, "/runtime/alpha/claude", Date.now(), UUID_A)).rejects.toThrow();
+    expect(await readFile(copy, "utf8")).toBe("mine");
+  });
+
+  test("a staggered copy refuses a target that changed accounts since it was chosen", async () => {
+    const source = join(root, "source-a");
+    const target = join(root, "target");
+    await writeAccountDir(source, UUID_A, { refreshToken: "rt-A", expiresAt: 9999 });
+    await writeAccountDir(target, UUID_B, { refreshToken: "rt-B", expiresAt: 1000 });
+    const [from, to] = [source, target].map((dir) => join(dir, ".credentials.json")) as [string, string];
+    await expect(writeStaggeredCopy(from, to, target, Date.now(), UUID_A)).rejects.toThrow("target");
+    expect(await readFile(to, "utf8")).toContain("rt-B");
+
+    await writeAccountDir(target, UUID_A, undefined);
+    await writeStaggeredCopy(from, to, target, Date.now(), UUID_A);
+    expect(await readFile(to, "utf8")).toContain("rt-A");
+  });
+
+  test("a staggered copy refuses a target that signs in to another account while it is read", async () => {
+    const source = join(root, "source-a");
+    const target = join(root, "target");
+    await writeAccountDir(source, UUID_A, { refreshToken: "rt-A", expiresAt: 9999 });
+    await writeAccountDir(target, UUID_A, { refreshToken: "old-A", expiresAt: 1000 });
+    const [from, to] = [source, target].map((dir) => join(dir, ".credentials.json")) as [string, string];
+    const read = fs.readFile;
+    let signedIn = false;
+    const spy = spyOn(fs, "readFile").mockImplementation((async (...args: Parameters<typeof fs.readFile>) => {
+      const raw = await read(...args);
+      if (String(args[0]) === to && !signedIn) {
+        signedIn = true;
+        await writeAccountDir(target, UUID_B, { refreshToken: "rt-B", expiresAt: 500 });
+      }
+      return raw;
+    }) as typeof fs.readFile);
+    try {
+      await expect(writeStaggeredCopy(from, to, target, Date.now(), UUID_A)).rejects.toThrow("target");
+    } finally {
+      spy.mockRestore();
+    }
+    expect(signedIn).toBe(true);
+    expect(await readFile(to, "utf8")).toContain("rt-B");
+  });
+
+  test.each([
+    ["sync", "emptied", { refreshToken: "", expiresAt: 9000 }],
+    ["sync", "older", { refreshToken: "older", expiresAt: 500 }],
+    ["rescue", "emptied", { refreshToken: "", expiresAt: 9000 }],
+    ["rescue", "older", { refreshToken: "older", expiresAt: 500 }],
+  ] as const)("%s keeps the account's login when the runtime's was %s after it was chosen", async (way, _what, later) => {
+    const account = join(root, "account");
+    const runtime = join(root, "runtime", "p", "claude");
+    await writeAccountDir(account, UUID_A, { refreshToken: "kept", expiresAt: 1000 });
+    await writeAccountDir(runtime, UUID_A, { refreshToken: "chosen", expiresAt: 9000 });
+    const dest = join(account, ".credentials.json");
+    const read = fs.readFile;
+    let reads = 0;
+    const spy = spyOn(fs, "readFile").mockImplementation((async (...args: Parameters<typeof fs.readFile>) => {
+      const raw = await read(...args);
+      // Both ways compare with the account's login after choosing the runtime's; change it there.
+      const chosen = way === "sync" ? 2 : 1;
+      if (String(args[0]) === dest && ++reads === chosen) {
+        await writeAccountDir(runtime, UUID_A, later);
+      }
+      return raw;
+    }) as typeof fs.readFile);
+    try {
+      if (way === "sync") expect((await syncFreshestToSource(account, join(root, "runtime"))).synced).toBe(false);
+      else expect((await rescueRuntimeCredentials(runtime, [account])).rescued).toBe(false);
+    } finally {
+      spy.mockRestore();
+    }
+    expect(await readFile(join(runtime, ".credentials.json"), "utf8")).not.toContain("chosen");
+    expect(await readFile(dest, "utf8")).toContain("kept");
+  });
+
+  test("the newer settings file counts when both in and beside ~/.claude name one account", async () => {
+    process.env.HOME = join(root, "home");
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_A, { refreshToken: "rt", expiresAt: 1000 });
+    const own = join(dir, ".claude.json");
+    const beside = join(root, "home", ".claude.json");
+    await writeFile(own, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await utimes(own, new Date(1000), new Date(1000));
+    expect(claudeJsonFile(dir)).toBe(beside);
+    await utimes(beside, new Date(500), new Date(500));
+    expect(claudeJsonFile(dir)).toBe(own);
+  });
+
+  test("an emptied login names nobody", async () => {
+    const dir = join(root, "signed-out");
+    await writeAccountDir(dir, UUID_A, undefined);
+    await writeFile(
+      join(dir, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "", expiresAt: 0, accountUuid: UUID_B } }),
+    );
+    expect(resolveAccount(dir)).toEqual({ uuid: UUID_A, doubt: [] });
+  });
+
+  test("loginCopy refuses a folder that changed accounts since it was chosen", async () => {
+    const dir = join(root, "switched");
+    await writeAccountDir(dir, UUID_B, { refreshToken: "rt", expiresAt: 1000 });
+    expect(() => loginCopy(join(dir, ".credentials.json"), UUID_A)).toThrow();
+  });
+
+  test("loginCopy refuses a login that names somebody else", async () => {
+    const path = join(root, ".credentials.json");
+    await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "rt", accountUuid: UUID_B } }));
+    expect(() => loginCopy(path, UUID_A)).toThrow();
+    expect(JSON.parse(loginCopy(path, UUID_B)).claudeAiOauth.accountUuid).toBe(UUID_B);
   });
 });
 
@@ -397,6 +734,48 @@ describe("syncFreshestToSource", () => {
     expect(result.synced).toBe(false);
   });
 
+  test("leaves a folder alone that only a file beside it names", async () => {
+    const project = join(root, "project");
+    const src = join(project, ".claude");
+    await writeAccountDir(src, undefined, { refreshToken: "somebody", expiresAt: 1000 });
+    await writeAccountDir(project, UUID_A, undefined);
+    await writeAccountDir(join(root, "rt", "p1", "claude"), UUID_A, { refreshToken: "of-A", expiresAt: 9999 });
+    expect(await syncFreshestToSource(src, join(root, "rt"))).toEqual({ synced: false });
+    expect(await readFile(join(src, ".credentials.json"), "utf8")).toContain("somebody");
+  });
+
+  for (const [what, uuid, expiresAt] of [
+    ["another account", UUID_B, 2000],
+    ["a later login", UUID_A, 9000],
+  ] as const) {
+    test(`leaves the source alone when it got ${what} meanwhile`, async () => {
+      const sourceDir = join(root, "source");
+      await writeAccountDir(sourceDir, UUID_A, { refreshToken: "rt-stale", expiresAt: 1000 });
+      await writeAccountDir(join(root, "rt", "core", "claude"), UUID_A, { refreshToken: "rt-fresh", expiresAt: 5000 });
+      const original = fs.writeFile;
+      let switched = false;
+      // The sign-in lands while the copy is being staged.
+      const spy = spyOn(fs, "writeFile").mockImplementation((async (...args: Parameters<typeof fs.writeFile>) => {
+        await original(...args);
+        if (!switched && String(args[0]).includes(".cue-sync.")) {
+          switched = true;
+          writeFileSync(join(sourceDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: uuid } }));
+          writeFileSync(
+            join(sourceDir, ".credentials.json"),
+            JSON.stringify({ claudeAiOauth: { refreshToken: "signed-in", expiresAt } }),
+          );
+        }
+      }) as typeof fs.writeFile);
+      try {
+        expect(await syncFreshestToSource(sourceDir, join(root, "rt"))).toEqual({ synced: false });
+        expect(switched).toBe(true);
+      } finally {
+        spy.mockRestore();
+      }
+      expect(await readFile(join(sourceDir, ".credentials.json"), "utf8")).toContain("signed-in");
+    });
+  }
+
   test("does not cross-contaminate across accountUuids", async () => {
     const sourceDir = join(root, "source");
     await writeAccountDir(sourceDir, UUID_A, { refreshToken: "rt-A", expiresAt: 1000 });
@@ -412,6 +791,20 @@ describe("syncFreshestToSource", () => {
 
     const after = JSON.parse(await readFile(join(sourceDir, ".credentials.json"), "utf8"));
     expect(after.claudeAiOauth.refreshToken).toBe("rt-A");
+  });
+});
+
+describe("linkTarget", () => {
+  test("follows a link to the file it stands for, also when that is missing", async () => {
+    await mkdir(join(root, "shared"));
+    await mkdir(join(root, "account"));
+    const real = await fs.realpath(root);
+    const link = join(root, "account", ".credentials.json");
+    await symlink("../shared/login.json", link);
+    expect(linkTarget(link)).toBe(join(real, "shared", "login.json"));
+    await writeFile(join(root, "shared", "login.json"), "{}");
+    expect(linkTarget(link)).toBe(join(real, "shared", "login.json"));
+    expect(linkTarget(join(root, "plain.json"))).toBe(join(root, "plain.json"));
   });
 });
 
