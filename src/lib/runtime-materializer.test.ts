@@ -11,6 +11,7 @@ import {
   readlink,
   symlink,
 } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, sep } from "node:path";
 
@@ -2188,6 +2189,94 @@ describe("materializeRuntime", () => {
       await readFile(join(second.runtimeDir, ".credentials.json"), "utf8"),
     );
     expect(creds.claudeAiOauth.refreshToken).toBe("B");
+  });
+
+  test("credentialsSource: the runtime gets the identity file its account was read from", async () => {
+    // `.claude/.claude.json` is an old leftover (A); the home-root file (B) is newer.
+    const home = join(root, "homeNewer");
+    const credSrc = join(home, ".claude");
+    await mkdir(credSrc, { recursive: true });
+    const leftover = join(credSrc, ".claude.json");
+    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
+    await utimes(leftover, new Date(1000), new Date(1000));
+    await writeFile(join(home, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-B" } }));
+    await writeFile(
+      join(credSrc, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "B" } }),
+    );
+
+    const realHome = process.env.HOME;
+    process.env.HOME = home;
+    try {
+      const out = await materializeRuntime({
+        profile: { ...sampleProfile, name: "cred-newer-home-root" },
+        agent: "claude-code" as const,
+        runtimeRoot: join(root, "runtime"),
+        skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+        mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+        userClaudeMd: "",
+        credentialsSource: credSrc,
+      });
+      const identity = JSON.parse(await readFile(join(out.runtimeDir, ".claude.json"), "utf8"));
+      expect(identity.oauthAccount.accountUuid).toBe("uuid-B");
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
+  });
+
+  test("credentialsSource: a file beside an explicit .claude folder stays out of the runtime", async () => {
+    const project = join(root, "project");
+    const credSrc = join(project, ".claude");
+    await mkdir(credSrc, { recursive: true });
+    await writeFile(
+      join(project, ".claude.json"),
+      JSON.stringify({ oauthAccount: { accountUuid: "uuid-other" }, mcpServers: { foreign: { command: "foreign" } } }),
+    );
+    await writeFile(
+      join(credSrc, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "mine" } }),
+    );
+    const out = await materializeRuntime({
+      profile: { ...sampleProfile, name: "cred-explicit-dot-claude" },
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+      userClaudeMd: "",
+      credentialsSource: credSrc,
+    });
+    const file = join(out.runtimeDir, ".claude.json");
+    const text = existsSync(file) ? await readFile(file, "utf8") : "";
+    expect(text).not.toContain("uuid-other");
+    expect(text).not.toContain("foreign");
+  });
+
+  test("credentialsSource: switching to an account without tokens drops the other account's", async () => {
+    const credSrcA = join(root, "tokA");
+    const credSrcB = join(root, "tokB");
+    await mkdir(credSrcA, { recursive: true });
+    await mkdir(credSrcB, { recursive: true });
+    await writeFile(join(credSrcA, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
+    await writeFile(
+      join(credSrcA, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { expiresAt: 1_000, refreshToken: "A" } }),
+    );
+    await writeFile(join(credSrcB, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-B" } }));
+
+    const input = {
+      profile: { ...sampleProfile, name: "cred-tokenless-switch" },
+      agent: "claude-code" as const,
+      runtimeRoot: join(root, "runtime"),
+      skillSourceLookup: async (id: string) => `/fake/source/${id}`,
+      mcpRegistry: { "claude-mem": { command: "claude-mem" } },
+      userClaudeMd: "",
+    };
+    const first = await materializeRuntime({ ...input, credentialsSource: credSrcA });
+    expect(existsSync(join(first.runtimeDir, ".credentials.json"))).toBe(true);
+    const second = await materializeRuntime({ ...input, credentialsSource: credSrcB });
+    expect(second.runtimeDir).toBe(first.runtimeDir);
+    expect(existsSync(join(second.runtimeDir, ".credentials.json"))).toBe(false);
   });
 
   test("credentialsSource: rebuild does not resurrect another account's identity or tokens", async () => {

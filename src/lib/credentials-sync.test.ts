@@ -1,11 +1,12 @@
 import { describe, expect, test, beforeEach, afterEach } from "bun:test";
-import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, rm, utimes } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import {
   findFreshestCredentials,
   listKnownAccountDirs,
+  namesOtherAccount,
   nextReconcileDelayMs,
   pullFreshestToRuntime,
   readExpiresAt,
@@ -143,6 +144,64 @@ describe("home-root .claude.json fallback", () => {
 
     const out = await findFreshestCredentials(dir, runtimeRoot);
     expect(out?.refreshToken).toBe("rt-live-a");
+  });
+
+  test("an old leftover in ~/.claude loses to a home-root file written later", async () => {
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-b-new", expiresAt: 9999 });
+    const leftover = join(dir, ".claude.json");
+    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await utimes(leftover, new Date(1000), new Date(1000));
+
+    const mine = join(root, "runtime", "b", "claude");
+    const foreign = join(root, "runtime", "a", "claude");
+    await writeAccountDir(mine, UUID_B, { refreshToken: "rt-b-old", expiresAt: 1000 });
+    await writeAccountDir(foreign, UUID_A, { refreshToken: "rt-a", expiresAt: 1000 });
+
+    // A folder that is only called `.claude` was chosen explicitly: its own identity wins.
+    expect(namesOtherAccount(foreign, dir)).toBe(false);
+
+    const realHome = process.env.HOME;
+    process.env.HOME = join(root, "home");
+    try {
+      expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
+      expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
+      expect(namesOtherAccount(foreign, dir)).toBe(true);
+      expect(namesOtherAccount(mine, dir)).toBe(false);
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
+  });
+
+  test("an old leftover does not put a migrated account in doubt", async () => {
+    // `.config.json` and the newer home-root file name B, the leftover names A.
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-b-new", expiresAt: 9999 });
+    await writeFile(join(dir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_B } }));
+    const leftover = join(dir, ".claude.json");
+    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await utimes(leftover, new Date(1000), new Date(1000));
+    const mine = join(root, "runtime", "b", "claude");
+    await writeAccountDir(mine, UUID_B, { refreshToken: "rt-b-old", expiresAt: 1000 });
+
+    const realHome = process.env.HOME;
+    process.env.HOME = join(root, "home");
+    try {
+      expect(namesOtherAccount(mine, dir)).toBe(false);
+      expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
+  });
+
+  test("a migrated .config.json is not put in doubt by a home-root file of another account", async () => {
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-a-new", expiresAt: 9999 });
+    await writeFile(join(dir, ".config.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    const mine = join(root, "runtime", "a", "claude");
+    await writeAccountDir(mine, UUID_A, { refreshToken: "rt-a-old", expiresAt: 1000 });
+
+    expect(namesOtherAccount(mine, dir)).toBe(false);
+    expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
   });
 });
 

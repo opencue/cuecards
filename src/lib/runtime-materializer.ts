@@ -7,7 +7,7 @@
  * module can be tested without touching ~/.claude or ~/.codex.
  */
 
-import { constants } from "node:fs";
+import { constants, existsSync } from "node:fs";
 import { lazyMcpServers } from "./lazy-mcp.ts";
 import { createHash, randomUUID } from "node:crypto";
 import type { UserSkill } from "./user-skills";
@@ -52,6 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
+import { claudeJsonAccount, claudeJsonFile } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1007,7 +1008,7 @@ async function atomicSwapRuntime(
   if (effectiveInput.credentialsSource) {
     const srcUuid =
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".config.json"))) ??
-      (await accountUuidAt(join(effectiveInput.credentialsSource, ".claude.json")));
+      (await accountUuidAt(claudeJsonFile(effectiveInput.credentialsSource)));
     // 2.1.x keeps the identity in .config.json; older clients in .claude.json.
     const oldConfig = await accountUuidAt(join(runtimeDir, ".config.json"));
     const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
@@ -1873,31 +1874,20 @@ async function overlaySourceState(
   // canonical inside-dir version is missing but the home-root one exists,
   // surface it so the runtime looks fully onboarded — otherwise claude
   // boots into the OAuth flow even with a valid .credentials.json present.
-  // Only kicks in when sourceDir is the user's ~/.claude.
-  if (
-    !entries.includes(".claude.json") &&
-    sourceDir === join(homedir(), ".claude")
-  ) {
-    const legacy = join(homedir(), ".claude.json");
-    try {
-      const { existsSync } = await import("node:fs");
-      if (existsSync(legacy)) entries.push(".claude.json");
-    } catch {
-      /* skip */
-    }
-  }
+  // Only kicks in for the user's ~/.claude; claudeJsonFile picks between the two files.
+  const sourceClaudeJson = claudeJsonFile(sourceDir);
+  if (!entries.includes(".claude.json") && existsSync(sourceClaudeJson)) entries.push(".claude.json");
 
   // Account identity of both sides, resolved ONCE before the loop below can
   // swap `.claude.json` out from under the comparison. Same home-root fallback
   // as the entry list above: with no CLAUDE_CONFIG_DIR, Claude Code keeps
   // `oauthAccount` in `~/.claude.json`, not in `~/.claude/.claude.json`.
-  const identityOf = async (dir: string): Promise<string | undefined> =>
-    (await accountUuidAt(join(dir, ".config.json"))) ??
-    (await accountUuidAt(join(dir, ".claude.json"))) ??
-    (basename(dir) === ".claude"
-      ? await accountUuidAt(join(dirname(dir), ".claude.json"))
-      : undefined);
-  const srcAccount = await identityOf(sourceDir);
+  // Read from the very file that is copied below, so a login in between cannot
+  // make the two differ.
+  const srcAccount =
+    (await accountUuidAt(join(sourceDir, ".config.json"))) ??
+    (await accountUuidAt(sourceClaudeJson)) ??
+    claudeJsonAccount(sourceDir);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison
@@ -1908,7 +1898,13 @@ async function overlaySourceState(
   // `.config.json` would name the other account, and credentials-sync would then
   // write these tokens into that account's folder. Same trade-off as the
   // `.claude.json` swap below.
-  if (!sameAccount) await rm(join(targetDir, ".config.json"), { force: true });
+  if (!sameAccount) {
+    await rm(join(targetDir, ".config.json"), { force: true });
+    // What the source lacks is not replaced below, so the other account's file would stay.
+    for (const name of [".claude.json", ".credentials.json"]) {
+      if (!entries.includes(name)) await rm(join(targetDir, name), { force: true });
+    }
+  }
   const accountSessionsDir = dirname(sourceResolved);
   const accountSessionsRoot = dirname(accountSessionsDir);
   const authmuxProjects =
@@ -1924,13 +1920,11 @@ async function overlaySourceState(
   for (const name of entries) {
     if (CUE_MANAGED_ENTRIES.has(name)) continue;
     const targetPath = join(targetDir, name);
-    // Special-case the legacy ~/.claude.json fallback above: source is at the
-    // home-root path, not inside sourceDir.
+    // The account's `.claude.json` may be the home-root one, not in sourceDir.
+    const sourcePath = name === ".claude.json" ? sourceClaudeJson : join(sourceDir, name);
     const isLegacyClaudeJson =
-      name === ".claude.json" && sourceDir === join(homedir(), ".claude");
-    const sourcePath = isLegacyClaudeJson
-      ? join(homedir(), ".claude.json")
-      : join(sourceDir, name);
+      name === ".claude.json" &&
+      (sourceDir === join(homedir(), ".claude") || sourcePath !== join(sourceDir, name));
 
     let existingType: "symlink" | "other" | "missing" = "missing";
     try {
