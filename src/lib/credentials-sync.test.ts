@@ -1,5 +1,6 @@
 import { describe, expect, spyOn, test, beforeEach, afterEach } from "bun:test";
-import fs, { mkdtemp, mkdir, writeFile, readFile, rm, symlink, utimes } from "node:fs/promises";
+import * as fs from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, utimes } from "node:fs/promises";
 import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -646,7 +647,7 @@ describe("syncFreshestToSource", () => {
       let switched = false;
       // The sign-in lands while the copy is being staged.
       const spy = spyOn(fs, "writeFile").mockImplementation((async (...args: Parameters<typeof fs.writeFile>) => {
-        await Reflect.apply(original, fs, args);
+        await original(...args);
         if (!switched && String(args[0]).includes(".cue-sync.")) {
           switched = true;
           writeFileSync(join(sourceDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: uuid } }));
