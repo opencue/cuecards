@@ -354,7 +354,7 @@ export function staggerOffsetFor(runtimeKey: string): number {
  * reader never observes a partial file.
  *
  * `account` is the one the caller chose this login for: throws when the source
- * holds another account's by now, or one in doubt.
+ * holds another account's by now, or one in doubt or known only by a hint.
  */
 export async function writeStaggeredCopy(
   sourcePath: string,
@@ -377,7 +377,7 @@ export async function writeStaggeredCopy(
         source = resolveAccount(dirname(sourcePath));
       }
     }
-    if (account && (!settled || source.uuid !== account)) {
+    if (account && (!settled || source.hint || source.uuid !== account)) {
       throw new Error("the login belongs to another account");
     }
     let out = raw;

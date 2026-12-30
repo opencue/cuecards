@@ -61,10 +61,9 @@ async function writeAccountDir(dir: string, uuid: string | undefined, creds: Cre
  * Claude Code's real layout when no CLAUDE_CONFIG_DIR is set: `oauthAccount`
  * lives in the home-root `~/.claude.json`, while `~/.claude/.claude.json` is a
  * settings-only stub. Returns the `.claude` dir to pass as source/account dir.
- * `home` becomes HOME for the test: only the real home's `~/.claude.json` counts.
+ * Only the real home's `~/.claude.json` counts, so a test that needs it points HOME at `home`.
  */
 async function writeDefaultAccountDir(home: string, uuid: string, creds: Creds): Promise<string> {
-  process.env.HOME = home;
   const dir = join(home, ".claude");
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, ".claude.json"), JSON.stringify({ firstStartTime: "t", userID: "u" }));
@@ -78,6 +77,7 @@ async function writeDefaultAccountDir(home: string, uuid: string, creds: Creds):
 
 describe("home-root .claude.json fallback", () => {
   test("finds a fresher runtime for a default ~/.claude source", async () => {
+    process.env.HOME = join(root, "home");
     // Regression: reading identity only from `<dir>/.claude.json` reported the
     // DEFAULT account as unknown, so every heal here silently no-op'd for it and
     // the runtimes each drifted onto their own dead rotated token.
@@ -96,6 +96,7 @@ describe("home-root .claude.json fallback", () => {
   });
 
   test("adopts into a runtime from a default ~/.claude account dir", async () => {
+    process.env.HOME = join(root, "home");
     const accountDir = await writeDefaultAccountDir(join(root, "home"), UUID_A, {
       refreshToken: "rt-new",
       expiresAt: 9999,
@@ -109,6 +110,7 @@ describe("home-root .claude.json fallback", () => {
   });
 
   test("publishes a runtime's rotation back to a default ~/.claude account dir", async () => {
+    process.env.HOME = join(root, "home");
     const accountDir = await writeDefaultAccountDir(join(root, "home"), UUID_A, {
       refreshToken: "rt-old",
       expiresAt: 1000,
@@ -359,6 +361,18 @@ describe("ownership after a copy", () => {
     const copy = join(root, "copy.json");
     await writeFile(copy, "mine");
     const path = join(source, ".credentials.json");
+    await expect(writeStaggeredCopy(path, copy, "/runtime/alpha/claude", Date.now(), UUID_A)).rejects.toThrow();
+    expect(await readFile(copy, "utf8")).toBe("mine");
+  });
+
+  test("a staggered copy refuses a source that only a file beside it names by now", async () => {
+    const source = join(root, "project", ".claude");
+    await mkdir(source, { recursive: true });
+    await writeFile(join(root, "project", ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    const path = join(source, ".credentials.json");
+    await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "unknown", expiresAt: 1000 } }));
+    const copy = join(root, "copy-hinted.json");
+    await writeFile(copy, "mine");
     await expect(writeStaggeredCopy(path, copy, "/runtime/alpha/claude", Date.now(), UUID_A)).rejects.toThrow();
     expect(await readFile(copy, "utf8")).toBe("mine");
   });

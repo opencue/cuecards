@@ -1,4 +1,5 @@
-import { describe, expect, test, beforeEach, afterEach } from "bun:test";
+import { describe, expect, test, beforeEach, afterEach, spyOn } from "bun:test";
+import * as fs from "node:fs/promises";
 import {
   mkdtemp,
   readdir,
@@ -11,7 +12,7 @@ import {
   readlink,
   symlink,
 } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, sep } from "node:path";
 
@@ -2428,6 +2429,38 @@ describe("materializeRuntime", () => {
       // Nor does the login look certain there, or sync would carry it into B's folder.
       expect(resolveAccount(join(root, "runtime", "cred-pairing", "claude")).uuid).toBeUndefined();
     });
+
+    if (mode === "rebuild") {
+      test("credentialsSource: a login that became doubtful after it was staged loses its name", async () => {
+        const src = await source(join(root, "lateDoubtSrc"), {
+          ".claude.json": named("uuid-A"),
+          ".credentials.json": login("source", 1_000),
+        });
+        const parent = join(root, "runtime", "cred-pairing");
+        const original = fs.lstat;
+        let switched = false;
+        // The plugins are looked at between the staging of the login and the swap.
+        const spy = spyOn(fs, "lstat").mockImplementation(((...args: Parameters<typeof fs.lstat>) => {
+          if (!switched && String(args[0]) === join(src, "plugins") && existsSync(join(parent, "claude", ".cue-hash"))) {
+            const staged = readdirSync(parent).some(
+              (name) => name.startsWith("claude.tmp.") && existsSync(join(parent, name, ".credentials.json")),
+            );
+            if (staged) {
+              writeFileSync(join(src, ".credentials.json"), JSON.stringify(login("of-B", 2_000, "uuid-B")));
+              switched = true;
+            }
+          }
+          return Reflect.apply(original, fs, args);
+        }) as typeof fs.lstat);
+        try {
+          const out = await setup(src, {});
+          expect(switched).toBe(true);
+          expect(out).toEqual({ token: "of-B", names: [] });
+        } finally {
+          spy.mockRestore();
+        }
+      });
+    }
 
     test(`credentialsSource: a migrated config comes along without its doubtful name (${mode})`, async () => {
       const src = await source(join(root, "migratedSrc"), {

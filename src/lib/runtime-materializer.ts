@@ -1010,6 +1010,12 @@ async function atomicSwapRuntime(
   const source = effectiveInput.credentialsSource ? resolveAccount(effectiveInput.credentialsSource) : undefined;
   const doubtful = source?.doubt ?? [];
   if (effectiveInput.credentialsSource && doubtful.length > 0) {
+    // It may have been certain at the overlay: stage it again, or the staged login keeps
+    // a name that nobody vouches for any more. Without the files, or they would be kept.
+    for (const name of [".claude.json", ".config.json", ".credentials.json"]) {
+      await rm(join(tmpDir, name), { force: true });
+    }
+    await overlaySourceState(tmpDir, effectiveInput.credentialsSource, runtimeDir);
     sameAccount = keepsOwnLogin(runtimeDir, doubtful, effectiveInput.credentialsSource);
   } else if (effectiveInput.credentialsSource) {
     const srcUuid =
