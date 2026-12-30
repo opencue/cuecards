@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonFile, hasLogin, identityAt, loginOwner, resolveAccount } from "./credentials-sync";
+import { claudeJsonFile, hasLogin, identityAt, loginDoubt, loginOwner, resolveAccount } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1016,15 +1016,23 @@ async function atomicSwapRuntime(
       loginOwner(effectiveInput.credentialsSource) ??
       (await accountUuidAt(join(effectiveInput.credentialsSource, ".config.json"))) ??
       (await accountUuidAt(claudeJsonFile(effectiveInput.credentialsSource)));
+    const stagedUuid = () => loginOwner(tmpDir) ?? identityAt(join(tmpDir, ".claude.json"));
+    // The source switched accounts since the overlay: stage the new one, or the old one's
+    // login would replace a runtime login that is right. Also when it was in doubt then
+    // and is known now: the staged login names nobody.
+    const staged = stagedUuid();
+    if (srcUuid && staged !== srcUuid && (staged || hasLogin(tmpDir))) {
+      await overlaySourceState(tmpDir, effectiveInput.credentialsSource, runtimeDir);
+    }
     // 2.1.x keeps the identity in .config.json; older clients in .claude.json.
     const oldConfig = await accountUuidAt(join(runtimeDir, ".config.json"));
     const oldLegacy = await accountUuidAt(join(runtimeDir, ".claude.json"));
     // The login or either file naming another account makes the runtime's tokens doubtful.
     // The staged identity counts too: a login since the overlay may have changed the source.
     // A file beside another `.claude` folder is a hint, and counts only when a login comes with it.
-    const hint = source?.hint && existsSync(join(tmpDir, ".credentials.json")) ? source.uuid : undefined;
-    const sources = [srcUuid ?? hint, loginOwner(tmpDir) ?? identityAt(join(tmpDir, ".claude.json"))].filter(Boolean);
-    const olds = [loginOwner(runtimeDir), oldConfig, oldLegacy].filter(Boolean);
+    const hint = source?.hint && hasLogin(tmpDir) ? source.uuid : undefined;
+    const sources = [srcUuid ?? hint, stagedUuid(), ...loginDoubt(tmpDir)].filter(Boolean);
+    const olds = [loginOwner(runtimeDir), ...loginDoubt(runtimeDir), oldConfig, oldLegacy].filter(Boolean);
     anonymous = !!srcUuid && olds.length === 0;
     if (olds.some((uuid) => sources.some((source) => source !== uuid))) sameAccount = false;
   }
@@ -1663,7 +1671,7 @@ async function accountUuidAt(path: string): Promise<string | undefined> {
 
 /** True when a runtime has a usable login of its own that names no account outside `accounts`. */
 function keepsOwnLogin(dir: string, accounts: string[]): boolean {
-  const named = [loginOwner(dir), identityAt(join(dir, ".config.json")), identityAt(join(dir, ".claude.json"))];
+  const named = [loginOwner(dir), ...loginDoubt(dir), identityAt(join(dir, ".config.json")), identityAt(join(dir, ".claude.json"))];
   return hasLogin(dir) && named.every((uuid) => !uuid || accounts.includes(uuid));
 }
 
@@ -1913,8 +1921,9 @@ async function overlaySourceState(
     (await accountUuidAt(join(sourceDir, ".config.json"))) ??
     (await accountUuidAt(sourceClaudeJson));
   const { uuid: resolved, doubt: doubtful } = resolveAccount(sourceDir);
-  // A file beside another `.claude` folder is a hint only: `resolved` without `srcNamed`.
-  const srcAccount = srcNamed ?? resolved;
+  // A file beside another `.claude` folder is a hint only (`resolved` without `srcNamed`):
+  // alone it proves no switch; with a login beside it, that login replaces the runtime's.
+  const srcAccount = srcNamed ?? (hasLogin(sourceDir) ? resolved : undefined);
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison
@@ -1923,19 +1932,17 @@ async function overlaySourceState(
   // In doubt whose login the source holds, a runtime keeps its own; one without
   // gets the login with no account name, so sync cannot carry it to a wrong account.
   const keepOwn = doubtful.length > 0 && keepsOwnLogin(targetDir, doubtful);
-  const dstNames = [loginOwner(targetDir), dstConfig, dstLegacy].filter(Boolean);
+  const dstNames = [loginOwner(targetDir), ...loginDoubt(targetDir), dstConfig, dstLegacy].filter(Boolean);
   // A runtime that names no account would pair its login, or the one it gets now,
   // with the wrong name or with none: the source's pair wins.
   const anonymous = !!srcNamed && dstNames.length === 0;
   const sameAccount =
     doubtful.length > 0 ? keepOwn : !srcAccount || (!anonymous && dstNames.every((uuid) => uuid === srcAccount));
-  // A hint alone proves no switch; with a login beside it, that login replaces the runtime's.
-  const followSource = !sameAccount && (!!srcNamed || entries.includes(".credentials.json"));
   // The tokens below follow the source, so the identity must too: a stale
   // `.config.json` would name the other account, and credentials-sync would then
   // write these tokens into that account's folder. Same trade-off as the
   // `.claude.json` swap below.
-  if (followSource) {
+  if (!sameAccount) {
     await rm(join(targetDir, ".config.json"), { force: true });
     // What the source lacks is not replaced below, so the other account's file would stay.
     for (const name of [".claude.json", ".credentials.json"]) {
@@ -1995,7 +2002,7 @@ async function overlaySourceState(
       if (name === ".claude.json") {
         const srcUuid = await accountUuidAt(sourcePath);
         const dstUuid = await accountUuidAt(targetPath);
-        if (followSource && srcUuid !== dstUuid) {
+        if (!sameAccount && srcUuid !== dstUuid) {
           try {
             // Copy to a sibling tmp + atomic rename — never leaves a window
             // where .claude.json is missing/partial while a concurrent claude

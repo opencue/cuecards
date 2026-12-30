@@ -26,7 +26,7 @@ import {
   getSkillChains,
   linkUnlessPresent,
 } from "./runtime-materializer";
-import { MAX_STAGGER_MS } from "./credentials-sync";
+import { MAX_STAGGER_MS, resolveAccount } from "./credentials-sync";
 import { discoverCodexSkillFiles } from "./codex-config";
 import type { ResolvedProfile } from "../../profiles/_types";
 
@@ -2367,6 +2367,18 @@ describe("materializeRuntime", () => {
       expect(out).toEqual({ token: "source", names: ["uuid-A"] });
     });
 
+    test(`credentialsSource: a known login replaces a newer copy of doubtful owner (${mode})`, async () => {
+      const src = await source(join(root, "knownSrc"), {
+        ".claude.json": named("uuid-C"),
+        ".credentials.json": login("source", 1_000),
+      });
+      const out = await setup(src, {
+        ".claude.json": {},
+        ".credentials.json": { claudeAiOauth: { refreshToken: "doubt", expiresAt: 9_000, cueDoubt: ["uuid-A", "uuid-B"] } },
+      });
+      expect(out).toEqual({ token: "source", names: ["uuid-C"] });
+    });
+
     test(`credentialsSource: an emptied login does not keep out one of doubtful owner (${mode})`, async () => {
       const src = await source(join(root, "emptySrc"), {
         ".claude.json": named("uuid-A"),
@@ -2395,6 +2407,15 @@ describe("materializeRuntime", () => {
       });
       const out = await setup(src, {});
       expect(out).toEqual({ token: "of-B", names: [] });
+      // Nor does the login look certain there, or sync would carry it into B's folder.
+      expect(resolveAccount(join(root, "runtime", "cred-pairing", "claude")).uuid).toBeUndefined();
+    });
+
+    test(`credentialsSource: a hint beside an emptied login does not sign the runtime out (${mode})`, async () => {
+      const project = await source(join(root, "hintedEmpty"), { ".claude.json": named("uuid-B") });
+      const src = await source(join(project, ".claude"), { ".credentials.json": login("", 0) });
+      const out = await setup(src, { ".config.json": named("uuid-A"), ".credentials.json": login("of-A", 9_000) });
+      expect(out).toEqual({ token: "of-A", names: ["uuid-A"] });
     });
 
     for (const stub of [false, true]) {

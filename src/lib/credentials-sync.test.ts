@@ -315,6 +315,53 @@ describe("ownership after a copy", () => {
     expect(JSON.parse(await readFile(copy, "utf8")).claudeAiOauth.accountUuid).toBeUndefined();
   });
 
+  test("a runtime's copy names nobody when the source is in doubt", async () => {
+    const source = join(root, "accounts", "mixed");
+    await writeAccountDir(source, UUID_A, undefined);
+    await writeFile(
+      join(source, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "rt", expiresAt: 1000, accountUuid: UUID_B } }),
+    );
+    const copy = join(root, "copy.json");
+    await writeStaggeredCopy(join(source, ".credentials.json"), copy, "/runtime/alpha/claude");
+    const { claudeAiOauth } = JSON.parse(await readFile(copy, "utf8"));
+    expect(claudeAiOauth.refreshToken).toBe("rt");
+    expect(claudeAiOauth.accountUuid).toBeUndefined();
+    expect(claudeAiOauth.cueDoubt.sort()).toEqual([UUID_A, UUID_B].sort());
+  });
+
+  test("a copy of doubtful owner is not written back to a folder that only a file beside it names", async () => {
+    const source = join(root, "accounts", "mixed");
+    await writeAccountDir(source, UUID_A, undefined);
+    await writeFile(
+      join(source, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "rt", expiresAt: 1000, accountUuid: UUID_B } }),
+    );
+    const runtime = join(root, "doubtful-runtime");
+    const hinted = join(root, "hinted", ".claude");
+    await mkdir(runtime, { recursive: true });
+    await mkdir(hinted, { recursive: true });
+    await writeFile(join(root, "hinted", ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-C" } }));
+    await writeStaggeredCopy(join(source, ".credentials.json"), join(runtime, ".credentials.json"), runtime);
+    expect(mayWriteBack(runtime, hinted)).toBe(false);
+  });
+
+  test("a staggered copy refuses a source that changed accounts since it was chosen", async () => {
+    const source = join(root, "switched");
+    await writeAccountDir(source, UUID_B, { refreshToken: "rt-B", expiresAt: 1000 });
+    const copy = join(root, "copy.json");
+    await writeFile(copy, "mine");
+    const path = join(source, ".credentials.json");
+    await expect(writeStaggeredCopy(path, copy, "/runtime/alpha/claude", Date.now(), UUID_A)).rejects.toThrow();
+    expect(await readFile(copy, "utf8")).toBe("mine");
+  });
+
+  test("loginCopy refuses a folder that changed accounts since it was chosen", async () => {
+    const dir = join(root, "switched");
+    await writeAccountDir(dir, UUID_B, { refreshToken: "rt", expiresAt: 1000 });
+    expect(() => loginCopy(join(dir, ".credentials.json"), UUID_A)).toThrow();
+  });
+
   test("loginCopy refuses a login that names somebody else", async () => {
     const path = join(root, ".credentials.json");
     await writeFile(path, JSON.stringify({ claudeAiOauth: { refreshToken: "rt", accountUuid: UUID_B } }));

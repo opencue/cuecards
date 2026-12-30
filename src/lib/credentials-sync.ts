@@ -39,6 +39,8 @@ interface CredentialsBlob {
     scopes?: string[];
     /** The account the login belongs to; older clients leave it out. */
     accountUuid?: string;
+    /** Set by cue on a copy whose owner was in doubt: the accounts it may belong to. */
+    cueDoubt?: string[];
   };
 }
 
@@ -89,6 +91,16 @@ export function loginOwner(dir: string): string | undefined {
   }
 }
 
+/** The accounts a copied login may belong to, when it was in doubt; empty once it names its owner. */
+export function loginDoubt(dir: string): string[] {
+  try {
+    const login = (JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob)?.claudeAiOauth;
+    return !login?.accountUuid && Array.isArray(login?.cueDoubt) ? login.cueDoubt : [];
+  } catch {
+    return [];
+  }
+}
+
 /** True when a dir holds a login that can still be refreshed; `{}` or an emptied one is none. */
 export function hasLogin(dir: string): boolean {
   try {
@@ -104,16 +116,18 @@ export function hasLogin(dir: string): boolean {
  * The text of the login file at `path`, to be written to another dir as `uuid`'s.
  * A login that names no account gets the name: only the files beside it say whose
  * it is, and those stay behind, so the target's files could claim it for another
- * account. Throws when the login names somebody else, e.g. after a new sign-in.
+ * account. `uuid` was decided earlier, so it is checked again around the read:
+ * throws when the login is no longer that account's, e.g. after a new sign-in.
  */
 export function loginCopy(path: string, uuid: string | undefined): string {
   const raw = readFileSync(path, "utf8");
+  const now = resolveAccount(dirname(path));
+  if (now.uuid !== uuid || now.doubt.length > 0 || readFileSync(path, "utf8") !== raw) {
+    throw new Error("the login belongs to another account");
+  }
   if (!uuid) return raw;
   const blob = JSON.parse(raw) as CredentialsBlob;
-  if (!blob?.claudeAiOauth) return raw;
-  const owner = blob.claudeAiOauth.accountUuid;
-  if (owner === uuid) return raw;
-  if (owner) throw new Error("the login belongs to another account");
+  if (!blob?.claudeAiOauth || blob.claudeAiOauth.accountUuid === uuid) return raw;
   blob.claudeAiOauth.accountUuid = uuid;
   return JSON.stringify(blob);
 }
@@ -180,6 +194,8 @@ export function resolveAccount(dir: string): ResolvedAccount {
     const agrees = config ? owner === config : names.length === 0 || names.includes(owner);
     return agrees ? { uuid: owner, doubt: [] } : { doubt: [...new Set([owner, ...names])] };
   }
+  const unsure = loginDoubt(dir);
+  if (unsure.length > 0) return { doubt: [...new Set([...unsure, ...names])] };
   if (names.length > 1) return { doubt: names };
   if (names.length === 1) return { uuid: names[0], doubt: [] };
   const beside = basename(dir) === ".claude" ? identityAt(join(dirname(dir), ".claude.json")) : undefined;
@@ -314,16 +330,34 @@ export function staggerOffsetFor(runtimeKey: string): number {
  *
  * Writes tmp + atomic rename like every other writer here, so a concurrent
  * reader never observes a partial file.
+ *
+ * `account` is the one the caller chose this login for: throws when the source
+ * holds another account's by now, or one in doubt.
  */
 export async function writeStaggeredCopy(
   sourcePath: string,
   targetPath: string,
   runtimeKey: string,
   now: number = Date.now(),
+  account?: string,
 ): Promise<void> {
   const tmp = `${targetPath}.cue-stagger.${process.pid}`;
   try {
-    const raw = await readFile(sourcePath, "utf8");
+    let raw = await readFile(sourcePath, "utf8");
+    let source = resolveAccount(dirname(sourcePath));
+    // The name must be that of these very bytes: a sign-in in between changes both.
+    let settled = false;
+    for (let tries = 0; tries < 3 && !settled; tries++) {
+      const again = await readFile(sourcePath, "utf8");
+      settled = again === raw;
+      if (!settled) {
+        raw = again;
+        source = resolveAccount(dirname(sourcePath));
+      }
+    }
+    if (account && (!settled || source.uuid !== account)) {
+      throw new Error("the login belongs to another account");
+    }
     let out = raw;
     try {
       const parsed = JSON.parse(raw) as CredentialsBlob;
@@ -336,9 +370,17 @@ export async function writeStaggeredCopy(
         }
       }
       // The copy names its account, so it is not nameless without the files beside it.
-      const source = resolveAccount(dirname(sourcePath));
-      if (parsed?.claudeAiOauth && source.uuid && !source.hint && !parsed.claudeAiOauth.accountUuid) {
-        parsed.claudeAiOauth.accountUuid = source.uuid;
+      // In doubt it names none: the runtime lacks the files that contradict the login,
+      // so a name there would look certain and sync would carry the login on. The doubt
+      // goes along instead, or the copy would pass for one that nobody questioned.
+      const name = settled && !source.hint ? source.uuid : undefined;
+      const doubt = settled ? source.doubt : [...source.doubt, "unsettled"];
+      const login = parsed?.claudeAiOauth;
+      if (login && (login.accountUuid !== name || login.cueDoubt || doubt.length > 0)) {
+        delete login.accountUuid;
+        delete login.cueDoubt;
+        if (name) login.accountUuid = name;
+        else if (doubt.length > 0) login.cueDoubt = doubt;
         out = JSON.stringify(parsed);
       }
     } catch { /* unparseable — ship the bytes through untouched */ }
@@ -547,7 +589,7 @@ export async function syncSourceToRuntimes(
         // must never be clobbered by the older source blob.
         if (held(await readCredentials(claudeDir)) !== "stale") continue;
 
-        await writeStaggeredCopy(sourcePath, target, claudeDir);
+        await writeStaggeredCopy(sourcePath, target, claudeDir, Date.now(), source.accountUuid);
         updated.push(target);
       } catch {
         // writeStaggeredCopy cleans up its own tmp file.
@@ -611,7 +653,7 @@ export async function pullFreshestToRuntime(
 
   const target = join(runtimeClaudeDir, ".credentials.json");
   try {
-    await writeStaggeredCopy(best.path, target, runtimeClaudeDir);
+    await writeStaggeredCopy(best.path, target, runtimeClaudeDir, Date.now(), mine.accountUuid);
     return { pulled: true, from: best.path, expiresAt: best.expiresAt };
   } catch {
     return { pulled: false };
