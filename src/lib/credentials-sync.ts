@@ -261,11 +261,16 @@ export function resolveAccount(dir: string): ResolvedAccount {
  */
 export function mayWriteBack(runtimeDir: string, sourceDir: string): boolean {
   const runtime = resolveAccount(runtimeDir);
+  return runtime.doubt.length === 0 && mayTake(sourceDir, runtime.uuid);
+}
+
+/** The source's side of {@link mayWriteBack}: may it take a login of `account`? */
+function mayTake(sourceDir: string, account: string | undefined): boolean {
   const source = resolveAccount(sourceDir);
-  if (runtime.doubt.length > 0 || source.doubt.length > 0) return false;
-  if (hasLogin(sourceDir) && (source.hint || (runtime.uuid && !source.uuid))) return false;
-  if (!runtime.uuid) return !source.uuid || source.hint === true;
-  return !source.uuid || source.uuid === runtime.uuid;
+  if (source.doubt.length > 0) return false;
+  if (hasLogin(sourceDir) && (source.hint || (account && !source.uuid))) return false;
+  if (!account) return !source.uuid || source.hint === true;
+  return !source.uuid || source.uuid === account;
 }
 
 /**
@@ -279,17 +284,15 @@ export function writeBackOnExit(runtimeDir: string, sourceDir: string, staged?: 
   const sourceCreds = join(sourceDir, ".credentials.json");
   // Taken before the check: a sign-in after it must not pass as the account checked.
   const account = resolveAccount(runtimeDir).uuid;
-  // By the bytes that are written: the runtime may be signed out, or the source signed in, at any time.
+  // By the bytes that are written and their account, which `loginCopy` checks: the runtime may
+  // be signed out or switched, or the source signed in, at any time.
   const mayReplace = (expiresAt: number): boolean => {
     let held = 0;
     try {
       const at = (JSON.parse(readFileSync(sourceCreds, "utf8")) as CredentialsBlob)?.claudeAiOauth?.expiresAt;
       if (typeof at === "number") held = at;
     } catch { /* no login there yet */ }
-    const source = resolveAccount(sourceDir);
-    // Against the account of the staged bytes: the runtime may have lost its name since.
-    const same = !source.uuid || source.hint ? !account || !hasLogin(sourceDir) : source.uuid === account;
-    return expiresAt > held && same && mayWriteBack(runtimeDir, sourceDir);
+    return expiresAt > held && mayTake(sourceDir, account);
   };
   if (!existsSync(runtimeCreds) || !mayWriteBack(runtimeDir, sourceDir)) return false;
   const login = loginCopy(runtimeCreds, account);
@@ -432,8 +435,10 @@ function usableLogin(raw: string): { refreshToken: string; expiresAt: number } |
 /** The login in a dir and the account that it names itself, when nothing there disagrees. */
 export function namedLogin(dir: string): { refreshToken: string; uuid: string } | undefined {
   try {
-    const login = usableLogin(readFileSync(join(dir, ".credentials.json"), "utf8"));
-    const uuid = loginOwner(dir);
+    // Both from the same bytes: a sign-in in between must not pair one login with another's name.
+    const raw = readFileSync(join(dir, ".credentials.json"), "utf8");
+    const login = usableLogin(raw);
+    const uuid = (JSON.parse(raw) as CredentialsBlob)?.claudeAiOauth?.accountUuid;
     return login && uuid && resolveAccount(dir).uuid === uuid ? { refreshToken: login.refreshToken, uuid } : undefined;
   } catch {
     return undefined;

@@ -322,6 +322,16 @@ describe("writeBackOnExit", () => {
     expect(await token(source)).toBe("whose");
   });
 
+  test("a staged login goes back although the runtime switched accounts meanwhile", async () => {
+    const [runtime, source] = await pair(UUID_A, { refreshToken: "old", expiresAt: 1000 });
+    const swap = () => {
+      signIn(runtime, UUID_B, "other", 9000);
+      writeFileSync(join(runtime, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_B } }));
+    };
+    expect(writeBackOnExit(runtime, source, swap)).toBe(true);
+    expect(await token(source)).toBe("new");
+  });
+
   test("an expiry that is no number proves nothing", async () => {
     const [runtime, source] = await pair(UUID_A, { refreshToken: "old", expiresAt: 1000 });
     await writeAccountDir(runtime, UUID_A, { refreshToken: "odd", expiresAt: "9999999999999" as unknown as number });
