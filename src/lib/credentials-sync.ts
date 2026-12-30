@@ -117,8 +117,7 @@ export function claudeJsonFile(dir: string): string {
 
 /**
  * Every account the files of a dir name. `~/.claude` can hold an old leftover
- * beside the home-root file; both count, unless `.config.json` settles it. The
- * file beside another `.claude` folder is the last resort: it may be somebody else's.
+ * beside the home-root file; both count, unless `.config.json` settles it.
  */
 function namedAccounts(dir: string): string[] {
   const config = identityAt(join(dir, ".config.json"));
@@ -126,31 +125,49 @@ function namedAccounts(dir: string): string[] {
   const root = homeRootFile(dir);
   const homeRoot = root && identityAt(root);
   const names = config ? [config, homeRoot === config ? undefined : inDir] : [inDir, homeRoot];
-  const found = [...new Set(names.filter((uuid): uuid is string => !!uuid))];
-  if (found.length > 0 || basename(dir) !== ".claude") return found;
-  const beside = identityAt(join(dirname(dir), ".claude.json"));
-  return beside ? [beside] : [];
+  return [...new Set(names.filter((uuid): uuid is string => !!uuid))];
 }
 
-/** The accounts a login may belong to when the files disagree and it names none itself; empty when there is no doubt. */
-export function doubtfulAccounts(dir: string): string[] {
-  const names = loginOwner(dir) ? [] : namedAccounts(dir);
-  return names.length > 1 ? names : [];
-}
-
-/** True when both dirs name an account and not the same one: tokens must not be copied between them. */
-export function namesOtherAccount(a: string, b: string): boolean {
-  const accounts = (dir: string) => {
-    const owner = loginOwner(dir);
-    return owner ? [owner] : namedAccounts(dir);
-  };
-  const other = accounts(b);
-  return accounts(a).some((uuid) => other.some((o) => o !== uuid));
+export interface ResolvedAccount {
+  /** The account, when it is known. */
+  uuid?: string;
+  /** Only the file beside another `.claude` folder names it: it may be somebody else's. */
+  hint?: boolean;
+  /** The accounts it may be when the files and the login disagree; empty when there is no doubt. */
+  doubt: string[];
 }
 
 /**
- * Read the account a config dir belongs to, from {@link namedAccounts} and the
- * login itself. That also looks at the home-root `.claude.json` one level up
+ * Whose login a config dir holds: known, unknown (no `uuid`) or in doubt. The
+ * login may settle which of several names is right, but not contradict them all.
+ * Synchronous: exit handlers cannot await.
+ */
+export function resolveAccount(dir: string): ResolvedAccount {
+  const names = namedAccounts(dir);
+  const owner = loginOwner(dir);
+  if (owner) return names.length === 0 || names.includes(owner) ? { uuid: owner, doubt: [] } : { doubt: [owner, ...names] };
+  if (names.length > 1) return { doubt: names };
+  if (names.length === 1) return { uuid: names[0], doubt: [] };
+  const beside = basename(dir) === ".claude" ? identityAt(join(dirname(dir), ".claude.json")) : undefined;
+  return beside ? { uuid: beside, hint: true, doubt: [] } : { doubt: [] };
+}
+
+/**
+ * May a runtime's refreshed login be written back to its source? Not when either
+ * side is in doubt, nor when a runtime that names no account would write to a
+ * source that does: the source may have switched accounts since. A first sign-in
+ * in the runtime of a source without an account is let through.
+ */
+export function mayWriteBack(runtimeDir: string, sourceDir: string): boolean {
+  const runtime = resolveAccount(runtimeDir);
+  const source = resolveAccount(sourceDir);
+  if (runtime.doubt.length > 0 || source.doubt.length > 0) return false;
+  if (!runtime.uuid) return !source.uuid || source.hint === true;
+  return !source.uuid || source.uuid === runtime.uuid;
+}
+
+/**
+ * The known account of a config dir, from {@link resolveAccount}. That also looks at the home-root `.claude.json` one level up
  * when `dir` is a `.claude` config dir.
  *
  * The fallback is load-bearing, not a nicety. With no CLAUDE_CONFIG_DIR set,
@@ -168,13 +185,8 @@ export function namesOtherAccount(a: string, b: string): boolean {
  * Returns undefined when nothing names an account, or when the names disagree.
  */
 async function readAccountUuid(dir: string): Promise<string | undefined> {
-  // The login may settle which of several names is right, but not add another.
-  // Any other disagreement is "unknown", which keeps every sync direction from
-  // moving the tokens.
-  const names = namedAccounts(dir);
-  const owner = loginOwner(dir);
-  if (owner) return names.length === 0 || names.includes(owner) ? owner : undefined;
-  return names.length === 1 ? names[0] : undefined;
+  // Doubt is "unknown", which keeps every sync direction from moving the tokens.
+  return resolveAccount(dir).uuid;
 }
 
 /**

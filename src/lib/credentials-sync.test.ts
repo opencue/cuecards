@@ -6,7 +6,7 @@ import { join } from "node:path";
 import {
   findFreshestCredentials,
   listKnownAccountDirs,
-  namesOtherAccount,
+  mayWriteBack,
   nextReconcileDelayMs,
   pullFreshestToRuntime,
   readExpiresAt,
@@ -14,6 +14,7 @@ import {
   RECONCILE_IDLE_MS,
   RECONCILE_ROTATION_MS,
   rescueRuntimeCredentials,
+  resolveAccount,
   staggerOffsetFor,
   syncFreshestToSource,
   syncSourceToRuntimes,
@@ -168,8 +169,8 @@ describe("home-root .claude.json fallback", () => {
     try {
       expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
       expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
-      expect(namesOtherAccount(foreign, dir)).toBe(true);
-      expect(namesOtherAccount(mine, dir)).toBe(false);
+      expect(mayWriteBack(foreign, dir)).toBe(false);
+      expect(mayWriteBack(mine, dir)).toBe(true);
     } finally {
       if (realHome === undefined) delete process.env.HOME;
       else process.env.HOME = realHome;
@@ -189,7 +190,7 @@ describe("home-root .claude.json fallback", () => {
     process.env.HOME = join(root, "home");
     try {
       expect((await pullFreshestToRuntime(b, [dir])).pulled).toBe(false);
-      expect(namesOtherAccount(b, dir)).toBe(true);
+      expect(mayWriteBack(b, dir)).toBe(false);
 
       // Nor does the in-dir name: an older client may have rotated B's login here without naming it.
       const a = join(root, "runtime", "a", "claude");
@@ -214,7 +215,7 @@ describe("home-root .claude.json fallback", () => {
     const realHome = process.env.HOME;
     process.env.HOME = join(root, "home");
     try {
-      expect(namesOtherAccount(mine, dir)).toBe(false);
+      expect(mayWriteBack(mine, dir)).toBe(true);
       expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
     } finally {
       if (realHome === undefined) delete process.env.HOME;
@@ -228,8 +229,38 @@ describe("home-root .claude.json fallback", () => {
     const mine = join(root, "runtime", "a", "claude");
     await writeAccountDir(mine, UUID_A, { refreshToken: "rt-a-old", expiresAt: 1000 });
 
-    expect(namesOtherAccount(mine, dir)).toBe(false);
+    expect(mayWriteBack(mine, dir)).toBe(true);
     expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
+  });
+});
+
+describe("mayWriteBack", () => {
+  const login = { refreshToken: "rt", expiresAt: 1000 };
+
+  test("an unnamed runtime login never reaches a source that names its account", async () => {
+    const runtime = join(root, "runtime");
+    const named = join(root, "named");
+    const unnamed = join(root, "unnamed");
+    await writeAccountDir(runtime, undefined, login);
+    await writeAccountDir(named, UUID_A, login);
+    await writeAccountDir(unnamed, undefined, undefined);
+    expect(mayWriteBack(runtime, named)).toBe(false);
+    // A first sign-in inside the runtime still has to get out.
+    expect(mayWriteBack(runtime, unnamed)).toBe(true);
+  });
+
+  test("a login that contradicts its identity file is in doubt on either side", async () => {
+    const mixed = join(root, "mixed");
+    const b = join(root, "b");
+    await writeAccountDir(mixed, UUID_A, undefined);
+    await writeFile(
+      join(mixed, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { ...login, accountUuid: UUID_B } }),
+    );
+    await writeAccountDir(b, UUID_B, login);
+    expect(resolveAccount(mixed)).toEqual({ doubt: [UUID_B, UUID_A] });
+    expect(mayWriteBack(mixed, b)).toBe(false);
+    expect(mayWriteBack(b, mixed)).toBe(false);
   });
 });
 

@@ -39,7 +39,7 @@ import { formatLaunchTiming, timePhase } from "../lib/launch-timing";
 import { debug, debugEnabled } from "../lib/debug-log";
 import { fitLine } from "../lib/picker/ui";
 import { syncCodexAuth } from "../lib/codex-auth";
-import { namesOtherAccount } from "../lib/credentials-sync";
+import { mayWriteBack } from "../lib/credentials-sync";
 import {
   canonicalCodexAuthPath,
   canonicalCodexConfigPath,
@@ -3279,7 +3279,7 @@ export async function run(args: string[]): Promise<number> {
           };
           if (
             ex(runtimeCreds) &&
-            !namesOtherAccount(runtime.runtimeDir, credentialsSource) &&
+            mayWriteBack(runtime.runtimeDir, credentialsSource) &&
             expiresAt(runtimeCreds) > expiresAt(sourceCreds)
           ) {
             copyFileSync(runtimeCreds, sourceCreds);
