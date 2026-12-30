@@ -52,7 +52,7 @@ import { normalizeUvxGitServers } from "./uvx-installer";
 import { evaluateCondition } from "./conditional-skills";
 import { localSkillsRoot, repoRoot } from "./repo-root";
 import { configDir } from "./config-paths";
-import { claudeJsonFile, identityAt, loginOwner, resolveAccount } from "./credentials-sync";
+import { claudeJsonFile, hasLogin, identityAt, loginOwner, resolveAccount } from "./credentials-sync";
 import { timePhase } from "./launch-timing";
 import {
   hasWorkspaces,
@@ -1005,7 +1005,7 @@ async function atomicSwapRuntime(
   // comparison below is meaningless across accounts. Skip preservation
   // entirely and let the overlay's source state win.
   let sameAccount = true;
-  // The old runtime holds a login that names no account, and the source's account is known.
+  // The old runtime names no account, and the source's is known.
   let anonymous = false;
   const source = effectiveInput.credentialsSource ? resolveAccount(effectiveInput.credentialsSource) : undefined;
   const doubtful = source?.doubt ?? [];
@@ -1025,7 +1025,7 @@ async function atomicSwapRuntime(
     const hint = source?.hint && existsSync(join(tmpDir, ".credentials.json")) ? source.uuid : undefined;
     const sources = [srcUuid ?? hint, loginOwner(tmpDir) ?? identityAt(join(tmpDir, ".claude.json"))].filter(Boolean);
     const olds = [loginOwner(runtimeDir), oldConfig, oldLegacy].filter(Boolean);
-    anonymous = !!srcUuid && olds.length === 0 && existsSync(join(runtimeDir, ".credentials.json"));
+    anonymous = !!srcUuid && olds.length === 0;
     if (olds.some((uuid) => sources.some((source) => source !== uuid))) sameAccount = false;
   }
   // `.config.json` is Claude Code 2.1.x's user config (session state, oauth
@@ -1062,7 +1062,8 @@ async function atomicSwapRuntime(
         "projects",
       ]
     : ["projects", "sessions"];
-  // An anonymous login would get the source's name here, so the source's pair wins.
+  // An unnamed login would get the source's name here, and unnamed settings the source's
+  // login: the source's pair wins.
   const identityFiles = [".claude.json", ".claude.json.cue-unused", ".config.json", ".credentials.json"];
   for (const name of preserveFiles) {
     if (anonymous && identityFiles.includes(name)) continue;
@@ -1660,10 +1661,10 @@ async function accountUuidAt(path: string): Promise<string | undefined> {
   }
 }
 
-/** True when a runtime has a login of its own that names no account outside `accounts`. */
+/** True when a runtime has a usable login of its own that names no account outside `accounts`. */
 function keepsOwnLogin(dir: string, accounts: string[]): boolean {
   const named = [loginOwner(dir), identityAt(join(dir, ".config.json")), identityAt(join(dir, ".claude.json"))];
-  return existsSync(join(dir, ".credentials.json")) && named.every((uuid) => !uuid || accounts.includes(uuid));
+  return hasLogin(dir) && named.every((uuid) => !uuid || accounts.includes(uuid));
 }
 
 function collectProfileMcps(
@@ -1923,8 +1924,9 @@ async function overlaySourceState(
   // gets the login with no account name, so sync cannot carry it to a wrong account.
   const keepOwn = doubtful.length > 0 && keepsOwnLogin(targetDir, doubtful);
   const dstNames = [loginOwner(targetDir), dstConfig, dstLegacy].filter(Boolean);
-  // A login that names no account would get the source's name: the source's pair wins.
-  const anonymous = !!srcNamed && dstNames.length === 0 && existsSync(join(targetDir, ".credentials.json"));
+  // A runtime that names no account would pair its login, or the one it gets now,
+  // with the wrong name or with none: the source's pair wins.
+  const anonymous = !!srcNamed && dstNames.length === 0;
   const sameAccount =
     doubtful.length > 0 ? keepOwn : !srcAccount || (!anonymous && dstNames.every((uuid) => uuid === srcAccount));
   // A hint alone proves no switch; with a login beside it, that login replaces the runtime's.

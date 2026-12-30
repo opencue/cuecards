@@ -23,7 +23,7 @@
 import { spawn, spawnSync } from "node:child_process";
 import { readUserSkills } from "../lib/user-skills";
 import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { copyFileSync, existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
@@ -39,7 +39,7 @@ import { formatLaunchTiming, timePhase } from "../lib/launch-timing";
 import { debug, debugEnabled } from "../lib/debug-log";
 import { fitLine } from "../lib/picker/ui";
 import { syncCodexAuth } from "../lib/codex-auth";
-import { mayWriteBack } from "../lib/credentials-sync";
+import { loginCopy, mayWriteBack, resolveAccount } from "../lib/credentials-sync";
 import {
   canonicalCodexAuthPath,
   canonicalCodexConfigPath,
@@ -3282,7 +3282,11 @@ export async function run(args: string[]): Promise<number> {
             mayWriteBack(runtime.runtimeDir, credentialsSource) &&
             expiresAt(runtimeCreds) > expiresAt(sourceCreds)
           ) {
-            copyFileSync(runtimeCreds, sourceCreds);
+            const login = loginCopy(runtimeCreds, resolveAccount(runtime.runtimeDir).uuid);
+            // Whole or not at all: a killed exit must not leave half a login.
+            const tmp = `${sourceCreds}.cue-exit.${process.pid}`;
+            writeFileSync(tmp, login, { mode: 0o600 });
+            renameSync(tmp, sourceCreds);
           }
         } catch {
           /* best-effort */

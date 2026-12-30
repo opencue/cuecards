@@ -2259,9 +2259,9 @@ describe("materializeRuntime", () => {
       await writeFile(join(runtimeDir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: "uuid-A" } }));
       await writeFile(join(runtimeDir, ".credentials.json"), login("mine", 2_000));
       await writeFile(join(credSrc, ".credentials.json"), login("unknown-2", 9_000));
-      for (const userClaudeMd of ["", "forces a rebuild"]) {
-        const again = await materializeRuntime({ ...input, userClaudeMd });
-        expect(again.rebuilt).toBe(userClaudeMd !== "");
+      for (const description of [sampleProfile.description, "force rebuild"]) {
+        const again = await materializeRuntime({ ...input, profile: { ...input.profile, description } });
+        expect(again.rebuilt).toBe(description === "force rebuild");
         expect((await read(".credentials.json")).claudeAiOauth.refreshToken).toBe("mine");
         expect((await read(".claude.json")).oauthAccount.accountUuid).toBe("uuid-A");
       }
@@ -2326,7 +2326,8 @@ describe("materializeRuntime", () => {
       for (const [name, value] of Object.entries(runtimeFiles)) {
         await writeFile(join(runtimeDir, name), JSON.stringify(value));
       }
-      const again = await materializeRuntime({ ...input, userClaudeMd: mode === "rebuild" ? "changed" : "" });
+      const profile = mode === "rebuild" ? { ...input.profile, description: "force rebuild" } : input.profile;
+      const again = await materializeRuntime({ ...input, profile });
       expect(again.rebuilt).toBe(mode === "rebuild");
       const read = async (name: string) =>
         existsSync(join(runtimeDir, name)) ? JSON.parse(await readFile(join(runtimeDir, name), "utf8")) : undefined;
@@ -2355,6 +2356,24 @@ describe("materializeRuntime", () => {
       });
       const out = await setup(src, { ".claude.json": {}, ".credentials.json": login("unknown", 9_000) });
       expect(out).toEqual({ token: "source", names: ["uuid-A"] });
+    });
+
+    test(`credentialsSource: a first login in a runtime with only settings brings its name (${mode})`, async () => {
+      const src = await source(join(root, "firstSrc"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("source", 1_000),
+      });
+      const out = await setup(src, { ".claude.json": { numStartups: 1 } });
+      expect(out).toEqual({ token: "source", names: ["uuid-A"] });
+    });
+
+    test(`credentialsSource: an emptied login does not keep out one of doubtful owner (${mode})`, async () => {
+      const src = await source(join(root, "emptySrc"), {
+        ".claude.json": named("uuid-A"),
+        ".credentials.json": login("of-B", 1_000, "uuid-B"),
+      });
+      const out = await setup(src, { ".claude.json": named("uuid-A"), ".credentials.json": login("", 9_000) });
+      expect(out).toEqual({ token: "of-B", names: [] });
     });
 
     test(`credentialsSource: the runtime login's own account counts as a switch (${mode})`, async () => {

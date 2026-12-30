@@ -26,7 +26,7 @@
  * touching `~/`.
  */
 
-import { chmod, copyFile, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
+import { chmod, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
@@ -89,6 +89,35 @@ export function loginOwner(dir: string): string | undefined {
   }
 }
 
+/** True when a dir holds a login that can still be refreshed; `{}` or an emptied one is none. */
+export function hasLogin(dir: string): boolean {
+  try {
+    const blob = JSON.parse(readFileSync(join(dir, ".credentials.json"), "utf8")) as CredentialsBlob;
+    const token = blob?.claudeAiOauth?.refreshToken;
+    return typeof token === "string" && token.trim().length > 0;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The text of the login file at `path`, to be written to another dir as `uuid`'s.
+ * A login that names no account gets the name: only the files beside it say whose
+ * it is, and those stay behind, so the target's files could claim it for another
+ * account. Throws when the login names somebody else, e.g. after a new sign-in.
+ */
+export function loginCopy(path: string, uuid: string | undefined): string {
+  const raw = readFileSync(path, "utf8");
+  if (!uuid) return raw;
+  const blob = JSON.parse(raw) as CredentialsBlob;
+  if (!blob?.claudeAiOauth) return raw;
+  const owner = blob.claudeAiOauth.accountUuid;
+  if (owner === uuid) return raw;
+  if (owner) throw new Error("the login belongs to another account");
+  blob.claudeAiOauth.accountUuid = uuid;
+  return JSON.stringify(blob);
+}
+
 /** The home-root `~/.claude.json` when `dir` is the default `~/.claude`; any other folder has none. */
 function homeRootFile(dir: string): string | undefined {
   const home = process.env.HOME || homedir();
@@ -139,13 +168,18 @@ export interface ResolvedAccount {
 
 /**
  * Whose login a config dir holds: known, unknown (no `uuid`) or in doubt. The
- * login may settle which of several names is right, but not contradict them all.
+ * login may settle which of several names is right, but not contradict them all,
+ * nor `.config.json`, which is the one Claude reads when it is there.
  * Synchronous: exit handlers cannot await.
  */
 export function resolveAccount(dir: string): ResolvedAccount {
   const names = namedAccounts(dir);
   const owner = loginOwner(dir);
-  if (owner) return names.length === 0 || names.includes(owner) ? { uuid: owner, doubt: [] } : { doubt: [owner, ...names] };
+  if (owner) {
+    const config = identityAt(join(dir, ".config.json"));
+    const agrees = config ? owner === config : names.length === 0 || names.includes(owner);
+    return agrees ? { uuid: owner, doubt: [] } : { doubt: [...new Set([owner, ...names])] };
+  }
   if (names.length > 1) return { doubt: names };
   if (names.length === 1) return { uuid: names[0], doubt: [] };
   const beside = basename(dir) === ".claude" ? identityAt(join(dirname(dir), ".claude.json")) : undefined;
@@ -301,6 +335,12 @@ export async function writeStaggeredCopy(
           out = JSON.stringify(parsed);
         }
       }
+      // The copy names its account, so it is not nameless without the files beside it.
+      const source = resolveAccount(dirname(sourcePath));
+      if (parsed?.claudeAiOauth && source.uuid && !source.hint && !parsed.claudeAiOauth.accountUuid) {
+        parsed.claudeAiOauth.accountUuid = source.uuid;
+        out = JSON.stringify(parsed);
+      }
     } catch { /* unparseable — ship the bytes through untouched */ }
 
     await writeFile(tmp, out, { mode: 0o600 });
@@ -426,7 +466,7 @@ export async function syncFreshestToSource(
   // the tmp+rename pattern used by rescueRuntimeCredentials.
   const tmp = `${sourcePath}.cue-sync.${process.pid}`;
   try {
-    await copyFile(freshest.path, tmp);
+    await writeFile(tmp, loginCopy(freshest.path, freshest.accountUuid), { mode: 0o600 });
     await rename(tmp, sourcePath);
     return { synced: true, from: freshest.path, expiresAt: freshest.expiresAt };
   } catch {
@@ -764,10 +804,10 @@ export async function rescueRuntimeCredentials(
     const dest = join(dir, ".credentials.json");
     try {
       // tmp lives next to dest so the rename is same-device atomic; the
-      // cross-device step (runtime → account dir) is the copyFile into tmp,
+      // cross-device step (runtime → account dir) is the write into tmp,
       // which a concurrent reader never sees.
       const tmp = `${dest}.cue-rescue.${process.pid}`;
-      await copyFile(cand.path, tmp);
+      await writeFile(tmp, loginCopy(cand.path, cand.accountUuid), { mode: 0o600 });
       // Re-check freshness right before the swap: the owning account may have
       // a LIVE session rotating tokens concurrently. A fresher token landing
       // between the check above and this rename must win. (A write inside
