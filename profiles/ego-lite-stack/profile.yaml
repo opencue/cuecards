@@ -251,7 +251,7 @@ skills:
       pin: git@0c4594c9b633764ac469a39c30c7dae64870f10a
       skills: [slop-mop]
     - repo: addyosmani/agent-skills
-      pin: git@57d90c8b288b6d87787e6451f24af6e095ef4488
+      pin: git@6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
       skills: [frontend-ui-engineering, performance-optimization]
     - repo: AgriciDaniel/claude-ads
       skills: [claude-ads, ads-audit, ads-google, ads-meta, ads-youtube, ads-linkedin, ads-tiktok, ads-microsoft, ads-apple, ads-amazon, ads-attribution, ads-server-side-tracking, ads-creative, ads-landing, ads-budget, ads-plan, ads-competitor, ads-math, ads-test, ads-dna, ads-create, ads-generate, ads-photoshoot]
@@ -288,7 +288,7 @@ skills:
       pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@be154114d8e42cb8700f6da5e674581ee45acca0
+      pin: git@48f3584d8bf2326e26b5ccd4fc26156a49e6937b
       skills: [fastapi]
     - repo: github/awesome-copilot
       pin: git@ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
@@ -299,7 +299,7 @@ skills:
     - repo: op7418/Seedance-Product-Video
       skills: [seedance-product-video]
     - repo: digitalsamba/agent-video-toolkit
-      pin: git@1ccebac7b3ba0eac3f5b0c4935bbb9fd2f350396
+      pin: git@ca7d4e61003cf182565fdb27feec42443ae3a2fb
       skills: [ffmpeg]
     - repo: mindmorass/reflex
       pin: git@b87139cce65a122e6bed4f652fa250dcd78419d5
@@ -317,7 +317,7 @@ skills:
       pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
-      pin: git@ff5f21a83c6d9376c111024d0fa8f375c01627fd
+      pin: git@95425ddeaa260935288e498ac36f1a8a7cbd90e6
       skills: [diagram-design]
 plugins:
   - claude-mem@thedotmack

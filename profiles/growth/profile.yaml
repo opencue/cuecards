@@ -121,7 +121,7 @@ skills:
       pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@be154114d8e42cb8700f6da5e674581ee45acca0
+      pin: git@48f3584d8bf2326e26b5ccd4fc26156a49e6937b
       skills: [fastapi]
     - repo: github/awesome-copilot
       pin: git@ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b

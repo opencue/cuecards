@@ -99,7 +99,7 @@ skills:
       pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@be154114d8e42cb8700f6da5e674581ee45acca0
+      pin: git@48f3584d8bf2326e26b5ccd4fc26156a49e6937b
       skills: [fastapi]
     - repo: github/awesome-copilot
       pin: git@ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
@@ -120,7 +120,7 @@ skills:
       pin: git@d774c5108c38ecf33dd9ecef5c55ee699ce268d0
       skills: [nitro-fetch]
     - repo: jeffallan/claude-skills
-      pin: git@423e1cf8ef44014d91bcb562fa8743d20bcf891a
+      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
       skills: [cli-developer, feature-forge, fullstack-guardian, wordpress-pro]
     - repo: mindrally/skills
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
