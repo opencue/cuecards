@@ -1882,10 +1882,10 @@ async function overlaySourceState(
   // swap `.claude.json` out from under the comparison. Same home-root fallback
   // as the entry list above: with no CLAUDE_CONFIG_DIR, Claude Code keeps
   // `oauthAccount` in `~/.claude.json`, not in `~/.claude/.claude.json`.
-  const identityOf = async (dir: string): Promise<string | undefined> =>
-    (await accountUuidAt(join(dir, ".config.json"))) ??
-    claudeJsonAccount(dir);
-  const srcAccount = await identityOf(sourceDir);
+  // Read from the very file that is copied below, so a login in between cannot
+  // make the two differ.
+  const srcAccount =
+    (await accountUuidAt(join(sourceDir, ".config.json"))) ?? (await accountUuidAt(sourceClaudeJson));
   const dstConfig = await accountUuidAt(join(targetDir, ".config.json"));
   const dstLegacy = await accountUuidAt(join(targetDir, ".claude.json"));
   // Unknown on either side → treat as the same account: the expiry comparison
@@ -1898,8 +1898,10 @@ async function overlaySourceState(
   // `.claude.json` swap below.
   if (!sameAccount) {
     await rm(join(targetDir, ".config.json"), { force: true });
-    // Nothing in the source replaces it below, so the other account's file would stay.
-    if (!entries.includes(".claude.json")) await rm(join(targetDir, ".claude.json"), { force: true });
+    // What the source lacks is not replaced below, so the other account's file would stay.
+    for (const name of [".claude.json", ".credentials.json"]) {
+      if (!entries.includes(name)) await rm(join(targetDir, name), { force: true });
+    }
   }
   const accountSessionsDir = dirname(sourceResolved);
   const accountSessionsRoot = dirname(accountSessionsDir);

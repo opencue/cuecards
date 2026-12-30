@@ -157,10 +157,20 @@ describe("home-root .claude.json fallback", () => {
     await writeAccountDir(mine, UUID_B, { refreshToken: "rt-b-old", expiresAt: 1000 });
     await writeAccountDir(foreign, UUID_A, { refreshToken: "rt-a", expiresAt: 1000 });
 
-    expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
-    expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
-    expect(namesOtherAccount(foreign, dir)).toBe(true);
-    expect(namesOtherAccount(mine, dir)).toBe(false);
+    // A folder that is only called `.claude` was chosen explicitly: its own identity wins.
+    expect(namesOtherAccount(foreign, dir)).toBe(false);
+
+    const realHome = process.env.HOME;
+    process.env.HOME = join(root, "home");
+    try {
+      expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(true);
+      expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
+      expect(namesOtherAccount(foreign, dir)).toBe(true);
+      expect(namesOtherAccount(mine, dir)).toBe(false);
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
   });
 
   test("a migrated .config.json is not put in doubt by a home-root file of another account", async () => {
