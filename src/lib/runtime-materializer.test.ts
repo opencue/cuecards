@@ -2379,8 +2379,12 @@ describe("materializeRuntime", () => {
       expect(out).toEqual({ token: "source", names: ["uuid-C"] });
     });
 
-    for (const [state, sourceExpiry, token] of [["later", 9_000, "source"], ["earlier", 1_000, "copy"]] as const) {
-      test(`credentialsSource: a doubtful copy against ${state === "later" ? "a later" : "an earlier"} doubtful login (${mode})`, async () => {
+    for (const [state, sourceExpiry, token] of [
+      ["a later", 5_001 + MAX_STAGGER_MS, "source"],
+      ["a possibly staggered", 5_000 + MAX_STAGGER_MS, "copy"],
+      ["an earlier", 1_000, "copy"],
+    ] as const) {
+      test(`credentialsSource: a doubtful copy against ${state} doubtful login (${mode})`, async () => {
         const src = await source(join(root, "stillDoubtSrc"), {
           ".claude.json": named("uuid-A"),
           ".credentials.json": login("source", sourceExpiry, "uuid-B"),
@@ -2423,6 +2427,28 @@ describe("materializeRuntime", () => {
       expect(out).toEqual({ token: "of-B", names: [] });
       // Nor does the login look certain there, or sync would carry it into B's folder.
       expect(resolveAccount(join(root, "runtime", "cred-pairing", "claude")).uuid).toBeUndefined();
+    });
+
+    test(`credentialsSource: a migrated config comes along without its doubtful name (${mode})`, async () => {
+      const src = await source(join(root, "migratedSrc"), {
+        ".config.json": { ...named("uuid-A"), hasCompletedOnboarding: true, mcpServers: { mine: { command: "mine" } } },
+        ".credentials.json": login("of-B", 1_000, "uuid-B"),
+      });
+      const out = await setup(src, {});
+      expect(out).toEqual({ token: "of-B", names: [] });
+      const config = JSON.parse(await readFile(join(root, "runtime", "cred-pairing", "claude", ".config.json"), "utf8"));
+      expect(config.hasCompletedOnboarding).toBe(true);
+      expect(config.mcpServers.mine).toEqual({ command: "mine" });
+      expect(JSON.parse(await readFile(join(src, ".config.json"), "utf8")).oauthAccount.accountUuid).toBe("uuid-A");
+    });
+
+    test(`credentialsSource: a kept login keeps its own name beside a doubtful migrated config (${mode})`, async () => {
+      const src = await source(join(root, "keptSrc"), {
+        ".config.json": named("uuid-A"),
+        ".credentials.json": login("of-B", 1_000, "uuid-B"),
+      });
+      const out = await setup(src, { ".claude.json": named("uuid-A"), ".credentials.json": login("own", 9_000, "uuid-A") });
+      expect(out).toEqual({ token: "own", names: ["uuid-A"] });
     });
 
     test(`credentialsSource: a hint beside an emptied login does not sign the runtime out (${mode})`, async () => {

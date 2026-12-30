@@ -1073,6 +1073,9 @@ async function atomicSwapRuntime(
   // An unnamed login would get the source's name here, and unnamed settings the source's
   // login: the source's pair wins.
   const identityFiles = [".claude.json", ".claude.json.cue-unused", ".config.json", ".credentials.json"];
+  // Beside a kept login the doubtful source's nameless `.config.json` would hide the
+  // runtime's own `.claude.json`, and with it the account's name.
+  if (sameAccount && doubtful.length > 0) await rm(join(tmpDir, ".config.json"), { force: true });
   for (const name of preserveFiles) {
     if (anonymous && identityFiles.includes(name)) continue;
     const oldPath = join(runtimeDir, name);
@@ -1966,9 +1969,7 @@ async function overlaySourceState(
 
   for (const name of entries) {
     if (CUE_MANAGED_ENTRIES.has(name)) continue;
-    // Written by this runtime's own client; the source's copy may name the other account.
-    if (doubtful.length > 0 && name === ".config.json") continue;
-    if (keepOwn && (name === ".claude.json" || name === ".credentials.json")) continue;
+    if (keepOwn && [".claude.json", ".config.json", ".credentials.json"].includes(name)) continue;
     const targetPath = join(targetDir, name);
     // The account's `.claude.json` may be the home-root one, not in sourceDir.
     const sourcePath = name === ".claude.json" ? sourceClaudeJson : join(sourceDir, name);
@@ -1987,7 +1988,9 @@ async function overlaySourceState(
     // .claude.json gets the same copy-not-symlink treatment as .credentials.json:
     // claude rewrites it atomically and we want per-profile session state, not
     // a shared one that gets clobbered when 2 profiles run concurrently.
-    const isCopyFile = name === ".credentials.json" || isLegacyClaudeJson;
+    // In doubt `.config.json` too: the copy goes without its account name.
+    const isCopyFile =
+      name === ".credentials.json" || isLegacyClaudeJson || (doubtful.length > 0 && name === ".config.json");
 
     if (existingType === "other" && !isCopyFile) {
       // Account-identity guard: .claude.json starts life as a symlink into the

@@ -24,7 +24,12 @@ import {
 } from "./credentials-sync";
 
 let root: string;
+const REAL_HOME = process.env.HOME;
 beforeEach(async () => { root = await mkdtemp(join(tmpdir(), "cue-credsync-")); });
+afterEach(() => {
+  if (REAL_HOME === undefined) delete process.env.HOME;
+  else process.env.HOME = REAL_HOME;
+});
 afterEach(async () => { await rm(root, { recursive: true, force: true }); });
 
 const UUID_A = "aaaaaaaa-1111-2222-3333-444444444444";
@@ -56,8 +61,10 @@ async function writeAccountDir(dir: string, uuid: string | undefined, creds: Cre
  * Claude Code's real layout when no CLAUDE_CONFIG_DIR is set: `oauthAccount`
  * lives in the home-root `~/.claude.json`, while `~/.claude/.claude.json` is a
  * settings-only stub. Returns the `.claude` dir to pass as source/account dir.
+ * `home` becomes HOME for the test: only the real home's `~/.claude.json` counts.
  */
 async function writeDefaultAccountDir(home: string, uuid: string, creds: Creds): Promise<string> {
+  process.env.HOME = home;
   const dir = join(home, ".claude");
   await mkdir(dir, { recursive: true });
   await writeFile(join(dir, ".claude.json"), JSON.stringify({ firstStartTime: "t", userID: "u" }));

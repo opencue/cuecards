@@ -115,14 +115,18 @@ export function hasLogin(dir: string): boolean {
   }
 }
 
-/** True when `dir` holds a copy of doubtful owner and `sourceDir` has got a later login since. */
+/**
+ * True when `dir` holds a copy of doubtful owner and `sourceDir` has got a later login since.
+ * The copy's expiry may be pulled forward by the stagger, so only a wider gap proves "later".
+ */
 export function isOutdatedCopy(dir: string, sourceDir: string): boolean {
   if (loginDoubt(dir).length === 0 || !hasLogin(sourceDir)) return false;
   try {
     const [copy, source] = [dir, sourceDir].map(
       (d) => (JSON.parse(readFileSync(join(d, ".credentials.json"), "utf8")) as CredentialsBlob).claudeAiOauth,
     );
-    return source?.refreshToken !== copy?.refreshToken && (source?.expiresAt ?? 0) > (copy?.expiresAt ?? 0);
+    const later = (source?.expiresAt ?? 0) > (copy?.expiresAt ?? 0) + MAX_STAGGER_MS;
+    return later && source?.refreshToken !== copy?.refreshToken;
   } catch {
     return false;
   }
