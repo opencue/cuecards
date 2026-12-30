@@ -268,7 +268,6 @@ mcps:
   - { id: context7, pin: true }    # Up-to-date, version-specific library docs (Upstash @upstash/context7-mcp). No API key needed; set CONTEXT7_API_KEY for higher limits. Pairs with tools/context7 skill.
   - { id: ego-browser, pin: true } # Chromium browser bridge — one JS heredoc drives navigation, forms, login flows, semantic snapshots and screenshots. Pinned so smart-prune keeps the browser available to every core-inheriting profile. Pairs with the browser/ego-browser skill.
   - { id: openviking, pin: true, when: { env: OPENVIKING_API_KEY } }  # Local Haszno dev context DB (127.0.0.1:1933); inert without the key, so gated on it.
-  - { id: rea, agents: [claude-code], when: { has_dir: /opt/hopper } }  # Not pinned: it held about 120 MB in each window and was never called in 30 days; smart-prune drops it unless picked (--cue-pick-mcps) or a skill needs it. REA reverse-engineering MCP (rea-agents via npx) backed by the Hopper disassembler; gated on Hopper being installed. Claude Code only: 170 tools / ~2 MB of schemas, which Claude defers behind tool search.
 plugins:
   - claude-mem@thedotmack
   # Disabled 2026-05-30: OMC's PreToolUse auto-mode classifier was intermittently
