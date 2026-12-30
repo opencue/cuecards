@@ -29,6 +29,8 @@ persona: |
     fails twice gets manual install steps, not a third blind retry.
   - **Report hygiene.** Do not retain un-anonymized sensitive data in reports
     or journals. Close a case with a formal report, not a loose set of notes.
+mcps:
+  - { id: rea, pin: true, agents: [claude-code], when: { has_dir: /opt/hopper } }  # REA reverse-engineering MCP (rea-agents via npx) backed by the Hopper disassembler; gated on Hopper being installed. Here and not in core: it holds about 120 MB in each window.
 skills:
   npx:
     # Reverse-engineering + authorized-pentest router pack. One skill per
