@@ -146,19 +146,22 @@ describe("home-root .claude.json fallback", () => {
     expect(out?.refreshToken).toBe("rt-live-a");
   });
 
-  test("an old leftover in ~/.claude loses to a home-root file written later", async () => {
+  test("an old leftover in ~/.claude loses when the login names the home-root account", async () => {
     const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-b-new", expiresAt: 9999 });
-    const leftover = join(dir, ".claude.json");
-    await writeFile(leftover, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
-    await utimes(leftover, new Date(1000), new Date(1000));
+    await writeFile(
+      join(dir, ".credentials.json"),
+      JSON.stringify({ claudeAiOauth: { refreshToken: "rt-b-new", expiresAt: 9999, accountUuid: UUID_B } }),
+    );
+    await writeFile(join(dir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
 
     const mine = join(root, "runtime", "b", "claude");
     const foreign = join(root, "runtime", "a", "claude");
     await writeAccountDir(mine, UUID_B, { refreshToken: "rt-b-old", expiresAt: 1000 });
     await writeAccountDir(foreign, UUID_A, { refreshToken: "rt-a", expiresAt: 1000 });
 
-    // A folder that is only called `.claude` was chosen explicitly: its own identity wins.
-    expect(namesOtherAccount(foreign, dir)).toBe(false);
+    // Only called `.claude`, so the file beside it does not count: identity and login disagree.
+    expect((await pullFreshestToRuntime(mine, [dir])).pulled).toBe(false);
+    expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
 
     const realHome = process.env.HOME;
     process.env.HOME = join(root, "home");
@@ -167,6 +170,26 @@ describe("home-root .claude.json fallback", () => {
       expect((await pullFreshestToRuntime(foreign, [dir])).pulled).toBe(false);
       expect(namesOtherAccount(foreign, dir)).toBe(true);
       expect(namesOtherAccount(mine, dir)).toBe(false);
+    } finally {
+      if (realHome === undefined) delete process.env.HOME;
+      else process.env.HOME = realHome;
+    }
+  });
+
+  test("a newer home-root file alone does not claim the login in ~/.claude", async () => {
+    // Editing any setting rewrites `~/.claude.json`; the login here is still A's.
+    const dir = await writeDefaultAccountDir(join(root, "home"), UUID_B, { refreshToken: "rt-a-new", expiresAt: 9999 });
+    const inDir = join(dir, ".claude.json");
+    await writeFile(inDir, JSON.stringify({ oauthAccount: { accountUuid: UUID_A } }));
+    await utimes(inDir, new Date(1000), new Date(1000));
+    const b = join(root, "runtime", "b", "claude");
+    await writeAccountDir(b, UUID_B, { refreshToken: "rt-b", expiresAt: 1000 });
+
+    const realHome = process.env.HOME;
+    process.env.HOME = join(root, "home");
+    try {
+      expect((await pullFreshestToRuntime(b, [dir])).pulled).toBe(false);
+      expect(namesOtherAccount(b, dir)).toBe(true);
     } finally {
       if (realHome === undefined) delete process.env.HOME;
       else process.env.HOME = realHome;
