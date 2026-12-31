@@ -305,16 +305,27 @@ evals:
   - feature-shipping
   - bug-triage
 hooks:
-  # Universal safety: block obviously destructive shell commands (rm -rf /, fork bombs, dd to /dev/sd*, etc.).
+  # PreToolUse:Bash — four guards in ONE process, because this runs before every shell command:
+  #   - destructive commands (rm -rf /, fork bombs, dd to /dev/sd*, etc.);
+  #   - low-effort `git commit -m "wip"` / "fix" / "update" messages;
+  #   - stricter destructive-command guard, opt-in via /careful (~/.config/cue/careful-mode);
+  #   - heavy builds/tests (tsc, vitest, jest, vite/next build, pnpm|npm test/build/typecheck) must run
+  #     through `gx run-heavy --`, the machine-wide adaptive memory queue (gitguardex). Parallel agent
+  #     sessions otherwise start 5-6 tsc/jest at once and earlyoom kills someone's work. Fail-open without
+  #     gx; bypass once with `# no-heavy-queue`.
   # Every profile inherits core, so every cue user gets this for free.
-  - bash-quality-preflight.json
+  - bash-guards.json
+  # The scripts it replaced: linked into the runtime but NOT wired (only a .json is). A session that was open
+  # before the update still calls them by path, and bash-guards.sh falls back to them if it breaks.
+  - bash-quality-preflight.sh
+  - commit-message-guard.sh
+  - careful-mode.sh
+  - heavy-queue-guard.sh
   # Universal analytics: append one line per session-end to ~/.config/cue/session-log.jsonl
   # so `cue eval` sees real usage data for every profile, not just gstack.
   - session-summary.json
   # Refuse writes to .env, id_rsa, credentials.json, .pem/.key, ~/.ssh, ~/.aws, etc.
   - secrets-guard.json
-  # Reject low-effort `git commit -m "wip"` / "fix" / "update" messages.
-  - commit-message-guard.json
   # UserPromptSubmit hook: token-cost guard — one display-only nudge per size
   # tier (3MB/8MB transcript) suggesting /clear between tasks or /compact
   # mid-task. Cache reads scale with context length and dominate spend (97% in
@@ -383,15 +394,6 @@ hooks:
   # core so the loop is one flag away in any of them. Suppress one turn with
   # [skip-auto-review].
   - auto-review.json
-  # Stricter destructive-command guard, opt-in via /careful. No-op until
-  # ~/.config/cue/careful-mode exists.
-  - careful-mode.json
-  # PreToolUse:Bash — heavy builds/tests (tsc, vitest, jest, vite/next build,
-  # pnpm|npm test/build/typecheck) must run through `gx run-heavy --`, the
-  # machine-wide adaptive memory queue (gitguardex). Parallel agent sessions
-  # otherwise start 5-6 tsc/jest at once and earlyoom kills someone's work.
-  # Fail-open without gx; bypass once with `# no-heavy-queue`.
-  - heavy-queue-guard.json
   # Edit-scope guard, opt-in via /freeze <dir>. No-op until
   # ~/.config/cue/freeze-dir exists.
   - freeze-edit-scope.json
