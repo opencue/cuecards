@@ -162,8 +162,28 @@ export function recordSkillUsage(profile: string, agent: "claude-code" | "codex"
 // appended) both bust the cache automatically.
 interface EventsCache { path: string; mtimeMs: number; events: SessionEvent[] }
 let _eventsCache: EventsCache | undefined;
+let _sessionEventsCache: EventsCache | undefined;
+
+/** Only `start` and `end`: most of a long log is skill events, not worth parsing here. */
+const SESSION_LINE = /"event"\s*:\s*"(?:start|end)"/;
 
 export function readEvents(since?: Date): SessionEvent[] {
+  _eventsCache = loadEvents(_eventsCache);
+  return eventsSince(_eventsCache.events, since);
+}
+
+/** The `start` and `end` events of `readEvents`, without parsing the other lines. */
+export function readSessionEvents(since?: Date): SessionEvent[] {
+  _sessionEventsCache = loadEvents(_sessionEventsCache, SESSION_LINE);
+  return eventsSince(_sessionEventsCache.events, since)
+    .filter((e) => e.event === "start" || e.event === "end");
+}
+
+function eventsSince(events: SessionEvent[], since?: Date): SessionEvent[] {
+  return since ? events.filter((e) => new Date(e.ts) >= since) : events;
+}
+
+function loadEvents(cached: EventsCache | undefined, only?: RegExp): EventsCache {
   const path = analyticsPath();
   let mtimeMs = 0;
   try {
@@ -171,20 +191,15 @@ export function readEvents(since?: Date): SessionEvent[] {
     mtimeMs = statSync(path).mtimeMs;
   } catch { /* file missing — mtimeMs stays 0 */ }
 
-  if (!_eventsCache || _eventsCache.path !== path || _eventsCache.mtimeMs !== mtimeMs) {
-    const events: SessionEvent[] = [];
-    if (mtimeMs > 0) {
-      const lines = readFileSync(path, "utf8").split("\n").filter(Boolean);
-      for (const line of lines) {
-        try { events.push(JSON.parse(line) as SessionEvent); } catch { /* skip malformed */ }
-      }
+  if (cached && cached.path === path && cached.mtimeMs === mtimeMs) return cached;
+  const events: SessionEvent[] = [];
+  if (mtimeMs > 0) {
+    for (const line of readFileSync(path, "utf8").split("\n")) {
+      if (!line || (only && !only.test(line))) continue;
+      try { events.push(JSON.parse(line) as SessionEvent); } catch { /* skip malformed */ }
     }
-    _eventsCache = { path, mtimeMs, events };
   }
-
-  const all = _eventsCache.events;
-  if (!since) return all;
-  return all.filter((e) => new Date(e.ts) >= since);
+  return { path, mtimeMs, events };
 }
 
 export interface ProfileStats {
@@ -219,7 +234,7 @@ export function computeStats(optsOrSince: Date | ComputeStatsOptions = {}): Prof
   // undefined when unscoped — then every event counts, as before.
   const matchesCwd = repoScopeMatcher(opts) ?? ((): boolean => true);
 
-  const events = readEvents(since);
+  const events = readSessionEvents(since);
   const map = new Map<string, { sessions: number; total_s: number; last: string; seenIds: Set<string> }>();
 
   for (const e of events) {

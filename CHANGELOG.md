@@ -6,6 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- The profile picker opens faster: cue remembers parsed profiles between launches, and reads only what it needs from a long usage log. While it prepares the list it shows "Loading profiles…" instead of an empty terminal.
 - `cue msg` hands a message to a Claude Code session that is already running, without typing into its terminal: `list`, `send`, `status` and `cancel`, for people, programs and other agents. Needs Claude Code 2.1.248 or newer on Linux or macOS; `CUE_MSG=0` turns it off. See [docs/msg.md](docs/msg.md).
 - When cue rebuilds a runtime, its open Claude sessions can still move to the background ("← for agents"), and `cue msg` still finds them. Before, Claude Code said "couldn't start in the background", and a message could count as delivered that no model saw.
 - `cue launch` no longer hands on the message socket of the Claude Code it is started from. An older Claude Code took it for its own, and `cue msg` could make it hang at startup or lose a message.

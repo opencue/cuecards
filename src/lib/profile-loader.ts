@@ -19,6 +19,8 @@ import { join } from "node:path";
 import Ajv, { type ErrorObject, type ValidateFunction } from "ajv";
 import { parse as parseYaml } from "yaml";
 
+import { parseYamlCached } from "./yaml-cache";
+
 import { profilesDir, repoRoot } from "./repo-root";
 import { pathExists } from "./fs-utils";
 import { importedProfilesDir } from "./portable-skills";
@@ -189,7 +191,7 @@ async function readRawProfile(name: string): Promise<Profile> {
 
   let parsed: unknown;
   try {
-    parsed = parseYaml(text);
+    parsed = parseYamlCached(text);
   } catch (err) {
     throw new SchemaViolation(name, [
       {

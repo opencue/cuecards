@@ -82,7 +82,9 @@ import {
   agentLaunchAccent,
   agentLaunchMessage,
   startLoader,
+  type LoaderOptions,
 } from "../lib/launch-loader";
+import { saveYamlCache } from "../lib/yaml-cache";
 import { ensureClaudeLogoPath } from "../lib/claude-logo";
 import { createLocalSkillResolver } from "../lib/resolver-local";
 import { createCatalogSkillStore } from "../lib/catalog-skill-updates";
@@ -2404,6 +2406,20 @@ export async function run(args: string[]): Promise<number> {
       ? (existingResolved as { source: string; profile: string }).profile
       : undefined;
 
+  // One animated line per slow step; each is gone again before anything prints.
+  const startLaunchLoader = (overrides: LoaderOptions = {}) =>
+    parsed.dryRun || parsed.rematerialize
+      ? null
+      : startLoader({
+          logoPath:
+            agentKind === "claude-code"
+              ? (ensureClaudeLogoPath() ?? undefined)
+              : undefined,
+          message: agentLaunchMessage(agentKind),
+          accentColor: agentLaunchAccent(agentKind),
+          ...overrides,
+        });
+
   let profileName: string;
   // The picker's `details` callback loads + expands the chosen profile so the
   // shown summary matches reality. We stash it here so the post-picker path
@@ -2445,7 +2461,16 @@ export async function run(args: string[]): Promise<number> {
       /* never block launch on onboarding failure */
     }
 
-    const optionSet = await listProfileOptions(existingProfile, parsed.agent);
+    // Reading every profile and the usage log can take seconds on a busy
+    // machine. Say so, instead of leaving the terminal blank until the picker.
+    const pickerLoader = startLaunchLoader({ message: "Loading profiles…", startDelayMs: 0 });
+    let optionSet: ProfileOptionSet;
+    try {
+      optionSet = await listProfileOptions(existingProfile, parsed.agent);
+    } catch (err) {
+      pickerLoader?.stop();
+      throw err;
+    }
     const options = optionSet.options;
     // Mine local session history for "you usually pair X with Y" suggestions.
     // The picker pre-checks empirical partners in the combine multiselect.
@@ -2591,6 +2616,8 @@ export async function run(args: string[]): Promise<number> {
     } catch (err) {
       debug("launch:combo-history", err);
     }
+    pickerLoader?.stop();
+    saveYamlCache();
     const picked = await timePhase("menus", () => runPicker({
       cwd,
       options,
@@ -2734,19 +2761,6 @@ export async function run(args: string[]): Promise<number> {
   );
   if (accountTag)
     debug("launch:account-runtime", { profileName, accountTag, runtimeKey });
-
-  // One animated line per slow step; each is gone again before anything prints.
-  const startLaunchLoader = () =>
-    parsed.dryRun || parsed.rematerialize
-      ? null
-      : startLoader({
-          logoPath:
-            agentKind === "claude-code"
-              ? (ensureClaudeLogoPath() ?? undefined)
-              : undefined,
-          message: agentLaunchMessage(agentKind),
-          accentColor: agentLaunchAccent(agentKind),
-        });
 
   // Credentials source resolution (Claude only):
   //   1. Honor explicit CLAUDE_CONFIG_DIR (set by claude-account2 alias, etc.)
