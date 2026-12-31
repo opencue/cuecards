@@ -10,11 +10,11 @@
  * malformed line → skipped. Telemetry must be enabled for any data to exist.
  */
 
-import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { readComboHistoryLines } from "./combo-history";
 import { repoScopeMatcher, type RepoScopeOptions } from "./repo-scope";
+import { readSessionLogRows } from "./session-log";
 
 /** Resolved path mirrors `lib/telemetry-consent` to avoid a circular import. */
 function sessionLogPath(): string {
@@ -23,7 +23,7 @@ function sessionLogPath(): string {
   return join(base, "cue", "session-log.jsonl");
 }
 
-interface SessionLogRow {
+interface HistoryRow {
   ts?: string;
   profile?: string;
   /** Directory the session/combo was recorded in. Absent on older rows. */
@@ -92,22 +92,16 @@ export function parseComposite(selector: string): string[] {
  * A partner grafted onto a suggested stack has to have earned it in the project
  * you're actually opening. Unscoped callers see every row, as before.
  *
- * `readLines` is exposed for tests so we don't have to write a tempfile.
+ * Without `readLines` the rows come from the session log and combo history.
+ * It is exposed for tests so we don't have to write a tempfile.
  */
 export function computeAffinityMap(
-  readLines: () => string[] = defaultReadLines,
+  readLines?: () => string[],
   scope: RepoScopeOptions = {},
 ): Map<string, ProfileAffinity> {
   const isInScope = repoScopeMatcher(scope);
   const map = new Map<string, ProfileAffinity>();
-  for (const line of readLines()) {
-    if (!line.trim()) continue;
-    let row: SessionLogRow;
-    try {
-      row = JSON.parse(line) as SessionLogRow;
-    } catch {
-      continue; // malformed JSONL line — skip
-    }
+  for (const row of readLines ? parseRows(readLines()) : defaultRows()) {
     if (!row.profile) continue;
     // Unattributed rows drop out under a scope rather than being credited to
     // whichever repo happens to be open.
@@ -261,19 +255,28 @@ export function buildUniversalSuggestions(opts: BuildUniversalOptions): Universa
   return out;
 }
 
-function defaultReadLines(): string[] {
-  const lines: string[] = [];
-  const path = sessionLogPath();
-  if (existsSync(path)) {
+function parseRows(lines: string[]): HistoryRow[] {
+  const rows: HistoryRow[] = [];
+  for (const line of lines) {
+    if (!line.trim()) continue;
     try {
-      lines.push(...readFileSync(path, "utf8").split("\n"));
+      rows.push(JSON.parse(line) as HistoryRow);
     } catch {
-      /* session log unreadable — fall through to combo history */
+      /* malformed JSONL line — skip */
     }
+  }
+  return rows;
+}
+
+function defaultRows(): HistoryRow[] {
+  let logged: readonly HistoryRow[] = [];
+  try {
+    logged = readSessionLogRows(sessionLogPath());
+  } catch {
+    /* session log unreadable — fall through to combo history */
   }
   // Combos picked in the interactive picker (combo-history.jsonl) share the
   // `{profile}` row shape, so they fold straight into the affinity map. This is
   // the telemetry-free source: it exists even when session logging is off.
-  lines.push(...readComboHistoryLines());
-  return lines;
+  return logged.concat(parseRows(readComboHistoryLines()));
 }
