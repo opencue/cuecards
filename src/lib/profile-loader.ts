@@ -16,7 +16,8 @@ import { readdir, readFile } from "node:fs/promises";
 import { existsSync, readdirSync, statSync, type Dirent } from "node:fs";
 import { join } from "node:path";
 
-import Ajv, { type ErrorObject, type ValidateFunction } from "ajv";
+import { createHash } from "node:crypto";
+import type { ErrorObject, ValidateFunction } from "ajv";
 import { parse as parseYaml } from "yaml";
 
 import { parseProfileYaml } from "./yaml-cache";
@@ -24,6 +25,8 @@ import { parseProfileYaml } from "./yaml-cache";
 import { profilesDir, repoRoot } from "./repo-root";
 import { pathExists } from "./fs-utils";
 import { importedProfilesDir } from "./portable-skills";
+import precompiled, { SCHEMA_HASH } from "./profile-validator.generated";
+import { PROFILE_AJV_OPTIONS } from "./profile-validator-options";
 
 import {
   InheritanceCycle,
@@ -73,27 +76,32 @@ function schemaPath(): string {
 }
 
 // ---------------------------------------------------------------------------
-// Ajv validator (lazy singleton)
+// Schema validator (lazy singleton)
 // ---------------------------------------------------------------------------
 
 let _validator: ValidateFunction | null = null;
 let _validatorPromise: Promise<ValidateFunction> | null = null;
 
 async function getValidator(): Promise<ValidateFunction> {
-  // The compiled validator is pinned at first call. `schemaPath()` is lazy, but
+  // The validator is pinned at first call. `schemaPath()` is lazy, but
   // this singleton is NOT invalidated when CUE_REPO_ROOT changes afterward — a
   // test that points at a fixture tree with a *different* schema.json via
-  // CUE_REPO_ROOT would still validate against the first-compiled schema. The
+  // CUE_REPO_ROOT would still validate against the first-loaded schema. The
   // schema is the canonical contract and does not move with the data dir
   // (CUE_PROFILES_DIR), so this is intentional; if per-test schemas are ever
-  // needed, store the compiled schema's path and null-reset on mismatch.
+  // needed, store the schema's path and null-reset on mismatch.
+  //
+  // The shipped schema has a precompiled validator (no Ajv compile at start).
+  // Any other schema.json is compiled here, and only then is Ajv loaded.
   if (_validator) return _validator;
   if (!_validatorPromise) {
     _validatorPromise = (async () => {
       const schemaText = await readFile(schemaPath(), "utf8");
       const schema = JSON.parse(schemaText);
-      const ajv = new Ajv({ allErrors: true, strict: false, useDefaults: false });
-      return ajv.compile(schema);
+      const hash = createHash("sha256").update(JSON.stringify(schema)).digest("hex");
+      if (hash === SCHEMA_HASH) return precompiled as ValidateFunction;
+      const { default: Ajv } = await import("ajv");
+      return new Ajv(PROFILE_AJV_OPTIONS).compile(schema);
     })();
   }
   try {

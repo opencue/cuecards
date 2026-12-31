@@ -1,4 +1,13 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  utimesSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -100,5 +109,58 @@ describe("recordResolve / resolveCounts", () => {
   test("reaching the promotion threshold is what the suggestion keys off", () => {
     for (let i = 0; i < PROMOTION_THRESHOLD; i++) recordResolve(rec("deployment/coolify", "/repo"));
     expect(resolveCounts({ cwd: "/repo" }).get("deployment/coolify")).toBeGreaterThanOrEqual(PROMOTION_THRESHOLD);
+  });
+});
+
+describe("journal above 1 MiB", () => {
+  const MIB = 1024 * 1024;
+  const row = (r: object) => `${JSON.stringify(r)}\n`;
+  const fill = (extra = "") => {
+    const surfaced = row(rec("noise/skill", "/repo", "surfaced"));
+    writeFileSync(
+      resolveJournalPath(),
+      row(rec("a/one", "/repo")).repeat(7) +
+        row({ ...rec("a/one", "/repo"), stage: undefined }) +
+        surfaced.repeat(Math.ceil(MIB / surfaced.length)) +
+        extra,
+    );
+  };
+
+  test("still counts, and is compacted without losing counts", () => {
+    fill();
+    expect(resolveCounts({ cwd: "/repo" }).get("a/one")).toBe(7);
+    expect(statSync(resolveJournalPath()).size).toBeLessThan(2048);
+    expect(resolveCounts({ cwd: "/repo" }).get("a/one")).toBe(7);
+    expect(existsSync(`${resolveJournalPath()}.lock`)).toBe(false);
+    // smart-loader-suggest.sh counts lines: the threshold must survive.
+    const lines = readFileSync(resolveJournalPath(), "utf8").split("\n");
+    expect(lines.filter((l) => l.includes('"id":"a/one"') && l.includes('"invoked"'))).toHaveLength(
+      PROMOTION_THRESHOLD,
+    );
+  });
+
+  test("keeps an unfinished last line", () => {
+    fill('{"id":"a/on');
+    resolveCounts();
+    expect(readFileSync(resolveJournalPath(), "utf8")).toEndWith('\n{"id":"a/on');
+  });
+
+  test("stays bounded with many directories, keeping invocations", () => {
+    let raw = row(rec("a/one", "/repo"));
+    for (let i = 0; raw.length <= MIB; i++) raw += row(rec("b/two", `/dir/${i}`, "surfaced"));
+    writeFileSync(resolveJournalPath(), raw);
+    expect(resolveCounts({ cwd: "/repo" }).get("a/one")).toBe(1);
+    expect(statSync(resolveJournalPath()).size).toBeLessThanOrEqual(MIB / 2);
+  });
+
+  test("a held lock still counts; a stale one is taken over", () => {
+    const lock = `${resolveJournalPath()}.lock`;
+    fill();
+    writeFileSync(lock, "");
+    expect(resolveCounts({ cwd: "/repo" }).get("a/one")).toBe(7);
+    expect(statSync(resolveJournalPath()).size).toBeGreaterThan(MIB);
+    utimesSync(lock, new Date(0), new Date(0));
+    expect(resolveCounts({ cwd: "/repo" }).get("a/one")).toBe(7);
+    expect(statSync(resolveJournalPath()).size).toBeLessThan(MIB);
   });
 });

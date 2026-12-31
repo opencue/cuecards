@@ -284,6 +284,20 @@ export async function lintProfile(
 }
 
 /**
+ * Only the W6/W7 findings `lintProfile` would report for this profile, in the
+ * same order and wording. For launch, which shows nothing else: it skips every
+ * other check and only reads each local skill's SKILL.md.
+ */
+export async function lintSkillDescriptions(
+  profile: ResolvedProfile,
+  opts: ProfileLinterOptions = {},
+): Promise<ProfileLintIssue[]> {
+  const result: ProfileLintResult = { profileName: profile.name, checks: [], issues: [] };
+  await checkSkillDescriptions(profile, result, opts);
+  return result.issues.filter((i) => i.rule === "W6" || i.rule === "W7");
+}
+
+/**
  * Lint each local skill's SKILL.md frontmatter for router-friendliness.
  * Emits W6 (no triggers), W7 (no capability), W8 (capability but no
  * when_to_invoke). Only inspects local skills — npx/plugin skills live

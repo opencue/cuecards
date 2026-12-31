@@ -14,9 +14,11 @@ import {
   hasLintErrors,
   lintAllProfiles,
   lintProfile,
+  lintSkillDescriptions,
   type DiagnosticRuleId,
   type ProfileLinterOptions,
 } from "./profile-linter";
+import { listProfiles, loadProfile } from "./profile-loader";
 
 let root: string;
 let profilesDir: string;
@@ -548,4 +550,41 @@ describe("checkResourceRefs: opts-rooted resource validation", () => {
 
     expect(rules(result)).not.toContain("E3");
   });
+});
+
+describe("lintSkillDescriptions", () => {
+  const describable = (issues: Array<{ rule: DiagnosticRuleId }>) =>
+    issues.filter((i) => i.rule === "W6" || i.rule === "W7");
+
+  test("returns W6/W7 in linter order, skipping missing and wildcard skills", async () => {
+    await writeLocalSkill("cat/weak", { description: null });
+    await writeProfile(
+      "weakdesc",
+      "name: weakdesc\ndescription: x\nskills:\n  local:\n    - cat/weak\n    - cat/gone\n    - cat/*\n",
+    );
+    const prior = process.env.CUE_PROFILES_DIR;
+    process.env.CUE_PROFILES_DIR = profilesDir;
+    const profile = await loadProfile("weakdesc").finally(() => {
+      if (prior === undefined) delete process.env.CUE_PROFILES_DIR;
+      else process.env.CUE_PROFILES_DIR = prior;
+    });
+    const issues = await lintSkillDescriptions(profile, opts());
+
+    expect(issues.map((i) => [i.rule, i.subject])).toEqual([["W6", "cat/weak"], ["W7", "cat/weak"]]);
+    expect(issues).toEqual(describable((await lintProfile("weakdesc", opts())).issues));
+  });
+
+  test("matches the full linter for every bundled profile and a composite", async () => {
+    const names = await listProfiles();
+    expect(names.length).toBeGreaterThan(0);
+    let found = 0;
+    for (const name of [...names, "core+frontend"]) {
+      const full = describable((await lintProfile(name, { npxOffline: true })).issues);
+      // A profile that does not load shows nothing in either path.
+      const profile = await loadProfile(name).catch(() => undefined);
+      expect({ name, issues: profile ? await lintSkillDescriptions(profile) : [] }).toEqual({ name, issues: full });
+      found += full.length;
+    }
+    console.log(`compared ${names.length} profiles, ${found} W6/W7 findings`);
+  }, 120_000);
 });

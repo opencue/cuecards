@@ -3,11 +3,13 @@
  * Storage: ~/.config/cue/analytics.jsonl
  */
 
-import { appendFileSync, readFileSync, existsSync, mkdirSync } from "node:fs";
+import { appendFileSync, readFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { homedir } from "node:os";
 
 import { repoScopeMatcher, type RepoScopeOptions } from "./repo-scope";
+import { readIndexedSessionEvents, removeSessionEventIndex } from "./session-event-index";
+import { readSessionLogRows, type SessionLogRow } from "./session-log";
 import { isEnabled as telemetryEnabled } from "./telemetry-consent";
 
 /**
@@ -38,26 +40,9 @@ function sessionLogPath(): string {
   );
 }
 
-interface SessionLogEntry {
-  ts: string;
-  cwd: string;
-  profile: string;
-  session_id: string;
-}
-
-function readSessionLog(since?: Date): SessionLogEntry[] {
-  if (!existsSync(sessionLogPath())) return [];
-  const out: SessionLogEntry[] = [];
-  for (const line of readFileSync(sessionLogPath(), "utf8").split("\n")) {
-    if (!line.trim()) continue;
-    try {
-      const e = JSON.parse(line) as SessionLogEntry;
-      if (!e.profile) continue;
-      if (since && new Date(e.ts) < since) continue;
-      out.push(e);
-    } catch { /* skip malformed */ }
-  }
-  return out;
+function readSessionLog(since?: Date): readonly SessionLogRow[] {
+  const rows = readSessionLogRows(sessionLogPath());
+  return since ? rows.filter((e) => !(new Date(e.ts) < since)) : rows;
 }
 
 /**
@@ -156,50 +141,50 @@ export function recordSkillUsage(profile: string, agent: "claude-code" | "codex"
   } catch { /* non-fatal */ }
 }
 
-// Process-level cache keyed by resolved file path + mtime.
+// Process-level cache keyed by resolved file path + mtime + size.
 // Two computeStats() calls in the same picker prep share one read; a new
 // path (tests using XDG_CONFIG_HOME overrides) or a file write (new events
 // appended) both bust the cache automatically.
-interface EventsCache { path: string; mtimeMs: number; events: SessionEvent[] }
+interface EventsCache { path: string; mtimeMs: number; size: number; events: SessionEvent[] }
 let _eventsCache: EventsCache | undefined;
 let _sessionEventsCache: EventsCache | undefined;
 
-/** Only `start` and `end`: most of a long log is skill events, not worth parsing here. */
-const SESSION_LINE = /"event"\s*:\s*"(?:start|end)"/;
-
 export function readEvents(since?: Date): SessionEvent[] {
-  _eventsCache = loadEvents(_eventsCache);
+  _eventsCache = loadEvents(_eventsCache, readAllEvents);
   return eventsSince(_eventsCache.events, since);
 }
 
-/** The `start` and `end` events of `readEvents`, without parsing the other lines. */
+/** The `start` and `end` events of `readEvents`, without reading the whole of a long log. */
 export function readSessionEvents(since?: Date): SessionEvent[] {
-  _sessionEventsCache = loadEvents(_sessionEventsCache, SESSION_LINE);
-  return eventsSince(_sessionEventsCache.events, since)
-    .filter((e) => e.event === "start" || e.event === "end");
+  _sessionEventsCache = loadEvents(_sessionEventsCache, readIndexedSessionEvents);
+  // The copy goes with the log: `cue telemetry purge` removes only the log itself.
+  if (_sessionEventsCache.mtimeMs === 0) removeSessionEventIndex(_sessionEventsCache.path);
+  return [...eventsSince(_sessionEventsCache.events, since)];
 }
 
 function eventsSince(events: SessionEvent[], since?: Date): SessionEvent[] {
   return since ? events.filter((e) => new Date(e.ts) >= since) : events;
 }
 
-function loadEvents(cached: EventsCache | undefined, only?: RegExp): EventsCache {
+function loadEvents(cached: EventsCache | undefined, read: (path: string) => SessionEvent[]): EventsCache {
   const path = analyticsPath();
   let mtimeMs = 0;
+  let size = 0;
   try {
-    const { statSync } = require("node:fs") as typeof import("node:fs");
-    mtimeMs = statSync(path).mtimeMs;
+    ({ mtimeMs, size } = statSync(path));
   } catch { /* file missing — mtimeMs stays 0 */ }
 
-  if (cached && cached.path === path && cached.mtimeMs === mtimeMs) return cached;
+  if (cached && cached.path === path && cached.mtimeMs === mtimeMs && cached.size === size) return cached;
+  return { path, mtimeMs, size, events: mtimeMs > 0 ? read(path) : [] };
+}
+
+function readAllEvents(path: string): SessionEvent[] {
   const events: SessionEvent[] = [];
-  if (mtimeMs > 0) {
-    for (const line of readFileSync(path, "utf8").split("\n")) {
-      if (!line || (only && !only.test(line))) continue;
-      try { events.push(JSON.parse(line) as SessionEvent); } catch { /* skip malformed */ }
-    }
+  for (const line of readFileSync(path, "utf8").split("\n")) {
+    if (!line) continue;
+    try { events.push(JSON.parse(line) as SessionEvent); } catch { /* skip malformed */ }
   }
-  return { path, mtimeMs, events };
+  return events;
 }
 
 export interface ProfileStats {

@@ -570,6 +570,7 @@ async function symlinkResources(
     if (companionExts) {
       const stem = basename(ref).replace(/\.[^.]+$/, "");
       for (const compExt of companionExts) {
+        if (`${stem}${compExt}` === basename(src)) continue; // the ref itself
         const companion = resolveResourcePath(`${stem}${compExt}`, resourceDir);
         try {
           await lstat(companion);

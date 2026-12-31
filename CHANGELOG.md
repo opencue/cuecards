@@ -6,6 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- The four Bash safety guards of the core profile run in one process per shell command instead of up to 19, with the same rules. When several of them object, you see the first message.
+- After rebuilding a runtime, `cue launch` runs only the two skill-description checks it reports, not the whole profile linter.
+- cue no longer compiles the profile schema at start.
+- With a long history the picker reads the session log once and only the new part of the usage log. `cue telemetry purge` removes the index it keeps for that.
+- The skill-use Stop hook records each skill once per session, so skill counts now mean sessions. `cue resolve` keeps its ranking history when its journal passes 1 MiB.
 - The profile picker opens faster: cue remembers parsed profiles between launches, and reads only what it needs from a long usage log. While it prepares the list it shows "Loading profiles…" instead of an empty terminal.
 - `cue msg` hands a message to a Claude Code session that is already running, without typing into its terminal: `list`, `send`, `status` and `cancel`, for people, programs and other agents. Needs Claude Code 2.1.248 or newer on Linux or macOS; `CUE_MSG=0` turns it off. See [docs/msg.md](docs/msg.md).
 - When cue rebuilds a runtime, its open Claude sessions can still move to the background ("← for agents"), and `cue msg` still finds them. Before, Claude Code said "couldn't start in the background", and a message could count as delivered that no model saw.
