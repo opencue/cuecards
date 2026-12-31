@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ${CLAUDE_CONFIG_DIR}/hooks/bash-guards.sh",
+            "description": "The four Bash guards in one process: destructive commands, weak commit messages, /careful mode (opt-in), heavy builds outside the gx queue. Same rules and messages as bash-quality-preflight, commit-message-guard, careful-mode and heavy-queue-guard.",
+            "id": "cue:pre:bash:guards"
+          }
+        ]
+      }
+    ]
+  }
+}
