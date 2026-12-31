@@ -13,6 +13,7 @@ import {
   existsSync,
   mkdirSync,
   readFileSync,
+  rmSync,
   statSync,
   unlinkSync,
   writeFileSync,
@@ -103,8 +104,9 @@ export function purge(): PurgeResult {
     try { analyticsBytes = statSync(analyticsPath()).size; } catch { /* best-effort */ }
     try { unlinkSync(analyticsPath()); } catch { /* best-effort */ }
   }
-  // The start/end index holds a copy of those events.
+  // The start/end index holds a copy of those events, the Stop hook's state the skills it wrote.
   removeSessionEventIndex(analyticsPath());
+  try { rmSync(join(configDir(), "skill-fire-state"), { recursive: true, force: true }); } catch { /* best-effort */ }
   let seenBytes = 0;
   if (existsSync(seenTrackerPath())) {
     try { seenBytes = statSync(seenTrackerPath()).size; } catch { /* best-effort */ }

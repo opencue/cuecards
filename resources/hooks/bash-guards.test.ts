@@ -188,6 +188,12 @@ describe("bash-guards on its own", () => {
     expect(await hook(script, payloadOf("rm -rf /"))).toEqual(await old(payloadOf("rm -rf /")));
   });
 
+  test("a raw NUL byte in the payload hides nothing", async () => {
+    const payload = `${payloadOf("rm -rf /")}\0`;
+    expect((await hook(NEW, payload)).code).toBe(2);
+    expect((await old(payload)).code).toBe(2);
+  });
+
   test("without python3 it ends like the old scripts", async () => {
     const bin = join(root, "nopython");
     mkdirSync(bin);

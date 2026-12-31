@@ -395,7 +395,7 @@ def old_script(name, raw):
 
 
 def main():
-    raw = sys.stdin.buffer.read()
+    raw = sys.stdin.buffer.read().replace(b"\0", b"")  # as bash does in $(cat)
     cmd = shell_text(raw)
     lines = cmd.split("\n")
     guards = []

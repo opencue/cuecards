@@ -151,7 +151,7 @@ describe("telemetry-consent", () => {
   });
 });
 
-test("purge also removes the index that copies start/end events", async () => {
+test("purge also removes the start/end index and the Stop hook state", async () => {
   const { mkdirSync, mkdtempSync, rmSync, writeFileSync, existsSync } = await import("node:fs");
   const { dirname, join } = await import("node:path");
   const { tmpdir } = await import("node:os");
@@ -165,8 +165,12 @@ test("purge also removes the index that copies start/end events", async () => {
     const index = sessionEventIndexPath(join(configDir(), "analytics.jsonl"));
     mkdirSync(dirname(index), { recursive: true });
     writeFileSync(index, "copy");
+    const state = join(configDir(), "skill-fire-state");
+    mkdirSync(state, { recursive: true });
+    writeFileSync(join(state, "s1"), "v1 0");
     purge();
     expect(existsSync(index)).toBe(false);
+    expect(existsSync(state)).toBe(false);
   } finally {
     if (saved.config === undefined) delete process.env.XDG_CONFIG_HOME;
     else process.env.XDG_CONFIG_HOME = saved.config;
