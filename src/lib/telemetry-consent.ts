@@ -19,6 +19,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { configDir } from "./config-paths";
+import { removeSessionEventIndex } from "./session-event-index";
 
 const CONSENT_RECORD_VERSION = 1;
 
@@ -60,6 +61,7 @@ export function enable(): EnableResult {
   if (!alreadyEnabled && existsSync(analyticsPath())) {
     try { wipedBytes = statSync(analyticsPath()).size; } catch { /* best-effort */ }
     try { unlinkSync(analyticsPath()); } catch { /* best-effort */ }
+    removeSessionEventIndex(analyticsPath());
   }
 
   writeFileSync(
@@ -101,6 +103,8 @@ export function purge(): PurgeResult {
     try { analyticsBytes = statSync(analyticsPath()).size; } catch { /* best-effort */ }
     try { unlinkSync(analyticsPath()); } catch { /* best-effort */ }
   }
+  // The start/end index holds a copy of those events.
+  removeSessionEventIndex(analyticsPath());
   let seenBytes = 0;
   if (existsSync(seenTrackerPath())) {
     try { seenBytes = statSync(seenTrackerPath()).size; } catch { /* best-effort */ }

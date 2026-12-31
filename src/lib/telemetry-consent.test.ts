@@ -150,3 +150,28 @@ describe("telemetry-consent", () => {
     expect(status.hasLegacyData).toBe(false);
   });
 });
+
+test("purge also removes the index that copies start/end events", async () => {
+  const { mkdirSync, mkdtempSync, rmSync, writeFileSync, existsSync } = await import("node:fs");
+  const { dirname, join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { purge, configDir } = await import("./telemetry-consent");
+  const { sessionEventIndexPath } = await import("./session-event-index");
+  const saved = { config: process.env.XDG_CONFIG_HOME, cache: process.env.XDG_CACHE_HOME };
+  const root = mkdtempSync(join(tmpdir(), "cue-purge-index-"));
+  process.env.XDG_CONFIG_HOME = join(root, "config");
+  process.env.XDG_CACHE_HOME = join(root, "cache");
+  try {
+    const index = sessionEventIndexPath(join(configDir(), "analytics.jsonl"));
+    mkdirSync(dirname(index), { recursive: true });
+    writeFileSync(index, "copy");
+    purge();
+    expect(existsSync(index)).toBe(false);
+  } finally {
+    if (saved.config === undefined) delete process.env.XDG_CONFIG_HOME;
+    else process.env.XDG_CONFIG_HOME = saved.config;
+    if (saved.cache === undefined) delete process.env.XDG_CACHE_HOME;
+    else process.env.XDG_CACHE_HOME = saved.cache;
+    rmSync(root, { recursive: true, force: true });
+  }
+});
