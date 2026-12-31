@@ -6,7 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-- The four Bash safety guards of the core profile run in one process per shell command instead of up to 19, with the same rules. When several of them object, you see the first message.
+- The four Bash safety guards of the core profile run in one process per shell command instead of up to 19, with the same rules. When several of them object, you see the first message. A runtime started from an older one no longer keeps the four old entries beside it.
 - After rebuilding a runtime, `cue launch` runs only the two skill-description checks it reports, not the whole profile linter.
 - cue no longer compiles the profile schema at start.
 - With a long history the picker reads the session log once and only the new part of the usage log. `cue telemetry purge` removes the index it keeps for that.

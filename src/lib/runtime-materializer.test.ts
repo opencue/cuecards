@@ -2835,6 +2835,32 @@ describe("materializeRuntime", () => {
     expect(link).toContain("resources/hooks/bash-quality-preflight.json");
   });
 
+  test("hooks: guards inherited from an older runtime give way only to a profile's own bash-guards", async () => {
+    const older = join(root, "older-runtime");
+    await mkdir(older, { recursive: true });
+    const command = (name: string) => `bash \${CLAUDE_CONFIG_DIR}/hooks/${name}.sh`;
+    const entry = (name: string) => ({ matcher: "Bash", hooks: [{ type: "command", command: command(name) }] });
+    const commandsOf = async (hooks: string[], inherited: string[]) => {
+      await writeFile(join(older, "settings.json"), JSON.stringify({ hooks: { PreToolUse: inherited.map(entry) } }));
+      const name = `guards-${hooks.length}-${inherited.length}`;
+      const out = await materializeRuntime({
+        profile: { ...sampleProfile, name, inheritanceChain: [name], rules: [], commands: [], hooks },
+        agent: "claude-code",
+        runtimeRoot: join(root, "runtime"),
+        skillSourceLookup: async (id) => `/fake/source/${id}`,
+        mcpRegistry: {},
+        userClaudeMd: "",
+        credentialsSource: older,
+      });
+      const settings = JSON.parse(await readFile(join(out.runtimeDir, "settings.json"), "utf8"));
+      return settings.hooks.PreToolUse.flatMap((e: { hooks: { command: string }[] }) => e.hooks.map((h) => h.command));
+    };
+    expect(await commandsOf(["bash-guards.json"], ["heavy-queue-guard", "my-own"]))
+      .toEqual([command("my-own"), command("bash-guards")]);
+    // An inherited bash-guards entry may point at a script this runtime does not have.
+    expect(await commandsOf([], ["bash-guards", "heavy-queue-guard"])).toContain(command("heavy-queue-guard"));
+  });
+
   test("hooks: auto-review Stop hook + its .sh companion both land in the runtime", async () => {
     const profile: ResolvedProfile = {
       ...sampleProfile,
