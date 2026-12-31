@@ -79,7 +79,7 @@ export function repoScopeMatcher(
     // disk lookup. A long history names over a thousand directories.
     if (
       scopeRoot !== undefined &&
-      (scopeRoot === "/" || isWithin(rowCwd, scopeRoot)) &&
+      (process.platform === "win32" || scopeRoot === "/" || isWithin(rowCwd, scopeRoot)) &&
       rootOf(rowCwd) === scopeRoot
     ) return true;
     return isWithin(rowCwd, scope);

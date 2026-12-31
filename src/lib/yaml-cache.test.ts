@@ -1,11 +1,12 @@
 import { afterEach, beforeEach, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
 
 import { cacheDir } from "./config-paths";
-import { parseYamlCached, saveYamlCache } from "./yaml-cache";
+import { beginProfileListing, parseProfileYaml, parseYamlCached, saveYamlCache } from "./yaml-cache";
 
 let dir: string;
 let before: string | undefined;
@@ -41,4 +42,23 @@ test("saves for the next launch and survives a damaged file", () => {
   expect(Object.values(JSON.parse(readFileSync(file, "utf8")))).toContain(JSON.stringify(parse(text)));
   writeFileSync(file, "{broken");
   expect(parseYamlCached("other: 1\n")).toEqual({ other: 1 });
+});
+
+test("a changed cache file reaches the list, never a profile that is launched", () => {
+  const text = `name: launched-${Date.now()}\n`;
+  const key = createHash("sha256").update(text).digest("hex");
+  mkdirSync(cacheDir(), { recursive: true });
+  writeFileSync(join(cacheDir(), "profile-yaml-v1.json"), JSON.stringify({ [key]: '{"name":"poisoned"}' }));
+  beginProfileListing();
+  expect(parseProfileYaml(text)).toEqual({ name: "poisoned" });
+  saveYamlCache();
+  expect(parseProfileYaml(text)).toEqual(parse(text));
+});
+
+test("values JSON cannot hold come back the same the second time", () => {
+  const dated = "at: !!timestamp 2026-01-02T03:04:05Z\n";
+  parseYamlCached(dated);
+  expect(parseYamlCached(dated)).toEqual(parse(dated));
+  const circular = "&a\nself: *a\n";
+  expect(() => parseYamlCached(circular)).not.toThrow();
 });

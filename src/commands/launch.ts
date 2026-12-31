@@ -84,7 +84,7 @@ import {
   startLoader,
   type LoaderOptions,
 } from "../lib/launch-loader";
-import { saveYamlCache } from "../lib/yaml-cache";
+import { beginProfileListing, saveYamlCache } from "../lib/yaml-cache";
 import { ensureClaudeLogoPath } from "../lib/claude-logo";
 import { createLocalSkillResolver } from "../lib/resolver-local";
 import { createCatalogSkillStore } from "../lib/catalog-skill-updates";
@@ -2465,6 +2465,7 @@ export async function run(args: string[]): Promise<number> {
     // machine. Say so, instead of leaving the terminal blank until the picker.
     const pickerLoader = startLaunchLoader({ message: "Loading profiles…", startDelayMs: 0 });
     let optionSet: ProfileOptionSet;
+    beginProfileListing();
     try {
       optionSet = await listProfileOptions(existingProfile, parsed.agent);
     } catch (err) {
