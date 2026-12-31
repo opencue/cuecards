@@ -19,3 +19,6 @@ if [ "$count" -eq 0 ]; then
 fi
 
 echo "prepack: skills submodule populated ($count skills)."
+
+# The bundle validates profiles with the committed precompiled validator.
+(cd "$ROOT" && bun scripts/generate-profile-validator.ts --check)
