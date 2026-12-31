@@ -19,3 +19,6 @@ if [ "$count" -eq 0 ]; then
 fi
 
 echo "prepack: skills submodule populated ($count skills)."
+
+# The precompiled profile validator must match profiles/schema.json.
+bun "$ROOT/scripts/generate-profile-validator.ts" --check

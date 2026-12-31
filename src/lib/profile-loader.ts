@@ -16,9 +16,10 @@ import { readdir, readFile } from "node:fs/promises";
 import { existsSync, readdirSync, statSync, type Dirent } from "node:fs";
 import { join } from "node:path";
 
-import Ajv, { type ErrorObject, type ValidateFunction } from "ajv";
+import type { ErrorObject, ValidateFunction } from "ajv";
 import { parse as parseYaml } from "yaml";
 
+import { SCHEMA_JSON, validate as precompiledValidator } from "./profile-validator.generated.js";
 import { parseProfileYaml } from "./yaml-cache";
 
 import { profilesDir, repoRoot } from "./repo-root";
@@ -73,25 +74,29 @@ function schemaPath(): string {
 }
 
 // ---------------------------------------------------------------------------
-// Ajv validator (lazy singleton)
+// Schema validator (lazy singleton)
 // ---------------------------------------------------------------------------
 
 let _validator: ValidateFunction | null = null;
 let _validatorPromise: Promise<ValidateFunction> | null = null;
 
 async function getValidator(): Promise<ValidateFunction> {
-  // The compiled validator is pinned at first call. `schemaPath()` is lazy, but
+  // The validator is pinned at first call. `schemaPath()` is lazy, but
   // this singleton is NOT invalidated when CUE_REPO_ROOT changes afterward — a
   // test that points at a fixture tree with a *different* schema.json via
-  // CUE_REPO_ROOT would still validate against the first-compiled schema. The
+  // CUE_REPO_ROOT would still validate against the first-seen schema. The
   // schema is the canonical contract and does not move with the data dir
   // (CUE_PROFILES_DIR), so this is intentional; if per-test schemas are ever
-  // needed, store the compiled schema's path and null-reset on mismatch.
+  // needed, store the validator's schema path and null-reset on mismatch.
   if (_validator) return _validator;
   if (!_validatorPromise) {
     _validatorPromise = (async () => {
       const schemaText = await readFile(schemaPath(), "utf8");
       const schema = JSON.parse(schemaText);
+      // Compiling costs 0.5-1 s on a busy machine, so it only happens when the
+      // schema on disk is not the one the committed validator was built from.
+      if (JSON.stringify(schema) === SCHEMA_JSON) return precompiledValidator;
+      const { default: Ajv } = await import("ajv");
       const ajv = new Ajv({ allErrors: true, strict: false, useDefaults: false });
       return ajv.compile(schema);
     })();
