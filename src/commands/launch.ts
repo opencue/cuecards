@@ -3113,22 +3113,16 @@ export async function run(args: string[]): Promise<number> {
   // sees weak triggers/capability at the moment the profile materializes,
   // not just on explicit `cue validate`. Use a single short warning.
   //
-  // `npxOffline: true` is critical for launch latency: we only consume W6/W7
-  // (local-skill description) issues below, but the linter's npx-fetchability
-  // check otherwise shells `npx skills add` into a throwaway temp dir on every
-  // cache miss — ~8s per npx repo, discarded immediately (it produces E3/W5,
-  // never W6/W7). Offline mode turns that into a cheap cache lookup, cutting
-  // npx-heavy profile launches from ~30s to sub-second. `cue validate` still
-  // does the full online fetchability check.
+  // Only the two description checks run here; the full linter is `cue validate`.
+  // The profile is loaded again on purpose: `profile` above has been filtered and
+  // extended for this runtime, while the warning counts the profile as declared.
   if (runtime.rebuilt) {
     try {
-      const { lintProfile } = await import("../lib/profile-linter");
+      const { lintSkillDescriptions } = await import("../lib/profile-linter");
       const lintLoader = startLaunchLoader();
-      const lint = await lintProfile(profileName, { npxOffline: true })
+      const descIssues = await loadProfile(profileName)
+        .then((declared) => lintSkillDescriptions(declared))
         .finally(() => lintLoader?.stop());
-      const descIssues = lint.issues.filter(
-        (i) => i.rule === "W6" || i.rule === "W7",
-      );
       if (descIssues.length > 0) {
         const c = colorFns();
         const n = descIssues.length;
