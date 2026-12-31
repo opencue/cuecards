@@ -7,6 +7,7 @@
  * module can be tested without touching ~/.claude or ~/.codex.
  */
 
+import { withoutReplacedGuards } from "./replaced-hooks";
 import { constants, existsSync } from "node:fs";
 import { lazyMcpServers } from "./lazy-mcp.ts";
 import { createHash, randomUUID } from "node:crypto";
@@ -2913,6 +2914,11 @@ async function buildClaudeSettings(
       seen.add(sig);
       return true;
     });
+  }
+
+  // Only for a profile that brings the script itself: behind an inherited entry it may be missing.
+  if (mergedHooks.PreToolUse && declaredHooks.some((ref) => basename(ref) === "bash-guards.json")) {
+    mergedHooks.PreToolUse = withoutReplacedGuards(mergedHooks.PreToolUse);
   }
 
   const settings: Record<string, unknown> = {
