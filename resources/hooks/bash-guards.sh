@@ -85,7 +85,7 @@ DENY = (
     ("dd", r"dd[[:space:]]+if=.*of=/dev/sd"),
     ("chmod", r"chmod[[:space:]]+-R[[:space:]]+777[[:space:]]+/"),
     ("/dev/sd", r">[[:space:]]*/dev/sd[a-z]"),
-    ("", r"shutdown|reboot|halt|poweroff"),
+    ("", r"(^|[^A-Za-z0-9_])(shutdown|reboot|halt|poweroff)([^A-Za-z0-9_]|$)"),
     ("--force", r"git[[:space:]]+push[[:space:]]+.*--force(-with-lease)?[[:space:]]+.*[[:space:]](main|master)"),
 )
 
