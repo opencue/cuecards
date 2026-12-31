@@ -1,6 +1,6 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { readEvents } from "./analytics";
+import { readSessionEvents } from "./analytics";
 import { configDir } from "./config-paths";
 
 export const STAR_REPO = "opencue/cuecards";
@@ -32,7 +32,7 @@ export function claimStarAsk(): boolean {
 
 export function shouldAskForFeedback(interactive: boolean): boolean {
   return interactive && process.env.CUE_NO_STAR_PROMPT !== "1" && !hasStarResponse() &&
-    readEvents().filter(event => event?.event === "start").length >= 10;
+    readSessionEvents().filter(event => event.event === "start").length >= 10;
 }
 
 export const FEEDBACK_ASK_START = "\n<!-- cue:feedback-ask -->\n";

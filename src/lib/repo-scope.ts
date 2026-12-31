@@ -75,7 +75,13 @@ export function repoScopeMatcher(
   const scopeRoot = rootOf(scope);
   return (rowCwd) => {
     if (rowCwd === undefined) return false;
-    if (scopeRoot !== undefined && rootOf(rowCwd) === scopeRoot) return true;
+    // A repository root is an ancestor of its rows, so a row outside it needs no
+    // disk lookup. A long history names over a thousand directories.
+    if (
+      scopeRoot !== undefined &&
+      (process.platform === "win32" || scopeRoot === "/" || isWithin(rowCwd, scopeRoot)) &&
+      rootOf(rowCwd) === scopeRoot
+    ) return true;
     return isWithin(rowCwd, scope);
   };
 }

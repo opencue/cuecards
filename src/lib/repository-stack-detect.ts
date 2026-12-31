@@ -2,7 +2,7 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parse as parseYaml } from "yaml";
+import { parseYamlCached } from "./yaml-cache";
 import type { Profile } from "../../profiles/_types";
 import { detectProfileV2 } from "./auto-detect";
 import {
@@ -169,7 +169,7 @@ export async function loadSuggestProfiles(): Promise<SuggestProfile[]> {
           names.map(async (name) => {
             try {
               const raw = await readFile(join(profilesDir(), name, "profile.yaml"), "utf8");
-              const parsed = parseYaml(raw) as Profile;
+              const parsed = parseYamlCached(raw) as Profile;
               if (parsed && typeof parsed === "object") rawByName.set(name, parsed);
             } catch {
               // Shared or malformed profiles remain selectable without metadata.

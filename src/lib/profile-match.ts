@@ -35,7 +35,7 @@ import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-import { parse as parseYaml } from "yaml";
+import { parseYamlCached } from "./yaml-cache";
 
 import { tokenize } from "./catalog-index";
 
@@ -496,7 +496,7 @@ export function loadProfileDocs(root: string = profilesRoot(), probe: MatchProbe
       commands?: unknown[];
     };
     try {
-      doc = parseYaml(raw) as typeof doc;
+      doc = parseYamlCached(raw) as typeof doc;
     } catch {
       continue;
     }
