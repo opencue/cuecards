@@ -2,7 +2,7 @@
 title: "Claude Code Skills for python"
 description: "2 community Claude Code skills curated by cue for the python profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, python, skills, mcp, ai-agents]
 ---
 

@@ -2,7 +2,7 @@
 title: "shihabalratul/Change-Walkthrough — Claude Code skill discovered by cue"
 description: "A skill for coding agents that turns a code change into one simple page you can click through: before and after, the code with why and how, and buttons to commi"
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-30
+- 🗓️ Last pushed: 2026-12-31
 - 🏷️ Tags: agent-skills, ai-agent-skill, ai-agents, claude-code, claude-code-plugin, claude-skill, claude-skills, code, code-review, codex, codex-skill, developer-tools, git-diff, git-difftool, opencode, opencode-plugin, opencode-skills
 
 ## Best fit cue profiles

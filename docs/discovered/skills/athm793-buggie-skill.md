@@ -2,7 +2,7 @@
 title: "athm793/buggie-skill — Claude Code skill discovered by cue"
 description: "A Claude Code skill that reviews your app one feature at a time with a crew from 21 specialists: security, account takeover, break-in paths, server and domain, "
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.2 based on:
 - ⭐ 15 stars
-- 🗓️ Last pushed: 2026-12-29
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

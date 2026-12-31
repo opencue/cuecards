@@ -2,7 +2,7 @@
 title: "Claude Code Skills for frontend"
 description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
@@ -15,6 +15,21 @@ tags: [claude-code, frontend, skills, mcp, ai-agents]
 
 ---
 
+<a id="samirmaikap-dashmason"></a>
+## 💎 [samirmaikap/dashmason](https://github.com/samirmaikap/dashmason)
+
+**★ 3** · exceptional (score 16.2) · TypeScript · tags: admin-dashboard, agent-skills, ai-slop, claude-code, claude-code-plugin
+
+Dashboard design skill for Claude Code, Codex and Cursor. Tired of boring AI dashboards? 244 free React designs your AI builds with: charts, tables, menus, forms.
+
+✅ SKILL.md
+
+```bash
+cue skills add samirmaikap/dashmason --profile frontend
+```
+
+---
+
 <a id="ezra-y-awesome-claude-ui-armory"></a>
 ## 💎 [ezra-y/awesome-claude-ui-armory](https://github.com/ezra-y/awesome-claude-ui-armory)
 
@@ -24,19 +39,6 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
-```
-
----
-
-<a id="phase89-tymova-vyzva"></a>
-## 💎 [phasE89/tymova-vyzva](https://github.com/phasE89/tymova-vyzva)
-
-**★ 0** · exceptional (score 8) · TypeScript · tags: claude-code, claude-skill, codex, nextjs
-
-Hra pro dětský tým: domácí tréninky, společný cíl a odměny. Postaví ti ji Claude Code nebo Codex.
-
-```bash
-cue skills add phasE89/tymova-vyzva --profile frontend
 ```
 
 ---

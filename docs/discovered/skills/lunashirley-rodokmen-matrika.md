@@ -2,21 +2,21 @@
 title: "lunashirley/rodokmen-matrika — Claude Code skill discovered by cue"
 description: "Po předcích: rodokmen z českých a slovenských matrik, rodinný web a tištěná kniha. Skill pro Claude Code, připravený i pro Antigravity a Codex. In English: a fa"
 layout: page
-updated: 2026-12-28
+updated: 2026-12-31
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [lunashirley/rodokmen-matrika](https://github.com/lunashirley/rodokmen-matrika)
 
-**★ 7** · exceptional (score 9) · Python · agent-skills, ancestry, antigravity, antigravity-skills, claude-code
+**★ 9** · exceptional (score 9.2) · Python · agent-skills, ancestry, antigravity, antigravity-skills, claude-code
 
 > Po předcích: rodokmen z českých a slovenských matrik, rodinný web a tištěná kniha. Skill pro Claude Code, připravený i pro Antigravity a Codex. In English: a family tree from Czech and Slovak parish registers, turned into a private family website and a printed book. Builds on sarsonj/rodokmen-skill (MIT).
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9 based on:
-- ⭐ 7 stars
-- 🗓️ Last pushed: 2026-12-28
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9.2 based on:
+- ⭐ 9 stars
+- 🗓️ Last pushed: 2026-12-31
 - 🏷️ Tags: agent-skills, ancestry, antigravity, antigravity-skills, claude-code, claude-code-skill, claude-skills, codex, codex-skills, czech, czech-republic, family-history, family-tree, gedcom, genealogie, genealogy, parish-registers, rodokmen, slovak-republic, slovakia
 
 ## Best fit cue profiles

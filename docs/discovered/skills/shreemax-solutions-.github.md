@@ -2,20 +2,20 @@
 title: "shreemax-solutions/.github — Claude Code skill discovered by cue"
 description: "8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines "
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, skill, cybersecurity]
 ---
 
 # 🔹 [shreemax-solutions/.github](https://github.com/shreemax-solutions/.github)
 
-**★ 2** · potential (score 3.5)
+**★ 1** · potential (score 3.2)
 
 > 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.5 based on:
-- ⭐ 2 stars
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.2 based on:
+- ⭐ 1 stars
 - 🗓️ Last pushed: 2026-12-28
 - 🏷️ Tags: (none)
 

@@ -1,8 +1,8 @@
 ---
 title: "luajapiassu/copy-paste-check — Claude Code skill discovered by cue"
-description: "Catches duplicated Python functions and formulas the moment an AI agent writes them: a Claude Code hook blocks the copy and points to the original. Deterministi"
+description: "Catches duplicated Python and TS/TSX/JS functions, formulas and tests the moment an AI agent writes them: a Claude Code hook blocks the copy and points to the o"
 layout: page
-updated: 2026-11-26
+updated: 2026-12-31
 tags: [claude-code, skill, core]
 ---
 
@@ -10,13 +10,13 @@ tags: [claude-code, skill, core]
 
 **★ 2** · potential (score 3.5) · Python
 
-> Catches duplicated Python functions and formulas the moment an AI agent writes them: a Claude Code hook blocks the copy and points to the original. Deterministic fingerprints (AST, sympy, MinHash), zero tokens on the fast path; one sub-agent call only at PR review.
+> Catches duplicated Python and TS/TSX/JS functions, formulas and tests the moment an AI agent writes them: a Claude Code hook blocks the copy and points to the original. Deterministic fingerprints (AST, tree-sitter, sympy, MinHash), zero tokens on the fast path; at most two short model calls at PR review.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 3.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-11-25
+- 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

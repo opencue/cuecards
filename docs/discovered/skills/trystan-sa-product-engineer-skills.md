@@ -2,7 +2,7 @@
 title: "Trystan-SA/product-engineer-skills — Claude Code skill discovered by cue"
 description: "Agent skills for product engineers: count the clicks on your happy path, test flows against a UX budget, plan adoption, instrument analytics, and design and rea"
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, skill, core]
 ---
 

@@ -1,46 +1,70 @@
 ---
 title: "Claude Code Skills for docs-writer"
-description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `docs-writer`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **docs-writer** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="hasanimer-pdfmotor-md"></a>
-## 💎 [hasanimer/pdfmotor-md](https://github.com/hasanimer/pdfmotor-md)
+<a id="kochetkov-ma-brewpage-openapi"></a>
+## 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
 
-**★ 0** · exceptional (score 13) · Python · tags: agent-skills, claude, claude-code, claude-skill, legal-tech
+**★ 7** · exceptional (score 14.3) · TypeScript · tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting
 
-PDFMotor-MD converts PDFs to Markdown locally and verifies the text page by page. PDF’i yerel olarak Markdown’a dönüştürür ve metni ikinci bir motorla sayfa sayfa denetler.
-
-✅ SKILL.md
+Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
 
 ```bash
-cue skills add hasanimer/pdfmotor-md --profile docs-writer
+cue skills add kochetkov-ma/brewpage-openapi --profile docs-writer
 ```
 
 ---
 
-<a id="waazy-w-explain-like-im-5"></a>
-## 💎 [waazy-w/explain-like-im-5](https://github.com/waazy-w/explain-like-im-5)
+<a id="alexmultiagent-repo-structure-audit"></a>
+## 💎 [AlexMultiAgent/repo-structure-audit](https://github.com/AlexMultiAgent/repo-structure-audit)
 
-**★ 2** · exceptional (score 11.5) · Python · tags: agent-skills, ai, claude, claude-skill, developer-tools
+**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, claude-code, claude-skill, documentation, repository-audit
 
-A Claude skill that turns jargon into plain technical English without dropping the facts.
+Claude Code / Agent Skill: read-only repository structure audit script plus a fix playbook (docs index, root artifacts, agent-doc size, archives, links, line endings, packaging exclusions).
 
 ✅ SKILL.md
 
 ```bash
-cue skills add waazy-w/explain-like-im-5 --profile docs-writer
+cue skills add AlexMultiAgent/repo-structure-audit --profile docs-writer
+```
+
+---
+
+<a id="putzeys-hypatia"></a>
+## 💎 [Putzeys/hypatia](https://github.com/Putzeys/hypatia)
+
+**★ 0** · exceptional (score 10.5) · JavaScript · tags: agent-skill, agents-md, claude-code, claude-code-skill, documentation
+
+Agent-maintained Markdown knowledge for your repositories. Named after Hypatia of Alexandria, a philosopher and teacher dedicated to sharing knowledge.
+
+```bash
+cue skills add Putzeys/hypatia --profile docs-writer
+```
+
+---
+
+<a id="mihailomilenkovic-communication-skills"></a>
+## 💎 [MihailoMilenkovic/communication-skills](https://github.com/MihailoMilenkovic/communication-skills)
+
+**★ 1** · exceptional (score 9.8) · Python · tags: agent-skill, agent-skills, claude-code, claude-code-skill, claude-skills
+
+Four free skills that teach your AI to draw clear pictures, and write clear texts, pull requests and code docs. Websites: https://clean-data-visualization.pages.dev and https://clear-explanations.pages.dev
+
+```bash
+cue skills add MihailoMilenkovic/communication-skills --profile docs-writer
 ```
 
 ---
@@ -63,7 +87,7 @@ cue skills add juanje/codebase-documenter --profile docs-writer
 <a id="basitalisandhu-repo-engineering-skills"></a>
 ## 🔹 [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
 
-**★ 1** · potential (score 4.4) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+**★ 1** · potential (score 4.3) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
 
 Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
 

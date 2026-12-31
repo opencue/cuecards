@@ -2,21 +2,21 @@
 title: "danscalzo/reverse-engineering-marketing — Claude Code skill discovered by cue"
 description: "Claude Code skill: reverse engineer how a company, agency or creator does its marketing, from public evidence or an ads account you can read."
 layout: page
-updated: 2026-11-21
+updated: 2026-12-31
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [danscalzo/reverse-engineering-marketing](https://github.com/danscalzo/reverse-engineering-marketing)
 
-**★ 10** · exceptional (score 10.2) · Python · ad-library, claude-code, claude-skill, marketing, reverse-engineering
+**★ 18** · exceptional (score 10.5) · Python · ad-library, claude-code, claude-skill, marketing, reverse-engineering
 
 > Claude Code skill: reverse engineer how a company, agency or creator does its marketing, from public evidence or an ads account you can read.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.2 based on:
-- ⭐ 10 stars
-- 🗓️ Last pushed: 2026-11-21
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.5 based on:
+- ⭐ 18 stars
+- 🗓️ Last pushed: 2026-12-31
 - 🏷️ Tags: ad-library, claude-code, claude-skill, marketing, reverse-engineering
 
 ## Best fit cue profiles

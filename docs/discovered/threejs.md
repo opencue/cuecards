@@ -2,7 +2,7 @@
 title: "Claude Code Skills for threejs"
 description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,15 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 
 ---
 
-<a id="orcamedia-drafttour"></a>
-## 💎 [orcamedia/drafttour](https://github.com/orcamedia/drafttour)
+<a id="nezirer-homeplot"></a>
+## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
 
-**★ 0** · exceptional (score 11) · Python · tags: claude-skill, dxf, floor-plan, threejs, virtual-tour
+**★ 4** · exceptional (score 8.3) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
 
-Turn floor plans into immersive 3D experiences.
-
-✅ SKILL.md
+Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
 
 ```bash
-cue skills add orcamedia/drafttour --profile threejs
+cue skills add nezirer/homeplot --profile threejs
 ```
 
 ---
@@ -33,7 +31,7 @@ cue skills add orcamedia/drafttour --profile threejs
 <a id="conceptmates-kiln-3d"></a>
 ## 💎 [conceptmates/kiln-3d](https://github.com/conceptmates/kiln-3d)
 
-**★ 5** · exceptional (score 8.4) · Rust · tags: 3d, 3d-animation, agent-skills, ai-agents, animation
+**★ 5** · exceptional (score 8.3) · Rust · tags: 3d, 3d-animation, agent-skills, ai-agents, animation
 
 Open-source 3D and video studio for AI agents. Claude Code, Codex and Cursor write a scene as text, check it and render pictures and films on your own graphics card. MCP server, skills, path tracing, physics, film editing. Rust, alpha.
 

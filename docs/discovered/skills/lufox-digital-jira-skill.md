@@ -2,21 +2,21 @@
 title: "lufox-digital/jira-skill — Claude Code skill discovered by cue"
 description: "AI agent plugin for Jira — CLI tools for issues, worklogs, sprints, and more | Server/DC & Cloud"
 layout: page
-updated: 2026-12-11
+updated: 2026-12-31
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [lufox-digital/jira-skill](https://github.com/lufox-digital/jira-skill)
 
-**★ 93** · exceptional (score 17) · Python · agent-skills, ai-agent, atlassian, claude-code-skill, jira
+**★ 94** · exceptional (score 17) · Python · agent-skills, ai-agent, atlassian, claude-code-skill, jira
 
 > AI agent plugin for Jira — CLI tools for issues, worklogs, sprints, and more | Server/DC & Cloud
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 17 based on:
-- ⭐ 93 stars
-- 🗓️ Last pushed: 2026-12-11
+- ⭐ 94 stars
+- 🗓️ Last pushed: 2026-12-31
 - 🏷️ Tags: agent-skills, ai-agent, atlassian, claude-code-skill, jira, mcp, open-standard, project-management, skill
 
 ## Best fit cue profiles

@@ -1,44 +1,29 @@
 ---
 title: "Claude Code Skills for video"
-description: "2 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="mustafa-stonx-montage-skill"></a>
-## 💎 [mustafa-stonx/montage-skill](https://github.com/mustafa-stonx/montage-skill)
+<a id="fx-88-video-studio"></a>
+## 💎 [FX-88/video-studio](https://github.com/FX-88/video-studio)
 
-**★ 0** · exceptional (score 13) · Python · tags: arabic, claude-code, claude-skill, ffmpeg, reels
+**★ 0** · exceptional (score 8) · TypeScript · tags: artificial-intelligence, claude, claude-code, claude-code-plugin, claude-plugin
 
-مهارة مونتاج لـ Claude Code: ابعت الفيديو يطلع ريل جاهز. Claude Code skill that edits talking-head clips into finished Arabic reels
-
-✅ SKILL.md
+Claude Code Plugin for video creation with 16:9 and 9:16 ratios, voice, caption and thumbnail generation. 
 
 ```bash
-cue skills add mustafa-stonx/montage-skill --profile video
-```
-
----
-
-<a id="mikeryanks-product-guides-to-explainer-videos"></a>
-## 💎 [MikeRyanKS/product-guides-to-explainer-videos](https://github.com/MikeRyanKS/product-guides-to-explainer-videos)
-
-**★ 0** · exceptional (score 8) · TypeScript · tags: agent-skills, blog-to-video, claude-ai, claude-code, claude-skill
-
-Help articles, how-to guides, blogs or feature pages in. Narrated videos with your real product on screen out. No video editing skills needed. A Claude skill.
-
-```bash
-cue skills add MikeRyanKS/product-guides-to-explainer-videos --profile video
+cue skills add FX-88/video-studio --profile video
 ```
 
 ---

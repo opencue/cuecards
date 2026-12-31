@@ -2,7 +2,7 @@
 title: "ancker1/agentcop — Claude Code skill discovered by cue"
 description: "Lint your AI agent instructions. Finds broken skills, frontmatter typos, stale paths and scripts, contradictions and context bloat in CLAUDE.md, AGENTS.md, skil"
 layout: page
-updated: 2026-12-30
+updated: 2026-12-31
 tags: [claude-code, skill, core]
 ---
 

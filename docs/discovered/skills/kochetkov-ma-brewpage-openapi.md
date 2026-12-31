@@ -2,21 +2,21 @@
 title: "kochetkov-ma/brewpage-openapi — Claude Code skill discovered by cue"
 description: "Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting"
 layout: page
-updated: 2026-12-23
+updated: 2026-12-31
 tags: [claude-code, skill, backend, docs-writer]
 ---
 
 # 💎 [kochetkov-ma/brewpage-openapi](https://github.com/kochetkov-ma/brewpage-openapi)
 
-**★ 6** · exceptional (score 14.2) · TypeScript · ai-agent, ai-tools, anthropic, api-documentation, api-hosting
+**★ 7** · exceptional (score 14.3) · TypeScript · ai-agent, ai-tools, anthropic, api-documentation, api-hosting
 
 > Open API Specification for https://brewpage.app - Free HTML, Markdown, AI Artifacts & File Instant Hosting
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.2 based on:
-- ⭐ 6 stars
-- 🗓️ Last pushed: 2026-12-23
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.3 based on:
+- ⭐ 7 stars
+- 🗓️ Last pushed: 2026-12-31
 - 🏷️ Tags: ai-agent, ai-tools, anthropic, api-documentation, api-hosting, brewpage, claude-code, claude-desktop, claude-skill, developer-tools, free-api, gemini-cli-extension, mcp, mcp-server, model-context-protocol, openapi, openclaw, opencode, rest-api, typescript
 
 ## Best fit cue profiles
