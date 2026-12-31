@@ -26,7 +26,8 @@ deny_patterns=(
   'dd[[:space:]]+if=.*of=/dev/sd' # disk overwrite
   'chmod[[:space:]]+-R[[:space:]]+777[[:space:]]+/'
   '>[[:space:]]*/dev/sd[a-z]'     # raw disk write
-  'shutdown|reboot|halt|poweroff'
+  # Whole words only: German „Verhalten” in a text is no command.
+  '(^|[^A-Za-z0-9_])(shutdown|reboot|halt|poweroff)([^A-Za-z0-9_]|$)'
   'git[[:space:]]+push[[:space:]]+.*--force(-with-lease)?[[:space:]]+.*[[:space:]](main|master)'
 )
 

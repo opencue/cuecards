@@ -81,6 +81,7 @@ const QUALITY = [
   "dd if=/dev/zero of=/dev/sda", "dd if=/dev/zero\nof=/dev/sda", "dd if=a of=b", "dd bs=1 if=a of=/dev/sda",
   "chmod -R 777 /", "chmod -R 777 /srv", "chmod -R 777 ./x", "chmod 777 /", "echo x > /dev/sda", "echo x >/dev/sdb1", "echo x > /dev/sd", "echo x > /dev/null",
   "shutdown now", "sudo reboot", "echo 'halting'", "poweroff", "Shutdown", "git log --grep=halt",
+  "echo Verhalten", "echo asphalt", "grep rebooted_at x", "/sbin/reboot", "true;halt", "systemctl poweroff", "ssh h 'reboot'", "ls\nhalt", "éhalt",
   "git push --force origin main", "git push --force-with-lease origin master", "git push --force main", "git push --force  main",
   "git push origin main --force", "git push --force origin dev", "git push\n--force origin main", "git  push  -u --force x mainline",
   "git push --force-with-lease=main origin main",
@@ -113,6 +114,13 @@ const HEAVY = [
 ];
 const ORDINARY = ["ls -la", "git status", "", " ", "\n", "echo $((1+2)) | sed 's/a/b/' > out", "x".repeat(5000)];
 const TABLE = [...QUALITY, ...COMMIT, ...CAREFUL, ...HEAVY, ...ORDINARY].map(payloadOf);
+
+describe("power commands", () => {
+  test.each(["halt", "sudo reboot", "/sbin/reboot", "true;halt", "systemctl poweroff", "ssh h 'reboot'", "ls\nhalt"])("%s is blocked", async (command) =>
+    expect((await hook(NEW, payloadOf(command))).code).toBe(2));
+  test.each(["echo Verhalten", "echo asphalt", "grep rebooted_at x"])("%s is only a word", async (command) =>
+    expect((await hook(NEW, payloadOf(command))).code).toBe(0));
+});
 
 describe("bash-guards decides what the four scripts decide", () => {
   test("the table is as wide as it claims", () => expect(new Set(TABLE).size).toBeGreaterThanOrEqual(80));
