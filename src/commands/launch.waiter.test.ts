@@ -198,8 +198,8 @@ print(json.dumps({"status": status >> 8, "signal": status & 127, "same": before 
 
   test.skipIf(!python)("advice that the picker still fetches is saved before Node goes", async () => {
     // Two profiles and no pin: the picker opens. Codex gives the advice, slower than the session starts.
-    mkdirSync(join(home, "profiles", "second"));
-    writeFileSync(join(home, "profiles", "second", "profile.yaml"), "name: second\ndescription: Other\nagents: [claude-code, codex]\n");
+    mkdirSync(join(home, "profiles", "core"));
+    writeFileSync(join(home, "profiles", "core", "profile.yaml"), "name: core\ndescription: Other\nagents: [claude-code, codex]\n");
     agent(`case "$*" in *-p*|*--print*) /bin/sleep 4; echo asked >> "$HOME/asked"; exit 0;; esac
 echo $$ > "$HOME/pid"; exec /bin/sleep 60`);
     const script = `
@@ -208,10 +208,10 @@ home, argv = sys.argv[1], sys.argv[2:]
 pid, tty = pty.fork()
 if pid == 0: os.execv(argv[0], argv)
 end = time.time() + 40
-last = 0
+last = 0; out = b""
 while time.time() < end:
     if select.select([tty], [], [], 0.1)[0]:
-        try: os.read(tty, 65536)
+        try: out += os.read(tty, 65536)
         except OSError: break
     if not os.path.exists(home + "/pid") and time.time() - last > 1:
         last = time.time(); os.write(tty, b"\\r")
@@ -220,6 +220,7 @@ while time.time() < end:
         asked = os.path.exists(home + "/asked")
         if early:
             print("handed over, asked=%s" % asked); break
+if not os.path.exists(home + "/pid"): sys.exit(repr(out[-420:]))
 os.kill(int(open(home + "/pid").read()), 9)
 `;
     const result = spawnSync(python!, ["-c", script, home, node!, join(pkg, "bin/cue.mjs"), "launch", "claude"],
