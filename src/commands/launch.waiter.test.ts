@@ -145,6 +145,16 @@ describe.skipIf(!supported)("cue launch and its waiter", () => {
     }, 40_000);
   }
 
+  test("with an environment too large to hand over, Node waits itself", () => {
+    agent("exit 6");
+    const large = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`LARGE_${i}`, "x".repeat(95_000)]));
+    expect(launch(large).status).toBe(6);
+    expect(events()).toEqual(["start", "end"]);
+    agent(`/bin/readlink /proc/$PPID/exe > "$HOME/parent"`);
+    expect(launch(large).status).toBe(0);
+    expect(readFileSync(join(home, "parent"), "utf8")).not.toContain("perl");
+  }, 40_000);
+
   test("a clean-up that fails while cue is being updated is done again", async () => {
     const { ended } = await start('while [ ! -e "$HOME/go" ]; do /bin/sleep 0.1; done; exit 5');
     const fresh = login("fresh", Date.now() + 9 * 3600_000);

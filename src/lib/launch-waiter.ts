@@ -235,6 +235,11 @@ export function prepareHandover(opts: { agent: string; state?: unknown; reconcil
   env.CUE_NO_UPDATE_CHECK = "1";
   env.CUE_LAUNCH_WAITER_CODE = WAITER;
   if (opts.state !== undefined) env.CUE_LAUNCH_STATE = JSON.stringify(opts.state);
+  // A failed execve ends Node and leaves the agent alone. What can fail is the size: Linux takes 128 KB for one value
+  // and about 2 MB in all, macOS 1 MB in all. Far below that, or Node waits.
+  const sizes = [...Object.entries(env).map(([name, value]) => Buffer.byteLength(`${name}=${value}`)),
+    Buffer.byteLength(values.join(SEP)) + 64];
+  if (Math.max(...sizes) > 100_000 || sizes.reduce((sum, size) => sum + size + 9, 0) > 500_000) return undefined;
   // Node saves its compile cache on a normal exit only, and this process will have none.
   try {
     (nodeModule as { flushCompileCache?: () => void }).flushCompileCache?.();
