@@ -454,6 +454,14 @@ Edges worth knowing:
 See the full spec at
 [docs/superpowers/specs/2026-05-22-cue-agent-profile-manager-design.md](./superpowers/specs/2026-05-22-cue-agent-profile-manager-design.md).
 
+## Memory while a session runs
+
+On Linux and macOS cue starts the agent and then replaces its own Node process with a small Perl program, with the same
+process id and name. It waits for the agent, starts Node for a moment when a login file changes, and once more at the
+end to bring logins home and clean up. A HUP or TERM goes on to the agent, and the clean-up waits until the agent has
+really ended. Node waits itself, as on Windows, when it is older than 22.15, when there is no
+Perl, or with `CUE_LAUNCH_WAITER=0`.
+
 ## MCP servers that start on first use
 
 In Claude Code runtimes, `codegraph`, `context7` and `ego-browser` are started by `bin/cue-mcp-lazy`. It answers the

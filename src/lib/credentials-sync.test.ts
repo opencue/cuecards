@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test, beforeEach, afterEach } from "bun:test";
 import * as fs from "node:fs/promises";
-import { mkdtemp, mkdir, writeFile, readFile, rm, symlink, utimes } from "node:fs/promises";
+import { mkdtemp, mkdir, writeFile, readFile, readdir, rm, symlink, utimes } from "node:fs/promises";
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -1094,6 +1094,17 @@ describe("reconcileCredentials", () => {
     expect(out.pushed).toContain(join(account, ".credentials.json"));
     const owner = JSON.parse(await readFile(join(account, ".credentials.json"), "utf8"));
     expect(owner.claudeAiOauth.refreshToken).toBe("rt-we-just-rotated");
+  });
+
+  test("says when a login could not be written, and leaves no copy of it behind", async () => {
+    const account = join(root, "accounts", "account2");
+    await writeAccountDir(account, UUID_B, undefined);
+    await mkdir(join(account, ".credentials.json")); // nothing can be renamed onto a folder
+    const runtimeDir = join(root, "runtime", "core", "claude");
+    await writeAccountDir(runtimeDir, UUID_B, { refreshToken: "rt-we-just-rotated", expiresAt: 9999 });
+
+    expect(await reconcileCredentials(runtimeDir, [account])).toEqual({ pushed: [], failed: true });
+    expect((await readdir(account)).filter((name) => name.includes(".cue-"))).toEqual([]);
   });
 
   test("adopts the sibling's rotation when we are the stale one", async () => {

@@ -25,7 +25,7 @@ import { readUserSkills } from "../lib/user-skills";
 import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
-import { homedir } from "node:os";
+import { constants, homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
 import {
   FEEDBACK_ASK,
@@ -40,6 +40,7 @@ import { debug, debugEnabled } from "../lib/debug-log";
 import { fitLine } from "../lib/picker/ui";
 import { syncCodexAuth } from "../lib/codex-auth";
 import { writeBackOnExit } from "../lib/credentials-sync";
+import { type Handover, JOB_LOGIN_FAILED, prepareHandover, waiterProgram } from "../lib/launch-waiter";
 import {
   canonicalCodexAuthPath,
   canonicalCodexConfigPath,
@@ -93,6 +94,7 @@ import { resolveNpxSkillSources, withNpxSkills } from "../lib/npx-skill-sources"
 import {
   expandSkillWildcards,
   forceInlineUserClaudeMd,
+  isSelfOverlaySource,
   loadMcpRegistry,
   resolveClaudeCredentialsSource as resolveSharedClaudeCredentialsSource,
   runtimeDirFor,
@@ -131,7 +133,7 @@ import {
 } from "../lib/launch-guards";
 import { shimDir, stripShimDirFromPath } from "../lib/shim-dir";
 import { needsWindowsCommandShell } from "../lib/claude-binary";
-import { openMailbox, wantsMailbox } from "../lib/msg";
+import { closeMailbox, openMailbox, wantsMailbox } from "../lib/msg";
 
 import {
   colorFns,
@@ -397,11 +399,16 @@ async function applyWorkspaceOverrides(
 // Exec helper — spawn with inherited stdio so interactive sessions work
 // ---------------------------------------------------------------------------
 
+/** Advice for the next launch that the picker still waits for in the background. */
+const adviceRefreshes = new Set<Promise<unknown>>();
+
 function execAgent(
   bin: string,
   args: string[],
   env: NodeJS.ProcessEnv,
   onStart?: (pid: number) => void,
+  handOver?: Handover,
+  settle?: () => Promise<void>,
 ): Promise<number> {
   return new Promise((res) => {
     const child = spawn(bin, args, {
@@ -409,8 +416,22 @@ function execAgent(
       stdio: "inherit",
       shell: needsWindowsCommandShell(bin),
     });
-    if (child.pid !== undefined) onStart?.(child.pid);
-    child.on("exit", (code) => res(code ?? 0));
+    if (child.pid !== undefined) {
+      onStart?.(child.pid);
+      const { pid } = child;
+      if (handOver && adviceRefreshes.size === 0) handOver(pid);
+      else if (handOver) {
+        // The hand-over would cut the request off. It takes seconds; until then Node waits, and as the waiter does it
+        // passes signals on instead of leaving the agent alone. The hand-over or the exit ends these handlers.
+        for (const name of ["SIGHUP", "SIGTERM"] as const) process.on(name, () => { child.kill(name); });
+        process.on("SIGINT", () => { if (!process.stdin.isTTY) child.kill("SIGINT"); }); // a terminal tells the agent itself
+        void Promise.all(adviceRefreshes).then(settle).then(() => {
+          // Once Node has collected the exit status, nobody else can: then it finishes the session itself.
+          if (child.exitCode === null && child.signalCode === null) handOver(pid);
+        });
+      }
+    }
+    child.on("exit", (code, signal) => res(code ?? (signal ? 128 + constants.signals[signal] : 0)));
     child.on("error", () => res(127));
   });
 }
@@ -533,12 +554,12 @@ function announceTmuxProfile(
   icons: string[],
   childEnv: NodeJS.ProcessEnv,
   extras: TmuxAnnounceExtras = {},
-): void {
+): TmuxBadge | undefined {
   const friendly = agentKind === "claude-code" ? "claude" : agentKind;
   childEnv.CUE_PROFILE = profileName;
   childEnv.CUE_AGENT = friendly;
 
-  if (!ownsPaneBadge(process.env, process.stdout.isTTY === true)) return;
+  if (!ownsPaneBadge(process.env, process.stdout.isTTY === true)) return undefined;
   const cleanIcons = icons.filter((i) => i && i.trim().length > 0);
   // Keep the concatenated icon strip as a separate tmux option for status
   // lines that want every icon at a glance — the visible *title* below uses
@@ -585,52 +606,69 @@ function announceTmuxProfile(
     }
   }
 
-  process.on("exit", () => {
+  const badge: TmuxBadge = { pane, applied: Object.fromEntries(applied) };
+  process.on("exit", () => clearTmuxProfile(badge));
+  return badge;
+}
+
+/** What a launch wrote on its tmux pane, for the sweep at the end. */
+interface TmuxBadge {
+  pane: string;
+  applied: Record<string, string>;
+}
+
+/** The badge as a job gets it, from the environment: only this pane and only cue's own options. */
+function isTmuxBadge(badge: TmuxBadge | undefined): badge is TmuxBadge {
+  return typeof badge?.applied === "object" && badge.applied !== null && badge.pane === (process.env.TMUX_PANE ?? "") &&
+    Object.keys(badge.applied).every((key) => /^@cue_[a-z_]+$/.test(key));
+}
+
+function clearTmuxProfile(badge: TmuxBadge): void {
+  const { pane } = badge;
+  try {
+    process.stdout.write("\x1b]2;\x07");
+  } catch {
+    /* ok */
+  }
+  const keys = Object.keys(badge.applied);
+  if (pane && keys.length > 0) {
     try {
-      process.stdout.write("\x1b]2;\x07");
+      // Read all eight back in one spawn. A launch that started after us owns
+      // the badge now, and clearing its values would blank the border for a
+      // session still running — so only unset what still holds our value.
+      // Must stay synchronous: process.on("exit") handlers cannot await.
+      const probe = spawnSync(
+        "tmux",
+        [
+          "display-message",
+          "-p",
+          "-t",
+          pane,
+          keys.map((k) => `#{${k}}`).join(UNIT_SEP),
+        ],
+        { encoding: "utf8" },
+      );
+      // A failed probe leaves the options in place. Leaking a stale badge is
+      // recoverable — the next launch overwrites it — whereas clearing one we
+      // no longer own is not.
+      const live =
+        probe.status === 0
+          ? String(probe.stdout).replace(/\n$/, "").split(UNIT_SEP)
+          : [];
+      // Same batching as the set path. This one runs inside an `exit`
+      // handler, where every spawnSync is time the process spends refusing
+      // to die.
+      const args: string[] = [];
+      keys.forEach((key, i) => {
+        if (live[i] !== badge.applied[key]) return;
+        if (args.length > 0) args.push(";");
+        args.push("set-option", "-p", "-u", "-t", pane, key);
+      });
+      if (args.length > 0) spawnSync("tmux", args, { stdio: "ignore" });
     } catch {
       /* ok */
     }
-    if (pane && applied.size > 0) {
-      try {
-        const keys = [...applied.keys()];
-        // Read all eight back in one spawn. A launch that started after us owns
-        // the badge now, and clearing its values would blank the border for a
-        // session still running — so only unset what still holds our value.
-        // Must stay synchronous: process.on("exit") handlers cannot await.
-        const probe = spawnSync(
-          "tmux",
-          [
-            "display-message",
-            "-p",
-            "-t",
-            pane,
-            keys.map((k) => `#{${k}}`).join(UNIT_SEP),
-          ],
-          { encoding: "utf8" },
-        );
-        // A failed probe leaves the options in place. Leaking a stale badge is
-        // recoverable — the next launch overwrites it — whereas clearing one we
-        // no longer own is not.
-        const live =
-          probe.status === 0
-            ? String(probe.stdout).replace(/\n$/, "").split(UNIT_SEP)
-            : [];
-        // Same batching as the set path. This one runs inside an `exit`
-        // handler, where every spawnSync is time the process spends refusing
-        // to die.
-        const args: string[] = [];
-        keys.forEach((key, i) => {
-          if (live[i] !== applied.get(key)) return;
-          if (args.length > 0) args.push(";");
-          args.push("set-option", "-p", "-u", "-t", pane, key);
-        });
-        if (args.length > 0) spawnSync("tmux", args, { stdio: "ignore" });
-      } catch {
-        /* ok */
-      }
-    }
-  });
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1302,9 +1340,10 @@ async function listProfileOptions(
       // A model-backed recommendation may take 12 seconds per attempted agent.
       // Never make the picker wait: show deterministic or stale hybrid matches
       // now and refresh the AI cache for the next launch in the background.
-      void adviseProfiles(advisorOptions).catch((err) => {
+      const refresh = adviseProfiles(advisorOptions).catch((err) => {
         debug("launch:profile-advisor-warm", err);
-      });
+      }).finally(() => adviceRefreshes.delete(refresh));
+      adviceRefreshes.add(refresh);
     }
   } catch (err) {
     // Import and cache errors fall through to the deterministic detector.
@@ -1683,9 +1722,9 @@ const CREDENTIAL_RECONCILE_FALLBACK_MS = 60_000;
  * precisely when a rotation is contended and a minute of lag loses the race.
  *
  * Best-effort throughout, and unref'd so it can never hold the process open.
- * Returns a stop function.
+ * Returns a stop function, and one that waits for the pass that runs now and says whether it succeeded.
  */
-function startCredentialReconciler(runtimeKey: string): () => void {
+function startCredentialReconciler(runtimeKey: string): { stop: () => void; settled: () => Promise<boolean> } {
   // basename() pins the path inside the runtime tree — this writes token
   // files, so a runtime key carrying a separator must not escape it.
   const runtimeClaudeDir = join(
@@ -1699,8 +1738,9 @@ function startCredentialReconciler(runtimeKey: string): () => void {
 
   // Self-chaining rather than setInterval: the delay varies per tick, and a
   // slow disk can no longer stack overlapping reconciles.
-  const tick = async (): Promise<void> => {
+  const tick = async (): Promise<boolean> => {
     let delayMs = CREDENTIAL_RECONCILE_FALLBACK_MS;
+    let ok = false;
     try {
       const {
         listKnownAccountDirs,
@@ -1708,10 +1748,11 @@ function startCredentialReconciler(runtimeKey: string): () => void {
         readExpiresAt,
         nextReconcileDelayMs,
       } = await import("../lib/credentials-sync");
-      await reconcileCredentials(
+      const result = await reconcileCredentials(
         runtimeClaudeDir,
         await listKnownAccountDirs(homedir()),
       );
+      ok = !result.failed;
       delayMs = nextReconcileDelayMs(
         await readExpiresAt(runtimeClaudeDir),
         Date.now(),
@@ -1719,18 +1760,22 @@ function startCredentialReconciler(runtimeKey: string): () => void {
     } catch (err) {
       debug("launch:cred-reconcile", err);
     }
-    if (stopped) return;
-    timer = setTimeout(() => void tick(), delayMs);
+    if (stopped) return ok;
+    timer = setTimeout(() => { pass = tick(); }, delayMs);
     timer.unref();
+    return ok;
   };
 
   // Reconcile once up front: a session launched while a sibling is mid-rotation
   // should adopt the live token now, not a minute from now.
-  void tick();
+  let pass = tick();
 
-  return () => {
-    stopped = true;
-    if (timer !== undefined) clearTimeout(timer);
+  return {
+    settled: () => pass,
+    stop: () => {
+      stopped = true;
+      if (timer !== undefined) clearTimeout(timer);
+    },
   };
 }
 
@@ -1743,7 +1788,8 @@ function startCredentialReconciler(runtimeKey: string): () => void {
  * session lands in the account's CLAUDE_CONFIG_DIR immediately instead of
  * waiting for that account's next launch. Best-effort: never blocks launch.
  */
-async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<void> {
+/** False when a login could not be written. */
+async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<boolean> {
   try {
     const { listKnownAccountDirs, shareRotation } =
       await import("../lib/credentials-sync");
@@ -1764,8 +1810,10 @@ async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<void> {
         `▸ cue: wrote login-fresh credentials back to ${result.to}\n`,
       );
     }
+    return !result.failed;
   } catch (err) {
     debug("launch:cred-rescue", err);
+    return false;
   }
 }
 
@@ -2270,6 +2318,12 @@ async function buildLaunchEnv(
 }
 
 export async function run(args: string[]): Promise<number> {
+  const { CUE_LAUNCH_JOB: job, CUE_LAUNCH_STATE: state } = process.env;
+  // Also when only one is set: the agent starts with this environment.
+  delete process.env.CUE_LAUNCH_JOB;
+  delete process.env.CUE_LAUNCH_STATE;
+  if (job && state) return runLaunchJob(job, state);
+
   // Recursion guard. See MAX_LAUNCH_DEPTH for why this counts instead of
   // tripping on the first nested launch.
   const depth = launchDepth();
@@ -2333,6 +2387,8 @@ export async function run(args: string[]): Promise<number> {
       realBin.bin,
       parsed.passthrough,
       realBin.viaOverride ? wrapperEnv(bypassEnv) : bypassEnv,
+      undefined,
+      prepareHandover({ agent: parsed.agent }),
     );
   }
 
@@ -3236,43 +3292,26 @@ export async function run(args: string[]): Promise<number> {
 
   const alwaysOnForBadge = await emitTokenBudgetWarning(profile, profileName, !terminal || debugEnabled());
 
+  const session: LaunchedSession = {
+    agentKind,
+    profileName,
+    startTs: new Date().toISOString(),
+    cwd: process.cwd(),
+    runtimeKey,
+    credentialsSource,
+  };
   // Analytics: record session start
   try {
     const { recordEvent } = await import("../lib/analytics");
-    const startTs = new Date().toISOString();
     recordEvent({
-      ts: startTs,
+      ts: session.startTs,
       event: "start",
       profile: profileName,
       agent: agentKind,
       cwd: process.cwd(),
     });
     // Record end on exit
-    process.on("exit", () => {
-      try {
-        const duration_s = Math.round(
-          (Date.now() - new Date(startTs).getTime()) / 1000,
-        );
-        recordEvent({
-          ts: new Date().toISOString(),
-          event: "end",
-          profile: profileName,
-          agent: agentKind,
-          cwd: process.cwd(),
-          duration_s,
-        });
-      } catch {
-        /* best-effort */
-      }
-      // Sync refreshed credentials back to source so next launch has valid tokens.
-      if (credentialsSource) {
-        try {
-          writeBackOnExit(runtime.runtimeDir, credentialsSource);
-        } catch {
-          /* best-effort */
-        }
-      }
-    });
+    process.on("exit", () => { recordSessionEnd(session, recordEvent); });
   } catch {
     /* analytics non-fatal */
   }
@@ -3329,7 +3368,7 @@ export async function run(args: string[]): Promise<number> {
         }
       : undefined;
 
-  announceTmuxProfile(profileName, agentKind, profileIcons, childEnv, {
+  session.tmux = announceTmuxProfile(profileName, agentKind, profileIcons, childEnv, {
     overhead,
     health: healthBadge,
   });
@@ -3370,7 +3409,7 @@ export async function run(args: string[]): Promise<number> {
   // Keep tokens in step with sibling sessions *while* this one runs — a
   // rotation elsewhere would otherwise revoke ours and force a mid-session
   // re-login.
-  const stopReconciler =
+  const reconciler =
     agentKind === "claude-code"
       ? startCredentialReconciler(runtimeKey)
       : undefined;
@@ -3391,6 +3430,15 @@ export async function run(args: string[]): Promise<number> {
     // Left by a print mode around this launch, it would tell the hook that this is one too. Claude Code sets it anew.
     if (childEnv.CLAUDE_CODE_ENTRYPOINT?.startsWith("sdk")) delete childEnv.CLAUDE_CODE_ENTRYPOINT;
   }
+  session.mailboxId = mailbox?.id;
+  // The hand-over ends this Node at once; a login file must not be half-way then.
+  if (waiterProgram()) await reconciler?.settled();
+  // What the job at the end would refuse, Node has to do itself.
+  const handOver = !handsOn(session) ? undefined : prepareHandover({
+    agent: parsed.agent,
+    state: session,
+    reconcileDir: agentKind === "claude-code" ? join(configDir(), "runtime", basename(runtimeKey), "claude") : undefined,
+  });
   let exitCode: number;
   try {
     exitCode = await execAgent(
@@ -3398,16 +3446,92 @@ export async function run(args: string[]): Promise<number> {
       [...briefArgs, ...parsed.passthrough],
       realBin.viaOverride ? wrapperEnv(childEnv, true) : childEnv,
       mailbox?.started,
+      handOver,
+      async () => {
+        reconciler?.stop();
+        await reconciler?.settled();
+      },
     );
   } finally {
-    stopReconciler?.();
+    reconciler?.stop();
     mailbox?.close();
   }
+  await settleSession(session);
+  return exitCode;
+}
+
+// ---------------------------------------------------------------------------
+// The end of a session, and the jobs that the waiter starts
+// ---------------------------------------------------------------------------
+
+/** What the end of a session needs to know. It is handed on in an environment variable: no secret may be in it. */
+interface LaunchedSession {
+  agentKind: "claude-code" | "codex";
+  profileName: string;
+  startTs: string;
+  cwd: string;
+  runtimeKey: string;
+  credentialsSource?: string;
+  mailboxId?: string;
+  tmux?: TmuxBadge;
+}
+
+/** A key that is one folder below `runtime/`, as the launcher makes them. */
+function isRuntimeKey(key: unknown): key is string {
+  return typeof key === "string" && !["", ".", ".."].includes(key) && basename(key) === key && runtimePathKey(key) === key;
+}
+
+/** One of the folders that {@link resolveClaudeCredentialsSource} picks for this environment. */
+function isCredentialsSource(dir: unknown, runtimeDir: string): dir is string {
+  if (typeof dir !== "string" || isSelfOverlaySource(dir, runtimeDir)) return false;
+  const path = resolve(dir);
+  return dir === process.env.CLAUDE_CONFIG_DIR || path === join(homedir(), ".claude") ||
+    dirname(path) === join(homedir(), ".claude-accounts");
+}
+
+/** Whether a job would do everything for this session; see {@link runLaunchJob}. */
+function handsOn({ runtimeKey, agentKind, credentialsSource }: LaunchedSession): boolean {
+  return isRuntimeKey(runtimeKey) &&
+    (credentialsSource === undefined || isCredentialsSource(credentialsSource, runtimeDirFor(runtimeKey, agentKind)));
+}
+
+/** Synchronous: also runs in an exit handler. False when a login could not be written. */
+function recordSessionEnd(
+  session: LaunchedSession,
+  recordEvent?: typeof import("../lib/analytics").recordEvent,
+): boolean {
+  try {
+    recordEvent?.({
+      ts: new Date().toISOString(),
+      event: "end",
+      profile: session.profileName,
+      agent: session.agentKind,
+      cwd: session.cwd,
+      duration_s: Math.round((Date.now() - new Date(session.startTs).getTime()) / 1000),
+    });
+  } catch {
+    /* best-effort */
+  }
+  // Sync refreshed credentials back to source so next launch has valid tokens.
+  if (session.credentialsSource) {
+    try {
+      writeBackOnExit(runtimeDirFor(session.runtimeKey, session.agentKind), session.credentialsSource);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+/** False when a login could not be written. */
+async function settleSession({ agentKind, runtimeKey }: LaunchedSession): Promise<boolean> {
+  let ok = true;
   // Persist any /login done inside the session to its account dir now —
   // don't leave the only live rotated token stranded in the per-account runtime.
-  if (agentKind === "claude-code") await rescueRuntimeCredsToOwner(runtimeKey);
+  if (agentKind === "claude-code") ok = await rescueRuntimeCredsToOwner(runtimeKey);
   if (agentKind === "codex") {
-    await syncCodexAuth(runtimeCodexAuth, canonicalCodexAuth);
+    const { status } = await syncCodexAuth(join(runtimeDirFor(runtimeKey, agentKind), "auth.json"), canonicalCodexAuthPath());
+    ok = status !== "error";
   }
   // Post-session runtime GC: the child has exited, so this costs zero launch
   // latency. Throttled (~once/day) and never touches the runtime we just used.
@@ -3416,5 +3540,43 @@ export async function run(args: string[]): Promise<number> {
   } catch {
     /* GC is best-effort */
   }
-  return exitCode;
+  return ok;
+}
+
+/**
+ * A job for a launcher that no longer runs as Node. See lib/launch-waiter.ts.
+ * The state comes from the environment and may be stale or foreign: a step whose path is not where the launcher itself
+ * would put it is skipped.
+ */
+async function runLaunchJob(job: string, state: string): Promise<number> {
+  let session: LaunchedSession;
+  try {
+    session = JSON.parse(state) as LaunchedSession;
+    if (session.agentKind !== "claude-code" && session.agentKind !== "codex") return 1;
+  } catch {
+    return 1;
+  }
+  const keyed = isRuntimeKey(session.runtimeKey);
+  if (job === "reconcile") {
+    if (!keyed) return 1;
+    const reconciler = startCredentialReconciler(session.runtimeKey);
+    const ok = await reconciler.settled();
+    reconciler.stop();
+    return ok ? 0 : 1;
+  }
+  if (job !== "end" && job !== "again") return 1; // "again": the end is on record, a login was not written
+  if (!handsOn(session)) session.credentialsSource = undefined;
+  // The terminal may be closing: finish all the same, also when output goes nowhere.
+  for (const signal of ["SIGHUP", "SIGINT", "SIGTERM", "SIGQUIT"] as const) process.on(signal, () => {});
+  for (const stream of [process.stdout, process.stderr]) stream.on("error", () => {});
+  closeMailbox(session.mailboxId, process.ppid); // the waiter has the pid of the launcher
+  let ok = true;
+  try {
+    if (keyed) ok = await settleSession(session);
+  } finally {
+    const { recordEvent } = await import("../lib/analytics");
+    ok = recordSessionEnd(session, job === "end" ? recordEvent : undefined) && ok;
+    if (isTmuxBadge(session.tmux)) clearTmuxProfile(session.tmux);
+  }
+  return ok ? 0 : JOB_LOGIN_FAILED;
 }

@@ -6,6 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+- While a session runs, `cue launch` no longer keeps a Node process of about 70 MB: on Linux and macOS a waiter of at most about 4 MB takes its place. An agent that a signal ended now gives 128 plus the signal number instead of 0. Needs Node 22.15 or newer and Perl; `CUE_LAUNCH_WAITER=0` turns it off.
 - The four Bash safety guards of the core profile run in one process per shell command instead of up to 19, with the same rules. When several of them object, you see the first message. A runtime started from an older one no longer keeps the four old entries beside it.
 - After rebuilding a runtime, `cue launch` runs only the two skill-description checks it reports, not the whole profile linter.
 - cue no longer compiles the profile schema at start.

@@ -109,6 +109,7 @@ function thisHost(): string {
 // ---------------------------------------------------------------------------
 
 export interface Mailbox {
+  id: string;
   dir: string;
   /** Call once Claude Code runs. */
   started(pid: number): void;
@@ -149,6 +150,7 @@ export function openMailbox(profile: string, cwd: string): Mailbox | undefined {
     return undefined;
   }
   return {
+    id,
     dir,
     started(pid) {
       try {
@@ -172,6 +174,17 @@ export function openMailbox(profile: string, cwd: string): Mailbox | undefined {
     },
     close: () => remove(dir),
   };
+}
+
+/**
+ * Close the mailbox of a launcher from another process. The id comes from the environment, so it may be stale or foreign:
+ * only a mailbox goes, and not one that another launcher has written down as its own.
+ */
+export function closeMailbox(id: unknown, launcher: number): void {
+  if (typeof id !== "string" || !UUID.test(id)) return;
+  const dir = join(msgRoot(), id);
+  const record = readRecord(dir);
+  if (!record || record.launcher === launcher) remove(dir);
 }
 
 function remove(path: string): void {
