@@ -1,6 +1,6 @@
 import { describe, expect, test, beforeEach, afterEach, spyOn } from "bun:test";
 import * as fs from "node:fs/promises";
-import { mkdtemp, mkdir, writeFile, readFile, rm, lstat, readlink, readdir, stat, symlink } from "node:fs/promises";
+import { chmod, mkdtemp, mkdir, writeFile, readFile, rm, lstat, readlink, readdir, stat, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -717,15 +717,42 @@ describe("linkPluginCache — atomic swap", () => {
     expect(await readFile(cloneFile, "utf8")).toBe("updated while staging");
   });
 
+  test("a rebuild links plugin files instead of copying them, and keeps modes and links", async () => {
+    const version = join(tgt, "plugin-cache", "claude", "plugins", "cache", "local", "codex", "1.0.6");
+    let inode = 0;
+    const { attempts, installPath } = await rebuildWhile(async () => {}, async () => {
+      await mkdir(join(version, "bin"));
+      await writeFile(join(version, "bin", "run"), "#!/bin/sh", { mode: 0o755 });
+      await symlink("run", join(version, "bin", "alias"));
+      await chmod(join(version, "bin"), 0o700);
+      inode = (await stat(join(version, "bin", "run"))).ino;
+    });
+    expect(attempts).toBe(1);
+    const run = await stat(join(installPath, "bin", "run"));
+    expect(run.ino).toBe(inode);
+    expect(run.nlink).toBe(1); // the old runtime is gone
+    expect(await readlink(join(installPath, "bin", "alias"))).toBe("run");
+    if (process.platform !== "win32") {
+      expect(run.mode & 0o777).toBe(0o755);
+      expect((await stat(join(installPath, "bin"))).mode & 0o777).toBe(0o700);
+    }
+  });
+
   test("restages when a short-lived file is copied from a plugin version", async () => {
     const version = join(tgt, "plugin-cache", "claude", "plugins", "cache", "local", "codex", "1.0.6");
-    const copy = fs.cp;
+    const make = fs.mkdir;
+    const remove = fs.rm;
     let copies = 0;
-    const stageCopy = spyOn(fs, "cp").mockImplementation(async (from, to, options) => {
-      const racing = String(to).endsWith(join("plugins", "cache")) && ++copies === 1;
-      if (racing) await fs.writeFile(join(version, "update.lock"), "");
-      await copy(from, to, options);
-      if (racing) await rm(join(version, "update.lock"));
+    const stageCopy = spyOn(fs, "mkdir").mockImplementation((async (path: string, options?: { recursive: boolean }) => {
+      if (/\.tmp\.[^/\\]+[/\\]plugins[/\\]cache$/.test(path) && ++copies === 1) {
+        await fs.writeFile(join(version, "update.lock"), "");
+      }
+      return make(path, options);
+    }) as typeof fs.mkdir);
+    // The file is gone before the second attempt looks.
+    const restage = spyOn(fs, "rm").mockImplementation(async (path, options) => {
+      if (/\.tmp\.[^/\\]+[/\\]plugins$/.test(String(path))) await remove(join(version, "update.lock"), { force: true });
+      return remove(path, options);
     });
     try {
       const { installPath } = await rebuildWhile(async () => {});
@@ -733,6 +760,7 @@ describe("linkPluginCache — atomic swap", () => {
       expect((await readdir(installPath)).sort()).toEqual([".in_use", "hooks.json"]);
     } finally {
       stageCopy.mockRestore();
+      restage.mockRestore();
     }
   });
 
@@ -992,6 +1020,9 @@ describe("linkPluginCache — atomic swap", () => {
     expect(await readFile(join(local.installLocation, "marketplace.json"), "utf8")).toBe("active");
     expect(JSON.parse(await readFile(join(runtimeDir, "plugins", "known_marketplaces.json"), "utf8")))
       .toEqual({ active: local });
+    // The archive stays, so the runtime has files of its own.
+    await writeFile(join(local.installLocation, "marketplace.json"), "changed");
+    expect(await readFile(join(archive, "plugins", "marketplaces", "active", "marketplace.json"), "utf8")).toBe("active");
     await expect(lstat(join(runtimeDir, ".credentials.json"))).rejects.toHaveProperty("code", "ENOENT");
     expect((await readdir(dirname(runtimeDir))).sort())
       .toEqual(["claude", "claude.plugin-state", "claude.plugin-state-active"]);
