@@ -421,7 +421,10 @@ function execAgent(
       const { pid } = child;
       if (handOver && adviceRefreshes.size === 0) handOver(pid);
       else if (handOver) {
-        // The hand-over would cut the request off. It takes seconds; until then Node waits.
+        // The hand-over would cut the request off. It takes seconds; until then Node waits, and as the waiter does it
+        // passes signals on instead of leaving the agent alone. The hand-over or the exit ends these handlers.
+        for (const name of ["SIGHUP", "SIGTERM"] as const) process.on(name, () => { child.kill(name); });
+        process.on("SIGINT", () => {});
         void Promise.all(adviceRefreshes).then(settle).then(() => {
           // Once Node has collected the exit status, nobody else can: then it finishes the session itself.
           if (child.exitCode === null && child.signalCode === null) handOver(pid);

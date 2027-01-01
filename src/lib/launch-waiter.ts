@@ -125,7 +125,8 @@ while (1) {
       $job = node('reconcile') or finished(0);
     }
   }
-  select undef, undef, undef, $hups ? 0.5 : 5;
+  # Short: an agent that ends just before this sleep does not interrupt it.
+  select undef, undef, undef, $hups ? 0.5 : 1;
 }
 
 # An agent that was killed leaves the terminal in its own mode.
@@ -146,6 +147,8 @@ if (@cmd) {
     last if !$job || waitpid($job, 1);
     select undef, undef, undef, 0.05;
   }
+  # It must not write logins after the clean-up. Its files appear by rename, so none is left half-written.
+  if ($job && !waitpid($job, 1)) { kill 'KILL', $job; waitpid $job, 0 }
   # Again when a signal hit it before it could ignore signals.
   for (1 .. 3) {
     my $p = node('end') or last;

@@ -319,27 +319,32 @@ print(json.dumps({"status": status >> 8, "signal": status & 127, "same": before 
     expect(JSON.parse(result.stdout)).toEqual({ status: 137, signal: 0, same: true, launcher: true, box: false });
   }, 60_000);
 
-  for (const dies of [false, true]) test.skipIf(!python)(dies
-    ? "an agent killed while the picker still fetches advice gives 128 plus the signal"
-    : "advice that the picker still fetches is saved before Node goes", async () => {
+  for (const how of ["lives", "killed", "told"]) test.skipIf(!python)({
+    lives: "advice that the picker still fetches is saved before Node goes",
+    killed: "an agent killed while the picker still fetches advice gives 128 plus the signal",
+    told: "TERM to the launcher reaches the agent while the picker still fetches advice",
+  }[how]!, async () => {
+    const dies = how !== "lives";
     // Two profiles and no pin: the picker opens. Codex gives the advice, slower than the session starts.
     mkdirSync(join(home, "profiles", "core"));
     writeFileSync(join(home, "profiles", "core", "profile.yaml"), "name: core\ndescription: Other\nagents: [claude-code, codex]\n");
     agent(`case "$*" in *-p*|*--print*) /bin/sleep 4; echo asked >> "$HOME/asked"; exit 0;; esac
-echo $$ > "$HOME/pid"; ${dies ? "kill -KILL $$" : "exec /bin/sleep 60"}`);
+echo $$ > "$HOME/pid"; ${how === "killed" ? "kill -KILL $$" : "exec /bin/sleep 60"}`);
     const script = `
 import os, pty, select, sys, time
 home, argv = sys.argv[1], sys.argv[2:]
 pid, tty = pty.fork()
 if pid == 0: os.execv(argv[0], argv)
 end = time.time() + 40
-last = 0; out = b""
+last = 0; out = b""; told = ${how === "told" ? "False" : "True"}
 while time.time() < end:
     if select.select([tty], [], [], 0.1)[0]:
         try: out += os.read(tty, 65536)
         except OSError: break
     if not os.path.exists(home + "/pid") and time.time() - last > 1:
         last = time.time(); os.write(tty, b"\\r")
+    if not told and os.path.exists(home + "/pid") and os.path.getsize(home + "/pid"):
+        time.sleep(0.5); told = True; os.kill(pid, 15)
     if os.path.exists(home + "/pid") and not ${dies ? "True" : "False"}:
         early = "perl" in open("/proc/%d/maps" % pid).read()
         asked = os.path.exists(home + "/asked")
@@ -352,6 +357,7 @@ ${dies
 `;
     const result = spawnSync(python!, ["-c", script, home, node!, join(pkg, "bin/cue.mjs"), "launch", "claude"],
       { encoding: "utf8", cwd: home, env: env({ TERM: "xterm" }), timeout: 50_000 });
-    expect(result.stdout + result.stderr).toBe(dies ? "code=137, asked first=False\n" : "handed over, asked=True\n");
+    if (how === "told") expect(alive(Number(readFileSync(join(home, "pid"), "utf8")))).toBe(false);
+    expect(result.stdout + result.stderr).toBe(dies ? `code=${how === "told" ? 143 : 137}, asked first=False\n` : "handed over, asked=True\n");
   }, 60_000);
 });
