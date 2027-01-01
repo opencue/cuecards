@@ -4,7 +4,7 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 
@@ -144,6 +144,29 @@ describe.skipIf(!supported)("cue launch and its waiter", () => {
       expect(events()).toEqual(["start", "end"]);
     }, 40_000);
   }
+
+  test("INT to the launcher alone, away from a terminal, reaches the agent", async () => {
+    const { waiter, ended, pid } = await start(`trap 'exit 9' INT; while :; do /bin/sleep 0.1; done`);
+    await Bun.sleep(300);
+    process.kill(waiter, "SIGINT");
+    expect((await ended).code).toBe(9);
+    expect(alive(pid)).toBe(false);
+  }, 30_000);
+
+  test("a login that cannot be written at the end is tried again, and the end is on record once", async () => {
+    const { ended } = await start('while [ ! -e "$HOME/go" ]; do /bin/sleep 0.1; done');
+    writeFileSync(join(home, "cue/runtime/fixture/claude/.credentials.json"), login("fresh", Date.now() + 9 * 3600_000), { mode: 0o600 });
+    chmodSync(join(home, ".claude"), 0o500);
+    try {
+      writeFileSync(join(home, "go"), "");
+      await Bun.sleep(2500);
+    } finally {
+      chmodSync(join(home, ".claude"), 0o700);
+    }
+    expect((await ended).code).toBe(0);
+    expect(sourceLogin()).toContain("r-fresh");
+    expect(events()).toEqual(["start", "end"]);
+  }, 60_000);
 
   test("with an environment too large to hand over, Node waits itself", () => {
     agent("exit 6");

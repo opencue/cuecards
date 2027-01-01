@@ -23,14 +23,20 @@ const STTY = ["/bin/stty", "/usr/bin/stty", "/run/current-system/sw/bin/stty"];
 /** Separates the values for the waiter in one variable. No path contains it in practice; if one does, Node waits. */
 const SEP = "\x1f";
 
+/** How a job ends that did everything but could not write a login. */
+export const JOB_LOGIN_FAILED = 75;
+
 /** Core Perl without modules: each one would cost memory for the whole session. */
 const WAITER = String.raw`
 my ($pid, $label, $sttybin, $tty, $stty, $cwd, $home, $runtime, @cmd) = split /\x1f/, delete $ENV{CUE_LAUNCH_WAIT}, -1;
 my ($hups, $terms, $since, $closed, $status, $job) = (0, 0, 0, 0, undef, 0);
 my ($seen, $ran, $trying, $tried, $pause, $failed, %ids) = ('', 0, '', 0, 5, 0);
 
-# Ctrl-C reaches the agent by itself, as part of the same foreground group. It decides what that means.
-$SIG{$_} = sub {} for qw(INT QUIT USR1 CHLD);
+# Ctrl-C reaches the agent by itself, as part of the same foreground group. It decides what that means. Away from a
+# terminal an INT was meant for this process alone.
+my $ints = 0;
+$SIG{$_} = sub {} for qw(QUIT USR1 CHLD);
+$SIG{INT} = sub { $ints++ };
 $SIG{HUP} = sub { $hups++; $closed = 1 };
 $SIG{TERM} = sub { $terms++ };
 $SIG{PIPE} = 'DEFAULT';
@@ -109,6 +115,7 @@ while (1) {
   # Every signal goes on to the agent, which decides what it means. However long it takes to end, nothing is cleaned up
   # under it.
   while ($terms) { $terms--; kill 'TERM', $pid }
+  while ($ints) { $ints--; kill 'INT', $pid if !foreground() }
   if ($hups) {
     # A closed terminal has told the agent already; a signal to this process alone has not.
     $since ||= $now;
@@ -160,10 +167,10 @@ if (@cmd) {
   if ($job && !waitpid($job, 1)) { kill 'KILL', $job; waitpid $job, 0 }
   # Again when it failed: a signal may hit it before it can ignore signals, and an update of cue or Node that runs just
   # now takes their files away for some seconds. The logins of the session depend on it.
-  my $done = 0;
+  my ($done, $kind) = (0, 'end');
   for my $pause (1, 2, 4, 8, 15, 0) {
-    my $p = node('end');
-    if ($p) { waitpid $p, 0; $done = $? == 0 }
+    my $p = node($kind);
+    if ($p) { waitpid $p, 0; $done = $? == 0; $kind = 'again' if $? >> 8 == 75 }
     last if $done;
     select undef, undef, undef, $pause;
   }
@@ -225,7 +232,7 @@ export function prepareHandover(opts: { agent: string; state?: unknown; reconcil
   }
   const values = [
     label.join("\n"), sttyBin ?? "", String(tty ?? ""), mode, cwd, homedir(), opts.reconcileDir ?? "",
-    ...(opts.state === undefined ? [] : [process.execPath, ...process.execArgv, process.argv[1]!, "launch"]),
+    ...(opts.state === undefined ? [] : [process.execPath, ...process.execArgv.filter((arg) => !arg.startsWith("--inspect")), process.argv[1]!, "launch"]),
   ];
   if (values.some((value) => value.includes(SEP))) return undefined;
 

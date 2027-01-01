@@ -40,7 +40,7 @@ import { debug, debugEnabled } from "../lib/debug-log";
 import { fitLine } from "../lib/picker/ui";
 import { syncCodexAuth } from "../lib/codex-auth";
 import { writeBackOnExit } from "../lib/credentials-sync";
-import { type Handover, prepareHandover, waiterProgram } from "../lib/launch-waiter";
+import { type Handover, JOB_LOGIN_FAILED, prepareHandover, waiterProgram } from "../lib/launch-waiter";
 import {
   canonicalCodexAuthPath,
   canonicalCodexConfigPath,
@@ -424,7 +424,7 @@ function execAgent(
         // The hand-over would cut the request off. It takes seconds; until then Node waits, and as the waiter does it
         // passes signals on instead of leaving the agent alone. The hand-over or the exit ends these handlers.
         for (const name of ["SIGHUP", "SIGTERM"] as const) process.on(name, () => { child.kill(name); });
-        process.on("SIGINT", () => {});
+        process.on("SIGINT", () => { if (!process.stdin.isTTY) child.kill("SIGINT"); }); // a terminal tells the agent itself
         void Promise.all(adviceRefreshes).then(settle).then(() => {
           // Once Node has collected the exit status, nobody else can: then it finishes the session itself.
           if (child.exitCode === null && child.signalCode === null) handOver(pid);
@@ -1788,7 +1788,8 @@ function startCredentialReconciler(runtimeKey: string): { stop: () => void; sett
  * session lands in the account's CLAUDE_CONFIG_DIR immediately instead of
  * waiting for that account's next launch. Best-effort: never blocks launch.
  */
-async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<void> {
+/** False when a login could not be written. */
+async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<boolean> {
   try {
     const { listKnownAccountDirs, shareRotation } =
       await import("../lib/credentials-sync");
@@ -1809,8 +1810,10 @@ async function rescueRuntimeCredsToOwner(runtimeKey: string): Promise<void> {
         `▸ cue: wrote login-fresh credentials back to ${result.to}\n`,
       );
     }
+    return !result.failed;
   } catch (err) {
     debug("launch:cred-rescue", err);
+    return false;
   }
 }
 
@@ -3308,7 +3311,7 @@ export async function run(args: string[]): Promise<number> {
       cwd: process.cwd(),
     });
     // Record end on exit
-    process.on("exit", () => recordSessionEnd(session, recordEvent));
+    process.on("exit", () => { recordSessionEnd(session, recordEvent); });
   } catch {
     /* analytics non-fatal */
   }
@@ -3492,13 +3495,13 @@ function handsOn({ runtimeKey, agentKind, credentialsSource }: LaunchedSession):
     (credentialsSource === undefined || isCredentialsSource(credentialsSource, runtimeDirFor(runtimeKey, agentKind)));
 }
 
-/** Synchronous: also runs in an exit handler. */
+/** Synchronous: also runs in an exit handler. False when a login could not be written. */
 function recordSessionEnd(
   session: LaunchedSession,
-  recordEvent: typeof import("../lib/analytics").recordEvent,
-): void {
+  recordEvent?: typeof import("../lib/analytics").recordEvent,
+): boolean {
   try {
-    recordEvent({
+    recordEvent?.({
       ts: new Date().toISOString(),
       event: "end",
       profile: session.profileName,
@@ -3514,17 +3517,21 @@ function recordSessionEnd(
     try {
       writeBackOnExit(runtimeDirFor(session.runtimeKey, session.agentKind), session.credentialsSource);
     } catch {
-      /* best-effort */
+      return false;
     }
   }
+  return true;
 }
 
-async function settleSession({ agentKind, runtimeKey }: LaunchedSession): Promise<void> {
+/** False when a login could not be written. */
+async function settleSession({ agentKind, runtimeKey }: LaunchedSession): Promise<boolean> {
+  let ok = true;
   // Persist any /login done inside the session to its account dir now —
   // don't leave the only live rotated token stranded in the per-account runtime.
-  if (agentKind === "claude-code") await rescueRuntimeCredsToOwner(runtimeKey);
+  if (agentKind === "claude-code") ok = await rescueRuntimeCredsToOwner(runtimeKey);
   if (agentKind === "codex") {
-    await syncCodexAuth(join(runtimeDirFor(runtimeKey, agentKind), "auth.json"), canonicalCodexAuthPath());
+    const { status } = await syncCodexAuth(join(runtimeDirFor(runtimeKey, agentKind), "auth.json"), canonicalCodexAuthPath());
+    ok = status !== "error";
   }
   // Post-session runtime GC: the child has exited, so this costs zero launch
   // latency. Throttled (~once/day) and never touches the runtime we just used.
@@ -3533,6 +3540,7 @@ async function settleSession({ agentKind, runtimeKey }: LaunchedSession): Promis
   } catch {
     /* GC is best-effort */
   }
+  return ok;
 }
 
 /**
@@ -3556,18 +3564,19 @@ async function runLaunchJob(job: string, state: string): Promise<number> {
     reconciler.stop();
     return ok ? 0 : 1;
   }
-  if (job !== "end") return 1;
+  if (job !== "end" && job !== "again") return 1; // "again": the end is on record, a login was not written
   if (!handsOn(session)) session.credentialsSource = undefined;
   // The terminal may be closing: finish all the same, also when output goes nowhere.
   for (const signal of ["SIGHUP", "SIGINT", "SIGTERM", "SIGQUIT"] as const) process.on(signal, () => {});
   for (const stream of [process.stdout, process.stderr]) stream.on("error", () => {});
   closeMailbox(session.mailboxId, process.ppid); // the waiter has the pid of the launcher
+  let ok = true;
   try {
-    if (keyed) await settleSession(session);
+    if (keyed) ok = await settleSession(session);
   } finally {
     const { recordEvent } = await import("../lib/analytics");
-    recordSessionEnd(session, recordEvent);
+    ok = recordSessionEnd(session, job === "end" ? recordEvent : undefined) && ok;
     if (isTmuxBadge(session.tmux)) clearTmuxProfile(session.tmux);
   }
-  return 0;
+  return ok ? 0 : JOB_LOGIN_FAILED;
 }
