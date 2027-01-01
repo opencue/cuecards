@@ -58,7 +58,7 @@ const env = (extra: Record<string, string> = {}) => ({
   CUE_REPO_ROOT: root, CUE_PROFILES_DIR: join(home, "profiles"), CUE_BRIEF: "0", CUE_OFFLINE: "1", CUE_NO_STAR_PROMPT: "1",
   ...extra,
 });
-const command = () => [join(pkg, "bin", "cue.mjs"), "launch", "claude", "--cue-profile", "fixture"];
+const command = (cue = join(pkg, "bin", "cue.mjs")) => [cue, "launch", "claude", "--cue-profile", "fixture"];
 
 function agent(script: string): void {
   writeFileSync(join(home, "bin", "claude"), `#!/bin/sh\n${script}\n`, { mode: 0o755 });
@@ -76,9 +76,9 @@ async function until<T>(what: string, probe: () => T | undefined | false, ms = 1
   throw new Error(`timed out: ${what}`);
 }
 /** Start a session and wait until its agent runs and the launcher has handed over. */
-async function start(script: string) {
+async function start(script: string, cue?: string) {
   agent(`echo $$ > "$HOME/pid"\n${script}`);
-  const child = spawn(node!, command(), { cwd: home, env: env(), stdio: "ignore" });
+  const child = spawn(node!, command(cue), { cwd: home, env: env(), stdio: "ignore" });
   children.push(child);
   const ended = new Promise<{ code: number | null; signal: string | null }>((done) =>
     child.on("exit", (code, signal) => done({ code, signal })));
@@ -126,6 +126,9 @@ describe.skipIf(!supported)("cue launch and its waiter", () => {
     agent('cat /proc/$PPID/maps > "$HOME/parent"; exit 6');
     expect(launch({ CUE_LAUNCH_WAITER: "0" }).status).toBe(6);
     expect(readFileSync(join(home, "parent"), "utf8")).toContain(node!);
+    agent("kill -KILL $$");
+    expect(launch({ CUE_LAUNCH_WAITER: "0" }).status).toBe(137);
+    agent("exit 6");
     expect(launch({ CUE_BYPASS: "1" }).status).toBe(6);
   }, 60_000);
 
@@ -141,6 +144,126 @@ describe.skipIf(!supported)("cue launch and its waiter", () => {
       expect(events()).toEqual(["start", "end"]);
     }, 40_000);
   }
+
+  test("an agent that outlives HUP and TERM gets each one, and nothing is cleaned up under it", async () => {
+    const { pid, waiter, ended } = await start(`trap 'echo HUP >> "$HOME/got"' HUP
+trap 'echo TERM >> "$HOME/got"' TERM
+while [ ! -f "$HOME/go" ]; do /bin/sleep 0.1; done
+exit 5`);
+    const got = () => readFileSync(join(home, "got"), "utf8").trim().split("\n");
+    const first = Date.now();
+    for (const [count, signal] of (["SIGTERM", "SIGTERM", "SIGHUP", "SIGHUP", "SIGTERM"] as const).entries()) {
+      process.kill(waiter, signal);
+      await until(`${signal} ${count + 1}`, () => got().length === count + 1);
+    }
+    expect(got()).toEqual(["TERM", "TERM", "HUP", "HUP", "TERM"]);
+    await Bun.sleep(Math.max(0, first + 15_000 - Date.now()));
+    expect([alive(pid), alive(waiter), events()]).toEqual([true, true, ["start"]]);
+    writeFileSync(join(home, "go"), "");
+    expect(await ended).toEqual({ code: 5, signal: null });
+    expect(events()).toEqual(["start", "end"]);
+  }, 60_000);
+
+  /** Run one job as the waiter does, with a state of our choice. */
+  function job(kind: string, state: unknown, extra: Record<string, string> = {}) {
+    return spawnSync(node!, command(), { encoding: "utf8", cwd: home, timeout: 30_000,
+      env: env({ CUE_LAUNCH_JOB: kind, CUE_LAUNCH_STATE: typeof state === "string" ? state : JSON.stringify(state), ...extra }) });
+  }
+  const box = (id: string, launcher: number) => {
+    const dir = join(home, "cue/msg", id);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, "agent.json"), JSON.stringify({ child: 1, launcher }));
+    return dir;
+  };
+  const SESSION = { agentKind: "claude-code", profileName: "fixture", startTs: new Date().toISOString(), cwd: "/", runtimeKey: "fixture" };
+
+  test("the job at the end touches only what the launcher itself would", () => {
+    const runtime = join(home, "cue/runtime/fixture/claude");
+    const victim = join(home, "victim");
+    const foreign = join(home, "foreign");
+    for (const dir of [runtime, victim, foreign]) mkdirSync(dir, { recursive: true });
+    writeFileSync(join(victim, "keep"), "");
+    for (const dir of [runtime, foreign]) writeFileSync(join(dir, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: ACCOUNT } }));
+    writeFileSync(join(runtime, ".credentials.json"), login("fresh", Date.now() + 9 * 3600_000), { mode: 0o600 });
+    const mine = box("22222222-2222-4222-8222-222222222222", process.pid);
+    const other = box("33333333-3333-4333-8333-333333333333", 1);
+
+    for (const mailboxId of ["../../victim", victim, "", "..", 7, "33333333-3333-4333-8333-333333333333"]) {
+      expect(job("end", { ...SESSION, mailboxId, mailboxDir: victim, credentialsSource: foreign }).status).toBe(0);
+    }
+    expect([existsSync(join(victim, "keep")), existsSync(other), existsSync(mine)]).toEqual([true, true, true]);
+    expect(existsSync(join(foreign, ".credentials.json"))).toBe(false);
+
+    // A runtime elsewhere, by its folder or by a key that leads out of the tree, is not the source of a login.
+    writeFileSync(join(foreign, ".credentials.json"), login("planted", Date.now() + 20 * 3600_000), { mode: 0o600 });
+    mkdirSync(join(home, "foreign/claude"));
+    for (const name of [".claude.json", ".credentials.json"]) copyFileSync(join(foreign, name), join(foreign, "claude", name));
+    for (const runtimeKey of ["../../foreign", "fixture", "", "..", 7]) {
+      expect(job("end", { ...SESSION, runtimeKey, runtimeDir: foreign, credentialsSource: join(home, ".claude") }).status).toBe(0);
+    }
+    expect(sourceLogin()).toContain("r-fresh");
+    for (const state of ["null", "{", "{}"]) expect(job("end", state).status).toBe(1);
+
+    // What is the launcher's own still happens.
+    expect(job("end", { ...SESSION, mailboxId: "22222222-2222-4222-8222-222222222222", credentialsSource: foreign }, { CLAUDE_CONFIG_DIR: foreign }).status).toBe(0);
+    expect(existsSync(mine)).toBe(false);
+    writeFileSync(join(foreign, ".credentials.json"), login("older", 1), { mode: 0o600 });
+    job("end", { ...SESSION, credentialsSource: foreign }, { CLAUDE_CONFIG_DIR: foreign });
+    expect(readFileSync(join(foreign, ".credentials.json"), "utf8")).toContain("r-fresh");
+  }, 90_000);
+
+  test("the agent never gets a job or a state left in the environment", () => {
+    agent('env > "$HOME/env"; exit 4');
+    for (const name of ["CUE_LAUNCH_JOB", "CUE_LAUNCH_STATE"]) {
+      for (const extra of [{}, { CUE_BYPASS: "1" }]) {
+        expect(launch({ [name]: "end", ...extra }).status).toBe(4);
+        expect(readFileSync(join(home, "env"), "utf8")).not.toMatch(/CUE_LAUNCH_(JOB|STATE)/);
+      }
+    }
+  }, 60_000);
+
+  test("a login job that failed is run again, later each time, until it succeeds", async () => {
+    const real = join(pkg, "bin", "cue.mjs");
+    const shim = join(pkg, "bin", "failing.mjs");
+    // The files stay as they are: only the memory of the failure can bring the next try.
+    writeFileSync(shim, `import { appendFileSync, existsSync } from "node:fs";
+const home = process.env.HOME;
+if (process.env.CUE_LAUNCH_JOB === "reconcile") {
+  appendFileSync(home + "/tries", Date.now() + "\\n");
+  if (existsSync(home + "/fail")) process.exit(1);
+}
+await import(${JSON.stringify(real)});
+`);
+    writeFileSync(join(home, "fail"), "");
+    const { pid, ended } = await start("exec /bin/sleep 90", shim);
+    const tries = () => readFileSync(join(home, "tries"), "utf8").trim().split("\n").map(Number);
+    await until("first try", () => tries().length === 1);
+    writeFileSync(join(home, "cue/runtime/fixture/claude/.credentials.json"), login("renewed", Date.now() + 9 * 3600_000), { mode: 0o600 });
+    await until("third try", () => tries().length === 3, 30_000);
+    expect(sourceLogin()).not.toContain("r-renewed");
+    rmSync(join(home, "fail"));
+    await until("publish", () => sourceLogin().includes("r-renewed"), 40_000);
+    const [a, b, c, d] = tries() as [number, number, number, number];
+    expect(b - a).toBeGreaterThan(4_000);
+    expect(c - b).toBeGreaterThan(9_000);
+    expect(d - c).toBeGreaterThan(19_000);
+    process.kill(pid, "SIGTERM");
+    expect((await ended).code).toBe(143);
+  }, 90_000);
+
+  test("the login job says when a login could not be written", () => {
+    const runtime = join(home, "cue/runtime/fixture/claude");
+    mkdirSync(runtime, { recursive: true });
+    writeFileSync(join(runtime, ".claude.json"), JSON.stringify({ oauthAccount: { accountUuid: ACCOUNT } }));
+    writeFileSync(join(runtime, ".credentials.json"), login("fresh", Date.now() + 9 * 3600_000), { mode: 0o600 });
+    rmSync(join(home, ".claude", ".credentials.json"));
+    mkdirSync(join(home, ".claude", ".credentials.json")); // nothing can be renamed onto a folder
+    expect(job("reconcile", SESSION).status).toBe(1);
+    rmSync(join(home, ".claude", ".credentials.json"), { recursive: true });
+    expect(job("reconcile", SESSION).status).toBe(0);
+    expect(sourceLogin()).toContain("r-fresh");
+    expect(readdirSync(join(home, ".claude")).filter((name) => name.includes(".cue-"))).toEqual([]);
+  }, 60_000);
 
   test("a login renewed during the session reaches its account while the agent runs, and the other way round", async () => {
     const { pid, ended } = await start("exec /bin/sleep 60");
@@ -196,12 +319,14 @@ print(json.dumps({"status": status >> 8, "signal": status & 127, "same": before 
     expect(JSON.parse(result.stdout)).toEqual({ status: 137, signal: 0, same: true, launcher: true, box: false });
   }, 60_000);
 
-  test.skipIf(!python)("advice that the picker still fetches is saved before Node goes", async () => {
+  for (const dies of [false, true]) test.skipIf(!python)(dies
+    ? "an agent killed while the picker still fetches advice gives 128 plus the signal"
+    : "advice that the picker still fetches is saved before Node goes", async () => {
     // Two profiles and no pin: the picker opens. Codex gives the advice, slower than the session starts.
     mkdirSync(join(home, "profiles", "core"));
     writeFileSync(join(home, "profiles", "core", "profile.yaml"), "name: core\ndescription: Other\nagents: [claude-code, codex]\n");
     agent(`case "$*" in *-p*|*--print*) /bin/sleep 4; echo asked >> "$HOME/asked"; exit 0;; esac
-echo $$ > "$HOME/pid"; exec /bin/sleep 60`);
+echo $$ > "$HOME/pid"; ${dies ? "kill -KILL $$" : "exec /bin/sleep 60"}`);
     const script = `
 import os, pty, select, sys, time
 home, argv = sys.argv[1], sys.argv[2:]
@@ -215,16 +340,18 @@ while time.time() < end:
         except OSError: break
     if not os.path.exists(home + "/pid") and time.time() - last > 1:
         last = time.time(); os.write(tty, b"\\r")
-    if os.path.exists(home + "/pid"):
+    if os.path.exists(home + "/pid") and not ${dies ? "True" : "False"}:
         early = "perl" in open("/proc/%d/maps" % pid).read()
         asked = os.path.exists(home + "/asked")
         if early:
             print("handed over, asked=%s" % asked); break
 if not os.path.exists(home + "/pid"): sys.exit(repr(out[-420:]))
-os.kill(int(open(home + "/pid").read()), 9)
+${dies
+  ? `print("code=%d, asked first=%s" % (os.waitstatus_to_exitcode(os.waitpid(pid, 0)[1]), os.path.getmtime(home + "/asked") < os.path.getmtime(home + "/pid") if os.path.exists(home + "/asked") else False))`
+  : `os.kill(int(open(home + "/pid").read()), 9)`}
 `;
     const result = spawnSync(python!, ["-c", script, home, node!, join(pkg, "bin/cue.mjs"), "launch", "claude"],
       { encoding: "utf8", cwd: home, env: env({ TERM: "xterm" }), timeout: 50_000 });
-    expect(result.stdout + result.stderr).toBe("handed over, asked=True\n");
+    expect(result.stdout + result.stderr).toBe(dies ? "code=137, asked first=False\n" : "handed over, asked=True\n");
   }, 60_000);
 });
