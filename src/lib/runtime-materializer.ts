@@ -8,7 +8,7 @@
  */
 
 import { withoutReplacedGuards } from "./replaced-hooks";
-import { constants, existsSync } from "node:fs";
+import { chmodSync, constants, copyFileSync, existsSync, linkSync, lstatSync, readdirSync, readlinkSync, symlinkSync } from "node:fs";
 import { lazyMcpServers } from "./lazy-mcp.ts";
 import { createHash, randomUUID } from "node:crypto";
 import type { UserSkill } from "./user-skills";
@@ -24,7 +24,6 @@ import {
   lstat,
   stat,
   copyFile,
-  cp,
   readlink,
   realpath,
   rmdir,
@@ -2564,17 +2563,47 @@ function isPluginUsageMarker(kind: string, path: string) {
   return kind === "cache" && path.split(sep)[3] === ".in_use";
 }
 
+// Plugin trees hold tens of thousands of files. The calls below are synchronous because on a busy machine the way
+// through the thread pool costs each file many times the call itself: 130 s of a launch that took 146 s.
+
 /** Every path under `tree` that a verbatim copy owns: links are leaves, not followed. */
-async function pluginTreeEntries(
+function pluginTreeEntries(
   tree: string, skip: ReadonlySet<string> = new Set(), parent = "", paths: string[] = [],
-): Promise<string[]> {
-  for (const entry of await readdir(join(tree, parent), { withFileTypes: true })) {
+): string[] {
+  for (const entry of readdirSync(join(tree, parent), { withFileTypes: true })) {
     const path = join(parent, entry.name);
     if (skip.has(path)) continue;
     paths.push(path);
-    if (entry.isDirectory()) await pluginTreeEntries(tree, skip, path, paths);
+    if (entry.isDirectory()) pluginTreeEntries(tree, skip, path, paths);
   }
   return paths;
+}
+
+/**
+ * Rebuild the directories of `from` in `to`, with hard links to its files: `from` belongs to the runtime that the new
+ * one replaces, so nothing is duplicated for long. A file that cannot be linked is copied.
+ */
+async function linkPluginTree(from: string, to: string, wanted: (path: string) => boolean, parent = ""): Promise<void> {
+  await mkdir(join(to, parent));
+  for (const entry of readdirSync(join(from, parent), { withFileTypes: true })) {
+    const path = join(parent, entry.name);
+    if (!wanted(path)) continue;
+    const source = join(from, path);
+    const target = join(to, path);
+    if (entry.isDirectory()) {
+      await linkPluginTree(from, to, wanted, path);
+    } else if (entry.isSymbolicLink()) {
+      symlinkSync(readlinkSync(source), target);
+    } else {
+      try {
+        linkSync(source, target);
+      } catch {
+        copyFileSync(source, target);
+      }
+    }
+  }
+  // Last, so that a read-only directory can still be filled.
+  chmodSync(join(to, parent), lstatSync(join(from, parent)).mode & 0o7777);
 }
 
 const ORPHANED_VERSION_GRACE_MS = 86_400_000;
@@ -2635,14 +2664,15 @@ async function pluginStateFingerprint(state: RuntimePlugins, unused: ReadonlySet
   // in-place writes and replacements without reading every file's contents.
   const entries = new Map<string, string>();
   for (const [kind, tree] of state.trees) {
-    for (const path of ["", ...await pluginTreeEntries(tree, kind === "cache" ? unused : undefined)]) {
+    for (const path of ["", ...pluginTreeEntries(tree, kind === "cache" ? unused : undefined)]) {
       if (isPluginUsageMarker(kind, path)) continue;
-      const info = await lstat(join(tree, path));
+      const info = lstatSync(join(tree, path));
       // Creating .in_use moves the times of the version directory holding it.
       const holdsMarkers = kind === "cache" && info.isDirectory() && path.split(sep).length === 3;
       entries.set(join(kind, path), JSON.stringify(holdsMarkers
         ? [info.dev, info.ino, info.mode]
-        : [info.dev, info.ino, info.mode, info.size, info.mtimeMs, info.ctimeMs]));
+        // Staging links to the files, which moves their ctime.
+        : [info.dev, info.ino, info.mode, info.size, info.mtimeMs, info.isFile() ? 0 : info.ctimeMs]));
     }
   }
   entries.set("plugins directory", JSON.stringify(state.physicalRoot ?? null));
@@ -2758,16 +2788,10 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
   const dest = join(stage, "plugins");
   await mkdir(dest, { recursive: true });
   for (const [kind, tree] of state.trees) {
-    await timePhase("plugin copy", () => cp(tree, join(dest, kind), {
-      recursive: true,
-      verbatimSymlinks: true,
-      filter: (path) => {
-        const entry = path.slice(tree.length + 1);
-        return !isPluginUsageMarker(kind, entry) && !(kind === "cache" && unused.has(entry));
-      },
-    }));
+    await timePhase("plugin copy", () => linkPluginTree(tree, join(dest, kind), (entry) =>
+      !isPluginUsageMarker(kind, entry) && !(kind === "cache" && unused.has(entry))));
     // Both fingerprints miss a file that existed only during the copy.
-    for (const path of await pluginTreeEntries(join(dest, kind))) {
+    for (const path of pluginTreeEntries(join(dest, kind))) {
       const entry = join(kind, path);
       if (original && !original.has(entry)) throw pluginStateConflict(entry);
     }
