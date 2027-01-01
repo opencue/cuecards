@@ -617,6 +617,12 @@ interface TmuxBadge {
   applied: Record<string, string>;
 }
 
+/** The badge as a job gets it, from the environment: only this pane and only cue's own options. */
+function isTmuxBadge(badge: TmuxBadge | undefined): badge is TmuxBadge {
+  return typeof badge?.applied === "object" && badge.applied !== null && badge.pane === (process.env.TMUX_PANE ?? "") &&
+    Object.keys(badge.applied).every((key) => /^@cue_[a-z_]+$/.test(key));
+}
+
 function clearTmuxProfile(badge: TmuxBadge): void {
   const { pane } = badge;
   try {
@@ -3561,7 +3567,7 @@ async function runLaunchJob(job: string, state: string): Promise<number> {
   } finally {
     const { recordEvent } = await import("../lib/analytics");
     recordSessionEnd(session, recordEvent);
-    if (session.tmux) clearTmuxProfile(session.tmux);
+    if (isTmuxBadge(session.tmux)) clearTmuxProfile(session.tmux);
   }
   return 0;
 }

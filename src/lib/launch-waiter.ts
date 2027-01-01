@@ -120,7 +120,7 @@ while (1) {
   if ($runtime ne '' && !$job && ($now >= $next || $next - $now > $pause)) {
     $next = $now + $pause;
     my $logins = logins();
-    if ($logins ne $seen || abs($now - $ran) >= 1800) {
+    if ($logins ne $seen || abs($now - $ran) >= 600) {
       ($trying, $tried) = ($logins, $now);
       $job = node('reconcile') or finished(0);
     }
@@ -129,8 +129,17 @@ while (1) {
   select undef, undef, undef, $hups ? 0.5 : 1;
 }
 
+# Whether the terminal is still ours. A launch in the background must not change it under another program.
+sub foreground {
+  my $own = '';
+  if (open my $h, '<', "/proc/$$/stat") { ($own) = <$h> =~ /\) \S+ \d+ (\d+ \d+ \d+ -?\d+)/; $own = join ' ', (split / /, $own)[0, 3] }
+  else { $own = qx{ps -o pgid=,tpgid= -p $$ 2>/dev/null} }
+  my ($group, $front) = $own =~ /(-?\d+)/g;
+  return defined $front && $group == $front;
+}
+
 # An agent that was killed leaves the terminal in its own mode.
-if ($stty ne '') {
+if ($stty ne '' && foreground()) {
   my $p = fork;
   if (defined $p && !$p) {
     $SIG{TTOU} = 'IGNORE';
