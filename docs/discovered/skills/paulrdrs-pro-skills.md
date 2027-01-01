@@ -2,7 +2,7 @@
 title: "paulrdrs/pro-skills — Claude Code skill discovered by cue"
 description: "Project skills for Claude Code, Codex and GitHub Copilot. Code review, Git history and technical writing."
 layout: page
-updated: 2026-12-27
+updated: 2027-01-01
 tags: [claude-code, skill, docs-writer]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, docs-writer]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-27
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agent-skills, ai-agents, chatgpt, claude-code, claude-code-plugin, claude-code-skill, code-review, codex, codex-plugin, codex-skill, developer-tools, subagents, technical-writing
 
 ## Best fit cue profiles

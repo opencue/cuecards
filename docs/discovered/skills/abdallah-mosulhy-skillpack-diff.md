@@ -2,21 +2,21 @@
 title: "abdallah-mosulhy/skillpack-diff — Claude Code skill discovered by cue"
 description: "Compare SKILL.md links against an installed agent skill or ZIP. Trace missing files, broken paths and unreachable assets with a local CLI and an offline HTML re"
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
 # 🔹 [abdallah-mosulhy/skillpack-diff](https://github.com/abdallah-mosulhy/skillpack-diff)
 
-**★ 1** · potential (score 4.3) · Python · agent-skills, ai-agents, cli, continuous-integration, developer-tools
+**★ 2** · potential (score 4.5) · Python · agent-skills, ai-agents, cli, continuous-integration, developer-tools
 
 > Compare SKILL.md links against an installed agent skill or ZIP. Trace missing files, broken paths and unreachable assets with a local CLI and an offline HTML report.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.3 based on:
-- ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-30
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.5 based on:
+- ⭐ 2 stars
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agent-skills, ai-agents, cli, continuous-integration, developer-tools, markdown, packaging, python, skill-md, zip
 
 ## Best fit cue profiles

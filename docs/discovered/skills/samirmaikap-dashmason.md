@@ -2,7 +2,7 @@
 title: "samirmaikap/dashmason — Claude Code skill discovered by cue"
 description: "Dashboard design skill for Claude Code, Codex and Cursor. Tired of boring AI dashboards? 244 free React designs your AI builds with: charts, tables, menus, form"
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, skill, frontend]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, frontend]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 16.2 based on:
 - ✅ Contains SKILL.md
 - ⭐ 3 stars
-- 🗓️ Last pushed: 2026-12-31
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: admin-dashboard, agent-skills, ai-slop, claude-code, claude-code-plugin, claude-code-skill, claude-design, claude-skill, codex, cursor, dashboard, dashboard-design, dashboard-template, design-skill, design-system, mcp-server, react, react-components, react-dashboard, ui-design
 
 ## Best fit cue profiles

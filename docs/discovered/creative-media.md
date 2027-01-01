@@ -1,24 +1,37 @@
 ---
 title: "Claude Code Skills for creative-media"
-description: "3 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `creative-media`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **creative-media** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
+<a id="lefredoo-studio-premium"></a>
+## 💎 [lefredoo/Studio-Premium](https://github.com/lefredoo/Studio-Premium)
+
+**★ 0** · exceptional (score 8.5) · JavaScript · tags: agent-skill, claude-skill, dashboard, kiro, motion-design
+
+AI agent skills for building, redesigning and auditing polished showcase websites, dashboards and motion design, with mandatory inspiration, open-source media and cross-platform install.
+
+```bash
+cue skills add lefredoo/Studio-Premium --profile creative-media
+```
+
+---
+
 <a id="nezirer-homeplot"></a>
 ## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
 
-**★ 4** · exceptional (score 8.3) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+**★ 4** · exceptional (score 8.2) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
 
 Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
 

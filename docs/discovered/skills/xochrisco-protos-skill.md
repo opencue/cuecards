@@ -2,7 +2,7 @@
 title: "xoChrisCo/protos-skill — Claude Code skill discovered by cue"
 description: "The help for Protos, the Mac app for Apple Photos libraries, as a skill for Claude (a Claude Code plugin). Written from protos.photos/help."
 layout: page
-updated: 2026-12-07
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-07
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agent-skills, apple-photos, claude-code-plugin, claude-skill, macos
 
 ## Best fit cue profiles

@@ -1,27 +1,27 @@
 ---
 title: "voygr-tech/placecall — Claude Code skill discovered by cue"
-description: "The phone is your last API. Give your agent a voice to call any US business - reservations, inquiries, quotes. Verified outcome + transcript. Your first calls a"
+description: "Give your agent a voice to call businesses"
 layout: page
-updated: 2026-12-20
-tags: [claude-code, skill, backend]
+updated: 2027-01-01
+tags: [claude-code, skill, core]
 ---
 
 # 💎 [voygr-tech/placecall](https://github.com/voygr-tech/placecall)
 
-**★ 124** · exceptional (score 18) · Python · agent-skills, ai-agent, calls, claude-code, claude-code-plugins
+**★ 128** · exceptional (score 18) · Python · agent-skills, ai-agent, ai-skills, calls, claude-code
 
-> The phone is your last API. Give your agent a voice to call any US business - reservations, inquiries, quotes. Verified outcome + transcript. Your first calls are on us.
+> Give your agent a voice to call businesses
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 18 based on:
-- ⭐ 124 stars
-- 🗓️ Last pushed: 2026-12-20
-- 🏷️ Tags: agent-skills, ai-agent, calls, claude-code, claude-code-plugins, claude-code-skills, claude-plugin, claude-skill, gemini-cli-extension, mcp, mcp-server, phone, reservations, telephony, voice
+- ⭐ 128 stars
+- 🗓️ Last pushed: 2027-01-01
+- 🏷️ Tags: agent-skills, ai-agent, ai-skills, calls, claude-code, claude-code-plugins, claude-code-skills, claude-plugin, claude-skill, claude-skills, gemini-cli-extension, mcp, mcp-server, phone, reservations, telephony, voice
 
 ## Best fit cue profiles
 
-[backend](../backend.md)
+[core](../core.md)
 
 
 
@@ -29,7 +29,7 @@ cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-
 
 ```bash
 npm install -g cue-ai
-cue skills add voygr-tech/placecall --profile backend
+cue skills add voygr-tech/placecall --profile core
 ```
 
 ## About

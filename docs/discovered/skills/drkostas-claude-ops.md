@@ -2,21 +2,21 @@
 title: "drkostas/claude-ops — Claude Code skill discovered by cue"
 description: "Tools for running many Claude Code chats on one machine"
 layout: page
-updated: 2026-12-28
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [drkostas/claude-ops](https://github.com/drkostas/claude-ops)
 
-**★ 5** · exceptional (score 9) · Python · ai-agents, anthropic, automation, claude, claude-code
+**★ 5** · exceptional (score 11.5) · Python · ai-agents, anthropic, automation, claude, claude-code
 
 > Tools for running many Claude Code chats on one machine
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 9 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.5 based on:
 - ⭐ 5 stars
-- 🗓️ Last pushed: 2026-12-28
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: ai-agents, anthropic, automation, claude, claude-code, claude-skill, cli, developer-tools, hooks, iterm2, python, tmux
 
 ## Best fit cue profiles

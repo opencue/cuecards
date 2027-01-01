@@ -2,21 +2,21 @@
 title: "tiagoponciano/AI-TPA-Setup — Claude Code skill discovered by cue"
 description: "Organizes every rule TPA uses in development and work: working agreement, path-scoped rules, skills, git guardrails, and the attribution policy — for Claude Cod"
 layout: page
-updated: 2026-11-24
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
-# 🔹 [tiagoponciano/AI-TPA-Setup](https://github.com/tiagoponciano/AI-TPA-Setup)
+# ✨ [tiagoponciano/AI-TPA-Setup](https://github.com/tiagoponciano/AI-TPA-Setup)
 
-**★ 1** · potential (score 4.3) · Shell
+**★ 1** · strong (score 5.8) · Shell
 
 > Organizes every rule TPA uses in development and work: working agreement, path-scoped rules, skills, git guardrails, and the attribution policy — for Claude Code, Cursor, and Codex.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-11-23
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

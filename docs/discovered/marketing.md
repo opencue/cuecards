@@ -1,68 +1,55 @@
 ---
 title: "Claude Code Skills for marketing"
-description: "4 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the marketing profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-27
+updated: 2027-01-01
 tags: [claude-code, marketing, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `marketing`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **marketing** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="arcbaslow-google-ads-agents"></a>
-## 💎 [arcbaslow/google-ads-agents](https://github.com/arcbaslow/google-ads-agents)
+<a id="agricidaniel-claude-blog"></a>
+## 💎 [AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog)
 
-**★ 3** · exceptional (score 12.7) · Python · tags: advertising, adwords, ai-agent, auction-insights, campaign-management
+**★ 3273** · exceptional (score 20) · Python · tags: agent-skills, ai, ai-citations, ai-content, ai-marketing
 
-Google Ads audit toolkit: campaign analysis, conversion and tag checks, budget pacing, per-MCC profiles, reviewed changes, and Markdown reports.
+Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer score each one out of 100 and ships only after five delivery gates. 32 skills, 30 /blog commands, 5 agents. Active development at AI-Marketing-Hub/claude-blog; public releases ship here.
 
 ```bash
-cue skills add arcbaslow/google-ads-agents --profile marketing
+cue skills add AgriciDaniel/claude-blog --profile marketing
 ```
 
 ---
 
-<a id="arcbaslow-meta-ads-agents"></a>
-## 💎 [arcbaslow/meta-ads-agents](https://github.com/arcbaslow/meta-ads-agents)
+<a id="agricidaniel-claude-seo"></a>
+## 💎 [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)
 
-**★ 1** · exceptional (score 12.3) · Python · tags: ai-agent, attribution, audience-insights, campaign-analysis, capi
+**★ 37442** · exceptional (score 18) · Python · tags: ai, ai-seo, claude-code, claude-code-skill, marketing-automation
 
-Read-only Meta Ads toolkit: campaign performance, creative fatigue, audience breakdowns, Pixel/CAPI event health, and reports.
+Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions for live SEO data.
 
 ```bash
-cue skills add arcbaslow/meta-ads-agents --profile marketing
+cue skills add AgriciDaniel/claude-seo --profile marketing
 ```
 
 ---
 
-<a id="arcbaslow-google-analytics-agent"></a>
-## 💎 [arcbaslow/google-analytics-agent](https://github.com/arcbaslow/google-analytics-agent)
+<a id="agricidaniel-on-page-seo"></a>
+## 💎 [AgriciDaniel/on-page-seo](https://github.com/AgriciDaniel/on-page-seo)
 
-**★ 0** · exceptional (score 12) · Python · tags: ai-agent, analytics, attribution, claude-code, claude-skill
+**★ 290** · exceptional (score 13.8) · TypeScript · tags: ai, ai-seo, claude-code, claude-code-skill, marketing-automation
 
-GA4 CLI and MCP server: data quality, configurable funnels, segment analysis, property management, and benchmarked Markdown audits.
-
-```bash
-cue skills add arcbaslow/google-analytics-agent --profile marketing
-```
-
----
-
-<a id="pepinorancio1-sticky-switcher-funnel-playbook"></a>
-## 💎 [PepinoRancio1/sticky-switcher-funnel-playbook](https://github.com/PepinoRancio1/sticky-switcher-funnel-playbook)
-
-**★ 0** · exceptional (score 9) · HTML · tags: agency-toolkit, ai-coding-agent, claude-code, claude-code-skill, conversion-optimization
-
-Modern Web Design Playbook 2026 – Niche Tokens, Sticky Switcher & Conversion Funnel
+On-Page SEO Analyzer - Analyze your website's SEO performance
 
 ```bash
-cue skills add PepinoRancio1/sticky-switcher-funnel-playbook --profile marketing
+cue skills add AgriciDaniel/on-page-seo --profile marketing
 ```
 
 ---

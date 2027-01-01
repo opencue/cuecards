@@ -2,21 +2,21 @@
 title: "MolirForge/universal-quant-tournament-mcp — Claude Code skill discovered by cue"
 description: "Institutional quantitative trading MCP server for Claude Desktop & AI agents. Features a 10-strategy out-of-sample walk-forward tournament, Higher-Timeframe reg"
 layout: page
-updated: 2026-12-30
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [MolirForge/universal-quant-tournament-mcp](https://github.com/MolirForge/universal-quant-tournament-mcp)
 
-**★ 4** · strong (score 5.8) · JavaScript · agent-skills, ai-trading-bot-execution, algorithmic-trading-quantitative, alpaca, backtesting
+**★ 5** · strong (score 5.9) · JavaScript · agent-skills, ai-trading-bot-execution, algorithmic-trading-quantitative, alpaca, backtesting
 
 > Institutional quantitative trading MCP server for Claude Desktop & AI agents. Features a 10-strategy out-of-sample walk-forward tournament, Higher-Timeframe regime & ForexFactory macro calendar filters, a 10,000-path Bayesian Monte Carlo risk gate, and automated multi-broker bracket order execution for MetaTrader 5, and Alpaca.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.8 based on:
-- ⭐ 4 stars
-- 🗓️ Last pushed: 2026-12-29
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5.9 based on:
+- ⭐ 5 stars
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agent-skills, ai-trading-bot-execution, algorithmic-trading-quantitative, alpaca, backtesting, claude-desktop, crypto-trading-toolkit, forex-trading-ai, futures-trading-indicator, mcp, mcp-server, metatrader5, model-context-protocol, monte-carlo-simulation, mt5, quant-trading-system, quantitative-finance, risk-management, skill-md, walk-forward-analysis
 
 ## Best fit cue profiles

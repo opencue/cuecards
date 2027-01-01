@@ -2,7 +2,7 @@
 title: "bustacell/ut3-ai-toolkit — Claude Code skill discovered by cue"
 description: "AI toolkit for Unreal Tournament 3: map atlas with floor plans of every map, items, Warfare nodes, vehicles and bot paths. Built with Claude Code."
 layout: page
-updated: 2026-12-30
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-29
+- 🗓️ Last pushed: 2026-12-31
 - 🏷️ Tags: ai-agent, claude-code, floor-plan, level-design, map-atlas, python, retro-gaming, unreal-engine-3, unreal-tournament, unreal-tournament-3, ut3
 
 ## Best fit cue profiles

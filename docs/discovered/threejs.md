@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for threejs"
-description: "2 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the threejs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, threejs, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `threejs`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **threejs** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -18,7 +18,7 @@ tags: [claude-code, threejs, skills, mcp, ai-agents]
 <a id="nezirer-homeplot"></a>
 ## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
 
-**★ 4** · exceptional (score 8.3) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+**★ 4** · exceptional (score 8.2) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
 
 Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
 
@@ -28,15 +28,28 @@ cue skills add nezirer/homeplot --profile threejs
 
 ---
 
-<a id="conceptmates-kiln-3d"></a>
-## 💎 [conceptmates/kiln-3d](https://github.com/conceptmates/kiln-3d)
+<a id="blaz3xl-game-forge"></a>
+## 💎 [blaz3xl/game-forge](https://github.com/blaz3xl/game-forge)
 
-**★ 5** · exceptional (score 8.3) · Rust · tags: 3d, 3d-animation, agent-skills, ai-agents, animation
+**★ 0** · exceptional (score 8) · Python · tags: 3d, character-animation, claude-code, claude-code-plugin, claude-skill
 
-Open-source 3D and video studio for AI agents. Claude Code, Codex and Cursor write a scene as text, check it and render pictures and films on your own graphics card. MCP server, skills, path tracing, physics, film editing. Rust, alpha.
+3D skill for Claude Code: a whole game's art in one style. Design sheets, 3D models, real bones, animations, effects and sounds.
 
 ```bash
-cue skills add conceptmates/kiln-3d --profile threejs
+cue skills add blaz3xl/game-forge --profile threejs
+```
+
+---
+
+<a id="tanzoai-hyperwarp-render"></a>
+## ✨ [Tanzoai/HyperWarp-Render](https://github.com/Tanzoai/HyperWarp-Render)
+
+**★ 0** · strong (score 6) · JavaScript · tags: claude-skill, optimization, puppeteer, threejs, video-rendering
+
+HyperWarp Render (render-skill-inedit): Zero-Copy GPU WebCodecs + 2.5D Depth-Reprojection CPU rendering acceleration skill for Claude & Three.js/WebGL.
+
+```bash
+cue skills add Tanzoai/HyperWarp-Render --profile threejs
 ```
 
 ---

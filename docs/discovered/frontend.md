@@ -1,14 +1,14 @@
 ---
 title: "Claude Code Skills for frontend"
-description: "3 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the frontend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, frontend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `frontend`
 
-> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **frontend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
@@ -39,6 +39,19 @@ Curated index of frontend/UI skills for Claude Code & AI agents — a UI armory 
 
 ```bash
 cue skills add ezra-y/awesome-claude-ui-armory --profile frontend
+```
+
+---
+
+<a id="praneshpadmanathan-svg-promptium-claude-skill"></a>
+## 💎 [praneshpadmanathan-svg/promptium-claude-skill](https://github.com/praneshpadmanathan-svg/promptium-claude-skill)
+
+**★ 0** · exceptional (score 8) · HTML · tags: ai-website-builder, claude, claude-code, claude-code-plugin, claude-skill
+
+Claude Website Builder skill: 1,035 free web effects and 12 animated site themes that make every website Claude builds look premium. Claude skill + Claude Code plugin.
+
+```bash
+cue skills add praneshpadmanathan-svg/promptium-claude-skill --profile frontend
 ```
 
 ---

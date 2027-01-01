@@ -1,29 +1,70 @@
 ---
 title: "Claude Code Skills for video"
-description: "1 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "4 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 1 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="fx-88-video-studio"></a>
-## 💎 [FX-88/video-studio](https://github.com/FX-88/video-studio)
+<a id="agricidaniel-claude-youtube"></a>
+## 💎 [AgriciDaniel/claude-youtube](https://github.com/AgriciDaniel/claude-youtube)
 
-**★ 0** · exceptional (score 8) · TypeScript · tags: artificial-intelligence, claude, claude-code, claude-code-plugin, claude-plugin
+**★ 1263** · exceptional (score 19) · Python · tags: ai, ai-content, claude-code, claude-code-skill, content-creation
 
-Claude Code Plugin for video creation with 16:9 and 9:16 ratios, voice, caption and thumbnail generation. 
+Claude Code skill for YouTube creators — channel audits, video SEO, retention scripts, thumbnails, content strategy, Shorts optimization, analytics, monetization, and more.
 
 ```bash
-cue skills add FX-88/video-studio --profile video
+cue skills add AgriciDaniel/claude-youtube --profile video
+```
+
+---
+
+<a id="cigdem-gokdas-talk2reel"></a>
+## 💎 [cigdem-gokdas/talk2reel](https://github.com/cigdem-gokdas/talk2reel)
+
+**★ 0** · exceptional (score 13) · Swift · tags: captions, claude-code, claude-skill, macos, reels
+
+A Claude skill that edits your talking videos on your Mac in your own style: upright reels and wide YouTube videos, with cuts, optional captions, graphics and music. Only Apple's own frameworks.
+
+✅ SKILL.md
+
+```bash
+cue skills add cigdem-gokdas/talk2reel --profile video
+```
+
+---
+
+<a id="vaxobjanovdev-subtitrchi"></a>
+## 💎 [VaxobjanovDev/subtitrchi](https://github.com/VaxobjanovDev/subtitrchi)
+
+**★ 0** · exceptional (score 8) · JavaScript · tags: agent-skills, captions, claude-code, claude-skill, remotion
+
+Uzbek subtitles for Claude: correct captions, transcription and word timings for any Uzbek video. Offline, free, no API key. Oʻzbekcha subtitr.
+
+```bash
+cue skills add VaxobjanovDev/subtitrchi --profile video
+```
+
+---
+
+<a id="sitedigicraft-urdu-hindi-video-maker"></a>
+## 💎 [sitedigicraft/urdu-hindi-video-maker](https://github.com/sitedigicraft/urdu-hindi-video-maker)
+
+**★ 0** · exceptional (score 8) · JavaScript · tags: claude-code, claude-plugin, claude-skill, claude-skills, explainer-video
+
+Claude skill that makes Urdu and Hindi explainer videos, YouTube Shorts and Reels with correct Nastaliq and Devanagari text, voice-timed captions and SRT files.
+
+```bash
+cue skills add sitedigicraft/urdu-hindi-video-maker --profile video
 ```
 
 ---

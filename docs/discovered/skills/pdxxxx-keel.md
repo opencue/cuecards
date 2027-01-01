@@ -2,7 +2,7 @@
 title: "pdxxxx/keel — Claude Code skill discovered by cue"
 description: "Path-scoped rules, session memory, output compaction, semantic code search, and targeted checks for Claude Code, Codex, Antigravity & Cursor. Single Rust binary"
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 

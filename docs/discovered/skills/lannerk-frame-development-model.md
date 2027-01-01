@@ -2,21 +2,21 @@
 title: "lannerk/FRAME-Development-Model — Claude Code skill discovered by cue"
 description: "split AI collaboration into four seats that are independent of each other and check each other — execution, review, oversight, maintenance — then push the colla"
 layout: page
-updated: 2026-11-23
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
-# ✨ [lannerk/FRAME-Development-Model](https://github.com/lannerk/FRAME-Development-Model)
+# 💎 [lannerk/FRAME-Development-Model](https://github.com/lannerk/FRAME-Development-Model)
 
-**★ 0** · strong (score 7) · Shell · agent, agent-framework, agent-skills, agentic-workflow, ai
+**★ 0** · exceptional (score 8.5) · Shell · agent, agent-framework, agent-skills, agentic-workflow, ai
 
 > split AI collaboration into four seats that are independent of each other and check each other — execution, review, oversight, maintenance — then push the collaboration state entirely out into files. After that, sessions can be swapped at any time, work never breaks, and nobody gets to be both player and referee.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-23
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agent, agent-framework, agent-skills, agentic-workflow, ai, claude, claude-ai, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-skills, codex, development, evidence, evidence-based, evidently-ai, ide, vibe-coding, vibecoding
 
 ## Best fit cue profiles

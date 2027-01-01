@@ -2,7 +2,7 @@
 title: "mpdata-dev/ozon-or-wildberries — Claude Code skill discovered by cue"
 description: "Что взять, на Ozon или Wildberries: сравнение 2–5 товаров на одной странице и один совет. Цены для всех и по карте, отзывы. Навык для Claude"
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-31
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agent-skills, ai-agent, claude-code-plugin, claude-skill, marketplace, mcp, ozon, price-comparison, product-comparison, shopping, wildberries
 
 ## Best fit cue profiles

@@ -2,22 +2,21 @@
 title: "wdhwg001/csift — Claude Code skill discovered by cue"
 description: "The missing tool to sift your Claude Code sessions: regex search across all record types, recover files, extract images, inspect subagent topologies, match betw"
 layout: page
-updated: 2026-09-26
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [wdhwg001/csift](https://github.com/wdhwg001/csift)
 
-**★ 31** · exceptional (score 14.7) · Rust · claude, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills
+**★ 34** · exceptional (score 10.7) · Rust · claude, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills
 
 > The missing tool to sift your Claude Code sessions: regex search across all record types, recover files, extract images, inspect subagent topologies, match between plan files and sessions.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 14.7 based on:
-- ✅ Contains SKILL.md
-- ⭐ 31 stars
-- 🗓️ Last pushed: 2026-09-26
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.7 based on:
+- ⭐ 34 stars
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: claude, claude-code, claude-code-plugin, claude-code-skill, claude-code-skills, claude-skills, harness-engineering, jsonl, orchestration, orchestrator, session-management
 
 ## Best fit cue profiles

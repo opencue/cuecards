@@ -2,7 +2,7 @@
 title: "Claude Code Skills for research"
 description: "3 community Claude Code skills curated by cue for the research profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, research, skills, mcp, ai-agents]
 ---
 
@@ -15,17 +15,15 @@ tags: [claude-code, research, skills, mcp, ai-agents]
 
 ---
 
-<a id="honeymeta-geng-skills"></a>
-## 💎 [HoneyMeta/geng-skills](https://github.com/HoneyMeta/geng-skills)
+<a id="agricidaniel-claude-blog"></a>
+## 💎 [AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog)
 
-**★ 31** · exceptional (score 14.7) · Python · tags: academic-integrity, agent-skills, claude-skill, data-fabrication, docx
+**★ 3273** · exceptional (score 20) · Python · tags: agent-skills, ai, ai-citations, ai-content, ai-marketing
 
-灵感来自"耿同学"学术打假。论文投稿前科研诚信自检 skill：检查 LaTeX/Word 数据造假与图像 PS 痕迹，导出 PDF 报告。AI agent skill for pre-submission research-integrity self-check.
-
-✅ SKILL.md
+Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer score each one out of 100 and ships only after five delivery gates. 32 skills, 30 /blog commands, 5 agents. Active development at AI-Marketing-Hub/claude-blog; public releases ship here.
 
 ```bash
-cue skills add HoneyMeta/geng-skills --profile research
+cue skills add AgriciDaniel/claude-blog --profile research
 ```
 
 ---

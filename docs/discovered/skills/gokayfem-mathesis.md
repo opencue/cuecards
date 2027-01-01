@@ -2,19 +2,19 @@
 title: "gokayfem/MATHESIS — Claude Code skill discovered by cue"
 description: "The Mathematical Path to Consciousness — 43 interactive chapters, 100+ exercises, built with Claude 4.6 Opus & Nano Banana Pro"
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [gokayfem/MATHESIS](https://github.com/gokayfem/MATHESIS)
 
-**★ 3** · strong (score 6.2) · JavaScript · ai-generated, category-theory, claude, consciousness, education
+**★ 3** · strong (score 6.1) · JavaScript · ai-generated, category-theory, claude, consciousness, education
 
 > The Mathematical Path to Consciousness — 43 interactive chapters, 100+ exercises, built with Claude 4.6 Opus & Nano Banana Pro
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.2 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.1 based on:
 - ⭐ 3 stars
 - 🗓️ Last pushed: 2026-12-30
 - 🏷️ Tags: ai-generated, category-theory, claude, consciousness, education, information-theory, interactive-course, mathematics, vanilla-js

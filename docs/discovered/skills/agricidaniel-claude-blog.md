@@ -1,27 +1,27 @@
 ---
 title: "AgriciDaniel/claude-blog — Claude Code skill discovered by cue"
-description: "Claude Code blog skill suite: 30 sub-skills, 5 agents, 5-gate v1.9.0 Blog Delivery Contract, dual-optimized for Google rankings and AI citations. Active develop"
+description: "Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer scor"
 layout: page
-updated: 2026-10-14
-tags: [claude-code, skill, marketing]
+updated: 2027-01-01
+tags: [claude-code, skill, marketing, research]
 ---
 
 # 💎 [AgriciDaniel/claude-blog](https://github.com/AgriciDaniel/claude-blog)
 
-**★ 2383** · exceptional (score 20) · Python · agent-skills, ai, ai-citations, ai-content, ai-marketing
+**★ 3273** · exceptional (score 20) · Python · agent-skills, ai, ai-citations, ai-content, ai-marketing
 
-> Claude Code blog skill suite: 30 sub-skills, 5 agents, 5-gate v1.9.0 Blog Delivery Contract, dual-optimized for Google rankings and AI citations. Active development at AI-Marketing-Hub/claude-blog (AI Marketing Hub Pro community); public releases ship here.
+> Free, open source blog writer for Claude Code. Researches current sources, writes answer-first posts for Google and AI answers, has an independent reviewer score each one out of 100 and ships only after five delivery gates. 32 skills, 30 /blog commands, 5 agents. Active development at AI-Marketing-Hub/claude-blog; public releases ship here.
 
 ## Why cue indexed it
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 20 based on:
-- ⭐ 2383 stars
-- 🗓️ Last pushed: 2026-10-14
+- ⭐ 3273 stars
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agent-skills, ai, ai-citations, ai-content, ai-marketing, ai-marketing-hub, blog, blog-writing, claude-code, claude-code-skill, claude-plugin, claude-skill, content-creation, content-optimization, content-strategy, eeat, geo, multilingual, open-source, seo
 
 ## Best fit cue profiles
 
-[marketing](../marketing.md)
+[marketing](../marketing.md), [research](../research.md)
 
 
 

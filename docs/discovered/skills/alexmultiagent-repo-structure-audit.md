@@ -2,7 +2,7 @@
 title: "AlexMultiAgent/repo-structure-audit — Claude Code skill discovered by cue"
 description: "Claude Code / Agent Skill: read-only repository structure audit script plus a fix playbook (docs index, root artifacts, agent-doc size, archives, links, line en"
 layout: page
-updated: 2026-12-31
+updated: 2027-01-01
 tags: [claude-code, skill, docs-writer]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, docs-writer]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-31
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agent-skills, claude-code, claude-skill, documentation, repository-audit
 
 ## Best fit cue profiles
