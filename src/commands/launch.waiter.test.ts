@@ -4,7 +4,7 @@
  */
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 
@@ -144,6 +144,24 @@ describe.skipIf(!supported)("cue launch and its waiter", () => {
       expect(events()).toEqual(["start", "end"]);
     }, 40_000);
   }
+
+  test("a clean-up that fails while cue is being updated is done again", async () => {
+    const { ended } = await start('while [ ! -e "$HOME/go" ]; do /bin/sleep 0.1; done; exit 5');
+    const fresh = login("fresh", Date.now() + 9 * 3600_000);
+    const bundle = join(pkg, "dist", "cue.js");
+    renameSync(bundle, `${bundle}.away`);
+    try {
+      writeFileSync(join(home, "cue/runtime/fixture/claude/.credentials.json"), fresh, { mode: 0o600 });
+      writeFileSync(join(home, "go"), "");
+      await Bun.sleep(2500);
+      expect(sourceLogin()).not.toContain("r-fresh");
+    } finally {
+      renameSync(`${bundle}.away`, bundle);
+    }
+    expect((await ended).code).toBe(5);
+    expect(sourceLogin()).toContain("r-fresh");
+    expect(events()).toEqual(["start", "end"]);
+  }, 60_000);
 
   test("an agent that outlives HUP and TERM gets each one, and nothing is cleaned up under it", async () => {
     const { pid, waiter, ended } = await start(`trap 'echo HUP >> "$HOME/got"' HUP

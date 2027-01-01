@@ -158,12 +158,16 @@ if (@cmd) {
   }
   # It must not write logins after the clean-up. Its files appear by rename, so none is left half-written.
   if ($job && !waitpid($job, 1)) { kill 'KILL', $job; waitpid $job, 0 }
-  # Again when a signal hit it before it could ignore signals.
-  for (1 .. 3) {
-    my $p = node('end') or last;
-    waitpid $p, 0;
-    last if !($? & 127);
+  # Again when it failed: a signal may hit it before it can ignore signals, and an update of cue or Node that runs just
+  # now takes their files away for some seconds. The logins of the session depend on it.
+  my $done = 0;
+  for my $pause (1, 2, 4, 8, 15, 0) {
+    my $p = node('end');
+    if ($p) { waitpid $p, 0; $done = $? == 0 }
+    last if $done;
+    select undef, undef, undef, $pause;
   }
+  print STDERR "cue: the clean-up after the session failed; a login renewed in it may be missing at the next start\n" if !$done;
 }
 
 my $signal = $status & 127;
