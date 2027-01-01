@@ -2581,9 +2581,12 @@ function pluginTreeEntries(
 
 /**
  * Rebuild the directories of `from` in `to`, with hard links to its files: `from` belongs to the runtime that the new
- * one replaces, so nothing is duplicated for long. A file that cannot be linked is copied.
+ * one replaces, so nothing is duplicated for long. A file that cannot be linked is copied, and so is everything
+ * without `link`: for a tree that stays.
  */
-async function linkPluginTree(from: string, to: string, wanted: (path: string) => boolean, parent = ""): Promise<void> {
+async function linkPluginTree(
+  from: string, to: string, link: boolean, wanted: (path: string) => boolean, parent = "",
+): Promise<void> {
   await mkdir(join(to, parent));
   for (const entry of readdirSync(join(from, parent), { withFileTypes: true })) {
     const path = join(parent, entry.name);
@@ -2591,9 +2594,11 @@ async function linkPluginTree(from: string, to: string, wanted: (path: string) =
     const source = join(from, path);
     const target = join(to, path);
     if (entry.isDirectory()) {
-      await linkPluginTree(from, to, wanted, path);
+      await linkPluginTree(from, to, link, wanted, path);
     } else if (entry.isSymbolicLink()) {
       symlinkSync(readlinkSync(source), target);
+    } else if (!link) {
+      copyFileSync(source, target);
     } else {
       try {
         linkSync(source, target);
@@ -2659,6 +2664,11 @@ async function unusedPluginVersions(state: RuntimePlugins) {
   return unused;
 }
 
+/** False when the trees sit in an archive of an earlier cue, which outlives the runtime. */
+function ownsPluginTrees(state: RuntimePlugins) {
+  return state.physicalRoot === state.physicalLive;
+}
+
 async function pluginStateFingerprint(state: RuntimePlugins, unused: ReadonlySet<string>) {
   // Only rebuilds with local state walk the payload. Metadata catches
   // in-place writes and replacements without reading every file's contents.
@@ -2672,7 +2682,7 @@ async function pluginStateFingerprint(state: RuntimePlugins, unused: ReadonlySet
       entries.set(join(kind, path), JSON.stringify(holdsMarkers
         ? [info.dev, info.ino, info.mode]
         // Staging links to the files, which moves their ctime.
-        : [info.dev, info.ino, info.mode, info.size, info.mtimeMs, info.isFile() ? 0 : info.ctimeMs]));
+        : [info.dev, info.ino, info.mode, info.size, info.mtimeMs, info.isFile() && ownsPluginTrees(state) ? 0 : info.ctimeMs]));
     }
   }
   entries.set("plugins directory", JSON.stringify(state.physicalRoot ?? null));
@@ -2788,7 +2798,7 @@ async function stageRuntimePluginsOnce(state: RuntimePlugins, stage: string) {
   const dest = join(stage, "plugins");
   await mkdir(dest, { recursive: true });
   for (const [kind, tree] of state.trees) {
-    await timePhase("plugin copy", () => linkPluginTree(tree, join(dest, kind), (entry) =>
+    await timePhase("plugin copy", () => linkPluginTree(tree, join(dest, kind), ownsPluginTrees(state), (entry) =>
       !isPluginUsageMarker(kind, entry) && !(kind === "cache" && unused.has(entry))));
     // Both fingerprints miss a file that existed only during the copy.
     for (const path of pluginTreeEntries(join(dest, kind))) {

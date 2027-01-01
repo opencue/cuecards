@@ -1020,6 +1020,9 @@ describe("linkPluginCache — atomic swap", () => {
     expect(await readFile(join(local.installLocation, "marketplace.json"), "utf8")).toBe("active");
     expect(JSON.parse(await readFile(join(runtimeDir, "plugins", "known_marketplaces.json"), "utf8")))
       .toEqual({ active: local });
+    // The archive stays, so the runtime has files of its own.
+    await writeFile(join(local.installLocation, "marketplace.json"), "changed");
+    expect(await readFile(join(archive, "plugins", "marketplaces", "active", "marketplace.json"), "utf8")).toBe("active");
     await expect(lstat(join(runtimeDir, ".credentials.json"))).rejects.toHaveProperty("code", "ENOENT");
     expect((await readdir(dirname(runtimeDir))).sort())
       .toEqual(["claude", "claude.plugin-state", "claude.plugin-state-active"]);
