@@ -458,7 +458,8 @@ See the full spec at
 
 On Linux and macOS cue starts the agent and then replaces its own Node process with a small Perl program, with the same
 process id and name. It waits for the agent, starts Node for a moment when a login file changes, and once more at the
-end to bring logins home and clean up. Node waits itself, as on Windows, when it is older than 22.15, when there is no
+end to bring logins home and clean up. A HUP or TERM goes on to the agent, and the clean-up waits until the agent has
+really ended. Node waits itself, as on Windows, when it is older than 22.15, when there is no
 Perl, or with `CUE_LAUNCH_WAITER=0`.
 
 ## MCP servers that start on first use

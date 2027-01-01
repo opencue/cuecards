@@ -25,7 +25,7 @@ import { readUserSkills } from "../lib/user-skills";
 import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
-import { homedir } from "node:os";
+import { constants, homedir } from "node:os";
 import { configDir } from "../lib/config-paths";
 import {
   FEEDBACK_ASK,
@@ -94,6 +94,7 @@ import { resolveNpxSkillSources, withNpxSkills } from "../lib/npx-skill-sources"
 import {
   expandSkillWildcards,
   forceInlineUserClaudeMd,
+  isSelfOverlaySource,
   loadMcpRegistry,
   resolveClaudeCredentialsSource as resolveSharedClaudeCredentialsSource,
   runtimeDirFor,
@@ -132,7 +133,7 @@ import {
 } from "../lib/launch-guards";
 import { shimDir, stripShimDirFromPath } from "../lib/shim-dir";
 import { needsWindowsCommandShell } from "../lib/claude-binary";
-import { openMailbox, wantsMailbox } from "../lib/msg";
+import { closeMailbox, openMailbox, wantsMailbox } from "../lib/msg";
 
 import {
   colorFns,
@@ -427,7 +428,7 @@ function execAgent(
         });
       }
     }
-    child.on("exit", (code) => res(code ?? 0));
+    child.on("exit", (code, signal) => res(code ?? (signal ? 128 + constants.signals[signal] : 0)));
     child.on("error", () => res(127));
   });
 }
@@ -1712,9 +1713,9 @@ const CREDENTIAL_RECONCILE_FALLBACK_MS = 60_000;
  * precisely when a rotation is contended and a minute of lag loses the race.
  *
  * Best-effort throughout, and unref'd so it can never hold the process open.
- * Returns a stop function, and one that waits for the pass that runs now.
+ * Returns a stop function, and one that waits for the pass that runs now and says whether it succeeded.
  */
-function startCredentialReconciler(runtimeKey: string): { stop: () => void; settled: () => Promise<void> } {
+function startCredentialReconciler(runtimeKey: string): { stop: () => void; settled: () => Promise<boolean> } {
   // basename() pins the path inside the runtime tree — this writes token
   // files, so a runtime key carrying a separator must not escape it.
   const runtimeClaudeDir = join(
@@ -1728,8 +1729,9 @@ function startCredentialReconciler(runtimeKey: string): { stop: () => void; sett
 
   // Self-chaining rather than setInterval: the delay varies per tick, and a
   // slow disk can no longer stack overlapping reconciles.
-  const tick = async (): Promise<void> => {
+  const tick = async (): Promise<boolean> => {
     let delayMs = CREDENTIAL_RECONCILE_FALLBACK_MS;
+    let ok = false;
     try {
       const {
         listKnownAccountDirs,
@@ -1737,10 +1739,11 @@ function startCredentialReconciler(runtimeKey: string): { stop: () => void; sett
         readExpiresAt,
         nextReconcileDelayMs,
       } = await import("../lib/credentials-sync");
-      await reconcileCredentials(
+      const result = await reconcileCredentials(
         runtimeClaudeDir,
         await listKnownAccountDirs(homedir()),
       );
+      ok = !result.failed;
       delayMs = nextReconcileDelayMs(
         await readExpiresAt(runtimeClaudeDir),
         Date.now(),
@@ -1748,9 +1751,10 @@ function startCredentialReconciler(runtimeKey: string): { stop: () => void; sett
     } catch (err) {
       debug("launch:cred-reconcile", err);
     }
-    if (stopped) return;
+    if (stopped) return ok;
     timer = setTimeout(() => { pass = tick(); }, delayMs);
     timer.unref();
+    return ok;
   };
 
   // Reconcile once up front: a session launched while a sibling is mid-rotation
@@ -2303,11 +2307,10 @@ async function buildLaunchEnv(
 
 export async function run(args: string[]): Promise<number> {
   const { CUE_LAUNCH_JOB: job, CUE_LAUNCH_STATE: state } = process.env;
-  if (job && state) {
-    delete process.env.CUE_LAUNCH_JOB;
-    delete process.env.CUE_LAUNCH_STATE;
-    return runLaunchJob(job, state);
-  }
+  // Also when only one is set: the agent starts with this environment.
+  delete process.env.CUE_LAUNCH_JOB;
+  delete process.env.CUE_LAUNCH_STATE;
+  if (job && state) return runLaunchJob(job, state);
 
   // Recursion guard. See MAX_LAUNCH_DEPTH for why this counts instead of
   // tripping on the first nested launch.
@@ -3283,7 +3286,6 @@ export async function run(args: string[]): Promise<number> {
     startTs: new Date().toISOString(),
     cwd: process.cwd(),
     runtimeKey,
-    runtimeDir: runtime.runtimeDir,
     credentialsSource,
   };
   // Analytics: record session start
@@ -3416,10 +3418,11 @@ export async function run(args: string[]): Promise<number> {
     // Left by a print mode around this launch, it would tell the hook that this is one too. Claude Code sets it anew.
     if (childEnv.CLAUDE_CODE_ENTRYPOINT?.startsWith("sdk")) delete childEnv.CLAUDE_CODE_ENTRYPOINT;
   }
-  session.mailboxDir = mailbox?.dir;
+  session.mailboxId = mailbox?.id;
   // The hand-over ends this Node at once; a login file must not be half-way then.
   if (waiterProgram()) await reconciler?.settled();
-  const handOver = prepareHandover({
+  // What the job at the end would refuse, Node has to do itself.
+  const handOver = !handsOn(session) ? undefined : prepareHandover({
     agent: parsed.agent,
     state: session,
     reconcileDir: agentKind === "claude-code" ? join(configDir(), "runtime", basename(runtimeKey), "claude") : undefined,
@@ -3456,10 +3459,28 @@ interface LaunchedSession {
   startTs: string;
   cwd: string;
   runtimeKey: string;
-  runtimeDir: string;
   credentialsSource?: string;
-  mailboxDir?: string;
+  mailboxId?: string;
   tmux?: TmuxBadge;
+}
+
+/** A key that is one folder below `runtime/`, as the launcher makes them. */
+function isRuntimeKey(key: unknown): key is string {
+  return typeof key === "string" && !["", ".", ".."].includes(key) && basename(key) === key && runtimePathKey(key) === key;
+}
+
+/** One of the folders that {@link resolveClaudeCredentialsSource} picks for this environment. */
+function isCredentialsSource(dir: unknown, runtimeDir: string): dir is string {
+  if (typeof dir !== "string" || isSelfOverlaySource(dir, runtimeDir)) return false;
+  const path = resolve(dir);
+  return dir === process.env.CLAUDE_CONFIG_DIR || path === join(homedir(), ".claude") ||
+    dirname(path) === join(homedir(), ".claude-accounts");
+}
+
+/** Whether a job would do everything for this session; see {@link runLaunchJob}. */
+function handsOn({ runtimeKey, agentKind, credentialsSource }: LaunchedSession): boolean {
+  return isRuntimeKey(runtimeKey) &&
+    (credentialsSource === undefined || isCredentialsSource(credentialsSource, runtimeDirFor(runtimeKey, agentKind)));
 }
 
 /** Synchronous: also runs in an exit handler. */
@@ -3482,19 +3503,19 @@ function recordSessionEnd(
   // Sync refreshed credentials back to source so next launch has valid tokens.
   if (session.credentialsSource) {
     try {
-      writeBackOnExit(session.runtimeDir, session.credentialsSource);
+      writeBackOnExit(runtimeDirFor(session.runtimeKey, session.agentKind), session.credentialsSource);
     } catch {
       /* best-effort */
     }
   }
 }
 
-async function settleSession({ agentKind, runtimeKey, runtimeDir }: LaunchedSession): Promise<void> {
+async function settleSession({ agentKind, runtimeKey }: LaunchedSession): Promise<void> {
   // Persist any /login done inside the session to its account dir now —
   // don't leave the only live rotated token stranded in the per-account runtime.
   if (agentKind === "claude-code") await rescueRuntimeCredsToOwner(runtimeKey);
   if (agentKind === "codex") {
-    await syncCodexAuth(join(runtimeDir, "auth.json"), canonicalCodexAuthPath());
+    await syncCodexAuth(join(runtimeDirFor(runtimeKey, agentKind), "auth.json"), canonicalCodexAuthPath());
   }
   // Post-session runtime GC: the child has exited, so this costs zero launch
   // latency. Throttled (~once/day) and never touches the runtime we just used.
@@ -3505,22 +3526,35 @@ async function settleSession({ agentKind, runtimeKey, runtimeDir }: LaunchedSess
   }
 }
 
-/** A job for a launcher that no longer runs as Node. See lib/launch-waiter.ts. */
+/**
+ * A job for a launcher that no longer runs as Node. See lib/launch-waiter.ts.
+ * The state comes from the environment and may be stale or foreign: a step whose path is not where the launcher itself
+ * would put it is skipped.
+ */
 async function runLaunchJob(job: string, state: string): Promise<number> {
-  const session = JSON.parse(state) as LaunchedSession;
+  let session: LaunchedSession;
+  try {
+    session = JSON.parse(state) as LaunchedSession;
+    if (session.agentKind !== "claude-code" && session.agentKind !== "codex") return 1;
+  } catch {
+    return 1;
+  }
+  const keyed = isRuntimeKey(session.runtimeKey);
   if (job === "reconcile") {
+    if (!keyed) return 1;
     const reconciler = startCredentialReconciler(session.runtimeKey);
-    await reconciler.settled();
+    const ok = await reconciler.settled();
     reconciler.stop();
-    return 0;
+    return ok ? 0 : 1;
   }
   if (job !== "end") return 1;
+  if (!handsOn(session)) session.credentialsSource = undefined;
   // The terminal may be closing: finish all the same, also when output goes nowhere.
   for (const signal of ["SIGHUP", "SIGINT", "SIGTERM", "SIGQUIT"] as const) process.on(signal, () => {});
   for (const stream of [process.stdout, process.stderr]) stream.on("error", () => {});
-  if (session.mailboxDir) await rm(session.mailboxDir, { recursive: true, force: true, maxRetries: 3, retryDelay: 20 }).catch(() => {});
+  closeMailbox(session.mailboxId, process.ppid); // the waiter has the pid of the launcher
   try {
-    await settleSession(session);
+    if (keyed) await settleSession(session);
   } finally {
     const { recordEvent } = await import("../lib/analytics");
     recordSessionEnd(session, recordEvent);

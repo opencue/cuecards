@@ -780,7 +780,7 @@ export async function syncSourceToRuntimes(
 export async function pullFreshestToRuntime(
   runtimeClaudeDir: string,
   accountDirs: string[],
-): Promise<{ pulled: false } | { pulled: true; from: string; expiresAt: number }> {
+): Promise<{ pulled: false; failed?: true } | { pulled: true; from: string; expiresAt: number }> {
   const mine = await readCredentials(runtimeClaudeDir);
   // No credentials, or no identity to match on — never guess which account a
   // runtime belongs to; adopting the wrong one pairs tokens with an identity
@@ -808,7 +808,7 @@ export async function pullFreshestToRuntime(
     await writeStaggeredCopy(best.path, target, runtimeClaudeDir, Date.now(), mine.accountUuid);
     return { pulled: true, from: best.path, expiresAt: best.expiresAt };
   } catch {
-    return { pulled: false };
+    return { pulled: false, failed: true };
   }
 }
 
@@ -825,13 +825,17 @@ export async function pullFreshestToRuntime(
 export async function reconcileCredentials(
   runtimeClaudeDir: string,
   accountDirs: string[],
-): Promise<{ pushed: string[]; pulled?: string }> {
+): Promise<{ pushed: string[]; pulled?: string; failed?: true }> {
   const pushed: string[] = [];
   const push = await shareRotation(runtimeClaudeDir, accountDirs);
   if (push.rescued) pushed.push(push.to);
 
   const pull = await pullFreshestToRuntime(runtimeClaudeDir, accountDirs);
-  return pull.pulled ? { pushed, pulled: pull.from } : { pushed };
+  return {
+    pushed,
+    ...(pull.pulled ? { pulled: pull.from } : {}),
+    ...(push.failed || (!pull.pulled && pull.failed) ? { failed: true } : {}),
+  };
 }
 
 /**
@@ -972,7 +976,7 @@ export async function listKnownAccountDirs(homeDir: string): Promise<string[]> {
 export async function rescueRuntimeCredentials(
   runtimeClaudeDir: string,
   accountDirs: string[],
-): Promise<{ rescued: false } | { rescued: true; to: string; expiresAt: number }> {
+): Promise<({ rescued: false } | { rescued: true; to: string; expiresAt: number }) & { failed?: true }> {
   const cand = await readCredentials(runtimeClaudeDir);
   if (!cand || !cand.accountUuid || cand.refreshToken.trim().length === 0) return { rescued: false };
 
@@ -990,6 +994,7 @@ export async function rescueRuntimeCredentials(
   // and an authmux account dir can both hold the same account, and stopping
   // at the first would leave the other with a dead rotated token.
   const rescuedTo: string[] = [];
+  let failed: { failed?: true } = {};
   let rescuedExpiresAt = cand.expiresAt;
   for (const dir of accountDirs) {
     const ownerUuid = await readAccountUuid(dir);
@@ -997,11 +1002,11 @@ export async function rescueRuntimeCredentials(
     if (cand.expiresAt <= await readOwnerExpiresAt(dir)) continue;
 
     const dest = join(dir, ".credentials.json");
+    const tmp = `${dest}.cue-rescue.${process.pid}`;
     try {
       // tmp lives next to dest so the rename is same-device atomic; the
       // cross-device step (runtime → account dir) is the write into tmp,
       // which a concurrent reader never sees.
-      const tmp = `${dest}.cue-rescue.${process.pid}`;
       // Judged by these bytes: the runtime may have been signed out or changed since the look above.
       const login = loginCopy(cand.path, cand.accountUuid);
       const expiresAt = loginExpiry(login);
@@ -1019,9 +1024,13 @@ export async function rescueRuntimeCredentials(
       await rename(tmp, dest);
       rescuedTo.push(dest);
       rescuedExpiresAt = expiresAt;
-    } catch { /* best-effort per dir — keep trying the others */ }
+    } catch {
+      // Best-effort per dir — keep trying the others.
+      failed = { failed: true };
+      try { await rm(tmp, { force: true }); } catch { /* best-effort cleanup */ }
+    }
   }
 
-  if (rescuedTo.length === 0) return { rescued: false };
-  return { rescued: true, to: rescuedTo.join(", "), expiresAt: rescuedExpiresAt };
+  if (rescuedTo.length === 0) return { rescued: false, ...failed };
+  return { rescued: true, to: rescuedTo.join(", "), expiresAt: rescuedExpiresAt, ...failed };
 }

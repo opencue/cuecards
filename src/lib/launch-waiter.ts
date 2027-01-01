@@ -26,17 +26,21 @@ const SEP = "\x1f";
 /** Core Perl without modules: each one would cost memory for the whole session. */
 const WAITER = String.raw`
 my ($pid, $label, $sttybin, $tty, $stty, $cwd, $home, $runtime, @cmd) = split /\x1f/, delete $ENV{CUE_LAUNCH_WAIT}, -1;
-my ($got, $since, $sent, $status, $job, $seen, $ran, %ids) = ('', 0, 0, undef, 0, '', 0);
+my ($hups, $terms, $since, $closed, $status, $job) = (0, 0, 0, 0, undef, 0);
+my ($seen, $ran, $trying, $tried, $pause, $failed, %ids) = ('', 0, '', 0, 5, 0);
 
 # Ctrl-C reaches the agent by itself, as part of the same foreground group. It decides what that means.
 $SIG{$_} = sub {} for qw(INT QUIT USR1 CHLD);
-$SIG{$_} = sub { $got ||= $_[0] } for qw(HUP TERM);
+$SIG{HUP} = sub { $hups++; $closed = 1 };
+$SIG{TERM} = sub { $terms++ };
 $SIG{PIPE} = 'DEFAULT';
 
 # Look like the launcher: cue finds it by its command line, an OOM guard by its name.
 $label =~ tr/\n/\0/;
 $0 = $label . "\0" x 4096;
 if (open my $h, '>', '/proc/self/comm') { print $h 'cue-launch'; close $h }
+
+my $next = time + 5;
 
 sub node {
   my ($kind) = @_;
@@ -45,7 +49,7 @@ sub node {
   $SIG{$_} = 'DEFAULT' for qw(INT QUIT USR1 CHLD HUP TERM);
   $ENV{CUE_LAUNCH_JOB} = $kind;
   setpgrp(0, 0) if $kind eq 'reconcile';
-  if ($kind eq 'reconcile' || $got eq 'HUP') {
+  if ($kind eq 'reconcile' || $closed) {
     open STDIN, '<', '/dev/null'; open STDOUT, '>', '/dev/null'; open STDERR, '>', '/dev/null';
   }
   chdir $cwd or chdir '/';
@@ -85,26 +89,43 @@ sub logins {
     map { ($_, version("$_/.credentials.json"), ids("$_/.claude.json"), ids("$_/.config.json")) } @dirs;
 }
 
-my $next = time + 5;
+# A login counts as seen only once the job for it succeeded. After a failure the pause grows from 5 to 60 seconds.
+sub finished {
+  my ($ok) = @_;
+  $job = 0;
+  if ($ok) { ($seen, $ran, $failed, $pause) = ($trying, $tried, 0, 5) }
+  else { $pause = $failed++ ? $pause * 2 : 5; $pause = 60 if $pause > 60 }
+  $next = time + $pause;
+}
+
 while (1) {
   my $p;
   while (($p = waitpid -1, 1) > 0) {
-    if ($p == $pid) { $status = $? } elsif ($p == $job) { $job = 0 }
+    if ($p == $pid) { $status = $? } elsif ($p == $job) { finished($? == 0) }
   }
   last if defined $status;
   if ($p < 0) { $status = 1 << 8; last }
   my $now = time;
-  if ($got) {
+  # Every signal goes on to the agent, which decides what it means. However long it takes to end, nothing is cleaned up
+  # under it.
+  while ($terms) { $terms--; kill 'TERM', $pid }
+  if ($hups) {
     # A closed terminal has told the agent already; a signal to this process alone has not.
     $since ||= $now;
-    if (!$sent && ($got eq 'TERM' || $now - $since >= 2)) { $sent = 1; kill $got, $pid }
-    last if $now - $since >= 12;
-  } elsif ($runtime ne '' && !$job && ($now >= $next || $next - $now > 5)) {
-    $next = $now + 5;
-    my $logins = logins();
-    if ($logins ne $seen || abs($now - $ran) >= 1800) { ($seen, $ran) = ($logins, $now); $job = node('reconcile') }
+    if (abs($now - $since) >= 2) {
+      while ($hups) { $hups--; kill 'HUP', $pid }
+      $since = 0;
+    }
   }
-  select undef, undef, undef, $got ? 0.5 : 5;
+  if ($runtime ne '' && !$job && ($now >= $next || $next - $now > $pause)) {
+    $next = $now + $pause;
+    my $logins = logins();
+    if ($logins ne $seen || abs($now - $ran) >= 1800) {
+      ($trying, $tried) = ($logins, $now);
+      $job = node('reconcile') or finished(0);
+    }
+  }
+  select undef, undef, undef, $hups ? 0.5 : 5;
 }
 
 # An agent that was killed leaves the terminal in its own mode.
@@ -133,7 +154,7 @@ if (@cmd) {
   }
 }
 
-my $signal = defined $status ? $status & 127 : $got eq 'HUP' ? 1 : 15;
+my $signal = $status & 127;
 # A shell stops its script only when it sees that Ctrl-C ended the program.
 if ($signal == 2) { $SIG{INT} = 'DEFAULT'; kill 'INT', $$ }
 exit($signal ? 128 + $signal : $status >> 8);
