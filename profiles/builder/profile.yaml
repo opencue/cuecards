@@ -87,28 +87,28 @@ skills:
     - rust/cross-compile
   npx:
     - repo: anthropics/skills
-      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
+      pin: git@719bc4d770751e89b8937629f83a2f87bcdef070
       skills: [pdf, docx, pptx]
     - repo: vercel/vercel-plugin
-      pin: git@42bd25624984d83ad52a6d8d085dc2dd41a06d03
+      pin: git@91808e7066a7d1e6c495bb64e30dbee8566e9ec6
       skills: [auth]
     - repo: getsentry/sentry-for-ai
-      pin: git@0fb614728124f527c52f9e0e7ecbb93a6c1c6d3b
+      pin: git@8aced4c0c5fd59a92035b0a36e57de75f727b258
       skills: [sentry-react-sdk]
     - repo: wshobson/agents
-      pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
+      pin: git@6bd882757248cbe78282d8625b61fec169bf3045
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@48f3584d8bf2326e26b5ccd4fc26156a49e6937b
+      pin: git@3428bf27afdee35f550b862cd37d563d25000fbd
       skills: [fastapi]
     - repo: github/awesome-copilot
-      pin: git@ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
+      pin: git@ea868734db309b254d2aad21a2e6bc04b71f2304
       skills: [pytest-coverage]
     - repo: samber/cc-skills-golang
       pin: git@545e9d9aaf00df6a5ac8ff6c7bb3f977a6621bbf
       skills: [golang-code-style, golang-performance, golang-design-patterns]
     - repo: heroui-inc/heroui
-      pin: git@d2fc26449ee511a2aa83912621902193a0d64e17
+      pin: git@ad76f666cc0e39f7d7bdb6f91d971eb2d674c927
       skills: [heroui-native]
     - repo: react-native-community/skills
       pin: git@1fb0e0848fc7f4bbf42fec490338613cbc6f6b08
@@ -120,7 +120,7 @@ skills:
       pin: git@d774c5108c38ecf33dd9ecef5c55ee699ce268d0
       skills: [nitro-fetch]
     - repo: jeffallan/claude-skills
-      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
+      pin: git@2a775921812cc1621a104c29adc2a72d0d243b9d
       skills: [cli-developer, feature-forge, fullstack-guardian, wordpress-pro]
     - repo: mindrally/skills
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5

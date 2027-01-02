@@ -17,7 +17,7 @@ skills:
     - repo: jeffallan/claude-skills
       # Audited snapshot. Update only after re-running inventory, lint, and the
       # resolver smoke test so upstream changes cannot silently alter behavior.
-      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
+      pin: git@2a775921812cc1621a104c29adc2a72d0d243b9d
       skills:
         # Language specialists
         - cpp-pro

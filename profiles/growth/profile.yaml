@@ -84,7 +84,7 @@ skills:
     - nvidia/aiq-research
   npx:
     - repo: anthropics/skills
-      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
+      pin: git@719bc4d770751e89b8937629f83a2f87bcdef070
       skills: [pdf, docx, pptx]
     - repo: AgriciDaniel/claude-ads
       skills: [claude-ads, ads-audit, ads-google, ads-meta, ads-youtube, ads-linkedin, ads-tiktok, ads-microsoft, ads-apple, ads-amazon, ads-attribution, ads-server-side-tracking, ads-creative, ads-landing, ads-budget, ads-plan, ads-competitor, ads-math, ads-test, ads-dna, ads-create, ads-generate, ads-photoshoot]
@@ -105,26 +105,26 @@ skills:
       pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills: [seo-content-writer, geo-content-optimizer, content-refresher]
     - repo: sanity-io/agent-toolkit
-      pin: git@28fe93318e5017f51b8e867afd8236745be93db5
+      pin: git@535d0f7f665131857b25ade4747bb648e00355b3
       skills: [seo-aeo-best-practices]
     - repo: promptingcompany/agent-skills
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
-      pin: git@d5bd42a7ee7fd37ff9358c705de5534b8de16e41
+      pin: git@329da26e108b57ffc47db6c078bc49cbda6417de
       skills: [crypto-report]
     - repo: posthog/skills
       skills: [llm-analytics-setup]
     - repo: gitroomhq/postiz-agent
       skills: [postiz]
     - repo: wshobson/agents
-      pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
+      pin: git@6bd882757248cbe78282d8625b61fec169bf3045
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@48f3584d8bf2326e26b5ccd4fc26156a49e6937b
+      pin: git@3428bf27afdee35f550b862cd37d563d25000fbd
       skills: [fastapi]
     - repo: github/awesome-copilot
-      pin: git@ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
+      pin: git@ea868734db309b254d2aad21a2e6bc04b71f2304
       skills: [pytest-coverage]
 plugins:
   - claude-mem@thedotmack

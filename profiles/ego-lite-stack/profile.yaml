@@ -216,7 +216,7 @@ skills:
     - design/readme-svg-design
   npx:
     - repo: anthropics/skills
-      pin: git@c82f95bc9d46711013adb11f692bcd915f559ce0
+      pin: git@719bc4d770751e89b8937629f83a2f87bcdef070
       skills: [pdf, docx, pptx]
     - repo: langfuse/skills
       pin: git@e2b82c9d6b83520c1cba5476c98b3f9973f0d42d
@@ -225,10 +225,10 @@ skills:
       pin: git@7682ca77710e0971eab4e0ae5dddfa281aea0ba5
       skills: [docker]
     - repo: stripe/ai
-      pin: git@8d96446740143586ef7f4d88e65873669764ab8b
+      pin: git@335fe82ee80360ef58431ed621446dcc5ecad105
       skills: [stripe-projects]
     - repo: resend/resend-skills
-      pin: git@e37e4c923229999704626da79891910c1e28a9b8
+      pin: git@cf55671722e130d74afe5166d222095007eb02c8
       skills: [resend-cli]
     - repo: ajmcclary/coolify-manager
       pin: git@781a0365c110895ec6ed90691dd3964c492bdec6
@@ -239,7 +239,7 @@ skills:
       pin: git@0ee61459945ce5c1009850d5711e0e97550bed22
       skills: [neon-postgres]
     - repo: planetscale/database-skills
-      pin: git@f6ed002d03084cb39c01d1d58904d47a36f5322a
+      pin: git@c8f8149737c2928c67c3888dc716d98acb129c14
       skills: [postgres]
     - repo: neondatabase/postgres-skills
       pin: git@02cbe6d880f35ad2fbbbff3cec42fa12057e011c
@@ -248,10 +248,10 @@ skills:
       pin: git@286110ba21ec88c52ba7f59a69d5bbe4c0d18cc5
       skills: [ui-ux-designer]
     - repo: ScienceIsNeato/slop-mop
-      pin: git@0c4594c9b633764ac469a39c30c7dae64870f10a
+      pin: git@d1dea09a1619788a7181b634188209a85d46a53d
       skills: [slop-mop]
     - repo: addyosmani/agent-skills
-      pin: git@6d9652ef3c1d10676d2bd61284e66c86cd3c6b41
+      pin: git@abeb209c43eb9fff62ab078d48c16d8d11d6257c
       skills: [frontend-ui-engineering, performance-optimization]
     - repo: AgriciDaniel/claude-ads
       skills: [claude-ads, ads-audit, ads-google, ads-meta, ads-youtube, ads-linkedin, ads-tiktok, ads-microsoft, ads-apple, ads-amazon, ads-attribution, ads-server-side-tracking, ads-creative, ads-landing, ads-budget, ads-plan, ads-competitor, ads-math, ads-test, ads-dna, ads-create, ads-generate, ads-photoshoot]
@@ -272,26 +272,26 @@ skills:
       pin: git@3a1578a63cdde8037ee16d32a3ea9f808eae6bd0
       skills: [seo-content-writer, geo-content-optimizer, content-refresher]
     - repo: sanity-io/agent-toolkit
-      pin: git@28fe93318e5017f51b8e867afd8236745be93db5
+      pin: git@535d0f7f665131857b25ade4747bb648e00355b3
       skills: [seo-aeo-best-practices]
     - repo: promptingcompany/agent-skills
       pin: git@3e236fa58aa88ec139c65eec1f83fb3eea91404d
       skills: [generative-engine-optimization]
     - repo: aahl/skills
-      pin: git@d5bd42a7ee7fd37ff9358c705de5534b8de16e41
+      pin: git@329da26e108b57ffc47db6c078bc49cbda6417de
       skills: [crypto-report]
     - repo: posthog/skills
       skills: [llm-analytics-setup]
     - repo: gitroomhq/postiz-agent
       skills: [postiz]
     - repo: wshobson/agents
-      pin: git@ec7a90c03fcb6a453bf79e14de611b23d04c1c53
+      pin: git@6bd882757248cbe78282d8625b61fec169bf3045
       skills: [python-design-patterns]
     - repo: fastapi/fastapi
-      pin: git@48f3584d8bf2326e26b5ccd4fc26156a49e6937b
+      pin: git@3428bf27afdee35f550b862cd37d563d25000fbd
       skills: [fastapi]
     - repo: github/awesome-copilot
-      pin: git@ccf3a00b8ff9e1f885aa0b6d6599d04ec11d226b
+      pin: git@ea868734db309b254d2aad21a2e6bc04b71f2304
       skills: [pytest-coverage]
     # nextlevelbuilder/ui-ux-pro-max-skill:ui-ux-pro-max removed: design/ui-ux-pro-max (local, line 100) is the authoritative variant; npx duplicate caused W4 collision
     - repo: OSideMedia/higgsfield-ai-prompt-skill
@@ -299,13 +299,13 @@ skills:
     - repo: op7418/Seedance-Product-Video
       skills: [seedance-product-video]
     - repo: digitalsamba/agent-video-toolkit
-      pin: git@ca7d4e61003cf182565fdb27feec42443ae3a2fb
+      pin: git@1994e814cfc50ca3c69bcce6d0a599d8b3272db7
       skills: [ffmpeg]
     - repo: mindmorass/reflex
       pin: git@b87139cce65a122e6bed4f652fa250dcd78419d5
       skills: [ffmpeg-patterns]
     - repo: CloudAI-X/threejs-skills
-      pin: git@0e181866f095b5f06d005133876e926515390d95
+      pin: git@9dd1234d3a3bbc23be6d0d46bce63c2962b940c6
       skills: [threejs-fundamentals, threejs-geometry, threejs-materials, threejs-lighting, threejs-textures, threejs-animation, threejs-loaders, threejs-shaders, threejs-postprocessing, threejs-interaction]
     - repo: freshtechbro/claudedesignskills
       pin: git@1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd
@@ -317,7 +317,7 @@ skills:
       pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
-      pin: git@95425ddeaa260935288e498ac36f1a8a7cbd90e6
+      pin: git@53c31583f133f4688563c1801725712152f3729f
       skills: [diagram-design]
 plugins:
   - claude-mem@thedotmack

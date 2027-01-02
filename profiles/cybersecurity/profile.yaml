@@ -776,7 +776,7 @@ skills:
         - Claude-OSINT
     # CTF-focused OSINT (4K installs) — complements elementalsouls with CTF-style workflows.
     - repo: ljagiello/ctf-skills
-      pin: git@2454bf231ce42316a78aa31d6f677519ffc8aad1
+      pin: git@0e29246660da8f9b804a26d32b29b8f63ceaf55f
       skills:
         - ctf-osint
     # Red-team methodology + nuclei coverage — fills workflow gaps not in the mukul975 700-skill set.
@@ -785,7 +785,7 @@ skills:
         - red-team-tools-and-methodology
     # Secure implementation and focused security review.
     - repo: jeffallan/claude-skills
-      pin: git@3ec73623cbee63121b9d5717ada358ca2d50889c
+      pin: git@2a775921812cc1621a104c29adc2a72d0d243b9d
       skills: [secure-code-guardian, security-reviewer]
 
 mcps:

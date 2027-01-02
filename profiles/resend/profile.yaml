@@ -12,7 +12,7 @@ skills:
   npx:
     # Official Resend CLI patterns (2.6K installs) — adds CLI surface to the plugin's MCP coverage.
     - repo: resend/resend-skills
-      pin: git@e37e4c923229999704626da79891910c1e28a9b8
+      pin: git@cf55671722e130d74afe5166d222095007eb02c8
       skills: [resend-cli]
 plugins:
   - resend@claude-plugins-official

@@ -11,7 +11,7 @@ skills:
       pin: git@8a6972ba36959aaf3e7d6803fe6fb560f86aa823
       skills: [fireworks-tech-graph]
     - repo: cathrynlavery/diagram-design
-      pin: git@95425ddeaa260935288e498ac36f1a8a7cbd90e6
+      pin: git@53c31583f133f4688563c1801725712152f3729f
       skills: [diagram-design]
 mcps:
   - cue-tty-watch   # design/headless-gif-demo records terminal GIFs via the TTY-watch MCP (not in core)

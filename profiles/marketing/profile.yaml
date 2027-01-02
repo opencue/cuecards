@@ -74,7 +74,7 @@ skills:
       skills: [claude-ads]
     # Top-installed marketing skill on the registry (20.5K) — fills the video-marketing gap.
     - repo: coreyhaines31/marketingskills
-      pin: git@90606af73c0848bc7d86e011a2e305c83961e0b3
+      pin: git@47035bbd89c1b472dc54c011189d234d68e9c234
       skills: [video]
     # Instagram research — top-installed IG skill (765); complements postizz scheduling.
     - repo: bradautomates/head-of-content
