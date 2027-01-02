@@ -2,7 +2,7 @@
 title: "tiagoponciano/AI-TPA-Setup — Claude Code skill discovered by cue"
 description: "Organizes every rule TPA uses in development and work: working agreement, path-scoped rules, skills, git guardrails, and the attribution policy — for Claude Cod"
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 

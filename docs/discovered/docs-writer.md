@@ -2,7 +2,7 @@
 title: "Claude Code Skills for docs-writer"
 description: "4 community Claude Code skills curated by cue for the docs-writer profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 ---
 
@@ -15,30 +15,43 @@ tags: [claude-code, docs-writer, skills, mcp, ai-agents]
 
 ---
 
-<a id="alexmultiagent-repo-structure-audit"></a>
-## 💎 [AlexMultiAgent/repo-structure-audit](https://github.com/AlexMultiAgent/repo-structure-audit)
+<a id="deng-m1-maliang-deai"></a>
+## 💎 [Deng-m1/maliang-deai](https://github.com/Deng-m1/maliang-deai)
 
-**★ 0** · exceptional (score 13) · JavaScript · tags: agent-skills, claude-code, claude-skill, documentation, repository-audit
+**★ 0** · exceptional (score 15.5) · Python · tags: academic-writing, agent-skill, ai-writing, chinese, claude-skill
 
-Claude Code / Agent Skill: read-only repository structure audit script plus a fix playbook (docs index, root artifacts, agent-doc size, archives, links, line endings, packaging exclusions).
+Zero-key local AI writing-pattern scanner across 5 domains (fiction, articles, academic, marketing, tech; ZH/EN/JA/KO), Fact-Lock v2 anchor auditor, workspace/SARIF CLI, Agent Skill & MCP Server.
 
 ✅ SKILL.md
 
 ```bash
-cue skills add AlexMultiAgent/repo-structure-audit --profile docs-writer
+cue skills add Deng-m1/maliang-deai --profile docs-writer
 ```
 
 ---
 
-<a id="paulrdrs-pro-skills"></a>
-## 💎 [paulrdrs/pro-skills](https://github.com/paulrdrs/pro-skills)
+<a id="hoplittlebunny-write-like-me"></a>
+## 💎 [HopLittleBunny/write-like-me](https://github.com/HopLittleBunny/write-like-me)
 
-**★ 1** · exceptional (score 10.3) · TypeScript · tags: agent-skills, ai-agents, chatgpt, claude-code, claude-code-plugin
+**★ 10** · exceptional (score 10.9) · Python · tags: ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill
 
-Project skills for Claude Code, Codex and GitHub Copilot. Code review, Git history and technical writing.
+Write Like Me — Voice Pattern by Amit Sharma · Free, open-source ChatGPT plugin and Claude skill. Build a reusable voice profile from your English writing samples. Save the rules you approve as Markdown and attach the file in a new chat to draft emails and LinkedIn posts in your voice.
 
 ```bash
-cue skills add paulrdrs/pro-skills --profile docs-writer
+cue skills add HopLittleBunny/write-like-me --profile docs-writer
+```
+
+---
+
+<a id="basitalisandhu-repo-engineering-skills"></a>
+## ✨ [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
+
+**★ 1** · strong (score 5.8) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
+
+Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
+
+```bash
+cue skills add basitalisandhu/repo-engineering-skills --profile docs-writer
 ```
 
 ---
@@ -54,19 +67,6 @@ A Claude Code skill that generates developer-facing documentation for any codeba
 
 ```bash
 cue skills add juanje/codebase-documenter --profile docs-writer
-```
-
----
-
-<a id="basitalisandhu-repo-engineering-skills"></a>
-## 🔹 [basitalisandhu/repo-engineering-skills](https://github.com/basitalisandhu/repo-engineering-skills)
-
-**★ 1** · potential (score 4.3) · Python · tags: agent-skills, agents-md, characterization-tests, claude-code, claude-code-plugin
-
-Claude Code skills for repository audits and documentation: verify README and docs claims against the code, run audits where every finding cites a resolvable path:line, write AGENTS.md and CLAUDE.md with only what code cannot say, check a README's first screen, rank test gaps. Tested standard-library scripts, no network.
-
-```bash
-cue skills add basitalisandhu/repo-engineering-skills --profile docs-writer
 ```
 
 ---

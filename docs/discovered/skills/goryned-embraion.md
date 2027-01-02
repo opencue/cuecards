@@ -2,7 +2,7 @@
 title: "GORYNED/EmbrAIon — Claude Code skill discovered by cue"
 description: "Keep the rules for AI coding agents in your repository: project knowledge, protected paths, validation and review. For Claude Code, Codex and GitHub Copilot."
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-31
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: agents-md, ai-agents, ai-coding, ai-governance, claude-code, cli, code-review, codex, developer-tools, github-copilot, llm, python
 
 ## Best fit cue profiles

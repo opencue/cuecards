@@ -2,7 +2,7 @@
 title: "hghasegawa718-pixel/agent-wholly-reach — Claude Code skill discovered by cue"
 description: "全源取证 CLI 与 AI Agent 技能路由器（30+ 社媒 47 路由 + 全球一手信源 + 一键评论定量分析 + OSINT）"
 layout: page
-updated: 2026-12-27
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
@@ -17,7 +17,7 @@ tags: [claude-code, skill, core]
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 15.5 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-27
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: agent-skill, agent-skills, ai-agent, claude-skill, codex-skill, osint, python, social-media
 
 ## Best fit cue profiles

@@ -1,8 +1,8 @@
 ---
 title: "Discovered Claude Code Skills"
-description: "91 community Claude Code skills curated by cue across 12 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
+description: "89 community Claude Code skills curated by cue across 11 profiles. Find skills for backend, frontend, marketing, cybersecurity, and more."
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skills, mcp, ai-agents, marketplace]
 ---
 
@@ -10,25 +10,24 @@ tags: [claude-code, skills, mcp, ai-agents, marketplace]
 
 These are community-built skills for Claude Code, Codex, and other AI coding agents, discovered by cue via GitHub Code Search and scored on signal quality (stars, recency, structure). Updated automatically.
 
-> **91 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **12 profiles**.
-> Last updated: 2027-01-01 · refreshed nightly via GitHub Code Search.
+> **89 hidden-gem skills** discovered by [cue](https://github.com/opencue/cuecards) across **11 profiles**.
+> Last updated: 2027-01-02 · refreshed nightly via GitHub Code Search.
 
 ## Browse by profile
 
 | Profile | Skills | Sample |
 |---|---|---|
-| [**core**](./core.md) | 63 | `placecall`, `muse-phone-control`, `kaydir` |
-| [**video**](./video.md) | 4 | `claude-youtube`, `talk2reel`, `subtitrchi` |
-| [**frontend**](./frontend.md) | 4 | `dashmason`, `awesome-claude-ui-armory`, `promptium-claude-skill` |
-| [**docs-writer**](./docs-writer.md) | 4 | `repo-structure-audit`, `pro-skills`, `codebase-documenter` |
-| [**cybersecurity**](./cybersecurity.md) | 4 | `agent-airlock`, `Claude-OSINT`, `wordpress-hacked-site-cleanup` |
-| [**creative-media**](./creative-media.md) | 4 | `Studio-Premium`, `homeplot`, `cosmosambassador` |
-| [**marketing**](./marketing.md) | 3 | `claude-blog`, `claude-seo`, `on-page-seo` |
-| [**research**](./research.md) | 3 | `claude-blog`, `cosmosambassador`, `skillassay` |
-| [**threejs**](./threejs.md) | 3 | `homeplot`, `game-forge`, `HyperWarp-Render` |
+| [**core**](./core.md) | 63 | `agent-wholly-reach`, `deep-research-loop`, `tutorial-creator` |
+| [**cybersecurity**](./cybersecurity.md) | 6 | `production-ready-architecture`, `agent-airlock`, `ai-pentest-copilot` |
+| [**backend**](./backend.md) | 5 | `flypod-skill`, `terser`, `fde-journey` |
+| [**docs-writer**](./docs-writer.md) | 4 | `maliang-deai`, `write-like-me`, `repo-engineering-skills` |
+| [**creative-media**](./creative-media.md) | 4 | `vibe-shorts`, `cliffhanger`, `cosmosambassador` |
+| [**video**](./video.md) | 3 | `talk2reel`, `cliffhanger`, `reelreader` |
+| [**threejs**](./threejs.md) | 3 | `drafttour`, `kiln-3d`, `game-forge` |
+| [**frontend**](./frontend.md) | 2 | `awesome-claude-ui-armory`, `Masterdexter` |
 | [**python**](./python.md) | 2 | `agent-airlock`, `debloat-skill` |
-| [**backend**](./backend.md) | 2 | `redesigned-pancake`, `Masterdexter` |
-| [**medusa-dev**](./medusa-dev.md) | 1 | `etsy-ugc-compliance-harvester` |
+| [**research**](./research.md) | 2 | `cosmosambassador`, `skillassay` |
+| [**nextjs**](./nextjs.md) | 1 | `fde-journey` |
 
 ## How scoring works
 

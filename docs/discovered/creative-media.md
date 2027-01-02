@@ -2,7 +2,7 @@
 title: "Claude Code Skills for creative-media"
 description: "4 community Claude Code skills curated by cue for the creative-media profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, creative-media, skills, mcp, ai-agents]
 ---
 
@@ -15,28 +15,32 @@ tags: [claude-code, creative-media, skills, mcp, ai-agents]
 
 ---
 
-<a id="lefredoo-studio-premium"></a>
-## 💎 [lefredoo/Studio-Premium](https://github.com/lefredoo/Studio-Premium)
+<a id="royalskynet-vibe-shorts"></a>
+## 💎 [royalskynet/vibe-shorts](https://github.com/royalskynet/vibe-shorts)
 
-**★ 0** · exceptional (score 8.5) · JavaScript · tags: agent-skill, claude-skill, dashboard, kiro, motion-design
+**★ 1** · exceptional (score 13.3) · Python · tags: ai-agents, claude-code, claude-skill, video-pipeline
 
-AI agent skills for building, redesigning and auditing polished showcase websites, dashboards and motion design, with mandatory inspiration, open-source media and cross-platform install.
+Claude Code skill: a fully programmatic 9:16 short-film pipeline — HTML/Canvas rendering, stateless animation, on-device TTS, mechanical pre-publish gates
+
+✅ SKILL.md
 
 ```bash
-cue skills add lefredoo/Studio-Premium --profile creative-media
+cue skills add royalskynet/vibe-shorts --profile creative-media
 ```
 
 ---
 
-<a id="nezirer-homeplot"></a>
-## 💎 [nezirer/homeplot](https://github.com/nezirer/homeplot)
+<a id="shahzaibanwar-cliffhanger"></a>
+## 💎 [ShahzaibAnwar/cliffhanger](https://github.com/ShahzaibAnwar/cliffhanger)
 
-**★ 4** · exceptional (score 8.2) · JavaScript · tags: 3d, ai, ai-agent, ai-interior-design, anthropic
+**★ 0** · exceptional (score 12) · JavaScript · tags: claude-code, claude-skill, content-creation, explainer-video, faceless-video
 
-Open-source, local-first 3D home designer at real measurements: 2D plan, 3D dollhouse, walk mode, DXF import, photoreal path tracing, and AI workflows (Claude Code, Codex, Gemini CLI, or any API / local model).
+Faceless explainer video studio skill for Claude: niche-outlier ideas, research, scripts with scored hooks, voiceover, free AI illustrations (local SDXL on your GPU, or cloud), 3D close-ups, GPU-rendered 9:16 reels and 16:9 YouTube videos, titles, covers, captions and retention analysis
+
+✅ SKILL.md
 
 ```bash
-cue skills add nezirer/homeplot --profile creative-media
+cue skills add ShahzaibAnwar/cliffhanger --profile creative-media
 ```
 
 ---

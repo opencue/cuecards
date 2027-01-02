@@ -2,7 +2,7 @@
 title: "blaz3xl/game-forge — Claude Code skill discovered by cue"
 description: "3D skill for Claude Code: a whole game's art in one style. Design sheets, 3D models, real bones, animations, effects and sounds."
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, threejs]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, threejs]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2027-01-01
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: 3d, character-animation, claude-code, claude-code-plugin, claude-skill, game-art, gamedev, gltf, threejs
 
 ## Best fit cue profiles

@@ -1,17 +1,56 @@
 ---
 title: "Claude Code Skills for backend"
-description: "2 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "5 community Claude Code skills curated by cue for the backend profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, backend, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `backend`
 
-> 2 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
+> 5 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **backend** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
+
+---
+
+<a id="flypod-dev-flypod-skill"></a>
+## 💎 [flypod-dev/flypod-skill](https://github.com/flypod-dev/flypod-skill)
+
+**★ 1** · exceptional (score 12.3) · tags: agent-skill, ai-agents, claude-code, claude-skill, cli
+
+The flypod agent skill and MCP server: teach your coding agent to publish a folder at a share link.
+
+```bash
+cue skills add flypod-dev/flypod-skill --profile backend
+```
+
+---
+
+<a id="hyperextendedreality-terser"></a>
+## 💎 [HyperExtendedReality/terser](https://github.com/HyperExtendedReality/terser)
+
+**★ 5** · exceptional (score 9.4) · Python · tags: ai-coding-agents, antigravity, ast, claude-code, codex
+
+Lossless context compression & token-efficiency engine for AI coding agents (Antigravity 2.0, Claude Code, Codex). 94% measured savings, 14× faster Rust hot-path with pure-Python fallback.
+
+```bash
+cue skills add HyperExtendedReality/terser --profile backend
+```
+
+---
+
+<a id="iprime2-fde-journey"></a>
+## ✨ [iprime2/fde-journey](https://github.com/iprime2/fde-journey)
+
+**★ 0** · strong (score 7) · TypeScript · tags: ai-engineering, ai-mentor, claude-code, claude-code-skill, forward-deployed-engineering
+
+An AI mentor and learning tracker for Forward Deployed Engineering (FDE) and AI engineering. Claude Code skills answer doubts, coach assignments without solving them, review projects and run mock interviews. A Next.js app tracks the roadmap, readings, certifications and weekly goals.
+
+```bash
+cue skills add iprime2/fde-journey --profile backend
+```
 
 ---
 

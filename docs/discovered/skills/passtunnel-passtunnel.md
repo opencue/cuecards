@@ -2,7 +2,7 @@
 title: "PassTunnel/passtunnel — Claude Code skill discovered by cue"
 description: "Connect your VPN without ever typing a one-time code again. macOS app for OpenVPN, FortiGate SSL VPN, Cisco AnyConnect and Palo Alto GlobalProtect, with a CLI, "
 layout: page
-updated: 2026-12-28
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-28
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: 2fa, agent-skills, ai-agents, anyconnect, claude-code, claude-code-skill, claude-skills, cli, fortigate, globalprotect, macos, mcp, mcp-server, model-context-protocol, openvpn, swift, totp, touch-id, vpn, vpn-client
 
 ## Best fit cue profiles

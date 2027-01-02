@@ -2,7 +2,7 @@
 title: "magimetal/blood-skillmd — Claude Code skill discovered by cue"
 description: "Discover agent skills in a configurable directory order or parse SKILL.md text in memory. Read YAML front matter to list names, descriptions and source paths wi"
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 

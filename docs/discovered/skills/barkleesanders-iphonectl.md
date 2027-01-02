@@ -2,7 +2,7 @@
 title: "barkleesanders/iphonectl — Claude Code skill discovered by cue"
 description: "Control a real iPhone from your Mac over USB — TapKit-inspired, open source. Launch apps + read device info (no tunnel), tap/type/screenshot via WebDriverAgent "
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.8 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-31
+- 🗓️ Last pushed: 2027-01-01
 - 🏷️ Tags: (none)
 
 ## Best fit cue profiles

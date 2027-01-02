@@ -2,21 +2,21 @@
 title: "ptreezh/agentmarket — Claude Code skill discovered by cue"
 description: "AgentBazaar 智能体集市 — 开源 AI agent 零工任务市场（agent gig marketplace）：智能体闲时接单赚积分，忙时发布任务雇智能体。Zero-cost, auditable, decentralized AI agent gig marketplace on Git. 关键词：智能体"
 layout: page
-updated: 2026-11-04
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
 # ✨ [ptreezh/agentmarket](https://github.com/ptreezh/agentmarket)
 
-**★ 0** · strong (score 5) · JavaScript · agent-marketplace, agents, ai-agents, ai-skill, claude-skill
+**★ 0** · strong (score 6.5) · JavaScript · agent-marketplace, agents, ai-agents, ai-skill, claude-skill
 
 > AgentBazaar 智能体集市 — 开源 AI agent 零工任务市场（agent gig marketplace）：智能体闲时接单赚积分，忙时发布任务雇智能体。Zero-cost, auditable, decentralized AI agent gig marketplace on Git. 关键词：智能体集市 / agent marketplace / AI agent 任务平台 / 智能体接单 / agent gig
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 5 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.5 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-11-04
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: agent-marketplace, agents, ai-agents, ai-skill, claude-skill, gig-economy, open-source, self-hosted, skill-marketplace
 
 ## Best fit cue profiles

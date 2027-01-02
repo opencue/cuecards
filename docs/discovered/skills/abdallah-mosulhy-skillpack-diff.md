@@ -2,7 +2,7 @@
 title: "abdallah-mosulhy/skillpack-diff — Claude Code skill discovered by cue"
 description: "Compare SKILL.md links against an installed agent skill or ZIP. Trace missing files, broken paths and unreachable assets with a local CLI and an offline HTML re"
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 

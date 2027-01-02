@@ -2,21 +2,21 @@
 title: "azharshkh/customus-credit-api — Claude Code skill discovered by cue"
 description: "AI Image to 3D Mesh Rigging and Roblox Asset API Cost Tracker 2026"
 layout: page
-updated: 2026-12-20
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
 # 💎 [azharshkh/customus-credit-api](https://github.com/azharshkh/customus-credit-api)
 
-**★ 70** · exceptional (score 10.1) · HTML · 3d-generation, ai-agents, claude-code, claude-skill, customuse
+**★ 70** · exceptional (score 11.6) · HTML · 3d-generation, ai-agents, claude-code, claude-skill, customuse
 
 > AI Image to 3D Mesh Rigging and Roblox Asset API Cost Tracker 2026
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.1 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.6 based on:
 - ⭐ 70 stars
-- 🗓️ Last pushed: 2026-12-20
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: 3d-generation, ai-agents, claude-code, claude-skill, customuse, game-assets, mcp, roblox
 
 ## Best fit cue profiles

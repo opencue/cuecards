@@ -2,7 +2,7 @@
 title: "guanyy07/drift-linter — Claude Code skill discovered by cue"
 description: "Lint your AGENTS.md / CLAUDE.md: verify referenced paths and package scripts actually exist"
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2027-01-01
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: agents-md, ai-coding, ci, linter
 
 ## Best fit cue profiles

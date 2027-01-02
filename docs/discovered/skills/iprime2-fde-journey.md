@@ -2,7 +2,7 @@
 title: "iprime2/fde-journey — Claude Code skill discovered by cue"
 description: "An AI mentor and learning tracker for Forward Deployed Engineering (FDE) and AI engineering. Claude Code skills answer doubts, coach assignments without solving"
 layout: page
-updated: 2026-12-29
+updated: 2027-01-02
 tags: [claude-code, skill, backend, nextjs]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, backend, nextjs]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 7 based on:
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2026-12-29
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: ai-engineering, ai-mentor, claude-code, claude-code-skill, forward-deployed-engineering, learning-tracker, llm, neon, nextjs, postgresql, rag
 
 ## Best fit cue profiles

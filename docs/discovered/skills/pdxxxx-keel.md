@@ -2,7 +2,7 @@
 title: "pdxxxx/keel — Claude Code skill discovered by cue"
 description: "Path-scoped rules, session memory, output compaction, semantic code search, and targeted checks for Claude Code, Codex, Antigravity & Cursor. Single Rust binary"
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 6.5 based on:
 - ⭐ 2 stars
-- 🗓️ Last pushed: 2026-12-31
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: ai-coding, antigravity, claude-code, code-search, codex, coding-agent, context-engineering, cursor, mcp, rust
 
 ## Best fit cue profiles

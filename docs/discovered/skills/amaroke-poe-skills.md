@@ -2,7 +2,7 @@
 title: "Amaroke/poe-skills — Claude Code skill discovered by cue"
 description: "Claude Code skills for Path of Exile 2: build advice simulated with Path of Building, waystone searches and a loot filter fitted to your character"
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, core]
 ---
 
@@ -16,7 +16,7 @@ tags: [claude-code, skill, core]
 
 cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 4.3 based on:
 - ⭐ 1 stars
-- 🗓️ Last pushed: 2026-12-31
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: loot-filter, path-of-building, poe2, skill, waystones
 
 ## Best fit cue profiles

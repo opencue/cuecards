@@ -1,23 +1,23 @@
 ---
 title: "cigdem-gokdas/talk2reel — Claude Code skill discovered by cue"
-description: "A Claude skill that edits your talking videos on your Mac in your own style: upright reels and wide YouTube videos, with cuts, optional captions, graphics and m"
+description: "A Claude skill that edits your videos on your Mac in your own style: talks, vlogs, dance, travel and more, from one recording or many clips, upright or wide, cu"
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, skill, video]
 ---
 
 # 💎 [cigdem-gokdas/talk2reel](https://github.com/cigdem-gokdas/talk2reel)
 
-**★ 0** · exceptional (score 13) · Swift · captions, claude-code, claude-skill, macos, reels
+**★ 0** · exceptional (score 12) · Swift · captions, claude-code, claude-skill, macos, reels
 
-> A Claude skill that edits your talking videos on your Mac in your own style: upright reels and wide YouTube videos, with cuts, optional captions, graphics and music. Only Apple's own frameworks.
+> A Claude skill that edits your videos on your Mac in your own style: talks, vlogs, dance, travel and more, from one recording or many clips, upright or wide, cut to the words or to the beat. Only Apple's own frameworks.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 13 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 12 based on:
 - ✅ Contains SKILL.md
 - ⭐ 0 stars
-- 🗓️ Last pushed: 2027-01-01
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: captions, claude-code, claude-skill, macos, reels, swift, turkish, video-editing
 
 ## Best fit cue profiles

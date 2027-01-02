@@ -1,24 +1,39 @@
 ---
 title: "Claude Code Skills for cybersecurity"
-description: "4 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "6 community Claude Code skills curated by cue for the cybersecurity profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, cybersecurity, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `cybersecurity`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
+> 6 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **cybersecurity** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
+<a id="natdexterra-production-ready-architecture"></a>
+## 💎 [natdexterra/production-ready-architecture](https://github.com/natdexterra/production-ready-architecture)
+
+**★ 0** · exceptional (score 13) · tags: architecture-review, claude-anthropic, claude-code, claude-skill, owasp
+
+A Claude skill for reviewing architecture and making architecture decisions for web and mobile applications, with cited sources and marked volatile facts.
+
+✅ SKILL.md
+
+```bash
+cue skills add natdexterra/production-ready-architecture --profile cybersecurity
+```
+
+---
+
 <a id="sattyamjjain-agent-airlock"></a>
 ## 💎 [sattyamjjain/agent-airlock](https://github.com/sattyamjjain/agent-airlock)
 
-**★ 27** · exceptional (score 10.7) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
+**★ 27** · exceptional (score 10.6) · Python · tags: agent-security, ai-agents, ai-security, claude-code, coding-agents
 
 Checks every AI agent tool call before it runs: strict argument validation, policy, and path, URL and shell checks, with a fix hint the model can retry against. In-process for Python tools, and the same decision in front of Claude Code, Codex and other coding agents, MCP servers and gateways. Pydantic-only core.
 
@@ -28,10 +43,23 @@ cue skills add sattyamjjain/agent-airlock --profile cybersecurity
 
 ---
 
+<a id="suhasvalasala24-ai-pentest-copilot"></a>
+## 💎 [Suhasvalasala24/ai-pentest-copilot](https://github.com/Suhasvalasala24/ai-pentest-copilot)
+
+**★ 0** · exceptional (score 10.5) · Python · tags: ai-agent, appsec, bug-bounty, claude, claude-code
+
+Claude skill for authorized penetration testing. Keeps proven findings separate from guesses, with scope checks, redaction and report linting.
+
+```bash
+cue skills add Suhasvalasala24/ai-pentest-copilot --profile cybersecurity
+```
+
+---
+
 <a id="elementalsouls-claude-osint"></a>
 ## 💎 [elementalsouls/Claude-OSINT](https://github.com/elementalsouls/Claude-OSINT)
 
-**★ 3359** · exceptional (score 10.4) · Python · tags: agentskills, claude, skills
+**★ 3361** · exceptional (score 10.4) · Python · tags: agentskills, claude, skills
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 
@@ -41,15 +69,15 @@ cue skills add elementalsouls/Claude-OSINT --profile cybersecurity
 
 ---
 
-<a id="sitedigicraft-wordpress-hacked-site-cleanup"></a>
-## 💎 [sitedigicraft/wordpress-hacked-site-cleanup](https://github.com/sitedigicraft/wordpress-hacked-site-cleanup)
+<a id="brackenjoe-agent-infrastructure"></a>
+## ✨ [brackenjoe/agent-infrastructure](https://github.com/brackenjoe/agent-infrastructure)
 
-**★ 0** · exceptional (score 8) · PHP · tags: backdoor, claude-code, claude-plugin, claude-skill, claude-skills
+**★ 7** · strong (score 7.2) · Shell · tags: agents-md-template, ai-agents, claude-code, cloudflare-tunnel, codex
 
-Claude skill to find and remove malware from a hacked WordPress site: checksum scan, hidden admins and backdoors, backup, quarantine with undo, and a timeline of the attack.
+A working setup for AI coding agents, with the rules that keep them in line: a manager, a cheaper builder, a cold-read reviewer, and checks that enforce what the prompts promise. Written for Claude Code, with a Codex path. Measured on real machines.
 
 ```bash
-cue skills add sitedigicraft/wordpress-hacked-site-cleanup --profile cybersecurity
+cue skills add brackenjoe/agent-infrastructure --profile cybersecurity
 ```
 
 ---
@@ -57,7 +85,7 @@ cue skills add sitedigicraft/wordpress-hacked-site-cleanup --profile cybersecuri
 <a id="shreemax-solutions-github"></a>
 ## 🔹 [shreemax-solutions/.github](https://github.com/shreemax-solutions/.github)
 
-**★ 1** · potential (score 3.2)
+**★ 1** · potential (score 3.1)
 
 8 Claude skills · 100+ recon capabilities · 80 secret-regex patterns · 80+ dorks · 9 read-only credential validators · 27 attack-path templates · ~10,000 lines of structured tradecraft. Drop-in SKILL.md files that turn Claude into a god-mode external recon operator for authorized red-team and bug-bounty engagements.
 

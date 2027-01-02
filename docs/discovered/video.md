@@ -1,39 +1,26 @@
 ---
 title: "Claude Code Skills for video"
-description: "4 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
+description: "3 community Claude Code skills curated by cue for the video profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [claude-code, video, skills, mcp, ai-agents]
 ---
 
 # Claude Code Skills for `video`
 
-> 4 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
+> 3 community-built skills curated by [cue](https://github.com/opencue/cuecards) for the **video** profile.
 > Each one was discovered via GitHub Code Search, scored on signal quality, and mapped to this profile by keyword overlap.
 
 **[← back to all discovered skills](./index.md)**
 
 ---
 
-<a id="agricidaniel-claude-youtube"></a>
-## 💎 [AgriciDaniel/claude-youtube](https://github.com/AgriciDaniel/claude-youtube)
-
-**★ 1263** · exceptional (score 19) · Python · tags: ai, ai-content, claude-code, claude-code-skill, content-creation
-
-Claude Code skill for YouTube creators — channel audits, video SEO, retention scripts, thumbnails, content strategy, Shorts optimization, analytics, monetization, and more.
-
-```bash
-cue skills add AgriciDaniel/claude-youtube --profile video
-```
-
----
-
 <a id="cigdem-gokdas-talk2reel"></a>
 ## 💎 [cigdem-gokdas/talk2reel](https://github.com/cigdem-gokdas/talk2reel)
 
-**★ 0** · exceptional (score 13) · Swift · tags: captions, claude-code, claude-skill, macos, reels
+**★ 0** · exceptional (score 12) · Swift · tags: captions, claude-code, claude-skill, macos, reels
 
-A Claude skill that edits your talking videos on your Mac in your own style: upright reels and wide YouTube videos, with cuts, optional captions, graphics and music. Only Apple's own frameworks.
+A Claude skill that edits your videos on your Mac in your own style: talks, vlogs, dance, travel and more, from one recording or many clips, upright or wide, cut to the words or to the beat. Only Apple's own frameworks.
 
 ✅ SKILL.md
 
@@ -43,28 +30,30 @@ cue skills add cigdem-gokdas/talk2reel --profile video
 
 ---
 
-<a id="vaxobjanovdev-subtitrchi"></a>
-## 💎 [VaxobjanovDev/subtitrchi](https://github.com/VaxobjanovDev/subtitrchi)
+<a id="shahzaibanwar-cliffhanger"></a>
+## 💎 [ShahzaibAnwar/cliffhanger](https://github.com/ShahzaibAnwar/cliffhanger)
 
-**★ 0** · exceptional (score 8) · JavaScript · tags: agent-skills, captions, claude-code, claude-skill, remotion
+**★ 0** · exceptional (score 12) · JavaScript · tags: claude-code, claude-skill, content-creation, explainer-video, faceless-video
 
-Uzbek subtitles for Claude: correct captions, transcription and word timings for any Uzbek video. Offline, free, no API key. Oʻzbekcha subtitr.
+Faceless explainer video studio skill for Claude: niche-outlier ideas, research, scripts with scored hooks, voiceover, free AI illustrations (local SDXL on your GPU, or cloud), 3D close-ups, GPU-rendered 9:16 reels and 16:9 YouTube videos, titles, covers, captions and retention analysis
+
+✅ SKILL.md
 
 ```bash
-cue skills add VaxobjanovDev/subtitrchi --profile video
+cue skills add ShahzaibAnwar/cliffhanger --profile video
 ```
 
 ---
 
-<a id="sitedigicraft-urdu-hindi-video-maker"></a>
-## 💎 [sitedigicraft/urdu-hindi-video-maker](https://github.com/sitedigicraft/urdu-hindi-video-maker)
+<a id="jstevoh-reelreader"></a>
+## ✨ [jstevoh/reelreader](https://github.com/jstevoh/reelreader)
 
-**★ 0** · exceptional (score 8) · JavaScript · tags: claude-code, claude-plugin, claude-skill, claude-skills, explainer-video
+**★ 0** · strong (score 7) · JavaScript · tags: agent-skills, claude-code, claude-skill, cli, color-grading
 
-Claude skill that makes Urdu and Hindi explainer videos, YouTube Shorts and Reels with correct Nastaliq and Devanagari text, voice-timed captions and SRT files.
+Watch any video link and report on it
 
 ```bash
-cue skills add sitedigicraft/urdu-hindi-video-maker --profile video
+cue skills add jstevoh/reelreader --profile video
 ```
 
 ---

@@ -1,23 +1,23 @@
 ---
 title: "HopLittleBunny/write-like-me — Claude Code skill discovered by cue"
-description: "Write Like Me by Amit Sharma · Free, open-source writing assistant for ChatGPT and Claude. Draft LinkedIn posts and emails in your own voice. Reuse your English"
+description: "Write Like Me — Voice Pattern by Amit Sharma · Free, open-source ChatGPT plugin and Claude skill. Build a reusable voice profile from your English writing sampl"
 layout: page
-updated: 2026-12-22
+updated: 2027-01-02
 tags: [claude-code, skill, docs-writer]
 ---
 
 # 💎 [HopLittleBunny/write-like-me](https://github.com/HopLittleBunny/write-like-me)
 
-**★ 9** · exceptional (score 11.9) · Python · ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill
+**★ 10** · exceptional (score 10.9) · Python · ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill
 
-> Write Like Me by Amit Sharma · Free, open-source writing assistant for ChatGPT and Claude. Draft LinkedIn posts and emails in your own voice. Reuse your English writing profile as a Markdown file.
+> Write Like Me — Voice Pattern by Amit Sharma · Free, open-source ChatGPT plugin and Claude skill. Build a reusable voice profile from your English writing samples. Save the rules you approve as Markdown and attach the file in a new chat to draft emails and LinkedIn posts in your voice.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 11.9 based on:
-- ⭐ 9 stars
-- 🗓️ Last pushed: 2026-12-22
-- 🏷️ Tags: ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill, codex-plugin, email-writing, linguistics, linkedin-posts, markdown, open-source, personal-writing, semantic-preservation, writing-assistant, writing-style, writing-tools
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 10.9 based on:
+- ⭐ 10 stars
+- 🗓️ Last pushed: 2027-01-02
+- 🏷️ Tags: ai-humanizer, ai-slop, ai-writing, chatgpt-plugin, claude-skill, codex-plugin, email-drafting, email-writing, linguistics, linkedin-posts, markdown, open-source, personal-writing, semantic-preservation, voice-profile, writing-assistant, writing-style, writing-tools
 
 ## Best fit cue profiles
 

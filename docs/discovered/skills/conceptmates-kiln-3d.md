@@ -2,21 +2,21 @@
 title: "conceptmates/kiln-3d — Claude Code skill discovered by cue"
 description: "Open-source 3D and video studio for AI agents. Claude Code, Codex and Cursor write a scene as text, check it and render pictures and films on your own graphics "
 layout: page
-updated: 2026-12-31
+updated: 2027-01-02
 tags: [claude-code, skill, threejs]
 ---
 
 # 💎 [conceptmates/kiln-3d](https://github.com/conceptmates/kiln-3d)
 
-**★ 5** · exceptional (score 8.3) · Rust · 3d, 3d-animation, agent-skills, ai-agents, animation
+**★ 5** · exceptional (score 8.4) · Rust · 3d, 3d-animation, agent-skills, ai-agents, animation
 
 > Open-source 3D and video studio for AI agents. Claude Code, Codex and Cursor write a scene as text, check it and render pictures and films on your own graphics card. MCP server, skills, path tracing, physics, film editing. Rust, alpha.
 
 ## Why cue indexed it
 
-cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.3 based on:
+cue ran [GitHub Code Search](https://docs.github.com/en/search-github/searching-on-github/searching-code) for `filename:SKILL.md` and found this repo. It scored 8.4 based on:
 - ⭐ 5 stars
-- 🗓️ Last pushed: 2026-12-30
+- 🗓️ Last pushed: 2027-01-02
 - 🏷️ Tags: 3d, 3d-animation, agent-skills, ai-agents, animation, blender, claude-code, claude-code-plugin, codex, cursor, mcp, mcp-server, model-context-protocol, motion-graphics, path-tracing, ray-tracing, rendering, rust, video-editing, video-generation
 
 ## Best fit cue profiles

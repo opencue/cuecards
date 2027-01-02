@@ -2,7 +2,7 @@
 title: "Claude Code Skills for nextjs"
 description: "1 community Claude Code skills curated by cue for the nextjs profile. Hidden-gem repos with SKILL.md, MCP servers, and CLI integrations."
 layout: page
-updated: 2026-12-31
+updated: 2027-01-02
 tags: [claude-code, nextjs, skills, mcp, ai-agents]
 ---
 
@@ -15,15 +15,15 @@ tags: [claude-code, nextjs, skills, mcp, ai-agents]
 
 ---
 
-<a id="jlowedesign-claude-seo-skill"></a>
-## 💎 [jlowedesign/claude-seo-skill](https://github.com/jlowedesign/claude-seo-skill)
+<a id="iprime2-fde-journey"></a>
+## ✨ [iprime2/fde-journey](https://github.com/iprime2/fde-journey)
 
-**★ 1** · exceptional (score 10.3) · Python · tags: claude-code, claude-code-skill, claude-skill, claude-skills, lovable
+**★ 0** · strong (score 7) · TypeScript · tags: ai-engineering, ai-mentor, claude-code, claude-code-skill, forward-deployed-engineering
 
-Free Claude SEO skill for AI-built websites. Find out if Google can read your Lovable, Bolt, Replit, Base44, v0 or Next.js site, then fix it.
+An AI mentor and learning tracker for Forward Deployed Engineering (FDE) and AI engineering. Claude Code skills answer doubts, coach assignments without solving them, review projects and run mock interviews. A Next.js app tracks the roadmap, readings, certifications and weekly goals.
 
 ```bash
-cue skills add jlowedesign/claude-seo-skill --profile nextjs
+cue skills add iprime2/fde-journey --profile nextjs
 ```
 
 ---
